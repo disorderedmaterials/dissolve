@@ -8,6 +8,7 @@ qt6_add_qml_module(
   1.0
   QML_FILES
   DissolveConfigurationViewer.qml
+  ConfigPanel.qml
   SOURCES
   atomMesh.h
   atomMesh.cpp

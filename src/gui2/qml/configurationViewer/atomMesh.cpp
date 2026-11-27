@@ -30,7 +30,6 @@ void AtomMesh::updatePositions(bool emits)
 {
     auto center = config_->box().axisLengths();
 
-    Messenger::banner("Updating Atom positions: {}", positions_.size());
     const double offset = 0.1;
     int pos = 0;
     for (auto atom : config_->atoms())
@@ -68,11 +67,9 @@ void AtomMesh::buildMesh()
         {3, 1, 5}, {3, 5, 7}, // +z face
     };
 
-    Messenger::banner("Building Mesh");
     positions_.resize(config_->atoms().size() * 8);
     updatePositions(false);
 
-    Messenger::banner("Building Atom positions: {}", positions_.size());
     int at = 0; // atom count
     for (auto &atom : config_->atoms())
     {

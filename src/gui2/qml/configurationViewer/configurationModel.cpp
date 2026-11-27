@@ -13,7 +13,7 @@
  * QAbstractItemModel overrides
  */
 
-int ConfigurationModel::rowCount(const QModelIndex &parent) const
+int ConfigurationPickerModel::rowCount(const QModelIndex &parent) const
 {
     Q_UNUSED(parent);
     if (root_ == nullptr)
@@ -21,7 +21,7 @@ int ConfigurationModel::rowCount(const QModelIndex &parent) const
     return root_->findType<ConfigurationNode>().size();
 }
 
-QVariant ConfigurationModel::data(const QModelIndex &index, int role) const
+QVariant ConfigurationPickerModel::data(const QModelIndex &index, int role) const
 {
     if (role != Qt::DisplayRole)
         return {};
@@ -35,20 +35,22 @@ QVariant ConfigurationModel::data(const QModelIndex &index, int role) const
     return QString::fromStdString(std::string(nodes[index.row()]->name()));
 }
 
-Graph *ConfigurationModel::graph() const { return root_; }
+Graph *ConfigurationPickerModel::graph() const { return root_; }
 
-void ConfigurationModel::setGraph(Graph *node)
+void ConfigurationPickerModel::setGraph(Graph *node)
 {
     beginResetModel();
     root_ = node;
     endResetModel();
 }
 
-QString ConfigurationModel::name() const { return QString::fromStdString(name_); }
+QString ConfigurationPickerModel::name() const { return QString::fromStdString(name_); }
 
-void ConfigurationModel::setName(QString name)
+void ConfigurationPickerModel::setName(QString name)
 {
     name_ = name.toStdString();
+    if (root_ == nullptr)
+        return;
     auto nodes = root_->findType<ConfigurationNode>();
     auto it = std::find_if(nodes.begin(), nodes.end(), [this](const ConfigurationNode *x) { return x->name() == name_; });
     if (it != nodes.end())
@@ -58,14 +60,14 @@ void ConfigurationModel::setName(QString name)
     }
 }
 
-void ConfigurationModel::reset()
+void ConfigurationPickerModel::reset()
 {
     beginResetModel();
     molecules_.reset();
     endResetModel();
 }
 
-const ConfigurationMoleculesModel *ConfigurationModel::molecules() const { return &molecules_; }
+const ConfigurationMoleculesModel *ConfigurationPickerModel::molecules() const { return &molecules_; }
 
 int ConfigurationMoleculesModel::rowCount(const QModelIndex &parent) const { return atoms_.size(); }
 

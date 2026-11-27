@@ -8,13 +8,26 @@ import "../Dissolve"
 Rectangle {
     id: configurationView
 
-    required property variant molecules
-    required property real scale
+    // required property variant molecules
+    required property var graph
 
     color: "black"
 
+    ConfigPanel {
+        id: configPanel
+        anchors.right: parent.right
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        graph: configurationView.graph
+    }
+
+    function reset() { configPanel.reset(); }
+
     View3D {
-        anchors.fill: parent
+        anchors.left: parent.left
+        anchors.right: configPanel.left
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
         camera: cameraOrthographicLeft
 
         Node {
@@ -68,8 +81,8 @@ Rectangle {
             AtomMesh {
                 id: atomMesh
 
-                configuration: molecules.configuration
-                scale: configurationView.scale
+                configuration: configPanel.configuration
+                scale: configPanel.scale
             }
         }
         Model {
@@ -88,8 +101,8 @@ Rectangle {
             BondMesh {
                 id: bondMesh
 
-                configuration: molecules.configuration
-                scale: configurationView.scale
+                configuration: configPanel.configuration
+                scale: configPanel.scale
             }
         }
     }
