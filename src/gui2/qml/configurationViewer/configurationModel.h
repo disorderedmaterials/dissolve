@@ -8,6 +8,7 @@
 #include "nodes/structure/configuration.h"
 #include <QAbstractTableModel>
 #include <QModelIndex>
+#include <QtQml/qqmlregistration.h>
 
 // List the atoms in a molecule
 class MoleculeAtomsModel : public QAbstractListModel
@@ -93,6 +94,7 @@ class ConfigurationModel : public QAbstractListModel
     Q_PROPERTY(Graph *graph READ graph WRITE setGraph);
     Q_PROPERTY(QString name READ name WRITE setName);
     Q_PROPERTY(const ConfigurationMoleculesModel *molecules READ molecules);
+    QML_ELEMENT
 
     private:
     // Root graph that we pull nodes from

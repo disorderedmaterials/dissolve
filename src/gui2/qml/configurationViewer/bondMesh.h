@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (c) 2026 Team Dissolve and contributors
 
-#include "gui2/models/legacy/configurationModel.h"
+#include "configurationModel.h"
 #include <QList>
 #include <QQuick3DGeometry>
 #include <QVector3D>
+#include <QtQml/qqmlregistration.h>
 #include <qtmetamacros.h>
 
 class BondMesh : public QQuick3DGeometry
@@ -15,6 +16,7 @@ class BondMesh : public QQuick3DGeometry
     Q_PROPERTY(QList<QVector4D> colours READ colours NOTIFY newConfig)
     Q_PROPERTY(QList<uint> indexes READ indexes NOTIFY newConfig)
     Q_PROPERTY(double scale READ scale WRITE setScale)
+    QML_ELEMENT
 
     private:
     // The configuration which holds our bonds

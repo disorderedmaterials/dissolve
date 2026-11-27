@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (c) 2026 Team Dissolve and contributors
 
-#include "gui2/models/legacy/configurationModel.h"
+#include "configurationModel.h"
 #include "data/elements.h"
 #include "nodes/structure/configuration.h"
-#include "nodes/structure/speciesBase.h"
+#include "nodes/structure/species.h"
 #include <QString>
 #include <QVariant>
 #include <QVector3D>

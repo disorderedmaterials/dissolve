@@ -3,7 +3,6 @@
 
 #include "gui2/models/legacy/types.h"
 // #include "gui2/models/legacy/atomTypeModel.h"
-// #include "gui2/models/legacy/configurationModel.h"
 // #include "gui2/models/legacy/dissolveModel.h"
 // #include "gui2/models/legacy/modifyChargesModel.h"
 #include "gui2/models/graphModel.h"
