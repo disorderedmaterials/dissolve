@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (c) 2026 Team Dissolve and contributors
 
-#include "gui2/models/bondMesh.h"
+#include "bondMesh.h"
 #include "nodes/structure/species.h"
 
 double BondMesh::scale() const { return scale_; }
