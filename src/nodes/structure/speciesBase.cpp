@@ -28,6 +28,14 @@ SpeciesBaseNode::SpeciesBaseNode(Graph *parentGraph)
     // Serialiser::put(sites_, "sites", result);
     // Serialiser::put(box_, "box", result);
     // Serialiser::put(instances_, "instances", result);
+
+    addStateData("commonBonds", commonBonds_);
+    addStateData("commonAngles", commonAngles_);
+    addStateData("commonTorsions", commonTorsions_);
+    addStateData("commonImpropers", commonImpropers_);
+
+    addStateData("atom", atoms_, this);
+    addStateData("bonds", bonds_, this);
 }
 
 /*
