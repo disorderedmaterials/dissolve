@@ -25,7 +25,6 @@ class SerialisableData
 // Primary type for a SerialisableClass to a specific DataClass
 template <typename T> requires (Serialiser::Serialisable<T>) class SerialisableClass : public SerialisableData
 {
-    public:
     SerialisableClass(std::string_view key, T &value)
         requires(!is_optional<T> && std::is_base_of_v<ResolvableContext, T>)
         : SerialisableData(key), data_(value), dataResolver_(
