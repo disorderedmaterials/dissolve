@@ -10,8 +10,24 @@ SpeciesBaseNode::SpeciesBaseNode(Graph *parentGraph)
     addPointerOutput<const SpeciesBaseNode>("Species", "The species object", *this);
 
     // State data
-    // TODO DISSOLVE2
-    // addStateData("Species", species_);
+    addStateData("atomTypes", atomTypes_);
+    // auto &result = target[tag];
+    // result["name"] = name_;
+    //
+    // Serialiser::put(atomTypes_, "atomTypes", result);
+    // Serialiser::put(atoms_, "atoms", result);
+    // Serialiser::put(commonBonds_, "commonBonds", result);
+    // Serialiser::put(bonds_, "bonds", result);
+    // Serialiser::put(commonAngles_, "commonAngles", result);
+    // Serialiser::put(angles_, "angles", result);
+    // Serialiser::put(commonTorsions_, "commonTorsions", result);
+    // Serialiser::put(torsions_, "torsions", result);
+    // Serialiser::put(commonImpropers_, "commonImpropers", result);
+    // Serialiser::put(impropers_, "impropers", result);
+    // Serialiser::put(isotopologues_, "isotopologues", result);
+    // Serialiser::put(sites_, "sites", result);
+    // Serialiser::put(box_, "box", result);
+    // Serialiser::put(instances_, "instances", result);
 }
 
 /*
@@ -176,28 +192,6 @@ void SpeciesBaseNode::print() const
 /*
  * Serialisation
  */
-
-// Express as a serialisable value
-void SpeciesBaseNode::serialise(std::string tag, SerialisedValue &destination) const
-{
-    auto &result = destination[tag];
-    result["name"] = name_;
-
-    Serialiser::put(atomTypes_, "atomTypes", result);
-    Serialiser::put(atoms_, "atoms", result);
-    Serialiser::put(commonBonds_, "commonBonds", result);
-    Serialiser::put(bonds_, "bonds", result);
-    Serialiser::put(commonAngles_, "commonAngles", result);
-    Serialiser::put(angles_, "angles", result);
-    Serialiser::put(commonTorsions_, "commonTorsions", result);
-    Serialiser::put(torsions_, "torsions", result);
-    Serialiser::put(commonImpropers_, "commonImpropers", result);
-    Serialiser::put(impropers_, "impropers", result);
-    Serialiser::put(isotopologues_, "isotopologues", result);
-    Serialiser::put(sites_, "sites", result);
-    Serialiser::put(box_, "box", result);
-    Serialiser::put(instances_, "instances", result);
-}
 
 // Read values from a serialisable value
 void SpeciesBaseNode::deserialise(const SerialisedValue &origin)
