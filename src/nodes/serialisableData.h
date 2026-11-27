@@ -13,23 +13,11 @@ class SerialisableData
     SerialisableData(std::string_view key) : key_(key) {}
     virtual ~SerialisableData() = default;
 
-    /*
-     * Definition
-     */
     protected:
     // Key for the data
     std::string key_;
 
-    /*
-     * Serialisation
-     */
     public:
-    // Return whether there is data to serialise
-    virtual bool canSerialise() const { return false; }
-    // Express as a serialised value
-    virtual SerialisedValue serialise() const { return {}; }
-    // Read from a serialised value
-    virtual void deserialise(const SerialisedValue &origin) {}
     // Resolve named data
     virtual void resolve(const std::map<std::string, const SpeciesBaseNode *> &reachableSpecies) {}
 };
