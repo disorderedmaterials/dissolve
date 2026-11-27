@@ -8,13 +8,26 @@ import "../Dissolve"
 Rectangle {
     id: configurationView
 
-    required property variant molecules
-    required property real scale
+    // required property variant molecules
+    required property var graph
 
     color: "black"
 
+    ConfigPanel {
+        id: configPanel
+        anchors.right: parent.right
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        graph: configurationView.graph
+    }
+
+    function reset() { configPanel.reset(); }
+
     View3D {
-        anchors.fill: parent
+        anchors.left: parent.left
+        anchors.right: configPanel.left
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
         camera: cameraOrthographicLeft
 
         Node {
@@ -52,32 +65,24 @@ Rectangle {
         DirectionalLight {
             eulerRotation.y: 270
         }
-        Repeater3D {
-            model: configurationView.molecules
+        Model {
+            id: atomAggregate
 
-            delegate: Repeater3D {
-                id: atomRepeater
+            geometry: ProceduralMesh {
+                colors: atomMesh.colours
+                indexes: atomMesh.indexes
+                positions: atomMesh.positions
+                primitiveMode: ProceduralMesh.Triangles
+            }
+            materials: PrincipledMaterial {
+                baseColor: "white"
+            }
 
-                required property var atoms
+            AtomMesh {
+                id: atomMesh
 
-                model: atomRepeater.atoms
-
-                delegate: Model {
-                    id: sphere
-
-                    required property string element
-                    required property vector3d r
-
-                    eulerRotation.y: 90
-                    position: (r.minus(molecules.centre)).times(configurationView.scale)
-                    scale: Qt.vector3d(5e-3, 5e-3, 5e-3).times(configurationView.scale)
-                    source: "#Sphere"
-
-                    materials: PrincipledMaterial {
-                        // TODO: More advanced colour controls
-                        baseColor: element == "C" ? "green" : "gray"
-                    }
-                }
+                configuration: configPanel.configuration
+                scale: configPanel.scale
             }
         }
         Model {
@@ -96,8 +101,8 @@ Rectangle {
             BondMesh {
                 id: bondMesh
 
-                configuration: molecules.configuration
-                scale: configurationView.scale
+                configuration: configPanel.configuration
+                scale: configPanel.scale
             }
         }
     }

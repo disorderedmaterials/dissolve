@@ -87,7 +87,7 @@ class ConfigurationMoleculesModel : public QAbstractListModel
 
 // List the Configuration nodes in a graph, providing access to the
 // molecule models for each configuration
-class ConfigurationModel : public QAbstractListModel
+class ConfigurationPickerModel : public QAbstractListModel
 {
     Q_OBJECT
     // The main graph
