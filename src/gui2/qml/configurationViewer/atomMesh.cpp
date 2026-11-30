@@ -5,28 +5,6 @@
 #include "data/elements.h"
 #include "nodes/structure/species.h"
 
-double AtomMesh::scale() const { return scale_; }
-
-void AtomMesh::setScale(const double scl)
-{
-    scale_ = scl;
-    if (!positions_.empty())
-        updatePositions();
-}
-
-const Configuration *AtomMesh::configuration() const { return config_; }
-
-void AtomMesh::setConfiguration(const Configuration *config)
-{
-    if (config_ != nullptr && config_ == config)
-        updatePositions();
-    else
-    {
-        config_ = config;
-        buildMesh();
-    }
-}
-
 void AtomMesh::updatePositions(bool emits)
 {
     auto center = config_->box().axisLengths();
@@ -89,18 +67,4 @@ void AtomMesh::buildMesh()
     }
     Q_EMIT(newGeometry());
     Q_EMIT(newConfig());
-}
-
-QList<QVector3D> AtomMesh::positions() const { return positions_; }
-
-QList<QVector4D> AtomMesh::colours() const { return colours_; }
-
-QList<uint> AtomMesh::indexes() const { return indexes_; }
-
-ElementColourHash AtomMesh::palette() const { return mapping_; }
-
-void AtomMesh::setPalette(const ElementColourHash mapping)
-{
-    mapping_ = mapping;
-    Q_EMIT(newGeometry());
 }
