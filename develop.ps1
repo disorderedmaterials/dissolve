@@ -237,10 +237,15 @@ if (-not [string]::IsNullOrEmpty($qtVersion)) {
     }
     elseif ($qtInstaller -eq "naqt") {
         $dotnet = (Get-Command dotnet).Source
-        Write-Host "Installing Qt6 using naqt with $(& $dotnet --version)... " @info_colors
-        & dotnet naqt.dll install-qt windows desktop $qtVersion win64_msvc2022_64
+        Write-Host "Installing Qt6 using naqt with dotnet version $(& $dotnet --version)... " @info_colors
+        $naqtArchive = "https://github.com/jdpurcell/naqt/releases/latest/download/naqt.zip"
+        Write-Host "Getting the naqt dll from $naqtArchive"
+        $naqtArchiveDir = Join-Path -Path "dependencies" -ChildPath "naqt"
+        $naqtOutput = Join-Path -Path "dependencies" -ChildPath "naqt-lib"
+        Invoke-WebRequest -Uri $naqtArchive -OutFile $naqtArchiveDir
+        Expand-Archive -Path $naqtArchiveDir -DestinationPath $naqtOutput -Force
+        & dotnet $("dependencies/naqt-lib/naqt.dll") install-qt windows desktop $qtVersion win64_msvc2019_64
     }
-
 
     # Export Qt6_DIR to system environment variables
     $qt6Dir = Join-Path -Path $dependenciesDir -ChildPath "qt\$qtVersion\msvc2019_64"
