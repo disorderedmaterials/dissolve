@@ -217,7 +217,7 @@ void Histogram1D::serialise(std::string tag, SerialisedValue &target) const
 {
     target[tag] = Serialisable::table{
         {"minimum", minimum_}, {"maximum", maximum_}, {"binWidth", binWidth_}, {"nBinned", nBinned_}, {"nMissed", nMissed_}};
-    Serialisable::vector(averages_, "averages", target[tag]);
+    Serialisable::ser(averages_, "averages", target[tag]);
 }
 
 // Read values from a serialisable value

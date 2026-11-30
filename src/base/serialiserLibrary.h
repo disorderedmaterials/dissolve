@@ -14,9 +14,9 @@ namespace Serialisable
 
 // We need a way at compile time to detect all the types of smart pointer and classes for things that can be serialised
 template <typename T>
-concept SerialisablePointer = requires(T a, std::string tag, SerialisedValue target) { a->serialise(tag, target); };
+concept SerialisablePointer = requires(T &a, std::string tag, SerialisedValue target) { a->serialise(tag, target); };
 template <typename T>
-concept SerialisableObject = requires(T a, std::string tag, SerialisedValue &target) { a.serialise(tag, target); };
+concept SerialisableObject = requires(T &a, std::string tag, SerialisedValue &target) { a.serialise(tag, target); };
 
 template <SerialisablePointer T> void serialiseOnto(T &a, std::string tag, SerialisedValue &target)
 {
@@ -24,18 +24,28 @@ template <SerialisablePointer T> void serialiseOnto(T &a, std::string tag, Seria
 }
 
 template <SerialisableObject T> void serialiseOnto(T &a, std::string tag, SerialisedValue &target) { a.serialise(tag, target); }
-
-
-// PODs
 template <typename T>
 concept Serialisable = requires(const T a, std::string tag, SerialisedValue &target) { serialiseOnto(a, tag, target); };
-// std::vector<Serialisable>
-template <Serialisable T> void ser(const std::vector<T> &v, std::string tag, SerialisedValue &target)
+
+template <Serialisable T> SerialisedValue extracted(const T &a)
 {
-    if (v.is_empty())
+    SerialisedValue temp;
+    serialiseOnto(a, "inner", temp);
+    return temp["inner"];
+}
+
+
+
+// std::vector<Serialisable>
+template <Serialisable T>
+void ser(const std::vector<T> &v, std::string tag, SerialisedValue &target)
+{
+    if (v.empty())
         return;
 
-    serialiseOnto(v, tag, target);
+    target[tag] = SerialisedValue::array_type{};
+    for (const auto &item : v)
+        target[tag].push_back(extracted(item));
 }
 // std::map<K, Serialisable>
 template <typename K, Serialisable V, typename Lambda = std::function<bool(const V&)>>
@@ -54,6 +64,9 @@ void ser(const std::map<K, V> &map, std::string name, SerialisedValue &node, Lam
     if (hasData)
         node[name] = result;
 }
+
+
+
 
 
 
@@ -130,16 +143,16 @@ template <typename T> void vector(const std::vector<std::unique_ptr<T>> &vec, st
                return outer["inner"];
            });
 }
-// A helper function to add the elements of a vector to a node under a name
-template <typename T> void vector(const std::vector<std::shared_ptr<T>> &vec, std::string name, SerialisedValue &node)
-{
-    vector(vec, name, node, [](const auto &item) { return item->serialise(); });
-}
-// A helper function to add the elements of a vector to a node under a name
-template <typename T> void vector(const std::vector<T> &vec, std::string name, SerialisedValue &node)
-{
-    vector(vec, name, node, [](const auto &item) { return ser(item); });
-}
+// // A helper function to add the elements of a vector to a node under a name
+// template <typename T> void vector(const std::vector<std::shared_ptr<T>> &vec, std::string name, SerialisedValue &node)
+// {
+//     vector(vec, name, node, [](const auto &item) { return item->serialise(); });
+// }
+// // A helper function to add the elements of a vector to a node under a name
+// template <typename T> void vector(const std::vector<T> &vec, std::string name, SerialisedValue &node)
+// {
+//     vector(vec, name, node, [](const auto &item) { return ser(item); });
+// }
 // A helper function to add the elements of a vector to a node under a name
 template <typename T, typename Lambda>
 SerialisedValue vector(const std::vector<T> &vec, Lambda toSerial)

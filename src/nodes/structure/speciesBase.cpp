@@ -184,15 +184,15 @@ void SpeciesBaseNode::serialise(std::string tag, SerialisedValue &target) const
     result["name"] = name_;
 
     Serialisable::fromVectorToTable(atomTypes_, "atomTypes", result);
-    Serialisable::vector<>(atoms_, "atoms", result);
+    Serialisable::ser(atoms_, "atoms", result);
     Serialisable::fromVectorToTable<>(commonBonds_, "commonBonds", result);
-    Serialisable::vector<>(bonds_, "bonds", result);
+    Serialisable::ser(bonds_, "bonds", result);
     Serialisable::fromVectorToTable<>(commonAngles_, "commonAngles", result);
-    Serialisable::vector<>(angles_, "angles", result);
+    Serialisable::ser(angles_, "angles", result);
     Serialisable::fromVectorToTable<>(commonTorsions_, "commonTorsions", result);
-    Serialisable::vector<>(torsions_, "torsions", result);
+    Serialisable::ser(torsions_, "torsions", result);
     Serialisable::fromVectorToTable<>(commonImpropers_, "commonImpropers", result);
-    Serialisable::vector<>(impropers_, "impropers", result);
+    Serialisable::ser(impropers_, "impropers", result);
     Serialisable::fromVectorToTable<>(isotopologues_, "isotopologues", result);
     Serialisable::fromVectorToTable<>(sites_, "sites", result);
     if (box_.type() != Box::BoxType::None)
