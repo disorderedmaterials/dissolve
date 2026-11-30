@@ -35,12 +35,9 @@ std::string_view DelayNode::summary() const { return "A node to supply a time de
 // Perform processing
 NodeConstants::ProcessResult DelayNode::process()
 {
+    input_ = output_;
     using namespace std::chrono_literals;
-
-    const auto start = std::chrono::high_resolution_clock::now();
     std::this_thread::sleep_for(std::chrono::duration<double, std::milli>(delay_.asDouble()));
-    const auto end = std::chrono::high_resolution_clock::now();
-    const std::chrono::duration<double, std::milli> elapsed = end - start;
 
     return NodeConstants::ProcessResult::Success;
 }

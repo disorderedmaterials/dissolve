@@ -11,13 +11,11 @@ MenuItem {
     readonly property Popup plotPopup: Popup {
         id: plotContainer
 
-        readonly property var canvasDimensions: root.canvasDimensions
-        readonly property double headerHeight: root.headerHeight
         readonly property bool interacting: root.plotView.mouseArea.containsMouse
 
         contentItem: root.plotView
-        height: 1.5 * canvasDimensions["dy"]
-        width: 1.5 * canvasDimensions["dx"]
+        height: 1.5 * root.canvasDimensions["dy"]
+        width: 1.5 * root.canvasDimensions["dx"]
 
         onInteractingChanged: if (!interacting && !root.hovered) {
             close();

@@ -50,7 +50,7 @@ DelegateChooser {
         }
     }
     DelegateChoice {
-        roleValue: "number"
+        roleValue: "double"
 
         TextField {
             text: Number(param).toFixed(5)
