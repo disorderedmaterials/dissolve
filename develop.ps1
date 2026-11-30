@@ -237,8 +237,11 @@ if (-not [string]::IsNullOrEmpty($qtVersion)) {
     }
     elseif ($qtInstaller -eq "naqt") {
         $dotnet = (Get-Command dotnet).Source
-        Write-Host "Installing Qt6 using naqt with $(& $dotnet --version)... " @info_colors
-        & dotnet naqt.dll install-qt windows desktop $qtVersion win64_msvc2022_64
+        Write-Host "Installing Qt6 using naqt with dotnet version $(& $dotnet --version)... " @info_colors
+        git clone https://github.com/jdpurcell/naqt
+        cd naqt
+        & dotnet run -- install-qt windows desktop $qtVersion win64_msvc2019_64
+        cd ..
     }
 
 
