@@ -18,6 +18,8 @@ class SerialisableData
     std::string key_;
 
     public:
+    // Return the key for the data
+    const std::string &key() const { return key_; };
     // Resolve named data
     virtual void resolve(const std::map<std::string, const SpeciesBaseNode *> &reachableSpecies) {}
 };
