@@ -3,29 +3,6 @@
 
 #include "bondMesh.h"
 #include "nodes/structure/species.h"
-
-double BondMesh::scale() const { return scale_; }
-
-void BondMesh::setScale(const double scl)
-{
-    scale_ = scl;
-    if (!positions_.empty())
-        updatePositions();
-}
-
-const Configuration *BondMesh::configuration() const { return config_; }
-
-void BondMesh::setConfiguration(const Configuration *config)
-{
-    if (config_ != nullptr && config_ == config)
-        updatePositions();
-    else
-    {
-        config_ = config;
-        buildMesh();
-    }
-}
-
 void BondMesh::updatePositions(bool emits)
 {
     auto center = config_->box().axisLengths();
@@ -64,18 +41,4 @@ void BondMesh::buildMesh()
                 indexes_.append(mol->atoms()[atom->index()]->index());
     Q_EMIT(newGeometry());
     Q_EMIT(newConfig());
-}
-
-QList<QVector3D> BondMesh::positions() const { return positions_; }
-
-QList<QVector4D> BondMesh::colours() const { return colours_; }
-
-QList<uint> BondMesh::indexes() const { return indexes_; }
-
-ElementColourHash BondMesh::palette() const { return mapping_; }
-
-void BondMesh::setPalette(const ElementColourHash mapping)
-{
-    mapping_ = mapping;
-    Q_EMIT(newGeometry());
 }

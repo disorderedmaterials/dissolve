@@ -18,6 +18,8 @@ qt6_add_qml_module(
   configurationModel.cpp
   elementColourModel.h
   elementColourModel.cpp
+  meshModel.h
+  meshModel.cpp
 )
 
 find_package(Qt6 REQUIRED COMPONENTS Core)
