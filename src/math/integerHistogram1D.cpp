@@ -164,7 +164,7 @@ void IntegerHistogram1D::serialise(std::string tag, SerialisedValue &target) con
     if (maximum_)
         target[tag]["maximum"] = *maximum_;
 
-    Serialisable::map(averages_, "averages", target);
+    Serialisable::ser(averages_, "averages", target);
 }
 
 // Read values from a serialisable value
