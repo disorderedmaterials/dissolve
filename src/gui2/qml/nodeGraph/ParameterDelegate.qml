@@ -31,7 +31,26 @@ DelegateChooser {
         }
     }
     DelegateChoice {
-        roleValue: "number"
+        roleValue: "integer"
+
+        TextField {
+            text: param
+            width: 30
+
+            validator: IntValidator {
+            }
+
+            onActiveFocusChanged: {
+                if (activeFocus) {
+                    selectAll();
+                } else {
+                    param = Number(text);
+                }
+            }
+        }
+    }
+    DelegateChoice {
+        roleValue: "double"
 
         TextField {
             text: Number(param).toFixed(5)
