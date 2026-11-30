@@ -25,30 +25,24 @@ template <SerialisablePointer T> void serialiseOnto(T &a, std::string tag, Seria
 
 template <SerialisableObject T> void serialiseOnto(T &a, std::string tag, SerialisedValue &target) { a.serialise(tag, target); }
 
+
+// PODs
 template <typename T>
 concept Serialisable = requires(const T a, std::string tag, SerialisedValue &target) { serialiseOnto(a, tag, target); };
-
-template <Serialisable T> SerialisedValue ser(const T &a)
+// std::vector<Serialisable>
+template <Serialisable T> void ser(const std::vector<T> &v, std::string tag, SerialisedValue &target)
 {
-    SerialisedValue temp;
-    serialiseOnto(a, "inner", temp);
-    return temp["inner"];
-}
-// A helper function to add the elements of a map to a node under a name
-template <typename K, typename V> void map(const std::map<K, V> &map, std::string name, SerialisedValue &node)
-{
-    if (map.empty())
+    if (v.is_empty())
         return;
 
-    SerialisedValue result;
-    for (auto &[key, value] : map)
-        serialiseOnto(value, std::format("{}", key), result);
-    node[name] = result;
+    serialiseOnto(v, tag, target);
 }
-template <typename K, typename V, typename Lambda>
-void map(const std::map<K, V> &map, std::string name, SerialisedValue &node, Lambda shouldSerialise)
+// std::map<K, Serialisable>
+template <typename K, Serialisable V, typename Lambda = std::function<bool(const V&)>>
+void ser(const std::map<K, V> &map, std::string name, SerialisedValue &node, Lambda shouldSerialise = [](const V &item) { return true; })
 {
     auto hasData = false;
+
     SerialisedValue result;
     for (auto &[key, value] : map)
         if (shouldSerialise(value))
@@ -59,6 +53,22 @@ void map(const std::map<K, V> &map, std::string name, SerialisedValue &node, Lam
 
     if (hasData)
         node[name] = result;
+}
+
+
+
+
+
+
+
+
+
+
+template <Serialisable T> SerialisedValue ser(const T &a)
+{
+    SerialisedValue temp;
+    serialiseOnto(a, "inner", temp);
+    return temp["inner"];
 }
 // A helper function to add elements of a vector to a node under the named heading
 template <SerialisablePointer T> void fromVectorToTable(const std::vector<T> &vec, std::string name, SerialisedValue &node)
