@@ -11,28 +11,17 @@ SpeciesBaseNode::SpeciesBaseNode(Graph *parentGraph)
 
     // State data
     addStateData("atomTypes", atomTypes_);
-
     addStateData("commonBonds", commonBonds_);
     addStateData("commonAngles", commonAngles_);
     addStateData("commonTorsions", commonTorsions_);
     addStateData("commonImpropers", commonImpropers_);
-
     addStateData("atom", atoms_, this);
     addStateData("bonds", bonds_, this);
-    // Serialisable::fromVectorToTable<>(commonBonds_, "commonBonds", result);
-    // Serialisable::vector<>(bonds_, "bonds", result);
-    // Serialisable::fromVectorToTable<>(commonAngles_, "commonAngles", result);
-    // Serialisable::vector<>(angles_, "angles", result);
-    // Serialisable::fromVectorToTable<>(commonTorsions_, "commonTorsions", result);
-    // Serialisable::vector<>(torsions_, "torsions", result);
-    // Serialisable::fromVectorToTable<>(commonImpropers_, "commonImpropers", result);
-    // Serialisable::vector<>(impropers_, "impropers", result);
-    // Serialisable::fromVectorToTable<>(isotopologues_, "isotopologues", result);
-    // Serialisable::fromVectorToTable<>(sites_, "sites", result);
-    // if (box_.type() != Box::BoxType::None)
-    // result["box"] = Serialisable::ser(box_);
-    // Serialisable::vector<>(instances_, "instances", result, [](const auto &instance)
-    // { return Serialisable::vector(instance, [](const auto &v) { return Serialisable::ser(v); }); });
+    addStateData("angles", angles_, this);
+    addStateData("torsions", torsions_, this);
+    addStateData("impropers", impropers_, this);
+    addStateData("box", box_);
+    // addStateData("instances", instances_);
 }
 
 /*
