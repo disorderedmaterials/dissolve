@@ -96,3 +96,11 @@ QList<QVector3D> AtomMesh::positions() const { return positions_; }
 QList<QVector4D> AtomMesh::colours() const { return colours_; }
 
 QList<uint> AtomMesh::indexes() const { return indexes_; }
+
+ElementColourHash AtomMesh::palette() const { return mapping_; }
+
+void AtomMesh::setPalette(const ElementColourHash mapping)
+{
+    mapping_ = mapping;
+    Q_EMIT(newGeometry());
+}

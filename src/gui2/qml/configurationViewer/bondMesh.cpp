@@ -71,3 +71,11 @@ QList<QVector3D> BondMesh::positions() const { return positions_; }
 QList<QVector4D> BondMesh::colours() const { return colours_; }
 
 QList<uint> BondMesh::indexes() const { return indexes_; }
+
+ElementColourHash BondMesh::palette() const { return mapping_; }
+
+void BondMesh::setPalette(const ElementColourHash mapping)
+{
+    mapping_ = mapping;
+    Q_EMIT(newGeometry());
+}

@@ -7,6 +7,7 @@ Rectangle {
     id: root
     property real scale: configurationScale.value
     property var configuration: configPickerModel.configuration.configuration
+    property var colours: elementColours.colours
     required property var graph
 
     width: body.implicitWidth
