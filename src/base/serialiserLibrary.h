@@ -12,20 +12,18 @@
 namespace Serialisable
 {
 
-// We need a way at compile time to detect all the types of smart
-// pointers for things that can be serialised
+// We need a way at compile time to detect all the types of smart pointer and classes for things that can be serialised
 template <typename T>
 concept SerialisablePointer = requires(T a, std::string tag, SerialisedValue target) { a->serialise(tag, target); };
-
 template <typename T>
-concept SerialisableClass = requires(T a, std::string tag, SerialisedValue &target) { a.serialise(tag, target); };
+concept SerialisableObject = requires(T a, std::string tag, SerialisedValue &target) { a.serialise(tag, target); };
 
 template <SerialisablePointer T> void serialiseOnto(T &a, std::string tag, SerialisedValue &target)
 {
     a->serialise(tag, target);
 }
 
-template <SerialisableClass T> void serialiseOnto(T &a, std::string tag, SerialisedValue &target) { a.serialise(tag, target); }
+template <SerialisableObject T> void serialiseOnto(T &a, std::string tag, SerialisedValue &target) { a.serialise(tag, target); }
 
 template <typename T>
 concept Serialisable = requires(const T a, std::string tag, SerialisedValue &target) { serialiseOnto(a, tag, target); };
