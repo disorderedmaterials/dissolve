@@ -249,7 +249,7 @@ void Histogram3D::serialise(std::string tag, SerialisedValue &target) const
                                       {"yMinimum", yMinimum_}, {"yMaximum", yMaximum_}, {"yBinWidth", yBinWidth_},
                                       {"zMinimum", zMinimum_}, {"zMaximum", zMaximum_}, {"zBinWidth", zBinWidth_},
                                       {"nBinned", nBinned_},   {"nMissed", nMissed_}};
-    Serialisable::vector(averages_.linearArray(), "averages", target[tag]);
+    Serialisable::ser(averages_.linearArray(), "averages", target[tag]);
 }
 
 // Read values from a serialisable value
