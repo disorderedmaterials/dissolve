@@ -5,7 +5,7 @@ import QtQuick.Layouts
 Rectangle {
     id: root
     property real scale: configurationScale.value
-    property var configuration: configPickerModel.molecules.configuration
+    property var configuration: configPickerModel.configuration.configuration
     required property var graph
 
     width: body.implicitWidth

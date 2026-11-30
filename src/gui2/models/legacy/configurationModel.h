@@ -102,7 +102,7 @@ class ConfigurationPickerModel : public QAbstractListModel
     // We use a string instead of an int because the user might add
     // new configuration and change the order
     std::string name_;
-    ConfigurationModel molecules_;
+    ConfigurationModel configuration_;
 
     public:
     int rowCount(const QModelIndex &parent = QModelIndex()) const override;
