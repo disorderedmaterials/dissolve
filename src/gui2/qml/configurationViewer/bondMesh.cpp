@@ -54,10 +54,8 @@ void BondMesh::buildMesh()
     colours_.reserve(config_->atoms().size());
     for (auto &atom : config_->atoms())
     {
-        if (atom.Z() == Elements::C)
-            colours_.append(QVector4D(0.0, 1.0, 0.0, 1.0));
-        else
-            colours_.append(QVector4D(1.0, 1.0, 1.0, 1.0));
+        auto color = mapping_.value(atom.Z(), QColor(Qt::GlobalColor::white));
+        colours_.append(QVector4D(color.redF(), color.greenF(), color.blueF(), color.alphaF()));
     }
 
     for (auto &mol : config_->molecules())

@@ -2,6 +2,7 @@
 // Copyright (c) 2026 Team Dissolve and contributors
 
 #include "configurationModel.h"
+#include <QColor>
 #include <QList>
 #include <QQuick3DGeometry>
 #include <QVector3D>
@@ -19,6 +20,8 @@ class BondMesh : public QQuick3DGeometry
     QML_ELEMENT
 
     private:
+    // Mapping between elements and colours
+    QHash<Elements::Element, QColor> mapping_ = {{Elements::C, QColor(Qt::GlobalColor::magenta)}};
     // The configuration which holds our bonds
     const Configuration *config_;
     // Mesh vertices as list of x, y, z

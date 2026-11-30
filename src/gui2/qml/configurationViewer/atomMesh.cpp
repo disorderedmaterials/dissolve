@@ -2,6 +2,7 @@
 // Copyright (c) 2026 Team Dissolve and contributors
 
 #include "atomMesh.h"
+#include "data/elements.h"
 #include "nodes/structure/species.h"
 
 double AtomMesh::scale() const { return scale_; }
@@ -80,12 +81,9 @@ void AtomMesh::buildMesh()
             indexes_.append(8 * at + k);
         }
 
-        if (atom.Z() == Elements::C)
-            for (int i = 0; i < 8; ++i)
-                colours_.append(QVector4D(0.0, 1.0, 0.0, 1.0));
-        else
-            for (int i = 0; i < 8; ++i)
-                colours_.append(QVector4D(1.0, 1.0, 1.0, 1.0));
+        auto color = mapping_.value(atom.Z(), QColor(Qt::GlobalColor::white));
+        for (int i = 0; i < 8; ++i)
+            colours_.append(QVector4D(color.redF(), color.greenF(), color.blueF(), color.alphaF()));
 
         ++at;
     }
