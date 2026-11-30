@@ -56,7 +56,7 @@ class MoleculeBondsModel : public QAbstractListModel
 Q_DECLARE_METATYPE(MoleculeBondsModel);
 
 // List the molecules in a configurations, providing models for the atoms and bonds
-class ConfigurationMoleculesModel : public QAbstractListModel
+class ConfigurationModel : public QAbstractListModel
 {
     Q_OBJECT
 
@@ -92,7 +92,7 @@ class ConfigurationPickerModel : public QAbstractListModel
     // The main graph
     Q_PROPERTY(Graph *graph READ graph WRITE setGraph);
     Q_PROPERTY(QString name READ name WRITE setName);
-    Q_PROPERTY(const ConfigurationMoleculesModel *molecules READ molecules);
+    Q_PROPERTY(const ConfigurationModel *molecules READ molecules);
 
     private:
     // Root graph that we pull nodes from
@@ -102,7 +102,7 @@ class ConfigurationPickerModel : public QAbstractListModel
     // We use a string instead of an int because the user might add
     // new configuration and change the order
     std::string name_;
-    ConfigurationMoleculesModel molecules_;
+    ConfigurationModel molecules_;
 
     public:
     int rowCount(const QModelIndex &parent = QModelIndex()) const override;
@@ -115,5 +115,5 @@ class ConfigurationPickerModel : public QAbstractListModel
     void setName(QString name);
 
     Q_INVOKABLE void reset();
-    const ConfigurationMoleculesModel *molecules() const;
+    const ConfigurationModel *molecules() const;
 };
