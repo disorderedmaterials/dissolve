@@ -48,6 +48,7 @@ template <typename T> requires (Serialiser::Serialisable<T>) class SerialisableC
     protected:
     // Reference to target data
     T &data_;
+
     // Resolver function for data
     using DataResolver = std::function<void(const std::map<std::string, const SpeciesBaseNode *> &)>;
     DataResolver dataResolver_{[&](const std::map<std::string, const SpeciesBaseNode *> &reachableSpecies) {}};
