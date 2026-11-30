@@ -45,6 +45,8 @@ param (
     [string]$pythonPath,
     [string]$forcePythonVersion,
     [string]$msvcVersion,
+    [ValidateSet("aqt", "naqt")]
+    [string]$qtInstaller = "aqt",
     [string]$generator = "Visual Studio 17 2022",
     [string]$antlrVersion = "4.13.1",
     [switch]$noJava = $false,
@@ -229,8 +231,16 @@ if (-not [string]::IsNullOrEmpty($qtVersion)) {
     $qtInstallationDir = Join-Path -Path "dependencies" -ChildPath "qt"
     New-Item -ItemType Directory -Path $qtInstallationDir -ErrorAction SilentlyContinue
 
-    Write-Host "Installing Qt6 using aqt with $(& $python --version)... " @info_colors
-    & $python -m aqt install-qt --outputdir $qtInstallationDir windows desktop $qtVersion win64_msvc2019_64 -m all
+    if ($qtInstaller -eq "aqt") {
+        Write-Host "Installing Qt6 using aqt with $(& $python --version)... " @info_colors
+        & $python -m aqt install-qt --outputdir $qtInstallationDir windows desktop $qtVersion win64_msvc2019_64 -m all
+    }
+    elseif ($qtInstaller -eq "naqt") {
+        $dotnet = (Get-Command dotnet).Source
+        Write-Host "Installing Qt6 using naqt with $(& $dotnet --version)... " @info_colors
+        & dotnet naqt.dll install-qt windows desktop $qtVersion win64_msvc2022_64
+    }
+
 
     # Export Qt6_DIR to system environment variables
     $qt6Dir = Join-Path -Path $dependenciesDir -ChildPath "qt\$qtVersion\msvc2019_64"
