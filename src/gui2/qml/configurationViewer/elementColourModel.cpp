@@ -1,0 +1,52 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (c) 2026 Team Dissolve and contributors
+
+#include "elementColourModel.h"
+#include <QVariant>
+#include <iterator>
+
+ElementColourHash ElementColourModel::colours() const { return colours_; }
+
+// Return number of parameters (required by QAbstractListModel)
+int ElementColourModel::rowCount(const QModelIndex &parent) const { return colours_.size(); }
+// Access edge by QModelIndex.  The correct role can be found in the roleNames function.
+QVariant ElementColourModel::data(const QModelIndex &index, int role) const
+{
+    auto row = index.row();
+    if (row > colours_.size())
+        return {};
+
+    auto it = colours_.keyValueBegin();
+    std::advance(it, row);
+
+    switch (role - Qt::UserRole)
+    {
+        case Roles::Element:
+            return QString::fromStdString(std::string(Elements::name(it->first)));
+        case Roles::Colour:
+            return it->second;
+        default:
+            return {};
+    }
+}
+// Update parameter info
+bool ElementColourModel::setData(const QModelIndex &index, const QVariant &value, int role) { return false; }
+// Return the mapping between role index and QML value name.  This is required by QAbstractListModel
+QHash<int, QByteArray> ElementColourModel::roleNames() const
+{
+    QHash<int, QByteArray> roles;
+    roles[Qt::UserRole + (int)Roles::Colour] = "colour";
+    roles[Qt::UserRole + (int)Roles::Element] = "element";
+    return roles;
+}
+
+bool ElementColourModel::insertRows(int row, int count, const QModelIndex &parent)
+{
+    Q_EMIT(newColours());
+    return false;
+}
+bool ElementColourModel::removeRows(int row, int count, const QModelIndex &parent)
+{
+    Q_EMIT(newColours());
+    return false;
+}

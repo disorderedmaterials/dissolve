@@ -16,6 +16,8 @@ qt6_add_qml_module(
   bondMesh.cpp
   configurationModel.h
   configurationModel.cpp
+  elementColourModel.h
+  elementColourModel.cpp
 )
 
 find_package(Qt6 REQUIRED COMPONENTS Core)

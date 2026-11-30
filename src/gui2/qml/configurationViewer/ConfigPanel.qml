@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Dialogs
 import QtQuick.Layouts
 
 Rectangle {
@@ -41,6 +42,43 @@ Rectangle {
             to: 200.0
             value: 100.0
         }
+
+        GroupBox {
+            Layout.fillWidth: true
+            Layout.columnSpan: 2
+            title: "ElementColours"
+            GridLayout {
+                anchors.fill: parent
+                columns: 2
+                Repeater {
+                    model: elementColours
+                    Button {
+                        required property string element
+                        required property color colour
+                        Layout.column: 0
+                        Layout.row: index/2
+                        text: element
+                        icon.color: colour
+                        icon.source: "qrc:/DissolveIconsModule/palette.svg"
+                    }
+                }
+                Repeater {
+                    model: elementColours
+                    Button {
+                        Layout.fillWidth: true
+                        Layout.column: 1
+                        Layout.row: (index-1)/2
+                        icon.source: "qrc:/DissolveIconsModule/trash.svg"
+                    }
+                }
+
+                Button {
+                    icon.source: "qrc:/DissolveIconsModule/add.svg"
+                    Layout.fillWidth: true
+                    Layout.columnSpan: 2
+                }
+            }
+        }
     }
 
     ConfigurationPickerModel {
@@ -48,6 +86,10 @@ Rectangle {
 
         graph: root.graph
         name: configurationPicker.currentText
+    }
+
+    ElementColourModel {
+        id: elementColours
     }
 
     function reset() { configPickerModel.reset(); }
