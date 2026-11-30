@@ -455,8 +455,7 @@ void Node::serialiseState(std::filesystem::path directory) const
 
     // Serialise tagged state data
     for (auto &stateData : state_)
-        if (stateData->canSerialise())
-            state[stateData->key()] = stateData->serialise();
+        stateData->serialise(state);
 
     auto filePath = directory / name();
     filePath += ".cbor";

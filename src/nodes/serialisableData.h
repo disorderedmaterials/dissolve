@@ -29,10 +29,8 @@ class SerialisableData
      * Serialisation
      */
     public:
-    // Return whether there is data to serialise
-    virtual bool canSerialise() const { return false; }
     // Express as a serialised value
-    virtual SerialisedValue serialise() const { return {}; }
+    virtual void serialise(SerialisedValue &node) const {}
     // Read from a serialised value
     virtual void deserialise(const SerialisedValue &node) {}
     // Resolve named data
@@ -47,22 +45,23 @@ template <typename DataClass, class... ConstructorArgs> class SerialisableClass 
     SerialisableClass(std::string_view key, DataClass &targetData)
         requires(is_optional<DataClass> && is_instance_of_v<typename DataClass::value_type, std::vector> &&
                  Serialisable::Serialisable<typename DataClass::value_type::value_type>)
-        : SerialisableData(key), data_(targetData), dataSerialiser_(
-                                                        [&]()
-                                                        {
-                                                            return Serialisable::vector(data_.value(),
-                                                                                        [&](const auto &item)
-                                                                                        {
-                                                                                            SerialisedValue outer;
-                                                                                            item.serialise("inner", outer);
-                                                                                            return outer["inner"];
-                                                                                        });
-                                                        }),
+        : SerialisableData(key), data_(targetData),
+          dataSerialiser_(
+              [&](SerialisedValue &node)
+              {
+                  node[key_] = Serialisable::vector(data_.value(),
+                                                    [&](const auto &item)
+                                                    {
+                                                        SerialisedValue outer;
+                                                        item.serialise("inner", outer);
+                                                        return outer["inner"];
+                                                    });
+              }),
           dataDeserialiser_(
               [&](const SerialisedValue &value)
               {
                   targetData.emplace();
-                  Deserialisable::vector(value, [&](const auto &node) { data_->emplace_back().deserialise(node); });
+                  Deserialisable::vector(value.at(key_), [&](const auto &node) { data_->emplace_back().deserialise(node); });
               }),
           dataChecker_([&]() { return targetData.has_value() && !targetData.value().empty(); }),
           dataResolver_(
@@ -77,7 +76,8 @@ template <typename DataClass, class... ConstructorArgs> class SerialisableClass 
     // Optional Serialisable
     SerialisableClass(std::string_view key, DataClass &targetData)
         requires(is_optional<DataClass> && Serialisable::Serialisable<typename DataClass::value_type>)
-        : SerialisableData(key), data_(targetData), dataSerialiser_([&]() { return Serialisable::ser(data_.value()); }),
+        : SerialisableData(key), data_(targetData),
+          dataSerialiser_([&](SerialisedValue &node) { return Serialisable::ser(data_.value()); }),
           dataDeserialiser_(
               [&](const SerialisedValue &value)
               {
@@ -98,17 +98,18 @@ template <typename DataClass, class... ConstructorArgs> class SerialisableClass 
         requires(is_instance_of_v<DataClass, std::vector> &&
                  is_instance_of_v<typename DataClass::value_type, std::shared_ptr> &&
                  Serialisable::Serialisable<typename DataClass::value_type>)
-        : SerialisableData(key), data_(targetData), dataSerialiser_(
-                                                        [&]()
-                                                        {
-                                                            return Serialisable::vector(data_,
-                                                                                        [&](const auto &item)
-                                                                                        {
-                                                                                            SerialisedValue outer;
-                                                                                            item->serialise("inner", outer);
-                                                                                            return outer["inner"];
-                                                                                        });
-                                                        }),
+        : SerialisableData(key), data_(targetData),
+          dataSerialiser_(
+              [&](SerialisedValue &node)
+              {
+                  node[key_] = Serialisable::vector(data_,
+                                                    [&](const auto &item)
+                                                    {
+                                                        SerialisedValue outer;
+                                                        item->serialise("inner", outer);
+                                                        return outer["inner"];
+                                                    });
+              }),
           dataDeserialiser_(
               [&](const SerialisedValue &value)
               {
@@ -137,22 +138,24 @@ template <typename DataClass, class... ConstructorArgs> class SerialisableClass 
         requires(is_instance_of_v<DataClass, std::vector> &&
                  !is_instance_of_v<typename DataClass::value_type, std::shared_ptr> &&
                  Serialisable::Serialisable<typename DataClass::value_type>)
-        : SerialisableData(key), data_(targetData), dataSerialiser_(
-                                                        [&]()
-                                                        {
-                                                            return Serialisable::vector(data_,
-                                                                                        [&](const auto &item)
-                                                                                        {
-                                                                                            SerialisedValue outer;
-                                                                                            item.serialise("inner", outer);
-                                                                                            return outer["inner"];
-                                                                                        });
-                                                        }),
+        : SerialisableData(key), data_(targetData),
+          dataSerialiser_(
+              [&](SerialisedValue &node)
+              {
+                  node[key_] = Serialisable::vector(data_,
+                                                    [&](const auto &item)
+                                                    {
+                                                        SerialisedValue outer;
+                                                        item.serialise("inner", outer);
+                                                        return outer["inner"];
+                                                    });
+              }),
           dataDeserialiser_(
               [&](const SerialisedValue &value)
               {
                   data_.clear();
-                  Deserialisable::vector(value, [&](const auto &node) { data_.emplace_back(args...).deserialise(node); });
+                  Deserialisable::vector(value.at(key_),
+                                         [&](const auto &node) { data_.emplace_back(args...).deserialise(node); });
               }),
           dataChecker_([&]() { return !targetData.empty(); }),
           dataResolver_(
@@ -184,11 +187,12 @@ template <typename DataClass, class... ConstructorArgs> class SerialisableClass 
     // Reference to target data
     DataClass &data_;
     // Serialiser for target data
-    using DataSerialiser = std::function<SerialisedValue()>;
-    DataSerialiser dataSerialiser_{[&]() { return Serialisable::ser(data_); }};
+    using DataSerialiser = std::function<void(SerialisedValue &)>;
+    DataSerialiser dataSerialiser_{[&](SerialisedValue &node) { node[key_] = Serialisable::ser(data_); }};
     // Deserialiser for target data
     using DataDeserialiser = std::function<void(const SerialisedValue &value)>;
-    DataDeserialiser dataDeserialiser_{[&](const SerialisedValue &value) { Deserialisable::deserialiseOnto(data_, value); }};
+    DataDeserialiser dataDeserialiser_{[&](const SerialisedValue &value)
+                                       { Deserialisable::deserialiseOnto(data_, value.at(key_)); }};
     // Value checker for data, returning whether there is actually data to write
     using ValueChecker = std::function<bool()>;
     ValueChecker dataChecker_{[&]() { return true; }};
@@ -200,10 +204,14 @@ template <typename DataClass, class... ConstructorArgs> class SerialisableClass 
      * Serialisation
      */
     public:
-    // Return whether there is data to serialise
-    bool canSerialise() const { return dataChecker_(); }
     // Express as a serialised value
-    SerialisedValue serialise() const { return dataSerialiser_(); }
+    void serialise(SerialisedValue &node) const
+    {
+        if (!dataChecker_())
+            return;
+
+        dataSerialiser_(node);
+    }
     // Read from a serialised value
     void deserialise(const SerialisedValue &node) { dataDeserialiser_(node); }
     // Resolve named data
