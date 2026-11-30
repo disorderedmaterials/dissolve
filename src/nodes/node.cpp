@@ -454,9 +454,9 @@ void Node::serialiseState(std::filesystem::path directory) const
     timing_.serialise("timing", state);
 
     // Serialise tagged state data
-    for (auto &[key, serialisable] : state_)
-        if (serialisable->canSerialise())
-            state[key] = serialisable->serialise();
+    for (auto &stateData : state_)
+        if (stateData->canSerialise())
+            state[stateData->key()] = stateData->serialise();
 
     auto filePath = directory / name();
     filePath += ".cbor";
@@ -487,15 +487,15 @@ bool Node::deserialiseState(std::filesystem::path directory)
     for (auto &speciesBase : ancestors<SpeciesBaseNode>())
         reachableSpecies[std::string(speciesBase->name())] = speciesBase;
 
-    // Read in defined serialisables if they exist
-    for (auto &[key, serialisable] : state_)
-        if (state.contains(key))
+    // Read in defined state data if they exist
+    for (auto &stateData : state_)
+        if (state.contains(stateData->key()))
         {
             // Deserialise the data
-            serialisable->deserialise(state.at(key));
+            stateData->deserialise(state.at(stateData->key()));
 
             // Resolve any named data
-            serialisable->resolve(reachableSpecies);
+            stateData->resolve(reachableSpecies);
         }
 
     return true;

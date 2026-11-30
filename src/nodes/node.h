@@ -352,7 +352,7 @@ class Node
     // Current iteration number
     int iteration_ = 0;
     // Persistent state serialisables
-    std::map<std::string, std::shared_ptr<SerialisableData>> state_;
+    std::vector<std::shared_ptr<SerialisableData>> state_;
 
     public:
     // Clear any local data
@@ -361,8 +361,8 @@ class Node
     template <typename DataClass, typename... ConstructorArgs>
     void addStateData(std::string_view key, DataClass &data, ConstructorArgs... args)
     {
-        state_[std::string(key)] = std::make_shared<SerialisableClass<DataClass, ConstructorArgs...>>(
-            key, data, std::forward<ConstructorArgs>(args)...);
+        state_.push_back(std::make_shared<SerialisableClass<DataClass, ConstructorArgs...>>(
+            key, data, std::forward<ConstructorArgs>(args)...));
     }
     // Return timing information (in seconds)
     SampledDouble timing() const;

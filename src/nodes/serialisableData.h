@@ -21,6 +21,10 @@ class SerialisableData
     // Key for the data
     std::string key_;
 
+    public:
+    // Return the key for the data
+    const std::string &key() const { return key_; };
+
     /*
      * Serialisation
      */
