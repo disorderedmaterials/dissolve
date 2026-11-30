@@ -9,7 +9,7 @@
             - pkgconfiglite
             - Qt6 <VERSION>
             - Antlr4 (Java backend)
-            - Java JDK (latest)
+            - Java JDK (latest), unless not requested in which case we will attempt to use the local installation of Java
         
         These packages are installed into a folder called 'dependencies'.
     .PARAMETER qtVersion
@@ -22,6 +22,8 @@
         Force installation of a given Python version.
     .PARAMETER antlrVersion
         ANTLR version to install. Defaults to ANTLR 4.13.1.
+    .PARAMETER noJava
+        Flag - do not install Java SDK, and attempt to use system Java instead.
     .PARAMETER msvcVersion
         Version of MSVC to use.
     .PARAMETER generator
@@ -45,6 +47,7 @@ param (
     [string]$msvcVersion,
     [string]$generator = "Visual Studio 17 2022",
     [string]$antlrVersion = "4.13.1",
+    [switch]$noJava = $false,
     [switch]$release = $false,
     [switch]$benchmarks = $false,
     [switch]$clean = $false
@@ -138,10 +141,13 @@ Import-Module $env:ChocolateyInstall\helpers\chocolateyProfile.psm1
 Write-Host "Installing key dependencies with Chocolatey... " @info_colors
 choco install -y ninja pkgconfiglite
 choco install -y cmake --version=3.30.1 --force
-choco install microsoft-openjdk-21 -y
-$javaInstallDir = Join-Path -Path $dependenciesDir -ChildPath "OpenJDK"
-New-Item -ItemType Directory -Path $javaInstallDir -ErrorAction SilentlyContinue
-Copy-Item -Path "$(Get-ChildItem 'C:\Program Files\Microsoft' -Directory | Where-Object Name -Like '*jdk-21*' | Select-Object -First 1 -ExpandProperty FullName)\*" -Destination $javaInstallDir -Recurse -Force
+Write-Output "Java installation located at $env:JAVA_HOME" @info_colors
+if (-not $noJava) {
+    choco install microsoft-openjdk-21 -y
+    $javaInstallDir = Join-Path -Path $dependenciesDir -ChildPath "OpenJDK"
+    New-Item -ItemType Directory -Path $javaInstallDir -ErrorAction SilentlyContinue
+    Copy-Item -Path "$(Get-ChildItem 'C:\Program Files\Microsoft' -Directory | Where-Object Name -Like '*jdk-21*' | Select-Object -First 1 -ExpandProperty FullName)\*" -Destination $javaInstallDir -Recurse -Force
+}
 
 # Ensure CMake version is 3.30.1
 $cmakeVersion = "$(cmake --version)"
@@ -262,7 +268,12 @@ Set-Location -Path "dependencies"
 Write-Host "Downloading ANTLR... " @info_colors
 Invoke-WebRequest -Uri $antlrUri -OutFile $antlrOutput
 
-$javaExePath = Join-Path -Path $javaInstallDir -ChildPath "bin\java.exe"
+if (-not $noJava) {
+    $javaExePath = Join-Path -Path $javaInstallDir -ChildPath "bin\java.exe"
+}
+else {
+    $javaExePath = Join-Path -Path $env:JAVA_HOME -ChildPath "bin\java.exe"
+}
 
 $antlrExePath = "$dependenciesDir\$antlrOutput"
 New-Item -ItemType Directory -Path $antlrExePath -ErrorAction SilentlyContinue
