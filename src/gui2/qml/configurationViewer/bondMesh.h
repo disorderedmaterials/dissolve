@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (c) 2026 Team Dissolve and contributors
 
+#pragma once
+
 #include "configurationModel.h"
+#include "elementColourModel.h"
 #include <QColor>
 #include <QList>
 #include <QQuick3DGeometry>
@@ -17,6 +20,7 @@ class BondMesh : public QQuick3DGeometry
     Q_PROPERTY(QList<QVector4D> colours READ colours NOTIFY newConfig)
     Q_PROPERTY(QList<uint> indexes READ indexes NOTIFY newConfig)
     Q_PROPERTY(double scale READ scale WRITE setScale)
+    Q_PROPERTY(ElementColourHash palette READ palette WRITE setPalette NOTIFY newColours);
     QML_ELEMENT
 
     private:
@@ -45,6 +49,10 @@ class BondMesh : public QQuick3DGeometry
     void setConfiguration(const Configuration *config);
     double scale() const;
     void setScale(const double scl);
+    // Return the palette of the colours
+    ElementColourHash palette() const;
+    // Update the palette of the colours
+    void setPalette(const ElementColourHash mapping);
 
     QList<QVector3D> positions() const;
     QList<uint> indexes() const;
@@ -53,4 +61,5 @@ class BondMesh : public QQuick3DGeometry
     Q_SIGNALS:
     void newGeometry();
     void newConfig();
+    void newColours();
 };

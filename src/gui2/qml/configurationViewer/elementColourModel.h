@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (c) 2026 Team Dissolve and contributors
 
+#pragma once
+
 #include "data/elements.h"
 #include <QAbstractListModel>
 #include <QColor>
@@ -19,7 +21,7 @@ class ElementColourModel : public QAbstractListModel
     QML_ELEMENT
 
     public:
-    ElementColourHash colours_ = {{Elements::C, QColor(Qt::GlobalColor::magenta)}};
+    ElementColourHash colours_ = {{Elements::C, QColor(Qt::GlobalColor::cyan)}};
 
     enum Roles
     {

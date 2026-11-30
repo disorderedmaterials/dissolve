@@ -83,6 +83,7 @@ Rectangle {
 
                 configuration: configPanel.configuration
                 scale: configPanel.scale
+                palette: configPanel.colours
             }
         }
         Model {
@@ -103,6 +104,7 @@ Rectangle {
 
                 configuration: configPanel.configuration
                 scale: configPanel.scale
+                palette: configPanel.colours
             }
         }
     }
