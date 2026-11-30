@@ -13,29 +13,18 @@ SpeciesBaseNode::SpeciesBaseNode(Graph *parentGraph)
     addStateData("atomTypes", atomTypes_);
     // auto &result = target[tag];
     // result["name"] = name_;
-    //
-    // Serialiser::put(atomTypes_, "atomTypes", result);
-    // Serialiser::put(atoms_, "atoms", result);
-    // Serialiser::put(commonBonds_, "commonBonds", result);
-    // Serialiser::put(bonds_, "bonds", result);
-    // Serialiser::put(commonAngles_, "commonAngles", result);
-    // Serialiser::put(angles_, "angles", result);
-    // Serialiser::put(commonTorsions_, "commonTorsions", result);
-    // Serialiser::put(torsions_, "torsions", result);
-    // Serialiser::put(commonImpropers_, "commonImpropers", result);
-    // Serialiser::put(impropers_, "impropers", result);
-    // Serialiser::put(isotopologues_, "isotopologues", result);
-    // Serialiser::put(sites_, "sites", result);
-    // Serialiser::put(box_, "box", result);
-    // Serialiser::put(instances_, "instances", result);
 
     addStateData("commonBonds", commonBonds_);
     addStateData("commonAngles", commonAngles_);
     addStateData("commonTorsions", commonTorsions_);
     addStateData("commonImpropers", commonImpropers_);
-
     addStateData("atom", atoms_, this);
     addStateData("bonds", bonds_, this);
+    addStateData("angles", angles_, this);
+    addStateData("torsions", torsions_, this);
+    addStateData("impropers", impropers_, this);
+    addStateData("box", box_);
+    // addStateData("instances", instances_);
 }
 
 /*
