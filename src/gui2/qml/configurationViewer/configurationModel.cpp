@@ -67,28 +67,28 @@ void ConfigurationPickerModel::reset()
     endResetModel();
 }
 
-const ConfigurationMoleculesModel *ConfigurationPickerModel::molecules() const { return &molecules_; }
+const ConfigurationModel *ConfigurationPickerModel::molecules() const { return &molecules_; }
 
-int ConfigurationMoleculesModel::rowCount(const QModelIndex &parent) const { return atoms_.size(); }
+int ConfigurationModel::rowCount(const QModelIndex &parent) const { return atoms_.size(); }
 
-QHash<int, QByteArray> ConfigurationMoleculesModel::roleNames() const
+QHash<int, QByteArray> ConfigurationModel::roleNames() const
 {
     QHash<int, QByteArray> roles;
     roles[ConfigurationMoleculesModelRoles::Atoms] = "atoms";
     return roles;
 }
 
-QVariant ConfigurationMoleculesModel::data(const QModelIndex &index, int role) const
+QVariant ConfigurationModel::data(const QModelIndex &index, int role) const
 {
     switch (role)
     {
-        case ConfigurationMoleculesModel::ConfigurationMoleculesModelRoles::Atoms:
+        case ConfigurationModel::ConfigurationMoleculesModelRoles::Atoms:
             return QVariant::fromValue(atoms_[index.row()].get());
     }
     return {};
 }
 
-void ConfigurationMoleculesModel::reset()
+void ConfigurationModel::reset()
 {
     beginResetModel();
     atoms_.clear();
@@ -99,9 +99,9 @@ void ConfigurationMoleculesModel::reset()
     Q_EMIT(newConfig());
 }
 
-Configuration *ConfigurationMoleculesModel::configuration() const { return config; }
+Configuration *ConfigurationModel::configuration() const { return config; }
 
-QVector3D ConfigurationMoleculesModel::centre() const
+QVector3D ConfigurationModel::centre() const
 {
     auto c = config->box().axisLengths() / 2;
     return QVector3D(c.x, c.y, c.z);
