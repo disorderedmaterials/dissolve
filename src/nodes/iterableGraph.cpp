@@ -163,7 +163,7 @@ void IterableGraph::serialise(std::string tag, SerialisedValue &target) const
 {
     Graph::serialise(tag, target);
     auto &result = target[tag];
-    Serialisable::vector(loopEdges_, "loopEdges", result);
+    Serialisable::serialiseOnto(loopEdges_, "loopEdges", result);
 }
 
 // Read values from a serialisable value

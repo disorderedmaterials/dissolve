@@ -184,21 +184,20 @@ void SpeciesBaseNode::serialise(std::string tag, SerialisedValue &target) const
     result["name"] = name_;
 
     Serialisable::fromVectorToTable(atomTypes_, "atomTypes", result);
-    Serialisable::ser(atoms_, "atoms", result);
+    Serialisable::serialiseOnto(atoms_, "atoms", result);
     Serialisable::fromVectorToTable<>(commonBonds_, "commonBonds", result);
-    Serialisable::ser(bonds_, "bonds", result);
+    Serialisable::serialiseOnto(bonds_, "bonds", result);
     Serialisable::fromVectorToTable<>(commonAngles_, "commonAngles", result);
-    Serialisable::ser(angles_, "angles", result);
+    Serialisable::serialiseOnto(angles_, "angles", result);
     Serialisable::fromVectorToTable<>(commonTorsions_, "commonTorsions", result);
-    Serialisable::ser(torsions_, "torsions", result);
+    Serialisable::serialiseOnto(torsions_, "torsions", result);
     Serialisable::fromVectorToTable<>(commonImpropers_, "commonImpropers", result);
-    Serialisable::ser(impropers_, "impropers", result);
+    Serialisable::serialiseOnto(impropers_, "impropers", result);
     Serialisable::fromVectorToTable<>(isotopologues_, "isotopologues", result);
     Serialisable::fromVectorToTable<>(sites_, "sites", result);
     if (box_.type() != Box::BoxType::None)
         result["box"] = Serialisable::ser(box_);
-    Serialisable::vector<>(instances_, "instances", result, [](const auto &instance)
-                           { return Serialisable::vector(instance, [](const auto &v) { return Serialisable::ser(v); }); });
+    Serialisable::serialiseOnto(instances_, "instances", result);
 }
 
 // Read values from a serialisable value
