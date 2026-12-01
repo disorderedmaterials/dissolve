@@ -17,8 +17,8 @@ VoxelDensityNode::VoxelDensityNode(Graph *parentGraph) : Node(parentGraph)
     addOption("TargetProperty", "Target property for analysis", targetProperty_);
 
     // State data
-    addStateData("histogram", histogram_);
-    addStateData("values", values_);
+    //    addStateData("histogram", histogram_);
+    //    addStateData("values", values_);
 }
 
 /*

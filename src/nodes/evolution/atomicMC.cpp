@@ -26,7 +26,7 @@ AtomicMCNode::AtomicMCNode(Graph *parentGraph) : Node(parentGraph)
     addOutput("Configuration", "Output configuration", configuration_);
 
     // State data
-    addStateData("stepSize", stepSize_);
+    //    addStateData("stepSize", stepSize_);
 }
 
 /*

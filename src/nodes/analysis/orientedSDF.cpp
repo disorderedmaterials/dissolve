@@ -24,8 +24,8 @@ OrientedSDFNode::OrientedSDFNode(Graph *parentGraph) : Node(parentGraph)
     addOption("Symmetric", "Whether the calculated angle should be mapped to 0 - 90 (i.e. is symmetric about 90)", symmetric_);
 
     // State data
-    addStateData("histogram", histogram_);
-    addStateData("sdf", sdf_);
+    //    addStateData("histogram", histogram_);
+    //    addStateData("sdf", sdf_);
 }
 
 // Return type of the node
