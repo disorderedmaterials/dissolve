@@ -23,12 +23,12 @@ DAngleNode::DAngleNode(Graph *parentGraph) : Node(parentGraph)
               excludeSameMolecule_);
 
     // State data
-    addStateData("distanceHistogramBC", distanceHistogramBC_);
-    addStateData("rdfBC", rdfBC_);
-    addStateData("angleHistogram", angleHistogram_);
-    addStateData("angle", angle_);
-    addStateData("distanceAngleMap", distanceAngleMap_);
-    addStateData("dAngle", dAngle_);
+    //    addStateData("distanceHistogramBC", distanceHistogramBC_);
+    //    addStateData("rdfBC", rdfBC_);
+    //    addStateData("angleHistogram", angleHistogram_);
+    //    addStateData("angle", angle_);
+    //    addStateData("distanceAngleMap", distanceAngleMap_);
+    //    addStateData("dAngle", dAngle_);
 }
 
 /*

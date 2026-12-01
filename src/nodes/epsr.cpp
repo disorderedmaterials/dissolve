@@ -51,10 +51,10 @@ EPSRNode::EPSRNode(Graph *parentGraph) : Node(parentGraph)
 
     // State data
     // addStateData("potentialCoefficients", potentialCoefficients_);
-    addStateData("estimatedSQ", estimatedSQ_);
-    addStateData("estimatedGR", estimatedGR_);
-    addStateData("additionalPotentials", additionalPotentials_);
-    addStateData("phiArray", phiArray_);
+    //    addStateData("estimatedSQ", estimatedSQ_);
+    //    addStateData("estimatedGR", estimatedGR_);
+    //    addStateData("additionalPotentials", additionalPotentials_);
+    //    addStateData("phiArray", phiArray_);
 }
 
 // Return type of the node

@@ -20,10 +20,10 @@ QSpeciesNode::QSpeciesNode(Graph *parentGraph) : Node(parentGraph)
     addOption("DistanceRange", "Allowed distance range (min, max) for NF-BO interactions", distanceRange_);
 
     // State data
-    addStateData("qSpeciesHistogram", qSpeciesHistogram_);
-    addStateData("qSpecies", qSpecies_);
-    addStateData("oxygenSitesHistogram", oxygenSitesHistogram_);
-    addStateData("oxygenSites", oxygenSites_);
+    //    addStateData("qSpeciesHistogram", qSpeciesHistogram_);
+    //    addStateData("qSpecies", qSpecies_);
+    //    addStateData("oxygenSitesHistogram", oxygenSitesHistogram_);
+    //    addStateData("oxygenSites", oxygenSites_);
 }
 
 /*

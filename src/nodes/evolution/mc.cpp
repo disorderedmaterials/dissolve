@@ -28,8 +28,8 @@ MCNode::MCNode(Graph *parentGraph) : Node(parentGraph)
     addOutput("Configuration", "Output configuration", configuration_);
 
     // State data
-    addStateData("RotationStepSize", rotationStepSize_);
-    addStateData("TranslationStepSize", translationStepSize_);
+    //    addStateData("RotationStepSize", rotationStepSize_);
+    //    addStateData("TranslationStepSize", translationStepSize_);
 }
 
 /*

@@ -24,15 +24,15 @@ EnergyNode::EnergyNode(Graph *parentGraph) : Node(parentGraph)
               stabilityWindow_);
 
     // State data
-    addStateData("totalEnergyHistory", totalEnergyHistory_);
-    addStateData("totalPairPotentialHistory", totalPairPotentialHistory_);
-    addStateData("totalMoleculePPHistory", totalMoleculePPHistory_);
-    addStateData("totalGeometryHistory", totalGeometryHistory_);
-    addStateData("totalCohesiveHistory", totalCohesiveHistory_);
-    addStateData("bondHistory", bondHistory_);
-    addStateData("angleHistory", angleHistory_);
-    addStateData("torsionHistory", torsionHistory_);
-    addStateData("improperHistory", improperHistory_);
+    //    addStateData("totalEnergyHistory", totalEnergyHistory_);
+    //    addStateData("totalPairPotentialHistory", totalPairPotentialHistory_);
+    //    addStateData("totalMoleculePPHistory", totalMoleculePPHistory_);
+    //    addStateData("totalGeometryHistory", totalGeometryHistory_);
+    //    addStateData("totalCohesiveHistory", totalCohesiveHistory_);
+    //    addStateData("bondHistory", bondHistory_);
+    //    addStateData("angleHistory", angleHistory_);
+    //    addStateData("torsionHistory", torsionHistory_);
+    //    addStateData("improperHistory", improperHistory_);
 }
 
 /*
