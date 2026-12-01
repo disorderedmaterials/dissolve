@@ -39,8 +39,8 @@ class ElementColourModel : public QAbstractListModel
     bool setData(const QModelIndex &index, const QVariant &value, int role = Qt::EditRole) override;
     // Return the mapping between role index and QML value name.  This is required by QAbstractListModel
     QHash<int, QByteArray> roleNames() const override;
-    bool insertRows(int row, int count, const QModelIndex &parent) override;
-    bool removeRows(int row, int count, const QModelIndex &parent) override;
+    public Q_SLOTS:
+    void append(QString element, QColor colour);
 
     Q_SIGNALS:
     void newColours();

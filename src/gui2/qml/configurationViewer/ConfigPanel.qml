@@ -56,8 +56,10 @@ Rectangle {
                     Button {
                         required property string element
                         required property color colour
+                        required property int index
+
                         Layout.column: 0
-                        Layout.row: index/2
+                        Layout.row: index
                         text: element
                         icon.color: colour
                         icon.source: "qrc:/DissolveIconsModule/palette.svg"
@@ -68,7 +70,8 @@ Rectangle {
                     Button {
                         Layout.fillWidth: true
                         Layout.column: 1
-                        Layout.row: (index-1)/2
+                        Layout.row: index
+                        icon.color: colour
                         icon.source: "qrc:/DissolveIconsModule/trash.svg"
                     }
                 }
@@ -77,6 +80,9 @@ Rectangle {
                     icon.source: "qrc:/DissolveIconsModule/add.svg"
                     Layout.fillWidth: true
                     Layout.columnSpan: 2
+                    onClicked: {
+                        elementColours.append( "H",  Qt.rgba(1.0, 0.0, 1.0, 1.0))
+                    }
                 }
             }
         }
