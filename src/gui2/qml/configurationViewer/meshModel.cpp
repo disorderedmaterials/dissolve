@@ -36,5 +36,7 @@ ElementColourHash MeshModel::palette() const { return mapping_; }
 void MeshModel::setPalette(const ElementColourHash mapping)
 {
     mapping_ = mapping;
-    Q_EMIT(newGeometry());
+    Messenger::banner("Updating palette: {}", mapping_.size());
+    buildMesh();
+    Q_EMIT(newConfig());
 }
