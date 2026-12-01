@@ -152,12 +152,12 @@ void SampledData1D::operator+=(const std::vector<double> &source)
 void SampledData1D::serialise(std::string tag, SerialisedValue &target) const
 {
     target[tag] = Serialisable::table{{"x", x_}};
-    values_.serialise("values", target[tag]);
+    Serialisable::serialiseOnto(values_, "values", target[tag]);
 }
 
 // Read values from a serialisable value
 void SampledData1D::deserialise(const SerialisedValue &node)
 {
-    x_ = Deserialisable::vector<double>(node.at("x"));
-    values_.deserialise(node.at("values"));
+    Deserialisable::deserialiseFrom(x_, node.at("x"));
+    Deserialisable::deserialiseFrom(values_, node.at("values"));
 }

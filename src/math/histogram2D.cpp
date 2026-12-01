@@ -239,7 +239,7 @@ void Histogram2D::deserialise(const SerialisedValue &node)
                Deserialisable::deser<double>(node.at("yMaximum")), Deserialisable::deser<double>(node.at("yBinWidth")));
     nBinned_ = Deserialisable::deser<long>(node.at("nBinned"));
     nMissed_ = Deserialisable::deser<long>(node.at("nMissed"));
-    averages_.linearArray() = Deserialisable::vector<SampledDouble>(node.at("averages"));
+    Deserialisable::deserialiseFrom(averages_.linearArray(), node.at("averages"));
 
     updateAccumulatedData();
 }

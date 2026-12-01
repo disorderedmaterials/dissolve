@@ -56,18 +56,18 @@ std::optional<SerialisedValue> ConfigurationNode::innerSaveRestart() const
 // Load node from restart file
 bool ConfigurationNode::innerLoadRestart(SerialisedValue &data)
 {
-    if (data.contains("temperature"))
-        configuration_.setTemperature(data["temperature"].as_floating());
-    else
-        return false;
-    if (data.contains("atoms"))
-    {
-        auto pos = Deserialisable::vector<Vector3>(data["atoms"]);
-        auto &atoms = configuration_.atoms();
-        for (auto i = 0; i < atoms.size(); ++i)
-            atoms[i].setR(pos[i]);
-    }
-    else
-        return false;
+    // if (data.contains("temperature"))
+    //     configuration_.setTemperature(data["temperature"].as_floating());
+    // else
+    //     return false;
+    // if (data.contains("atoms"))
+    // {
+    //     auto pos = Deserialisable::vector<Vector3>(data["atoms"]);
+    //     auto &atoms = configuration_.atoms();
+    //     for (auto i = 0; i < atoms.size(); ++i)
+    //         atoms[i].setR(pos[i]);
+    // }
+    // else
+    //     return false;
     return true;
 }
