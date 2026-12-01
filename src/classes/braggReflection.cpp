@@ -36,7 +36,7 @@ const BraggReflection &BraggReflectionVector::operator[](int i) const { return r
 // Express as a serialisable value
 void BraggReflectionVector::serialise(std::string tag, SerialisedValue &target) const
 {
-    Serialisable::ser(reflections_, tag, target);
+    Serialisable::serialiseOnto(reflections_, tag, target);
 }
 
 // Read values from a serialisable value

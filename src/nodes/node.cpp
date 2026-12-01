@@ -398,9 +398,9 @@ void Node::serialise(std::string tag, SerialisedValue &target) const
     result["x"] = x;
     result["y"] = y;
 
-    Serialisable::ser(options_, "options", result);
-    Serialisable::ser(inputs_, "inputs", result,
-                      [](const auto &parameter) { return parameter->flags().isSet(ParameterBase::ParameterFlags::Serialise); });
+    Serialisable::serialiseOnto(options_, "options", result);
+    Serialisable::serialiseOnto(inputs_, "inputs", result, [](const auto &parameter)
+                                { return parameter->flags().isSet(ParameterBase::ParameterFlags::Serialise); });
 
     target[tag] = result;
 }
