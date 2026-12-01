@@ -59,12 +59,7 @@ template <class T> class History
     void deserialise(const SerialisedValue &node)
     {
         history_.clear();
-        return Deserialisable::vector(node,
-                                      [&](const auto &value)
-                                      {
-                                          auto &unique = history_.emplace_back(std::make_unique<T>());
-                                          unique->deserialise(value);
-                                      });
+        return Deserialisable::deserialiseFrom(history_, node, [&]() { std::make_unique<T>(); });
     }
 };
 
@@ -110,9 +105,8 @@ template <class T> class PODHistory
         if (history_.empty())
             return;
 
-        SerialisedValue data = {{"history", history_}};
-        target[tag] = data;
+        Serialisable::serialiseOnto(history_, "tag", target);
     }
     // Read values from a serialisable value
-    void deserialise(const SerialisedValue &node) { history_ = Deserialisable::vector<T>(node.at("history")); }
+    void deserialise(const SerialisedValue &node) { Deserialisable::deserialiseFrom(history_, node); }
 };

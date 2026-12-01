@@ -42,13 +42,7 @@ void BraggReflectionVector::serialise(std::string tag, SerialisedValue &target) 
 // Read values from a serialisable value
 void BraggReflectionVector::deserialise(const SerialisedValue &node)
 {
-    reflections_.clear();
-    return Deserialisable::vector(node,
-                                  [&](const auto &value)
-                                  {
-                                      auto &reflection = reflections_.emplace_back();
-                                      reflection.deserialise(value);
-                                  });
+    return Deserialisable::deserialiseFrom(reflections_, node);
 }
 
 BraggReflection::BraggReflection() {}

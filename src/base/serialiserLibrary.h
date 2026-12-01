@@ -5,6 +5,7 @@
 
 #include "base/serialiser.h"
 #include "templates/resolvableKeyedVector.h"
+#include "templates/algorithms.h"
 #include <algorithm>
 #include <iterator>
 #include <map>
@@ -32,6 +33,7 @@ template <SerialisableObject T> void serialiseOnto(T &a, std::string tag, Serial
 template <typename T>
 concept Serialisable = requires(const T a, std::string tag, SerialisedValue &target) { serialiseOnto(a, tag, target); };
 
+// Serialise object and return top-level serialised data
 template <Serialisable T> SerialisedValue extracted(const T &a)
 {
     SerialisedValue temp;
@@ -95,6 +97,12 @@ void serialiseOnto(
     if (hasData)
         node[name] = result;
 }
+
+
+
+
+
+// OLD FUNCTIONS START HERE
 
 template <Serialisable T> SerialisedValue ser(const T &a)
 {
@@ -218,6 +226,14 @@ void fromMap(const std::map<K, V> &map, std::string name, SerialisedValue &node,
 
 namespace Deserialisable
 {
+// Smart Pointers
+template <typename T>
+concept DeserialisablePointer = requires(T &a, std::string tag, SerialisedValue target) { a->deserialise(target); };
+template <DeserialisablePointer T> void deserialiseFrom(T &a, SerialisedValue &target)
+{
+    a->deserialise(target);
+}
+
 // Class Objects
 template <typename T>
 concept DeserialisableObject = requires(T &a, const SerialisedValue &source) { a.deserialise(source); };
@@ -227,21 +243,54 @@ template <DeserialisableObject T> void deserialiseFrom(T &a, const SerialisedVal
 template <typename T>
 concept Deserialisable = requires(T &a, const SerialisedValue &target) { deserialiseFrom(a, target); };
 
-// std::vector<Deserialisable>
-template <Deserialisable T> void deserialiseFrom(std::vector<T> &v, const SerialisedValue &node)
-{
-    v.clear();
 
-    for (auto &item : node.as_array())
-        deserialiseFrom(v.emplace_back(), item);
-}
-
+// Deserialise and return extracted value
 template <Deserialisable T> T extracted(const SerialisedValue &source)
 {
     T a;
     deserialiseFrom(a, source);
     return a;
 }
+
+
+// std::vector<Deserialisable>
+template <Deserialisable T, class... ConstructorArgs> void deserialiseFrom(std::vector<T> &v, const SerialisedValue &node, ConstructorArgs... args)
+{
+    v.clear();
+
+    for (auto &item : node.as_array())
+        deserialiseFrom(v.emplace_back(args...), item);
+}
+// std::vector<Deserialisable>
+template <Deserialisable T, class... ConstructorArgs> requires (is_unique_ptr<T>) void deserialiseFrom(std::vector<T> &v, const SerialisedValue &node, ConstructorArgs... args)
+{
+    v.clear();
+
+    for (auto &item : node.as_array())
+        deserialiseFrom(v.emplace_back(std::make_unique<T>(args...)).get(), item);
+}
+
+
+// std::optional<Deserialisable>
+template <Deserialisable T>
+void deserialiseFrom(std::optional<T> &a, const SerialisedValue &node)
+{
+    a.emplace();
+    deserialiseFrom(*a, node);
+}
+
+// // General overload providing tag name within node to deserialise
+// template <Deserialisable T, class... ConstructorArgs>
+// void deserialiseFrom(T &a, std::string tag, const SerialisedValue &node, ConstructorArgs... args)
+// {
+//     deserialiseFrom(a, node.at(tag), &args...);
+// }
+
+
+
+
+
+
 
 template <Deserialisable T> T deser(const SerialisedValue &target)
 {
@@ -292,22 +341,22 @@ template <typename Lambda> void map(const SerialisedValue &node, std::string key
     for (auto &[subKey, value] : toml::find<SerialisedValue::table_type>(node, key))
         action(subKey, value);
 }
-
-// Act over each value in a node array
-template <typename Lambda> void vector(const SerialisedValue &node, Lambda action)
-{
-    for (auto &item : node.as_array())
-        action(item);
-}
-
-// Act over each value in a node table, if the key exists
-template <typename Lambda> void vector(const SerialisedValue &node, std::string key, Lambda action)
-{
-    if (!node.contains(key))
-        return;
-
-    vector(node.at(key), action);
-}
+//
+// // Act over each value in a node array
+// template <typename Lambda> void vector(const SerialisedValue &node, Lambda action)
+// {
+//     for (auto &item : node.as_array())
+//         action(item);
+// }
+//
+// // Act over each value in a node table, if the key exists
+// template <typename Lambda> void vector(const SerialisedValue &node, std::string key, Lambda action)
+// {
+//     if (!node.contains(key))
+//         return;
+//
+//     vector(node.at(key), action);
+// }
 
 // Place the named value into the supplied object, but only if it exists
 template <typename T, typename U> bool getIfPresent(const SerialisedValue &node, std::string name, U &destination)

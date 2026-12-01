@@ -517,7 +517,7 @@ void SpeciesSite::serialise(std::string tag, SerialisedValue &target) const
     switch (type_)
     {
         case SiteType::Dynamic:
-            Serialisable::serialiseOnto(dynamicElements_, "element", site, [&](const auto Z) { return Elements::symbol(Z); });
+            Serialisable::serialiseOnto(dynamicElements_, "elements", site, [&](const auto Z) { return Elements::symbol(Z); });
             break;
         case SiteType::Fragment:
             site["description"] = fragment_.definitionString();
@@ -539,27 +539,34 @@ void SpeciesSite::deserialise(const SerialisedValue &node)
 {
     type_ = siteTypes().deserialise(Deserialisable::deser_or(node, "type", std::string("static")));
 
+    std::vector<int> indices;
+    std::vector<std::string> names;
     switch (type_)
     {
         case SiteType::Static:
-            Deserialisable::vector(node, "originAtoms",
-                                   [this](const auto &originAtom) { addStaticOriginAtom(originAtom.as_integer()); });
-            Deserialisable::vector(node, "xAxisAtoms",
-                                   [this](const auto &xAxisAtom) { addStaticXAxisAtom(xAxisAtom.as_integer()); });
-            Deserialisable::vector(node, "yAxisAtoms",
-                                   [this](const auto &yAxisAtom) { addStaticYAxisAtom(yAxisAtom.as_integer()); });
-            Deserialisable::vector(node, "elements", [this](const auto &el)
-                                   { addDynamicElement(Elements::element(std::string(el.as_string()))); });
-            Deserialisable::vector(node, "atomTypes", [&, this](const auto &at)
-                                   { addDynamicAtomType(parent_->findAtomType(std::string(at.as_string()))); });
-
+            Deserialisable::deserialiseFrom(indices, node.at("originAtoms"));
+            for (auto index : indices)
+                addStaticOriginAtom(index);
+            Deserialisable::deserialiseFrom(indices, node.at("xAxisAtoms"));
+            for (auto index : indices)
+                addStaticXAxisAtom(index);
+            Deserialisable::deserialiseFrom(indices, node.at("yAxisAtoms"));
+            for (auto index : indices)
+                addStaticYAxisAtom(index);
+            Deserialisable::deserialiseFrom(names, node.at("elements"));
+            for (auto name : names)
+                addDynamicElement(Elements::element(name));
+            Deserialisable::deserialiseFrom(names, node.at("atomTypes"));
+            for (auto name : names)
+                addDynamicAtomType(parent_->findAtomType(name));
             break;
         case SiteType::Fragment:
             fragment_.create(Deserialisable::deser<std::string>(node.at("description")));
             break;
         case SiteType::Dynamic:
-            Deserialisable::vector(node, "element", [this](const auto &element)
-                                   { addDynamicElement(Elements::element(Deserialisable::deser<std::string>(element))); });
+            Deserialisable::deserialiseFrom(names, node.at("elements"));
+            for (auto name : names)
+                addDynamicElement(Elements::element(name));
             break;
     }
 

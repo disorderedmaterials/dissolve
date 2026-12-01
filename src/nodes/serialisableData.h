@@ -57,8 +57,7 @@ template <typename DataClass> class SerialisableClass : public SerialisableData
           dataDeserialiser_(
               [&](const SerialisedValue &value)
               {
-                  targetData.emplace();
-                  Deserialisable::vector(value, [&](const auto &node) { data_->emplace_back().deserialise(node); });
+                  Deserialisable::deserialiseFrom(data_, value);
               }),
           dataChecker_([&]() { return targetData.has_value() && !targetData.value().empty(); }),
           dataResolver_(
@@ -106,8 +105,7 @@ template <typename DataClass> class SerialisableClass : public SerialisableData
           dataDeserialiser_(
               [&](const SerialisedValue &value)
               {
-                  data_.clear();
-                  Deserialisable::vector(value, [&](const auto &node) { data_.emplace_back().deserialise(node); });
+                  Deserialisable::deserialiseFrom(data_, value);
               }),
           dataChecker_([&]() { return !targetData.empty(); }),
           dataResolver_(
