@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "base/serialiser.h"
 #include "base/units.h"
 #include "classes/partialSet.h"
 #include "kernels/common.h"
@@ -108,11 +109,8 @@ void compareToml(std::string location, SerialisedValue toml, SerialisedValue tom
 // Perform round-trip serialisation of A into B
 template <class T> void tomlRoundTrip(T &a, T &b)
 {
-    // SerialisedValue serialised;
-    // auto s = std::make_shared<SerialisableClass<T>>("data", a);
-    // ASSERT_NO_THROW(serialised = s->serialise());
-    //
-    // auto d = std::make_shared<SerialisableClass<T>>("data", b);
-    // ASSERT_NO_THROW(d->deserialise(serialised));
+    SerialisedValue serialised;
+    ASSERT_NO_THROW(Serialisable::serialiseOnto(a, "data", serialised));
+    ASSERT_NO_THROW(Deserialisable::deserialiseFrom(b, serialised));
 }
 }; // namespace UnitTest

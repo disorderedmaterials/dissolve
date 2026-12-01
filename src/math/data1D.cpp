@@ -428,14 +428,14 @@ void Data1D::serialise(std::string tag, SerialisedValue &target) const
 // Read values from a serialisable value
 void Data1D::deserialise(const SerialisedValue &node)
 {
-    tag_ = Deserialisable::deser<std::string>(node.at("tag"));
-    x_ = Deserialisable::vector<double>(node.at("x"));
-    values_ = Deserialisable::vector<double>(node.at("y"));
+    Deserialisable::deserialiseFrom(tag_, node.at("tag"));
+    Deserialisable::deserialiseFrom(x_, node.at("x"));
+    Deserialisable::deserialiseFrom(values_, node.at("y"));
 
     Deserialisable::optionalOn(node, "errors",
                                [this](const auto errors)
                                {
                                    hasError_ = true;
-                                   errors_ = Deserialisable::vector<double>(errors);
+                                   Deserialisable::deserialiseFrom(errors_, errors);
                                });
 }

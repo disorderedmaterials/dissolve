@@ -13,10 +13,10 @@ void serialiseOnto(std::string a, std::string tag, SerialisedValue &target) { ta
 
 namespace Deserialisable
 {
-void deserialiseOnto(bool &a, const SerialisedValue &target) { a = target.as_boolean(); }
-void deserialiseOnto(int &a, const SerialisedValue &target) { a = target.as_integer(); }
-void deserialiseOnto(long &a, const SerialisedValue &target) { a = target.as_integer(); }
-void deserialiseOnto(float &a, const SerialisedValue &target) { a = target.as_floating(); }
-void deserialiseOnto(double &a, const SerialisedValue &target) { a = target.as_floating(); }
-void deserialiseOnto(std::string &a, const SerialisedValue &target) { a = target.as_string(); }
+void deserialiseFrom(bool &a, const SerialisedValue &target) { a = target.as_boolean(); }
+void deserialiseFrom(int &a, const SerialisedValue &target) { a = target.as_integer(); }
+void deserialiseFrom(long &a, const SerialisedValue &target) { a = target.as_integer(); }
+void deserialiseFrom(float &a, const SerialisedValue &target) { a = target.as_floating(); }
+void deserialiseFrom(double &a, const SerialisedValue &target) { a = target.as_floating(); }
+void deserialiseFrom(std::string &a, const SerialisedValue &target) { a = target.as_string(); }
 } // namespace Deserialisable

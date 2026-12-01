@@ -58,7 +58,7 @@ void serialiseOnto(const Geometry::GeometryType &e, std::string tag, SerialisedV
 
 namespace Deserialisable
 {
-void deserialiseOnto(Geometry::GeometryType &e, const SerialisedValue &target)
+void deserialiseFrom(Geometry::GeometryType &e, const SerialisedValue &target)
 {
     auto typeString = target.as_string();
     if (typeString == "angle")

@@ -231,7 +231,7 @@ void Histogram1D::deserialise(const SerialisedValue &node)
     nBinned_ = Deserialisable::deser<long>(node.at("nBinned"));
     nMissed_ = Deserialisable::deser<long>(node.at("nMissed"));
 
-    averages_ = Deserialisable::vector<SampledDouble>(node.at("averages"));
+    Deserialisable::deserialiseFrom(averages_, node.at("averages"));
 
     updateAccumulatedData();
 }

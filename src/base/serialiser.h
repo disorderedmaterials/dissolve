@@ -50,10 +50,10 @@ void serialiseOnto(std::string a, std::string tag, SerialisedValue &target);
 namespace Deserialisable
 {
 
-void deserialiseOnto(bool &a, const SerialisedValue &target);
-void deserialiseOnto(int &a, const SerialisedValue &target);
-void deserialiseOnto(long &a, const SerialisedValue &target);
-void deserialiseOnto(float &a, const SerialisedValue &target);
-void deserialiseOnto(double &a, const SerialisedValue &target);
-void deserialiseOnto(std::string &a, const SerialisedValue &target);
+void deserialiseFrom(bool &a, const SerialisedValue &target);
+void deserialiseFrom(int &a, const SerialisedValue &target);
+void deserialiseFrom(long &a, const SerialisedValue &target);
+void deserialiseFrom(float &a, const SerialisedValue &target);
+void deserialiseFrom(double &a, const SerialisedValue &target);
+void deserialiseFrom(std::string &a, const SerialisedValue &target);
 } // namespace Deserialisable
