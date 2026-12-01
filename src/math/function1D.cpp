@@ -585,7 +585,7 @@ void Function1DWrapper::serialise(std::string tag, SerialisedValue &target) cons
 
     result["form"] = Functions1D::forms().keywordByIndex(static_cast<int>(form_));
 
-    Serialisable::vector(parameters_, "parameters", result, [](const auto &x) { return x; });
+    Serialisable::serialiseOnto(parameters_, "parameters", result);
 }
 
 // Read values from a serialisable value
