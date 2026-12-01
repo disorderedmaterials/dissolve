@@ -2,6 +2,8 @@
 // Copyright (c) 2026 Team Dissolve and contributors
 
 #include "elementColourModel.h"
+#include "base/messenger.h"
+#include <QColor>
 #include <QVariant>
 #include <iterator>
 
@@ -40,13 +42,10 @@ QHash<int, QByteArray> ElementColourModel::roleNames() const
     return roles;
 }
 
-bool ElementColourModel::insertRows(int row, int count, const QModelIndex &parent)
+void ElementColourModel::append(QString element, QColor colour)
 {
+    beginResetModel();
+    colours_.insert(Elements::element(element.toStdString()), colour);
+    endResetModel();
     Q_EMIT(newColours());
-    return false;
-}
-bool ElementColourModel::removeRows(int row, int count, const QModelIndex &parent)
-{
-    Q_EMIT(newColours());
-    return false;
 }
