@@ -11,8 +11,9 @@
 
 namespace Serialisable
 {
-
-// We need a way at compile time to detect all the types of smart pointer and classes for things that can be serialised
+// We need a way at compile time to detect all the types of smart pointer and classes for things that can be (de)serialised.
+// We'll do that with concepts requiring the presence of (de)serialise() functions in the base class, and subsequent
+// definitions of serialiseOnto() overloads (or type-specific ones defined in the main header).
 
 // Smart Pointers
 template <typename T>
@@ -27,6 +28,7 @@ template <typename T>
 concept SerialisableObject = requires(T &a, std::string tag, SerialisedValue &target) { a.serialise(tag, target); };
 template <SerialisableObject T> void serialiseOnto(T &a, std::string tag, SerialisedValue &target) { a.serialise(tag, target); }
 
+// A Serialisable is anything with a valid serialiseOnto() overload
 template <typename T>
 concept Serialisable = requires(const T a, std::string tag, SerialisedValue &target) { serialiseOnto(a, tag, target); };
 
@@ -216,27 +218,44 @@ void fromMap(const std::map<K, V> &map, std::string name, SerialisedValue &node,
 
 namespace Deserialisable
 {
+// Class Objects
 template <typename T>
-concept DeserialisibleClass = requires(T a, SerialisedValue &node) { a.deserialise(node); };
+concept DeserialisableObject = requires(T &a, const SerialisedValue &source) { a.deserialise(source); };
+template <DeserialisableObject T> void deserialiseFrom(T &a, const SerialisedValue &source) { a.deserialise(source); }
 
-template <DeserialisibleClass T> void deserialiseOnto(T &a, const SerialisedValue &target) { a.deserialise(target); }
-
+// A Deserialisable is anything with a valid deserialiseFrom() overload
 template <typename T>
-concept Deserialisible = requires(T &a, const SerialisedValue &target) { deserialiseOnto(a, target); };
+concept Deserialisable = requires(T &a, const SerialisedValue &target) { deserialiseFrom(a, target); };
 
-template <Deserialisible T> T deser(const SerialisedValue &target)
+// std::vector<Deserialisable>
+template <Deserialisable T> void deserialiseFrom(std::vector<T> &v, const SerialisedValue &node)
+{
+    v.clear();
+
+    for (auto &item : node.as_array())
+        deserialiseFrom(v.emplace_back(), item);
+}
+
+template <Deserialisable T> T extracted(const SerialisedValue &source)
 {
     T a;
-    deserialiseOnto(a, target);
+    deserialiseFrom(a, source);
     return a;
 }
 
-template <Deserialisible T> T deser_or(const SerialisedValue &target, std::string tag, T def)
+template <Deserialisable T> T deser(const SerialisedValue &target)
+{
+    T a;
+    deserialiseFrom(a, target);
+    return a;
+}
+
+template <Deserialisable T> T deser_or(const SerialisedValue &target, std::string tag, T def)
 {
     T a;
     if (target.contains(tag))
     {
-        deserialiseOnto(a, target.at(tag));
+        deserialiseFrom(a, target.at(tag));
         return a;
     }
     else
@@ -279,14 +298,6 @@ template <typename Lambda> void vector(const SerialisedValue &node, Lambda actio
 {
     for (auto &item : node.as_array())
         action(item);
-}
-
-template <Deserialisible T> std::vector<T> vector(const SerialisedValue &node)
-{
-    std::vector<T> result;
-    for (auto &x : node.as_array())
-        result.push_back(deser<T>(x));
-    return result;
 }
 
 // Act over each value in a node table, if the key exists

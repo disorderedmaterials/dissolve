@@ -191,5 +191,5 @@ void serialiseOnto(const Elements::Element &elem, std::string tag, SerialisedVal
 
 namespace Deserialisable
 {
-void deserialiseOnto(Elements::Element &elem, const SerialisedValue &node);
+void deserialiseFrom(Elements::Element &elem, const SerialisedValue &node);
 }; // namespace Deserialisable

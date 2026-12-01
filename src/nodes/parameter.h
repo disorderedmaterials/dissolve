@@ -642,27 +642,27 @@ template <typename DataClass> class SerialisableParameter : public Parameter<Dat
         else if constexpr (std::is_same_v<DataClass, std::optional<double>>)
         {
             if (node.contains("data"))
-                Parameter<DataClass>::data_ = Deserialisable::deser<double>(node);
+                Parameter<DataClass>::data_ = Deserialisable::extracted<double>(node);
             else
                 Parameter<DataClass>::data_ = {};
         }
         else if constexpr (std::is_same_v<DataClass, std::optional<Number>>)
         {
             if (node.contains("data"))
-                Parameter<DataClass>::data_ = Deserialisable::deser<Number>(node.at("data"));
+                Parameter<DataClass>::data_ = Deserialisable::extracted<Number>(node);
             else
                 Parameter<DataClass>::data_ = {};
         }
         else if constexpr (std::is_same_v<DataClass, std::optional<Data1D>>)
         {
             if (node.contains("data"))
-                Parameter<DataClass>::data_ = Deserialisable::deser<Data1D>(node.at("data"));
+                Parameter<DataClass>::data_ = Deserialisable::extracted<Data1D>(node.at("data"));
             else
                 Parameter<DataClass>::data_ = {};
         }
         else if constexpr (std::is_same_v<DataClass, std::filesystem::path>)
             Parameter<DataClass>::data_ = toml::find<std::string>(node, "data");
-        else if constexpr (Deserialisable::Deserialisible<DataClass>)
+        else if constexpr (Deserialisable::Deserialisable<DataClass>)
             Parameter<DataClass>::data_ = Deserialisable::deser<DataClass>(node.at("data"));
         else
             throw(std::runtime_error(std::format("Cannot deserialise type {}", typeid(DataClass).name())));

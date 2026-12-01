@@ -331,17 +331,15 @@ void Data2D::serialise(std::string tag, SerialisedValue &target) const
 // Read values from a serialisable value
 void Data2D::deserialise(const SerialisedValue &node)
 {
-    tag_ = Deserialisable::deser<std::string>(node.at("tag"));
-    x_ = Deserialisable::vector<double>(node.at("x"));
-    y_ = Deserialisable::vector<double>(node.at("y"));
-    values_.initialise(x_.size(), y_.size());
-    values_.linearArray() = Deserialisable::vector<double>(node.at("values"));
+    Deserialisable::deserialiseFrom(tag_, node.at("tag"));
+    Deserialisable::deserialiseFrom(x_, node.at("x"));
+    Deserialisable::deserialiseFrom(y_, node.at("y"));
+    Deserialisable::deserialiseFrom(values_.linearArray(), node.at("values"));
 
     Deserialisable::optionalOn(node, "errors",
-                               [this](const auto errors)
+                               [this](const auto &errors)
                                {
                                    hasError_ = true;
-                                   errors_.initialise(x_.size(), y_.size());
-                                   errors_.linearArray() = Deserialisable::vector<double>(errors);
+                                   Deserialisable::deserialiseFrom(errors_.linearArray(), errors);
                                });
 }
