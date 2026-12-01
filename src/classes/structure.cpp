@@ -317,7 +317,7 @@ void Structure::serialise(std::string tag, SerialisedValue &target) const
 // Read values from a serialisable value
 void Structure::deserialise(const SerialisedValue &node)
 {
-    Deserialisable::vector(node, "atoms", [this](const SerialisedValue &atom) { atoms_.emplace_back()->deserialise(atom); });
+    Deserialisable::deserialiseFrom(atoms_, node.at("atoms"));
 
     Deserialisable::vector(node, "bonds",
                            [this](const SerialisedValue &bond)
