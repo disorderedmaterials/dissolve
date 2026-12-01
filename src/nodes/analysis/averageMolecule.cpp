@@ -16,9 +16,9 @@ AverageMoleculeNode::AverageMoleculeNode(Graph *parentGraph) : Node(parentGraph)
         ->setFlags({ParameterBase::Required});
 
     // State data
-    addStateData("sampledX", sampledX_);
-    addStateData("sampledY", sampledY_);
-    addStateData("sampledZ", sampledZ_);
+    //    addStateData("sampledX", sampledX_);
+    //    addStateData("sampledY", sampledY_);
+    //    addStateData("sampledZ", sampledZ_);
 }
 
 /*

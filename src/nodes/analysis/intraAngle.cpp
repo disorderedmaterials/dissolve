@@ -25,8 +25,8 @@ IntraAngleNode::IntraAngleNode(Graph *parentGraph) : Node(parentGraph)
     addOption("Symmetric", "Whether the calculated angle should be mapped to 0 - 90 (i.e. is symmetric about 90)", symmetric_);
 
     // State data
-    addStateData("intraAngleHist", intraAngleHist_);
-    addStateData("angleABC", angleABC_);
+    //    addStateData("intraAngleHist", intraAngleHist_);
+    //    addStateData("angleABC", angleABC_);
 }
 
 /*

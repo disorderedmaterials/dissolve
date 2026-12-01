@@ -39,7 +39,7 @@ MDNode::MDNode(Graph *parentGraph) : Node(parentGraph)
     addOutput("Configuration", "Output configuration", configuration_);
 
     // State data
-    addStateData("velocities", velocities_);
+    //    addStateData("velocities", velocities_);
 }
 
 /*

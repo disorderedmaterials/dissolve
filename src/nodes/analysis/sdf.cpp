@@ -20,8 +20,8 @@ SDFNode::SDFNode(Graph *parentGraph) : Node(parentGraph)
               excludeSameMolecule_);
 
     // State data
-    addStateData("histogram", histogram_);
-    addStateData("sdf", sdf_);
+    //    addStateData("histogram", histogram_);
+    //    addStateData("sdf", sdf_);
 }
 
 /*
