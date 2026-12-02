@@ -4,8 +4,8 @@
 #pragma once
 
 #include "base/serialiser.h"
-#include "templates/resolvableKeyedVector.h"
 #include "templates/algorithms.h"
+#include "templates/resolvableKeyedVector.h"
 #include <algorithm>
 #include <iterator>
 #include <map>
@@ -97,10 +97,6 @@ void serialiseOnto(
     if (hasData)
         node[name] = result;
 }
-
-
-
-
 
 // OLD FUNCTIONS START HERE
 
@@ -228,11 +224,8 @@ namespace Deserialisable
 {
 // Smart Pointers
 template <typename T>
-concept DeserialisablePointer = requires(T &a, std::string tag, SerialisedValue target) { a->deserialise(target); };
-template <DeserialisablePointer T> void deserialiseFrom(T &a, SerialisedValue &target)
-{
-    a->deserialise(target);
-}
+concept DeserialisablePointer = requires(T &a, std::string tag, const SerialisedValue &source) { a->deserialise(source); };
+template <DeserialisablePointer T> void deserialiseFrom(T &a, const SerialisedValue &source) { a->deserialise(source); }
 
 // Class Objects
 template <typename T>
@@ -243,7 +236,6 @@ template <DeserialisableObject T> void deserialiseFrom(T &a, const SerialisedVal
 template <typename T>
 concept Deserialisable = requires(T &a, const SerialisedValue &target) { deserialiseFrom(a, target); };
 
-
 // Deserialise and return extracted value
 template <Deserialisable T> T extracted(const SerialisedValue &source)
 {
@@ -252,28 +244,51 @@ template <Deserialisable T> T extracted(const SerialisedValue &source)
     return a;
 }
 
-
-// std::vector<Deserialisable>
-template <Deserialisable T, class... ConstructorArgs> void deserialiseFrom(std::vector<T> &v, const SerialisedValue &node, ConstructorArgs... args)
+// std::vector<Deserialisable> with (optional) constructor arguments for the value_type
+template <Deserialisable T, class... ConstructorArgs>
+void deserialiseFrom(std::vector<T> &v, const SerialisedValue &node, ConstructorArgs... args)
 {
     v.clear();
 
     for (auto &item : node.as_array())
         deserialiseFrom(v.emplace_back(args...), item);
 }
-// std::vector<Deserialisable>
-template <Deserialisable T, class... ConstructorArgs> requires (is_unique_ptr<T>) void deserialiseFrom(std::vector<T> &v, const SerialisedValue &node, ConstructorArgs... args)
+template <Deserialisable T, class... ConstructorArgs>
+    requires(is_unique_ptr<T>)
+void deserialiseFrom(std::vector<T> &v, const SerialisedValue &node, ConstructorArgs... args)
 {
     v.clear();
 
     for (auto &item : node.as_array())
-        deserialiseFrom(v.emplace_back(std::make_unique<T>(args...)).get(), item);
+        deserialiseFrom(v.emplace_back(std::make_unique<typename T::element_type>(args...)), item);
+}
+template <Deserialisable T, typename Lambda>
+    requires(is_unique_ptr<T>)
+void deserialiseFrom(std::vector<T> &v, const SerialisedValue &node, Lambda nodeProcessor)
+{
+    v.clear();
+
+    for (auto &item : node.as_array())
+    {
+        v.emplace_back(std::make_unique<typename T::element_type>());
+        nodeProcessor(v.back(), item);
+    }
+}
+// // std::vector<Deserialisable>
+template <Deserialisable T, class... ConstructorArgs>
+void deserialiseFrom(std::vector<std::vector<T>> &v, const SerialisedValue &node, ConstructorArgs... args)
+{
+    v.clear();
+
+    for (auto &vectorItem : node.as_array())
+    {
+        auto &innerVector = v.emplace_back(args...);
+        deserialiseFrom(innerVector, vectorItem);
+    }
 }
 
-
 // std::optional<Deserialisable>
-template <Deserialisable T>
-void deserialiseFrom(std::optional<T> &a, const SerialisedValue &node)
+template <Deserialisable T> void deserialiseFrom(std::optional<T> &a, const SerialisedValue &node)
 {
     a.emplace();
     deserialiseFrom(*a, node);
@@ -285,12 +300,6 @@ void deserialiseFrom(std::optional<T> &a, const SerialisedValue &node)
 // {
 //     deserialiseFrom(a, node.at(tag), &args...);
 // }
-
-
-
-
-
-
 
 template <Deserialisable T> T deser(const SerialisedValue &target)
 {
