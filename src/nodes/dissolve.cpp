@@ -300,8 +300,7 @@ void DissolveGraph::deserialise(const SerialisedValue &node)
 
     Deserialisable::optionalOn(node, "pairPotentials", [this](const auto node) { deserialisePairPotentials(node); });
 
-    Deserialisable::vector(node, "pairPotentialOverrides",
-                           [this](const auto ppOverrideNode) { addPairPotentialOverride()->deserialise(ppOverrideNode); });
+    Deserialisable::deserialiseFrom(pairPotentialOverrides_, node.at("pairPotentialOverrides"));
 
     resolve();
 }

@@ -319,19 +319,13 @@ void Structure::deserialise(const SerialisedValue &node)
 {
     Deserialisable::deserialiseFrom(atoms_, node.at("atoms"));
 
-    Deserialisable::vector(node, "bonds",
-                           [this](const SerialisedValue &bond)
-                           {
-                               auto &i = atoms_.at(Deserialisable::deser<int>(bond.at("i")));
-                               auto &j = atoms_.at(Deserialisable::deser<int>(bond.at("j")));
-                               bonds_.emplace_back(std::make_unique<Bond<StructureAtom>>(i.get(), j.get()));
-                           });
+    Deserialisable::deserialiseFrom(bonds_, node.at("bonds"),
+                                    [this](const std::unique_ptr<Bond<StructureAtom>> &bond, const SerialisedValue &bondData)
+                                    {
+                                        auto &i = atoms_.at(Deserialisable::deser<int>(bondData.at("i")));
+                                        auto &j = atoms_.at(Deserialisable::deser<int>(bondData.at("j")));
+                                        bond->set(i.get(), j.get());
+                                    });
 
-    Deserialisable::vector(node, "instances",
-                           [this](const SerialisedValue &instanceNode)
-                           {
-                               auto &instance = instances_.emplace_back();
-                               Deserialisable::vector(instanceNode, [instance](const auto &vector3Node)
-                                                      { return Deserialisable::deser<Vector3>(vector3Node); });
-                           });
+    Deserialisable::deserialiseFrom(instances_, node.at("instances"));
 }

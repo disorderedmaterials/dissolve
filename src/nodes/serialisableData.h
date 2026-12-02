@@ -54,11 +54,7 @@ template <typename DataClass> class SerialisableClass : public SerialisableData
                                                                                             return outer["inner"];
                                                                                         });
                                                         }),
-          dataDeserialiser_(
-              [&](const SerialisedValue &value)
-              {
-                  Deserialisable::deserialiseFrom(data_, value);
-              }),
+          dataDeserialiser_([&](const SerialisedValue &value) { Deserialisable::deserialiseFrom(data_, value); }),
           dataChecker_([&]() { return targetData.has_value() && !targetData.value().empty(); }),
           dataResolver_(
               [&](const std::map<std::string, const SpeciesBaseNode *> &reachableSpecies)
@@ -102,11 +98,7 @@ template <typename DataClass> class SerialisableClass : public SerialisableData
                                                                                             return outer["inner"];
                                                                                         });
                                                         }),
-          dataDeserialiser_(
-              [&](const SerialisedValue &value)
-              {
-                  Deserialisable::deserialiseFrom(data_, value);
-              }),
+          dataDeserialiser_([&](const SerialisedValue &value) { Deserialisable::deserialiseFrom(data_, value); }),
           dataChecker_([&]() { return !targetData.empty(); }),
           dataResolver_(
               [&](const std::map<std::string, const SpeciesBaseNode *> &reachableSpecies)
