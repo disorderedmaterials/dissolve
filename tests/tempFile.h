@@ -5,14 +5,90 @@
 
 #include <algorithm>
 #include <filesystem>
+#include <format>
 #include <fstream>
 #include <optional>
+#include <stdexcept>
 
 // Create a temporary file in the appropriate temp directory. Also
 // make a best effort to delete the file when we're done with it.
 namespace UnitTest
 {
-class TempFile
+class TempObject
+{
+    public:
+    // Create a temp object.
+    //
+    // At minimum this creates a temp path. If a dir name is provided,
+    // then a new subdirectory will be created with that name at the location of temp path, and
+    // the objects own path method will return this.
+    TempObject(const std::filesystem::path &root, std::string dir, bool persist = false)
+        : tempPath_(root / dir), persist_(persist)
+    {
+        if (dir.empty())
+        {
+            throw std::exception(
+                std::format("Attempted to create a directory at {} but no subdirectory name was provided", root.string())
+                    .c_str());
+            return;
+        }
+
+        hasContent_ = true;
+        if (!std::filesystem::create_directory(tempPath_))
+            throw std::exception(
+                std::format("Attempted to create a directory at {} but the operation failed.", tempPath_.string()).c_str());
+    }
+    // Create a temp object.
+    //
+    // At minimum this creates a temp path. If a dir name is provided,
+    // then a new subdirectory will be created with that name at the location of temp path, and
+    // the objects own path method will return this.
+    TempObject(std::optional<std::string> dir = {}, bool persist = false)
+        : persist_(persist), tempPath_(std::filesystem::temp_directory_path())
+    {
+        if (!dir)
+            return;
+
+        const auto dirPath = tempPath_ / *dir;
+        if (std::filesystem::exists(dirPath))
+            throw std::exception(
+                std::format("Attempted to create a directory at {} but one with the same name already exists", dirPath.string())
+                    .c_str());
+
+        auto created = std::filesystem::create_directory(dirPath);
+        if (!created)
+            throw std::exception(
+                std::format("Attempted to create a directory at {} but the operation failed.", dirPath.string()).c_str());
+
+        tempPath_ = dirPath;
+        hasContent_ = true;
+    }
+    virtual ~TempObject()
+    {
+        if (canAutoRemove())
+            std::filesystem::remove_all(tempPath_);
+    }
+
+    // Get the file name on conversion to string
+    virtual operator std::string() const { return tempPath_.generic_string(); }
+    virtual operator std::filesystem::path() const { return tempPath_.c_str(); }
+
+    protected:
+    // Path of the temp file
+    std::filesystem::path tempPath_;
+    // A switch to control deleting the temp files (if marked as non-persisting, delete contents on destruction)
+    bool persist_;
+
+    private:
+    //
+    bool hasContent_{false};
+
+    private:
+    //
+    bool canAutoRemove() const { return !persist_ && hasContent_; };
+};
+
+class TempFile : public TempObject
 {
     public:
     // Create a temp file.
@@ -20,40 +96,38 @@ class TempFile
     // If the name is not given, then a random name will be chosen.
     // Adding a second parameter of `False` will cause the file to
     // persist, which may be useful while debugging.
-    TempFile(std::optional<std::string> name = {}, bool deleteFile = true) : deleteFiles_(deleteFile)
+    TempFile(std::optional<std::string> name = {}, bool deleteFile = true) : TempObject({}, !deleteFile)
     {
-        path = std::filesystem::temp_directory_path();
-        path /= name ? *name : randomName() + ".dissolve.tmp";
+        filePath_ = tempPath_;
+        filePath_ /= name ? *name : randomName() + ".dissolve.tmp";
     }
-    ~TempFile()
+    ~TempFile() override
     {
         if (out_.is_open())
             out_.close();
-        if (deleteFiles_)
-            std::filesystem::remove(path);
+        if (persist_)
+            return;
+
+        std::filesystem::remove(filePath_);
     }
 
     std::ofstream &out()
     {
         if (!out_.is_open())
-        {
-            out_.open(path);
-        }
+            out_.open(filePath_);
+
         return out_;
     }
 
     // Get the file name on conversion to string
-    operator std::string() const { return path.generic_string(); }
-    operator std::filesystem::path() const { return path.c_str(); }
+    operator std::string() const override { return filePath_.generic_string(); }
+    operator std::filesystem::path() const override { return filePath_.c_str(); }
 
     private:
     // The actual path of the temp file
-    std::filesystem::path path;
-    // A switch to control deleting the temp files.
-    bool deleteFiles_ = true;
+    std::filesystem::path filePath_;
     // A local stream that can be used for writing
     std::ofstream out_;
-
     // Generate random names for files
     static std::string randomName()
     {
