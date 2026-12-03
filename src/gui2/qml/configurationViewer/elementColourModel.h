@@ -26,7 +26,8 @@ class ElementColourModel : public QAbstractListModel
     enum Roles
     {
         Element = 1,
-        Colour = 2
+        Colour = 2,
+        Symbol = 3
     };
 
     // Return the hash of the colours
@@ -41,6 +42,7 @@ class ElementColourModel : public QAbstractListModel
     QHash<int, QByteArray> roleNames() const override;
     public Q_SLOTS:
     void append(QString element, QColor colour);
+    void remove(QString element);
 
     Q_SIGNALS:
     void newColours();
