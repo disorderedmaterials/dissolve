@@ -87,7 +87,7 @@ TEST(History, CustomClass)
     EXPECT_TRUE(testData1D(a.average(), "A", b.average(), "B"));
 }
 
-TEST(History, CustomClassWithInitialiser)
+TEST(History, CustomClass2)
 {
     TestGraph graph;
     const auto avgLength = 3;
@@ -96,20 +96,7 @@ TEST(History, CustomClassWithInitialiser)
     KeyedVector<const SpeciesBaseNode *, int> pop;
     pop.add(Ar, 100);
 
-    History<PartialSet> a(
-        [&]()
-        {
-            PartialSet p;
-            p.initialise(pop);
-            return p;
-        }),
-        b(
-            [&]()
-            {
-                PartialSet p;
-                p.initialise(pop);
-                return p;
-            });
+    History<PartialSet> a, b;
 
     Data1D dcos, dsin;
     for (auto x = 0; x < 100; ++x)
