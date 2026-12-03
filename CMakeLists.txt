@@ -435,7 +435,7 @@ if(GUI)
   qt_generate_deploy_qml_app_script(
     TARGET
     ${gui_target_name}
-    FILENAME_VARIABLE
+    OUTPUT_SCRIPT
     deploy_script
     NO_UNSUPPORTED_PLATFORM_ERROR
     MACOS_BUNDLE_POST_BUILD
