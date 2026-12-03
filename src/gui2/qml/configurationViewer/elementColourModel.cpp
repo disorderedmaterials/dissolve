@@ -32,7 +32,29 @@ QVariant ElementColourModel::data(const QModelIndex &index, int role) const
     }
 }
 // Update parameter info
-bool ElementColourModel::setData(const QModelIndex &index, const QVariant &value, int role) { return false; }
+bool ElementColourModel::setData(const QModelIndex &index, const QVariant &value, int role)
+{
+    auto row = index.row();
+    if (row > colours_.size())
+        return {};
+
+    auto it = colours_.keyValueBegin();
+    std::advance(it, row);
+
+    switch (role - Qt::UserRole)
+    {
+        case Roles::Colour:
+            it->second = value.value<QColor>();
+            Q_EMIT(dataChanged(index, index));
+            Q_EMIT(newColours());
+            return true;
+        case Roles::Element:
+            return true;
+    }
+
+    return false;
+}
+
 // Return the mapping between role index and QML value name.  This is required by QAbstractListModel
 QHash<int, QByteArray> ElementColourModel::roleNames() const
 {
