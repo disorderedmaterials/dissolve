@@ -10,6 +10,12 @@
 #include "templates/algorithms.h"
 #include <filesystem>
 
+PartialSet::PartialSet(const PartialSet &partialSet) { initialise(partialSet); }
+
+/*
+ * Partials Data
+ */
+
 // Initialise
 void PartialSet::initialise(const KeyedVector<const SpeciesBaseNode *, int> &speciesPopulations, bool triangular)
 {
