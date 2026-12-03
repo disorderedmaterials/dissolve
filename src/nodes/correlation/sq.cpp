@@ -10,14 +10,7 @@
 #include "nodes/edge.h"
 #include "templates/algorithms.h"
 
-SQNode::SQNode(Graph *parentGraph)
-    : Node(parentGraph), unweightedSQHistory_(
-                             [&]()
-                             {
-                                 PartialSet p;
-                                 p.initialise(*unweightedGR_);
-                                 return p;
-                             })
+SQNode::SQNode(Graph *parentGraph) : Node(parentGraph)
 {
     // Inputs
     addInput("UnweightedGR", "Unweighted partials for target configuration", unweightedGR_)
