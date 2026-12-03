@@ -25,6 +25,8 @@ QVariant ElementColourModel::data(const QModelIndex &index, int role) const
     {
         case Roles::Element:
             return QString::fromStdString(std::string(Elements::name(it->first)));
+        case Roles::Symbol:
+            return QString::fromStdString(std::string(Elements::symbol(it->first)));
         case Roles::Colour:
             return it->second;
         default:
@@ -61,6 +63,7 @@ QHash<int, QByteArray> ElementColourModel::roleNames() const
     QHash<int, QByteArray> roles;
     roles[Qt::UserRole + (int)Roles::Colour] = "colour";
     roles[Qt::UserRole + (int)Roles::Element] = "element";
+    roles[Qt::UserRole + (int)Roles::Symbol] = "symbol";
     return roles;
 }
 
@@ -69,5 +72,18 @@ void ElementColourModel::append(QString element, QColor colour)
     beginResetModel();
     colours_.insert(Elements::element(element.toStdString()), colour);
     endResetModel();
+    Q_EMIT(newColours());
+}
+
+void ElementColourModel::remove(QString element)
+{
+    auto el = colours_.find(Elements::element(element.toStdString()));
+    int row = 0;
+    auto it = colours_.begin();
+    for (; it != el; ++it)
+        row++;
+    beginRemoveRows({}, row, row);
+    colours_.erase(it);
+    endRemoveRows();
     Q_EMIT(newColours());
 }

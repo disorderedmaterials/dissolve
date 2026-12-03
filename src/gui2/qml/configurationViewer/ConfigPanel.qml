@@ -98,7 +98,7 @@ Rectangle {
                         Layout.column: 2
                         Layout.row: index
                         icon.source: "qrc:/DissolveIconsModule/trash.svg"
-                        onClicked: elementColours.remove(element)
+                        onClicked: elementColours.remove(symbol)
                     }
                 }
 
