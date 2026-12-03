@@ -14,7 +14,6 @@ class PartialSet : ResolvableContext
 {
     public:
     PartialSet() = default;
-    PartialSet(const PartialSet &partialSet);
     ~PartialSet() = default;
 
     /*

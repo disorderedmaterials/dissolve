@@ -10,8 +10,6 @@
 #include "templates/algorithms.h"
 #include <filesystem>
 
-PartialSet::PartialSet(const PartialSet &partialSet) { initialise(partialSet); }
-
 /*
  * Partials Data
  */
