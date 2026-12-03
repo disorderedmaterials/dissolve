@@ -573,9 +573,6 @@ NodeConstants::ProcessResult GRNode::process()
     // Perform averaging of unweighted partials if requested, and if we're not already up-to-date
     if ((averagingLength_.value_or(1) > 1) && (!alreadyUpToDate))
         *rawGR_ = rawGRHistory_.push(*rawGR_, averagingLength_.value().asInteger());
-    SerialisedValue value;
-    rawGR_->serialise("sq", value);
-    std::cout << value << std::endl;
 
     // Form unweighted g(r) from original g(r), applying any requested smoothing and/or intramolecular broadening
     calculateUnweightedGR();
