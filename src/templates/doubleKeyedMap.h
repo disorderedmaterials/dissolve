@@ -63,6 +63,8 @@ template <typename ValueClass> class DoubleKeyedMap
     public:
     // Clear data
     void clear() { data_.clear(); }
+    // Return whether the map is empty
+    bool empty() const { return data_.empty(); }
     // Return whether the mirrored key pairs A-B and B-A are equivalent
     bool mirroredAreEquivalent() const { return mirroredAreEquivalent_; }
     // Set / overwrite key
