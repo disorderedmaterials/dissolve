@@ -18,15 +18,15 @@ class ElementColourModel : public QAbstractListModel
 
     Q_PROPERTY(ElementColourHash colours READ colours NOTIFY newColours);
 
-    QML_ELEMENT
+    QML_ELEMENT;
 
     public:
     ElementColourHash colours_ = {{Elements::C, QColor(Qt::GlobalColor::cyan)}};
 
     enum Roles
     {
-        Element,
-        Colour
+        Element = 1,
+        Colour = 2
     };
 
     // Return the hash of the colours
