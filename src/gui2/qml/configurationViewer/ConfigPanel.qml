@@ -6,14 +6,23 @@ import "../DissolvePeriodicTableModule"
 
 Rectangle {
     id: root
-    property real scale: configurationScale.value
+
+    property color background: "black"
     property var configuration: configPickerModel.configuration.configuration
-    property var colours: elementColours.colours
+    property color defaultAtom: "white"
+    required property var elementColours
     required property var graph
+    property real scale: configurationScale.value
+
+    function reset() {
+        configPickerModel.reset();
+    }
 
     width: body.implicitWidth
+
     GridLayout {
         id: body
+
         anchors.fill: parent
         columns: 2
 
@@ -30,7 +39,6 @@ Rectangle {
             model: configPickerModel
             textRole: "display"
         }
-
         Label {
             Layout.alignment: Qt.AlignVCenter
             Layout.fillWidth: false
@@ -44,88 +52,119 @@ Rectangle {
             to: 200.0
             value: 100.0
         }
-
-
-
         GroupBox {
-            Layout.fillWidth: true
             Layout.columnSpan: 2
-            title: "ElementColours"
+            Layout.fillWidth: true
+            title: "Element Colours"
+
             GridLayout {
                 anchors.fill: parent
                 columns: 3
+
                 Repeater {
                     model: elementColours
+
                     Label {
-                        required property string element
                         required property color colour
+                        required property string element
                         required property int index
 
                         Layout.column: 0
                         Layout.row: index
-                        text: element
                         color: colour
+                        text: element
                     }
                 }
                 Repeater {
                     model: elementColours
+
                     Button {
                         id: cb
-                        required property string element
+
                         required property color colour
+                        required property string element
                         required property int index
 
                         Layout.column: 1
                         Layout.row: index
                         icon.source: "qrc:/DissolveIconsModule/palette.svg"
+
                         onClicked: {
-                            colorDialog.open()
+                            colorDialog.open();
                         }
 
                         ColorDialog {
                             id: colorDialog
+
                             selectedColor: colour
+
                             onAccepted: {
-                                elementColours.setData(elementColours.index(index, 0), selectedColor, Qt.UserRole + 2)
+                                elementColours.setData(elementColours.index(index, 0), selectedColor, Qt.UserRole + 2);
                             }
                         }
                     }
                 }
                 Repeater {
                     model: elementColours
+
                     Button {
-                        Layout.fillWidth: true
                         Layout.column: 2
+                        Layout.fillWidth: true
                         Layout.row: index
                         icon.source: "qrc:/DissolveIconsModule/trash.svg"
+
                         onClicked: elementColours.remove(symbol)
                     }
                 }
+                ElementComboBox {
+                    id: elementBox
 
-                ElementComboBox {id: elementBox}
-
+                }
                 Button {
-                    icon.source: "qrc:/DissolveIconsModule/add.svg"
-                    Layout.fillWidth: true
                     Layout.columnSpan: 2
+                    Layout.fillWidth: true
+                    icon.source: "qrc:/DissolveIconsModule/add.svg"
+
                     onClicked: {
-                        elementColours.append( elementBox.currentText,  Qt.rgba(1.0, 0.0, 1.0, 1.0))
+                        elementColours.append(elementBox.currentText, Qt.rgba(1.0, 0.0, 1.0, 1.0));
+                    }
+                }
+                Label {
+                    text: "Defaults:"
+                }
+                Button {
+                    text: "Atom"
+
+                    onClicked: atomDialog.open()
+
+                    ColorDialog {
+                        id: atomDialog
+
+                        selectedColor: root.defaultAtom
+
+                        onSelectedColorChanged: root.defaultAtom = selectedColor
+                    }
+                }
+                Button {
+                    text: "Background"
+
+                    onClicked: backgroundDialog.open()
+
+                    ColorDialog {
+                        id: backgroundDialog
+
+                        selectedColor: root.background
+
+                        onSelectedColorChanged: root.background = selectedColor
                     }
                 }
             }
         }
     }
-
     ConfigurationPickerModel {
         id: configPickerModel
 
         graph: root.graph
         name: configurationPicker.currentText
     }
-
-    ElementColourModel {
-        id: elementColours
-    }
-
-    function reset() { configPickerModel.reset(); }
 }

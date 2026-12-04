@@ -31,7 +31,7 @@ void BondMesh::buildMesh()
     colours_.reserve(config_->atoms().size());
     for (auto &atom : config_->atoms())
     {
-        auto color = mapping_.value(atom.Z(), QColor(Qt::GlobalColor::white));
+        auto color = mapping_.value(atom.Z(), defaultAtom_);
         colours_.append(QVector4D(color.redF(), color.greenF(), color.blueF(), color.alphaF()));
     }
 

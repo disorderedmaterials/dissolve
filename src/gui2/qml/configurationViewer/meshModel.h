@@ -18,8 +18,11 @@ class MeshModel : public QObject
     Q_PROPERTY(QList<uint> indexes READ indexes NOTIFY newConfig)
     Q_PROPERTY(double scale READ scale WRITE setScale)
     Q_PROPERTY(ElementColourHash palette READ palette WRITE setPalette NOTIFY newColours);
+    Q_PROPERTY(QColor defaultAtom READ defaultAtom WRITE setDefaultAtom NOTIFY newColours);
 
     protected:
+    // The default atom colour
+    QColor defaultAtom_ = QColor(Qt::GlobalColor::white);
     // The configuration which holds our bonds
     const Configuration *config_;
     // Mapping between elements and colours
@@ -49,6 +52,8 @@ class MeshModel : public QObject
     ElementColourHash palette() const;
     // Update the palette of the colours
     void setPalette(const ElementColourHash mapping);
+    QColor defaultAtom() const;
+    void setDefaultAtom(const QColor color) ;
 
     QList<QVector3D> positions() const;
     QList<uint> indexes() const;
