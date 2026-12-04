@@ -22,6 +22,8 @@ TEST(LigParGenNodeTest, BasicOutput)
     // Check the node has stored the LigParGen output data
     const auto outputPath = lpgNode->dir()->operator std::filesystem::path();
     ASSERT_TRUE(lpgNode->dir()->exists());
+    const auto xyzName = lpgNode->findOption("MoleculeName")->get<std::string>() + ".tinker.xyz";
+    ASSERT_TRUE(lpgNode->dir()->childExists(xyzName));
     testGraph.removeNode(static_cast<Node *>(lpgNode));
 
     // Check the LigParGen output data has been cleaned up for this node, once removed
