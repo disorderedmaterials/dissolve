@@ -89,7 +89,7 @@ class BraggReflectionVector
     // Return reflections vector
     std::vector<BraggReflection> &values();
     // Addition in place operator
-    void operator+=(BraggReflectionVector other);
+    void operator+=(const BraggReflectionVector &other);
     // Multiplication operator
     BraggReflectionVector operator*(double factor);
     // Index operator
