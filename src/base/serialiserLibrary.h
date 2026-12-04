@@ -262,19 +262,14 @@ void deserialiseFrom(std::vector<T> &v, const SerialisedValue &node, Constructor
     for (auto &item : node.as_array())
         deserialiseFrom(v.emplace_back(std::make_unique<typename T::element_type>(args...)), item);
 }
-template <Deserialisable T, typename Lambda>
-    requires(is_unique_ptr<T>)
-void deserialiseFrom(std::vector<T> &v, const SerialisedValue &node, Lambda nodeProcessor)
+template <Deserialisable T, typename Lambda> void deserialiseFrom(std::vector<T> &v, const SerialisedValue &node, Lambda nodeProcessor)
 {
     v.clear();
 
     for (auto &item : node.as_array())
-    {
-        v.emplace_back(std::make_unique<typename T::element_type>());
-        nodeProcessor(v.back(), item);
-    }
+        v.emplace_back(nodeProcessor(item));
 }
-// // std::vector<Deserialisable>
+// std::vector<std::vector<Deserialisable>>
 template <Deserialisable T, class... ConstructorArgs>
 void deserialiseFrom(std::vector<std::vector<T>> &v, const SerialisedValue &node, ConstructorArgs... args)
 {
