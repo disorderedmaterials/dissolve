@@ -59,7 +59,7 @@ class LigParGenNode : public Node
     //
     inline static std::shared_ptr<TempDir> lpgRoot_{std::make_shared<TempDir>("lpg")};
     //
-    inline static std::unique_ptr<TempDir> thisLPGDir_;
+    inline static std::unique_ptr<TempDir> thisLPGDir_{nullptr};
 
     private:
     //

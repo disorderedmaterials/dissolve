@@ -68,7 +68,8 @@ void LigParGenNode::initialise()
     auto *graph = static_cast<void *>(parentGraph_);
     std::stringstream ssG;
     ssG << graph;
-    if (thisLPGDir_ && !thisLPGDir_->exists())
+
+    if (thisLPGDir_ == nullptr)
         thisLPGDir_ = std::make_unique<TempDir>(lpgRoot_->operator std::filesystem::path(), ssG.str() + "-" + molName_);
 }
 
