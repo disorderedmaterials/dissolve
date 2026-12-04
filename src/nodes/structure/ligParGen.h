@@ -15,7 +15,7 @@ class LigParGenNode : public Node
 
     public:
     LigParGenNode(Graph *parentGraph);
-    ~LigParGenNode() override = default;
+    ~LigParGenNode() override { lpgOutputDirs_.erase(thisLPGDir_->operator std::filesystem::path().filename().string()); }
 
     enum LPGChargeModel
     {
@@ -57,7 +57,7 @@ class LigParGenNode : public Node
 
     private:
     // Set of existing lpg output directory names
-    inline static std::set<std::string> identifiers_;
+    inline static std::set<std::string> lpgOutputDirs_;
     // Local shared ptr to the lpg output root directory
     inline static std::shared_ptr<TempDir> lpgRoot_{std::make_shared<TempDir>("lpg")};
     // Output directory for this node
