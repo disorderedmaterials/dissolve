@@ -13,17 +13,10 @@
 #include "nodes/dissolve.h"
 #include "templates/algorithms.h"
 #include "templates/combinable.h"
+#include <iostream>
 #include <math.h>
 #include <tuple>
-
-GRNode::GRNode(Graph *parentGraph)
-    : Node(parentGraph), rawGRHistory_(
-                             [&]()
-                             {
-                                 PartialSet p;
-                                 p.initialise(unweightedGR_.value());
-                                 return p;
-                             })
+GRNode::GRNode(Graph *parentGraph) : Node(parentGraph)
 {
     // Inputs
     addInput("Configuration", "Set target configuration for the node", configuration_)
@@ -579,7 +572,7 @@ NodeConstants::ProcessResult GRNode::process()
 
     // Perform averaging of unweighted partials if requested, and if we're not already up-to-date
     if ((averagingLength_.value_or(1) > 1) && (!alreadyUpToDate))
-        (*rawGR_) = rawGRHistory_.push((*rawGR_), averagingLength_.value().asInteger());
+        *rawGR_ = rawGRHistory_.push(*rawGR_, averagingLength_.value().asInteger());
 
     // Form unweighted g(r) from original g(r), applying any requested smoothing and/or intramolecular broadening
     calculateUnweightedGR();

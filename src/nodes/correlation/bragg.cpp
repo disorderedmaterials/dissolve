@@ -7,14 +7,7 @@
 #include "classes/atomType.h"
 #include "classes/partialSet.h"
 
-BraggNode::BraggNode(Graph *parentGraph)
-    : Node(parentGraph), braggReflectionHistory_(
-                             [this]()
-                             {
-                                 BraggReflectionVector v;
-                                 v.values().resize(this->braggReflections_->values().size());
-                                 return v;
-                             })
+BraggNode::BraggNode(Graph *parentGraph) : Node(parentGraph)
 {
     // Inputs
     addInput("Configuration", "Set target configuration for the node", configuration_)
