@@ -67,14 +67,14 @@ void LigParGenNode::initialise()
     if (molName_.empty())
         molName_ = "MOL";
     int idMatchCount = 0;
-    for (const auto &id : identifiers_)
+    for (const auto &id : lpgOutputDirs_)
     {
         std::size_t charLoc = id.rfind('_');
         auto item = id.substr(charLoc, 0);
         if (item == molName_)
             ++idMatchCount;
     }
-    auto [dirName, _] = identifiers_.insert(std::string(molName_ + "_" + std::format("{}", idMatchCount)));
+    auto [dirName, _] = lpgOutputDirs_.insert(std::string(molName_ + "_" + std::format("{}", idMatchCount)));
 
     if (thisLPGDir_ == nullptr)
         thisLPGDir_ = std::make_unique<TempDir>(lpgRoot_->operator std::filesystem::path(), *dirName);
