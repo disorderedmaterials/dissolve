@@ -39,3 +39,12 @@ void MeshModel::setPalette(const ElementColourHash mapping)
     buildMesh();
     Q_EMIT(newConfig());
 }
+
+QColor MeshModel::defaultAtom() const { return defaultAtom_; }
+
+void MeshModel::setDefaultAtom(const QColor color)
+{
+    defaultAtom_ = color;
+    buildMesh();
+    Q_EMIT(newConfig());
+}

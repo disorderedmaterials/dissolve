@@ -59,7 +59,7 @@ void AtomMesh::buildMesh()
             indexes_.append(8 * at + k);
         }
 
-        auto color = mapping_.value(atom.Z(), QColor(Qt::GlobalColor::white));
+        auto color = mapping_.value(atom.Z(), defaultAtom_);
         for (int i = 0; i < 8; ++i)
             colours_.append(QVector4D(color.redF(), color.greenF(), color.blueF(), color.alphaF()));
 

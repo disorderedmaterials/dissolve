@@ -11,23 +11,30 @@ Rectangle {
     // required property variant molecules
     required property var graph
 
-    color: "black"
-
-    ConfigPanel {
-        id: configPanel
-        anchors.right: parent.right
-        anchors.top: parent.top
-        anchors.bottom: parent.bottom
-        graph: configurationView.graph
+    function reset() {
+        configPanel.reset();
     }
 
-    function reset() { configPanel.reset(); }
+    color: configPanel.background
 
+    ElementColourModel {
+        id: colours
+
+    }
+    ConfigPanel {
+        id: configPanel
+
+        anchors.bottom: parent.bottom
+        anchors.right: parent.right
+        anchors.top: parent.top
+        elementColours: colours
+        graph: configurationView.graph
+    }
     View3D {
+        anchors.bottom: parent.bottom
         anchors.left: parent.left
         anchors.right: configPanel.left
         anchors.top: parent.top
-        anchors.bottom: parent.bottom
         camera: cameraOrthographicLeft
 
         Node {
@@ -82,8 +89,9 @@ Rectangle {
                 id: atomMesh
 
                 configuration: configPanel.configuration
+                defaultAtom: configPanel.defaultAtom
+                palette: colours.colours
                 scale: configPanel.scale
-                palette: configPanel.colours
             }
         }
         Model {
@@ -103,8 +111,9 @@ Rectangle {
                 id: bondMesh
 
                 configuration: configPanel.configuration
+                defaultAtom: configPanel.defaultAtom
+                palette: colours.colours
                 scale: configPanel.scale
-                palette: configPanel.colours
             }
         }
     }
