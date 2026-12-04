@@ -283,6 +283,6 @@ namespace Deserialisable
 {
 void deserialiseFrom(Elements::Element &elem, const SerialisedValue &node)
 {
-    elem = Elements::element(Deserialisable::deser<std::string>(node));
+    elem = Elements::element(Deserialisable::extracted<std::string>(node));
 }
 }; // namespace Deserialisable

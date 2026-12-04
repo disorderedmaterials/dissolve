@@ -150,7 +150,7 @@ void SampledDouble::serialise(std::string tag, SerialisedValue &target) const
 // Read values from a serialisable value
 void SampledDouble::deserialise(const SerialisedValue &value)
 {
-    mean_ = Deserialisable::deser<double>(value.at("mean"));
-    count_ = Deserialisable::deser<int>(value.at("count"));
-    m2_ = Deserialisable::deser<double>(value.at("m2"));
+    Deserialisable::deserialiseFrom(mean_, value.at("mean"));
+    Deserialisable::deserialiseFrom(count_, value.at("count"));
+    Deserialisable::deserialiseFrom(m2_, value.at("m2"));
 };

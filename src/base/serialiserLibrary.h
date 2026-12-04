@@ -236,14 +236,6 @@ template <DeserialisableObject T> void deserialiseFrom(T &a, const SerialisedVal
 template <typename T>
 concept Deserialisable = requires(T &a, const SerialisedValue &target) { deserialiseFrom(a, target); };
 
-// Deserialise and return extracted value
-template <Deserialisable T> T extracted(const SerialisedValue &source)
-{
-    T a;
-    deserialiseFrom(a, source);
-    return a;
-}
-
 // std::vector<Deserialisable> with (optional) constructor arguments for the value_type
 template <Deserialisable T, class... ConstructorArgs>
 void deserialiseFrom(std::vector<T> &v, const SerialisedValue &node, ConstructorArgs... args)
@@ -296,6 +288,14 @@ void processFrom(std::vector<T> &v, const SerialisedValue &node, Lambda nodeProc
     }
 }
 
+// Deserialise and return extracted value
+template <Deserialisable T> T extracted(const SerialisedValue &source)
+{
+    T a;
+    deserialiseFrom(a, source);
+    return a;
+}
+
 // std::vector<Deserialisable> with custom object instantiation
 template <Deserialisable T, typename Lambda>
 void createFrom(std::vector<T> &v, const SerialisedValue &node, Lambda elementCreator)
@@ -312,13 +312,6 @@ void createFrom(std::vector<T> &v, const SerialisedValue &node, Lambda elementCr
 // {
 //     deserialiseFrom(a, node.at(tag), &args...);
 // }
-
-template <Deserialisable T> T deser(const SerialisedValue &target)
-{
-    T a;
-    deserialiseFrom(a, target);
-    return a;
-}
 
 template <Deserialisable T> T deser_or(const SerialisedValue &target, std::string tag, T def)
 {

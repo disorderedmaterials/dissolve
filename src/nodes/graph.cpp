@@ -327,15 +327,14 @@ void Graph::deserialise(const SerialisedValue &node)
     Deserialisable::map(node, "nodes",
                         [this](const auto name, const auto &value)
                         {
-                            std::string nodeType = Deserialisable::deser<std::string>(value.at("type"));
-                            auto child = createNode(nodeType, name);
+                            auto child = createNode(Deserialisable::extracted<std::string>(value.at("type")), name);
 
                             child->deserialise(value);
                         });
     Deserialisable::createFrom(edges_, node.at("loopEdges"),
                                [this](const auto &edgeDefinitionNode)
                                {
-                                   auto edgeDefinition = Deserialisable::deser<EdgeDefinition>(edgeDefinitionNode);
+                                   auto edgeDefinition = Deserialisable::extracted<EdgeDefinition>(edgeDefinitionNode);
                                    return Edge::create(this, edgeDefinition);
                                });
 }

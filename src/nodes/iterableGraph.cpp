@@ -173,7 +173,7 @@ void IterableGraph::deserialise(const SerialisedValue &node)
     Deserialisable::createFrom(loopEdges_, node.at("loopEdges"),
                                [this](const auto &edgeDefinitionNode)
                                {
-                                   auto edgeDefinition = Deserialisable::deser<EdgeDefinition>(edgeDefinitionNode);
+                                   auto edgeDefinition = Deserialisable::extracted<EdgeDefinition>(edgeDefinitionNode);
                                    return Edge::create(this, {edgeDefinition.sourceNode, edgeDefinition.sourceOutput,
                                                               "LoopBacks", edgeDefinition.targetInput});
                                });
