@@ -50,10 +50,30 @@ void serialiseOnto(std::string a, std::string tag, SerialisedValue &target);
 namespace Deserialisable
 {
 
-void deserialiseFrom(bool &a, const SerialisedValue &target);
-void deserialiseFrom(int &a, const SerialisedValue &target);
-void deserialiseFrom(long &a, const SerialisedValue &target);
-void deserialiseFrom(float &a, const SerialisedValue &target);
-void deserialiseFrom(double &a, const SerialisedValue &target);
-void deserialiseFrom(std::string &a, const SerialisedValue &target);
+class SerialisedValueRef
+{
+    public:
+    SerialisedValueRef() = delete;
+    SerialisedValueRef(const SerialisedValue &source) : node_(source) {}
+    SerialisedValueRef(const SerialisedValue &source, const std::string &childName) : node_(source), childName_(childName) {}
+
+    private:
+    // Root / source node
+    const SerialisedValue &node_;
+    // Named child within root node (if applicable)
+    std::string childName_;
+
+    public:
+    // Return the node referenced
+    const SerialisedValue &node() const { return childName_.empty() ? node_ : node_.at(childName_); }
+    // Return whether the node reference is valid
+    bool isValid() const { return childName_.empty() || node_.contains(childName_); }
+};
+
+void deserialiseFrom(bool &a, const SerialisedValueRef &source);
+void deserialiseFrom(int &a, const SerialisedValueRef &source);
+void deserialiseFrom(long &a, const SerialisedValueRef &source);
+void deserialiseFrom(float &a, const SerialisedValueRef &source);
+void deserialiseFrom(double &a, const SerialisedValueRef &source);
+void deserialiseFrom(std::string &a, const SerialisedValueRef &source);
 } // namespace Deserialisable
