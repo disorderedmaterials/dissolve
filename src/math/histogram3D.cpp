@@ -257,13 +257,13 @@ void Histogram3D::deserialise(const SerialisedValue &node)
 {
     clear();
 
-    initialise(Deserialisable::deser<double>(node.at("xMinimum")), Deserialisable::deser<double>(node.at("xMaximum")),
-               Deserialisable::deser<double>(node.at("yBinWidth")), Deserialisable ::deser<double>(node.at("yMinimum")),
-               Deserialisable::deser<double>(node.at("yMaximum")), Deserialisable::deser<double>(node.at("yBinWidth")),
-               Deserialisable::deser<double>(node.at("zMinimum")), Deserialisable::deser<double>(node.at("zMaximum")),
-               Deserialisable::deser<double>(node.at("zBinWidth")));
-    nBinned_ = Deserialisable::deser<long>(node.at("nBinned"));
-    nMissed_ = Deserialisable::deser<long>(node.at("nMissed"));
+    initialise(Deserialisable::extracted<double>(node.at("xMinimum")), Deserialisable::extracted<double>(node.at("xMaximum")),
+               Deserialisable::extracted<double>(node.at("yBinWidth")), Deserialisable ::extracted<double>(node.at("yMinimum")),
+               Deserialisable::extracted<double>(node.at("yMaximum")), Deserialisable::extracted<double>(node.at("yBinWidth")),
+               Deserialisable::extracted<double>(node.at("zMinimum")), Deserialisable::extracted<double>(node.at("zMaximum")),
+               Deserialisable::extracted<double>(node.at("zBinWidth")));
+    Deserialisable::deserialiseFrom(nBinned_, node.at("nBinned"));
+    Deserialisable::deserialiseFrom(nMissed_, node.at("nMissed"));
     Deserialisable::deserialiseFrom(averages_.linearArray(), node.at("averages"));
 
     updateAccumulatedData();

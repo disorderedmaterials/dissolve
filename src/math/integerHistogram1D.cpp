@@ -175,9 +175,9 @@ void IntegerHistogram1D::deserialise(const SerialisedValue &node)
     Deserialisable::getIfPresent<int>(node, "minimum", minimum_);
     Deserialisable::getIfPresent<int>(node, "maximum", maximum_);
 
-    nBinned_ = Deserialisable::deser<long>(node.at("nBinned"));
-    nMissed_ = Deserialisable::deser<long>(node.at("nMissed"));
-    zeroCounter_ = Deserialisable::deser<SampledDouble>(node.at("nMissed"));
+    Deserialisable::deserialiseFrom(nBinned_, node.at("nBinned"));
+    Deserialisable::deserialiseFrom(nMissed_, node.at("nMissed"));
+    Deserialisable::deserialiseFrom(zeroCounter_, node.at("nMissed"));
     Deserialisable::map(node, "averages",
                         [&](const auto &key, const auto &value) { averages_[std::stoi(key)].deserialise(value); });
 
