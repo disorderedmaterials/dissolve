@@ -332,7 +332,12 @@ void Graph::deserialise(const SerialisedValue &node)
 
                             child->deserialise(value);
                         });
-    Deserialisable::vector(node, "edges", [this](const auto &value) { addEdge(Deserialisable::deser<EdgeDefinition>(value)); });
+    Deserialisable::createFrom(edges_, node.at("loopEdges"),
+                               [this](const auto &edgeDefinitionNode)
+                               {
+                                   auto edgeDefinition = Deserialisable::deser<EdgeDefinition>(edgeDefinitionNode);
+                                   return Edge::create(this, edgeDefinition);
+                               });
 }
 
 // Resolve internal resolvable name references with supplied data
