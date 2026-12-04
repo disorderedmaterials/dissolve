@@ -196,6 +196,8 @@ TEST_F(NETATest, Matching)
 
 TEST_F(NETATest, Creation)
 {
+    methane_.print();
+
     // Carbon atom - full description
     NETADefinition neta(&methane_.atom(0));
     EXPECT_EQ(neta.definitionString(), "nbonds=4,nh=4");

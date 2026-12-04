@@ -84,7 +84,7 @@ LoopEdge *IterableGraph::findLoopEdge(const EdgeDefinition &definition) const
 }
 
 // Add edge between nodes
-bool IterableGraph::addLoopEdge(std::unique_ptr<Edge> edge, std::string_view source)
+bool IterableGraph::addLoopEdge(std::unique_ptr<Edge> edge)
 {
     return loopEdges_.emplace_back(LoopEdge::makeLoopEdge(edge.release(), proxyInputs())).get() != nullptr;
 }
@@ -115,7 +115,7 @@ bool IterableGraph::addEdge(const EdgeDefinition &definition)
     if (!edge)
         return false;
 
-    return addLoopEdge(std::move(edge), definition.sourceOutput);
+    return addLoopEdge(std::move(edge));
 }
 
 // Remove edge between nodes
@@ -170,15 +170,11 @@ void IterableGraph::serialise(std::string tag, SerialisedValue &target) const
 void IterableGraph::deserialise(const SerialisedValue &node)
 {
     Graph::deserialise(node);
-    Deserialisable::vector(node, "loopEdges",
-                           [this](const auto &value)
-                           {
-                               auto edgeDefinition = Deserialisable::deser<EdgeDefinition>(value);
-                               auto edge = Edge::create(this, {edgeDefinition.sourceNode, edgeDefinition.sourceOutput,
-                                                               "LoopBacks", edgeDefinition.targetInput});
-                               if (!edge)
-                                   return false;
-
-                               return addLoopEdge(std::move(edge), value.at("sourceOutput").as_string());
-                           });
+    Deserialisable::createFrom(loopEdges_, node.at("loopEdges"),
+                               [this](const auto &edgeDefinitionNode)
+                               {
+                                   auto edgeDefinition = Deserialisable::deser<EdgeDefinition>(edgeDefinitionNode);
+                                   return Edge::create(this, {edgeDefinition.sourceNode, edgeDefinition.sourceOutput,
+                                                              "LoopBacks", edgeDefinition.targetInput});
+                               });
 }
