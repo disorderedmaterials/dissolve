@@ -219,10 +219,10 @@ void SpeciesBaseNode::deserialise(const SerialisedValue &node)
 
     Deserialisable::deserialiseFrom(atoms_, node.at("atoms"), this);
 
-    Deserialisable::deserialiseFrom(bonds_, node.at("bonds"), this, nullptr, nullptr);
-    Deserialisable::deserialiseFrom(angles_, node.at("angles"), this, nullptr, nullptr, nullptr);
-    Deserialisable::deserialiseFrom(torsions_, node.at("torsions"), this, nullptr, nullptr, nullptr, nullptr);
-    Deserialisable::deserialiseFrom(impropers_, node.at("impropers"), this, nullptr, nullptr, nullptr, nullptr);
+    Deserialisable::deserialiseFrom(bonds_, {node, "bonds"}, this, nullptr, nullptr);
+    Deserialisable::deserialiseFrom(angles_, {node, "angles"}, this, nullptr, nullptr, nullptr);
+    Deserialisable::deserialiseFrom(torsions_, {node, "torsions"}, this, nullptr, nullptr, nullptr, nullptr);
+    Deserialisable::deserialiseFrom(impropers_, {node, "impropers"}, this, nullptr, nullptr, nullptr, nullptr);
 
     // We must finalise the intramolecular data before we attempt to add sites as Fragment sites need the bond connectivity
     finaliseIntramolecularData(false);
