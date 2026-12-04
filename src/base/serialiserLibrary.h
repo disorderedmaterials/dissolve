@@ -251,23 +251,14 @@ void deserialiseFrom(std::vector<T> &v, const SerialisedValue &node, Constructor
     v.clear();
 
     for (auto &item : node.as_array())
-        deserialiseFrom(v.emplace_back(args...), item);
-}
-template <Deserialisable T, class... ConstructorArgs>
-    requires(is_unique_ptr<T>)
-void deserialiseFrom(std::vector<T> &v, const SerialisedValue &node, ConstructorArgs... args)
-{
-    v.clear();
-
-    for (auto &item : node.as_array())
-        deserialiseFrom(v.emplace_back(std::make_unique<typename T::element_type>(args...)), item);
-}
-template <Deserialisable T, typename Lambda> void deserialiseFrom(std::vector<T> &v, const SerialisedValue &node, Lambda nodeProcessor)
-{
-    v.clear();
-
-    for (auto &item : node.as_array())
-        v.emplace_back(nodeProcessor(item));
+    {
+        if constexpr (is_unique_ptr<T>)
+            deserialiseFrom(v.emplace_back(std::make_unique<typename T::element_type>(args...)), item);
+        else if constexpr (is_shared_ptr<T>)
+            deserialiseFrom(v.emplace_back(std::make_shared<typename T::element_type>(args...)), item);
+        else
+            deserialiseFrom(v.emplace_back(args...), item);
+    }
 }
 // std::vector<std::vector<Deserialisable>>
 template <Deserialisable T, class... ConstructorArgs>
@@ -281,12 +272,38 @@ void deserialiseFrom(std::vector<std::vector<T>> &v, const SerialisedValue &node
         deserialiseFrom(innerVector, vectorItem);
     }
 }
-
 // std::optional<Deserialisable>
 template <Deserialisable T> void deserialiseFrom(std::optional<T> &a, const SerialisedValue &node)
 {
     a.emplace();
     deserialiseFrom(*a, node);
+}
+
+// std::vector<Deserialisable> with custom node data processor
+template <Deserialisable T, typename Lambda>
+void processFrom(std::vector<T> &v, const SerialisedValue &node, Lambda nodeProcessor)
+{
+    v.clear();
+
+    for (auto &item : node.as_array())
+    {
+        if constexpr (is_unique_ptr<T>)
+            nodeProcessor(v.emplace_back(std::make_unique<typename T::element_type>()), item);
+        else if constexpr (is_shared_ptr<T>)
+            nodeProcessor(v.emplace_back(std::make_shared<typename T::element_type>()), item);
+        else
+            nodeProcessor(v.emplace_back(), item);
+    }
+}
+
+// std::vector<Deserialisable> with custom object instantiation
+template <Deserialisable T, typename Lambda>
+void createFrom(std::vector<T> &v, const SerialisedValue &node, Lambda elementCreator)
+{
+    v.clear();
+
+    for (auto &item : node.as_array())
+        v.emplace_back(elementCreator(item));
 }
 
 // // General overload providing tag name within node to deserialise

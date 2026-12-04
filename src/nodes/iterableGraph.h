@@ -43,7 +43,7 @@ class IterableGraph : public Graph
 
     private:
     // Add edge between nodes
-    bool addLoopEdge(std::unique_ptr<Edge> edge, std::string_view source);
+    bool addLoopEdge(std::unique_ptr<Edge> edge);
     // Remove specified loop edge
     bool removeEdge(LoopEdge *edgeToRemove);
 

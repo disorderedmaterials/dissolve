@@ -59,7 +59,7 @@ template <class T> class History
     void deserialise(const SerialisedValue &node)
     {
         history_.clear();
-        return Deserialisable::deserialiseFrom(history_, node, [&]() { std::make_unique<T>(); });
+        return Deserialisable::deserialiseFrom(history_, node);
     }
 };
 

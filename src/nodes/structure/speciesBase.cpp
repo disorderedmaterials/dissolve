@@ -208,62 +208,29 @@ void SpeciesBaseNode::deserialise(const SerialisedValue &node)
     Deserialisable::map(node, "atomTypes", [this](const std::string &name, const auto &data)
                         { atomTypes_.emplace_back(std::make_shared<AtomType>(name))->deserialise(data); });
 
-    Deserialisable::deserialiseFrom(atoms_, node.at("atoms"), this);
-
     Deserialisable::map(node, "commonBonds", [this](const std::string &name, const SerialisedValue &bond)
                         { commonBonds_.emplace_back(std::make_unique<CommonBond>(name))->deserialise(bond); });
-    // Deserialisable::vector(node, "bonds",
-    //                        [this](const SerialisedValue &bond)
-    //                        {
-    //                            bonds_
-    //                                .emplace_back(this, &atoms_.at(Deserialisable::deser<int>(bond.at("i"))),
-    //                                              &atoms_.at(Deserialisable::deser<int>(bond.at("j"))))
-    //                                .deserialise(bond);
-    //                        });
-    //
-    // Deserialisable::map(node, "commonAngles", [this](const std::string &name, const SerialisedValue &bond)
-    //                     { commonAngles_.emplace_back(std::make_unique<CommonAngle>(name))->deserialise(bond); });
-    // Deserialisable::vector(node, "angles",
-    //                        [this](const SerialisedValue &angle)
-    //                        {
-    //                            angles_
-    //                                .emplace_back(this, &atoms_.at(Deserialisable::deser<int>(angle.at("i"))),
-    //                                              &atoms_.at(Deserialisable::deser<int>(angle.at("j"))),
-    //                                              &atoms_.at(Deserialisable::deser<int>(angle.at("k"))))
-    //                                .deserialise(angle);
-    //                        });
-    //
-    // Deserialisable::map(node, "commonImpropers", [this](const std::string &name, const SerialisedValue &bond)
-    //                     { commonImpropers_.emplace_back(std::make_unique<CommonImproper>(name))->deserialise(bond); });
-    // Deserialisable::vector(node, "impropers",
-    //                        [this](const SerialisedValue &improper)
-    //                        {
-    //                            impropers_
-    //                                .emplace_back(this, &atoms_.at(Deserialisable::deser<int>(improper.at("i"))),
-    //                                              &atoms_.at(Deserialisable::deser<int>(improper.at("j"))),
-    //                                              &atoms_.at(Deserialisable::deser<int>(improper.at("k"))),
-    //                                              &atoms_.at(Deserialisable::deser<int>(improper.at("l"))))
-    //                                .deserialise(improper);
-    //                        });
-    //
-    // Deserialisable::map(node, "commonTorsions", [this](const std::string &name, const SerialisedValue &bond)
-    //                     { commonTorsions_.emplace_back(std::make_unique<CommonTorsion>(name))->deserialise(bond); });
-    // Deserialisable::vector(node, "torsions",
-    //                        [this](const SerialisedValue &torsion)
-    //                        {
-    //                            torsions_
-    //                                .emplace_back(this, &atoms_.at(Deserialisable::deser<int>(torsion.at("i"))),
-    //                                              &atoms_.at(Deserialisable::deser<int>(torsion.at("j"))),
-    //                                              &atoms_.at(Deserialisable::deser<int>(torsion.at("k"))),
-    //                                              &atoms_.at(Deserialisable::deser<int>(torsion.at("l"))))
-    //                                .deserialise(torsion);
-    //                        });
-    //
+    Deserialisable::map(node, "commonAngles", [this](const std::string &name, const SerialisedValue &bond)
+                        { commonAngles_.emplace_back(std::make_unique<CommonAngle>(name))->deserialise(bond); });
+    Deserialisable::map(node, "commonTorsions", [this](const std::string &name, const SerialisedValue &bond)
+                        { commonTorsions_.emplace_back(std::make_unique<CommonTorsion>(name))->deserialise(bond); });
+    Deserialisable::map(node, "commonImpropers", [this](const std::string &name, const SerialisedValue &bond)
+                        { commonImpropers_.emplace_back(std::make_unique<CommonImproper>(name))->deserialise(bond); });
+
+    Deserialisable::deserialiseFrom(atoms_, node.at("atoms"), this);
+
+    Deserialisable::deserialiseFrom(bonds_, node.at("bonds"), this, nullptr, nullptr);
+    Deserialisable::deserialiseFrom(angles_, node.at("angles"), this, nullptr, nullptr, nullptr);
+    Deserialisable::deserialiseFrom(torsions_, node.at("torsions"), this, nullptr, nullptr, nullptr, nullptr);
+    Deserialisable::deserialiseFrom(impropers_, node.at("impropers"), this, nullptr, nullptr, nullptr, nullptr);
+
+    // We must finalise the intramolecular data before we attempt to add sites as Fragment sites need the bond connectivity
+    finaliseIntramolecularData(false);
+
     // Deserialisable::map(node, "isotopologues", [this](const std::string &name, const SerialisedValue &iso)
     //                     { isotopologues_.emplace_back(std::make_unique<Isotopologue>(this, name))->deserialise(iso); });
     //
-    // // We must finalise the intramolecular data before we attempt to add sites as Fragment sites need the bond connectivity
-    // finaliseIntramolecularData(false);
+    //
     //
     // Deserialisable::map(node, "sites", [this](const std::string &name, const SerialisedValue &site)
     //                     { sites_.emplace_back(std::make_unique<SpeciesSite>(this, name))->deserialise(site); });
