@@ -9,8 +9,6 @@
 
 LigParGenNode::LigParGenNode(Graph *parentGraph)
 {
-    // initialise();
-
     // Inputs
     addInput<std::string>("SMILES", "SMILES string describing the chemical structure for forcefield generation", smiles_);
     addInput<Structure>("Structure", "Input structure for forcefield generation", structure_);
@@ -20,6 +18,7 @@ LigParGenNode::LigParGenNode(Graph *parentGraph)
 
     // Options
     addOption("MoleculeName", "Name of the molecule", molName_);
+    addOption("ResidueName", "Name of the chemical species residue", residueName_);
     addOption("ChargeModel", "1.14 * CM1A-LBCC for neutral molecules (default), otherwise 1.14 * CM1A for charged molecules",
               chargeModel_);
 }
@@ -64,13 +63,21 @@ void LigParGenNode::initialise()
 
     lpgRoot_ = globalLPGRoot_.lock();
 
-    // Generate name, from parent Graph*, for node-local output directory
-    auto *graph = static_cast<void *>(parentGraph_);
-    std::stringstream ssG;
-    ssG << graph;
+    // Generate name for output tempdir
+    if (molName_.empty())
+        molName_ = "MOL";
+    int idMatchCount = 0;
+    for (const auto &id : identifiers_)
+    {
+        std::size_t charLoc = id.rfind('_');
+        auto item = id.substr(charLoc, 0);
+        if (item == molName_)
+            ++idMatchCount;
+    }
+    auto [dirName, _] = identifiers_.insert(std::string(molName_ + "_" + std::format("{}", idMatchCount)));
 
     if (thisLPGDir_ == nullptr)
-        thisLPGDir_ = std::make_unique<TempDir>(lpgRoot_->operator std::filesystem::path(), ssG.str() + "-" + molName_);
+        thisLPGDir_ = std::make_unique<TempDir>(lpgRoot_->operator std::filesystem::path(), *dirName);
 }
 
 //
@@ -91,7 +98,8 @@ NodeConstants::ProcessResult LigParGenNode::process()
     else
         message("Found ligpargen executable, output will be temporarily stored at {}", thisLPGDir_->operator std::string());
 
-    auto lpgCmd = "ligpargen -s " + smiles_ + " -n " + molName_ + " -r " + molName_ + " -c 0 -cgen " +
+    auto lpgCmd = "ligpargen -s " + smiles_ + " -n " + molName_ + " -r " +
+                  std::string(residueName_.empty() ? molName_ : residueName_) + " -c 0 -cgen " +
                   lpgChargeModels().keywordFromInt(chargeModel_) + " -p " + thisLPGDir_->operator std::string();
 
     auto res = std::system(lpgCmd.c_str());
