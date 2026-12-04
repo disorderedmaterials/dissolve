@@ -38,19 +38,17 @@ class LigParGenNode : public Node
      * Data
      */
     private:
-    // SMILES
+    // SMILES string
     std::string smiles_;
     // Input structure
     Structure structure_;
     // Output species
     const SpeciesBaseNode *species_{nullptr};
-    //
-    std::filesystem::path nodePath_;
-    //
+    // Molecule name
     std::string molName_;
-    //
+    // Residue name
     std::string residueName_;
-    //
+    // Charge model to be used by LigParGen
     LigParGenNode::LPGChargeModel chargeModel_{CM1A_LBCC};
 
     protected:
@@ -58,21 +56,21 @@ class LigParGenNode : public Node
     inline static std::weak_ptr<TempDir> globalLPGRoot_;
 
     private:
-    //
+    // Set of existing lpg output directory names
     inline static std::set<std::string> identifiers_;
-    //
+    // Local shared ptr to the lpg output root directory
     inline static std::shared_ptr<TempDir> lpgRoot_{std::make_shared<TempDir>("lpg")};
-    //
+    // Output directory for this node
     std::unique_ptr<TempDir> thisLPGDir_{nullptr};
 
     private:
-    //
+    // Find the temporary directory in which all LigParGen output will be stored
     static bool findLPGRoot(std::shared_ptr<TempDir> &root);
-    //
+    // Initialise the node's output directory references
     void initialise();
 
     public:
-    //
+    // Return the path to this node's LigParGen output data
     const TempDir *dir() const;
 
     /*
