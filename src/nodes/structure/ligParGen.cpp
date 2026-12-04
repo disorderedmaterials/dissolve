@@ -47,14 +47,14 @@ std::string_view LigParGenNode::summary() const
     return "Create a species from LigParGen, using a structure or SMILES string";
 }
 
-//
+// Find the temporary directory in which all LigParGen output will be stored
 bool LigParGenNode::findLPGRoot(std::shared_ptr<LigParGenNode::TempDir> &root)
 {
     globalLPGRoot_ = root;
     return root != nullptr;
 }
 
-//
+// Initialise the node's output directory references
 void LigParGenNode::initialise()
 {
     static auto lpgRootFound = findLPGRoot(lpgRoot_);
@@ -80,7 +80,7 @@ void LigParGenNode::initialise()
         thisLPGDir_ = std::make_unique<TempDir>(lpgRoot_->operator std::filesystem::path(), *dirName);
 }
 
-//
+// Return the path to this node's LigParGen output data
 const LigParGenNode::TempDir *LigParGenNode::dir() const { return thisLPGDir_.get(); }
 
 /*
