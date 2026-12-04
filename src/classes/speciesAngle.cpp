@@ -179,5 +179,9 @@ void SpeciesAngle::serialise(std::string tag, SerialisedValue &target) const
 // Read values from a serialisable value
 void SpeciesAngle::deserialise(const SerialisedValue &node)
 {
+    i_ = &parent_->atom(Deserialisable::extracted<int>(node.at("i")));
+    j_ = &parent_->atom(Deserialisable::extracted<int>(node.at("j")));
+    k_ = &parent_->atom(Deserialisable::extracted<int>(node.at("k")));
+
     SpeciesIntra<SpeciesAngle, AngleFunctions>::deserialise(node, [&](auto &form) { return parent_->getCommonAngle(form); });
 }
