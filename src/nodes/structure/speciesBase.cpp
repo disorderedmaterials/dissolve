@@ -235,7 +235,7 @@ void SpeciesBaseNode::deserialise(const SerialisedValue &node)
     // Deserialisable::map(node, "sites", [this](const std::string &name, const SerialisedValue &site)
     //                     { sites_.emplace_back(std::make_unique<SpeciesSite>(this, name))->deserialise(site); });
     //
-    // box_ = Deserialisable::deser_or(node, "box", Box());
+    Deserialisable::deserialiseFrom(box_, {node, "box"});
     //
     // Deserialisable::vector(node, "instances",
     //                        [this](const SerialisedValue &instanceNode)
