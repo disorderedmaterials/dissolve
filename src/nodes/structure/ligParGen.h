@@ -49,6 +49,8 @@ class LigParGenNode : public Node
     //
     std::string molName_;
     //
+    std::string residueName_;
+    //
     LigParGenNode::LPGChargeModel chargeModel_{CM1A_LBCC};
 
     protected:
@@ -56,6 +58,8 @@ class LigParGenNode : public Node
     inline static std::weak_ptr<TempDir> globalLPGRoot_;
 
     private:
+    //
+    inline static std::set<std::string> identifiers_;
     //
     inline static std::shared_ptr<TempDir> lpgRoot_{std::make_shared<TempDir>("lpg")};
     //
