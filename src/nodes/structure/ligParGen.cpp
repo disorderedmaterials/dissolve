@@ -9,21 +9,11 @@
 
 LigParGenNode::LigParGenNode(Graph *parentGraph)
 {
-    static auto lpgRootFound = findLPGRoot(userLPGRoot_);
-    if (!lpgRootFound)
-        warn("Could not find the LigParGen output directory in location {}", userLPGRoot_->operator std::string());
-
-    userLPGRoot_ = lpgRoot_.lock();
-
-    // Generate name, from parent Graph*, for node-local output directory
-    auto *graph = static_cast<void *>(parentGraph_);
-    std::stringstream ssG;
-    ssG << graph;
-    thisLPGDir_ = std::make_unique<TempDir>(userLPGRoot_->operator std::filesystem::path(), ssG.str() + "-" + molName_);
+    // initialise();
 
     // Inputs
-    addInput<std::string>("SMILES", "SMILES string", smiles_);
-    addInput<Structure>("Structure", "Input structure", structure_);
+    addInput<std::string>("SMILES", "SMILES string describing the chemical structure for forcefield generation", smiles_);
+    addInput<Structure>("Structure", "Input structure for forcefield generation", structure_);
 
     // Outputs
     addPointerOutput<const SpeciesBaseNode *>("Species", "Species created from the LigParGen output coordinates", species_);
@@ -61,9 +51,29 @@ std::string_view LigParGenNode::summary() const
 //
 bool LigParGenNode::findLPGRoot(std::shared_ptr<LigParGenNode::TempDir> &root)
 {
-    lpgRoot_ = root;
+    globalLPGRoot_ = root;
     return root != nullptr;
 }
+
+//
+void LigParGenNode::initialise()
+{
+    static auto lpgRootFound = findLPGRoot(lpgRoot_);
+    if (!lpgRootFound)
+        warn("Could not find the LigParGen output directory in location {}", lpgRoot_->operator std::string());
+
+    lpgRoot_ = globalLPGRoot_.lock();
+
+    // Generate name, from parent Graph*, for node-local output directory
+    auto *graph = static_cast<void *>(parentGraph_);
+    std::stringstream ssG;
+    ssG << graph;
+    if (thisLPGDir_ && !thisLPGDir_->exists())
+        thisLPGDir_ = std::make_unique<TempDir>(lpgRoot_->operator std::filesystem::path(), ssG.str() + "-" + molName_);
+}
+
+//
+const LigParGenNode::TempDir *LigParGenNode::dir() const { return thisLPGDir_.get(); }
 
 /*
  * Processing
@@ -72,24 +82,21 @@ bool LigParGenNode::findLPGRoot(std::shared_ptr<LigParGenNode::TempDir> &root)
 // Perform processing
 NodeConstants::ProcessResult LigParGenNode::process()
 {
+    initialise();
+
     // Check LigParGen can actually be called
     if (std::system("ligpargen --version") != 0)
         return error("Attempted to call executable 'ligpargen', but none was found.");
     else
         message("Found ligpargen executable, output will be temporarily stored at {}", thisLPGDir_->operator std::string());
 
-    /*
-     * DEBUG
-     */
-    std::string smilesStr = "Cn1cnc2n(C)c(=O)n(C)c(=O)c12"; // Caffeine
-    auto lpgCmd = "ligpargen -s " + smilesStr + " -n " + molName_ + " -r " + molName_ + " -c 0 -cgen " +
+    auto lpgCmd = "ligpargen -s " + smiles_ + " -n " + molName_ + " -r " + molName_ + " -c 0 -cgen " +
                   lpgChargeModels().keywordFromInt(chargeModel_) + " -p " + thisLPGDir_->operator std::string();
 
-    std::system(lpgCmd.c_str());
-    // message("Command: {}", lpgCmd);
-    /*
-     * DEBUG
-     */
+    auto res = std::system(lpgCmd.c_str());
+    message("Executing system command:\n {}", lpgCmd);
+    if (res != 0)
+        return error("System command failed.");
 
     return NodeConstants::ProcessResult::Success;
 }

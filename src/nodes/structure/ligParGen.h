@@ -47,23 +47,29 @@ class LigParGenNode : public Node
     //
     std::filesystem::path nodePath_;
     //
-    std::string molName_{"CAF"};
+    std::string molName_;
     //
     LigParGenNode::LPGChargeModel chargeModel_{CM1A_LBCC};
 
     protected:
     // Filesystem path to lpg temporary directory root
-    inline static std::weak_ptr<TempDir> lpgRoot_;
+    inline static std::weak_ptr<TempDir> globalLPGRoot_;
 
     private:
     //
-    inline static std::shared_ptr<TempDir> userLPGRoot_{std::make_shared<TempDir>("lpg")};
+    inline static std::shared_ptr<TempDir> lpgRoot_{std::make_shared<TempDir>("lpg")};
     //
     inline static std::unique_ptr<TempDir> thisLPGDir_;
 
     private:
     //
     static bool findLPGRoot(std::shared_ptr<TempDir> &root);
+    //
+    void initialise();
+
+    public:
+    //
+    const TempDir *dir() const;
 
     /*
      * Processing
