@@ -33,7 +33,7 @@ class TempObject
             return;
         }
 
-        hasContent_ = true;
+        ownsContent_ = true;
         if (!std::filesystem::create_directory(tempPath_))
             throw std::exception(
                 std::format("Attempted to create a directory at {} but the operation failed.", tempPath_.string()).c_str());
@@ -61,7 +61,7 @@ class TempObject
                 std::format("Attempted to create a directory at {} but the operation failed.", dirPath.string()).c_str());
 
         tempPath_ = dirPath;
-        hasContent_ = true;
+        ownsContent_ = true;
     }
     virtual ~TempObject()
     {
@@ -69,23 +69,29 @@ class TempObject
             std::filesystem::remove_all(tempPath_);
     }
 
+    //
+    bool exists() const { return std::filesystem::exists(this->operator std::filesystem::path()); }
+
+    //
+    bool childExists(std::string name) const { return std::filesystem::exists(this->operator std::filesystem::path() / name); }
+
     // Get the file name on conversion to string
     virtual operator std::string() const { return tempPath_.generic_string(); }
     virtual operator std::filesystem::path() const { return tempPath_.c_str(); }
 
     protected:
-    // Path of the temp file
-    std::filesystem::path tempPath_;
     // A switch to control deleting the temp files (if marked as non-persisting, delete contents on destruction)
     bool persist_;
 
     private:
+    // Path of the temp file
+    std::filesystem::path tempPath_;
     //
-    bool hasContent_{false};
+    bool ownsContent_{false};
 
     private:
     //
-    bool canAutoRemove() const { return !persist_ && hasContent_; };
+    bool canAutoRemove() const { return !persist_ && ownsContent_; };
 };
 
 class TempFile : public TempObject
@@ -98,7 +104,7 @@ class TempFile : public TempObject
     // persist, which may be useful while debugging.
     TempFile(std::optional<std::string> name = {}, bool deleteFile = true) : TempObject({}, !deleteFile)
     {
-        filePath_ = tempPath_;
+        filePath_ = TempObject::operator std::filesystem::path();
         filePath_ /= name ? *name : randomName() + ".dissolve.tmp";
     }
     ~TempFile() override

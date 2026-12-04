@@ -9,11 +9,17 @@
 
 namespace UnitTest
 {
-TEST(LigParGenNodeTest, Setup)
+TEST(LigParGenNodeTest, BasicOutput)
 {
     // Set up the test graph
     TestGraph testGraph;
     testGraph.createNode("LigParGen", "lpg");
-    ASSERT_FALSE(testGraph.findNode("lpg")->run() == NodeConstants::ProcessResult::Failed);
+    auto lpgNode = static_cast<LigParGenNode *>(testGraph.findNode("lpg"));
+    lpgNode->setInput("SMILES", std::string("Cn1cnc2n(C)c(=O)n(C)c(=O)c12"));
+    lpgNode->setOption("MoleculeName", std::string("CAF"));
+    ASSERT_FALSE(lpgNode->run() == NodeConstants::ProcessResult::Failed);
+    ASSERT_TRUE(lpgNode->dir()->exists());
+    testGraph.removeNode(static_cast<Node *>(lpgNode));
+    ASSERT_FALSE(lpgNode->dir()->exists());
 }
 } // namespace UnitTest
