@@ -225,11 +225,11 @@ void Histogram1D::deserialise(const SerialisedValue &node)
 {
     clear();
 
-    initialise(Deserialisable::deser<double>(node.at("minimum")), Deserialisable::deser<double>(node.at("maximum")),
-               Deserialisable::deser<double>(node.at("binWidth")));
+    initialise(Deserialisable::extracted<double>(node.at("minimum")), Deserialisable::extracted<double>(node.at("maximum")),
+               Deserialisable::extracted<double>(node.at("binWidth")));
 
-    nBinned_ = Deserialisable::deser<long>(node.at("nBinned"));
-    nMissed_ = Deserialisable::deser<long>(node.at("nMissed"));
+    Deserialisable::deserialiseFrom(nBinned_, node.at("nBinned"));
+    Deserialisable::deserialiseFrom(nMissed_, node.at("nMissed"));
 
     Deserialisable::deserialiseFrom(averages_, node.at("averages"));
 

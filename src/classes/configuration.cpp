@@ -66,5 +66,5 @@ void Configuration::deserialise(const SerialisedValue &node)
     setTemperature(Deserialisable::deser_or<double>(node, "temperature", defaultTemperature_));
     requestedSizeFactor_ = Deserialisable::deser_or<double>(node, "sizeFactor", defaultSizeFactor_);
     requestedCellDivisionLength_ = Deserialisable::deser_or<double>(node, "cellDivisionLength", defaultCellDivisionLength_);
-    setBox(Box(Deserialisable::deser<Vector3>(node.at("lengths")), Deserialisable::deser<Vector3>(node.at("angles"))));
+    setBox(Box(Deserialisable::extracted<Vector3>(node.at("lengths")), Deserialisable::extracted<Vector3>(node.at("angles"))));
 }

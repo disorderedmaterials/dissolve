@@ -638,7 +638,7 @@ template <typename DataClass> class SerialisableParameter : public Parameter<Dat
             Parameter<DataClass>::data_ = getEnumOptions(proxy).enumeration(toml::find<std::string>(node, "data"));
         }
         else if constexpr (std::is_trivial_v<DataClass>)
-            Parameter<DataClass>::data_ = Deserialisable::deser<DataClass>(node.at("data"));
+            Deserialisable::deserialiseFrom(Parameter<DataClass>::data_, node.at("data"));
         else if constexpr (std::is_same_v<DataClass, std::optional<double>>)
         {
             if (node.contains("data"))
@@ -663,7 +663,7 @@ template <typename DataClass> class SerialisableParameter : public Parameter<Dat
         else if constexpr (std::is_same_v<DataClass, std::filesystem::path>)
             Parameter<DataClass>::data_ = toml::find<std::string>(node, "data");
         else if constexpr (Deserialisable::Deserialisable<DataClass>)
-            Parameter<DataClass>::data_ = Deserialisable::deser<DataClass>(node.at("data"));
+            Deserialisable::deserialiseFrom(Parameter<DataClass>::data_, node.at("data"));
         else
             throw(std::runtime_error(std::format("Cannot deserialise type {}", typeid(DataClass).name())));
     }

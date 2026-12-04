@@ -561,7 +561,7 @@ void SpeciesSite::deserialise(const SerialisedValue &node)
                 addDynamicAtomType(parent_->findAtomType(name));
             break;
         case SiteType::Fragment:
-            fragment_.create(Deserialisable::deser<std::string>(node.at("description")));
+            fragment_.create(Deserialisable::extracted<std::string>(node.at("description")));
             break;
         case SiteType::Dynamic:
             Deserialisable::deserialiseFrom(names, node.at("elements"));

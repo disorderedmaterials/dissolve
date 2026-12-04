@@ -203,7 +203,7 @@ void SpeciesBaseNode::serialise(std::string tag, SerialisedValue &target) const
 // Read values from a serialisable value
 void SpeciesBaseNode::deserialise(const SerialisedValue &node)
 {
-    setName(Deserialisable::deser<std::string>(node.at("name")));
+    Deserialisable::deserialiseFrom(name_, node.at("name"));
 
     Deserialisable::map(node, "atomTypes", [this](const std::string &name, const auto &data)
                         { atomTypes_.emplace_back(std::make_shared<AtomType>(name))->deserialise(data); });

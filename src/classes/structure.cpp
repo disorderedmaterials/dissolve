@@ -322,8 +322,8 @@ void Structure::deserialise(const SerialisedValue &node)
     Deserialisable::processFrom(bonds_, node.at("bonds"),
                                 [this](const std::unique_ptr<Bond<StructureAtom>> &bond, const SerialisedValue &bondData)
                                 {
-                                    auto &i = atoms_.at(Deserialisable::deser<int>(bondData.at("i")));
-                                    auto &j = atoms_.at(Deserialisable::deser<int>(bondData.at("j")));
+                                    auto &i = atoms_.at(Deserialisable::extracted<int>(bondData.at("i")));
+                                    auto &j = atoms_.at(Deserialisable::extracted<int>(bondData.at("j")));
                                     bond->set(i.get(), j.get());
                                 });
 

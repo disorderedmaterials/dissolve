@@ -184,7 +184,7 @@ void SampledVector::serialise(std::string tag, SerialisedValue &target) const
 // Read values from a serialisable value
 void SampledVector::deserialise(const SerialisedValue &node)
 {
-    count_ = Deserialisable::deser<int>(node.at("count"));
+    Deserialisable::deserialiseFrom(count_, node.at("count"));
     Deserialisable::deserialiseFrom(mean_, node.at("mean"));
     Deserialisable::deserialiseFrom(stDev_, node.at("stDev"));
     Deserialisable::deserialiseFrom(m2_, node.at("m2"));
