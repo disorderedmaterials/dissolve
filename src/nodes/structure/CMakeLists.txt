@@ -14,6 +14,8 @@ add_library(
   insertRandom.h
   instantiate.cpp
   instantiate.h
+  ligParGen.cpp
+  ligParGen.h
   replicatedConfiguration.cpp
   replicatedConfiguration.h
   setBox.cpp
@@ -33,4 +35,8 @@ add_library(
 )
 
 target_include_directories(nodes_structure PRIVATE ${PROJECT_SOURCE_DIR}/src)
-target_link_libraries(nodes_structure PUBLIC base ${THREADING_LINK_LIBS})
+target_link_libraries(
+  nodes_structure
+  PUBLIC base ${THREADING_LINK_LIBS}
+  PRIVATE testing
+)
