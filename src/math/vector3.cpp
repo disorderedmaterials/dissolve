@@ -507,7 +507,7 @@ void Vector3::serialise(std::string tag, SerialisedValue &target) const
 // Read values from a serialisable value
 void Vector3::deserialise(const SerialisedValue &node)
 {
-    Deserialisable::deserialiseFrom(z, node[0]);
+    Deserialisable::deserialiseFrom(x, node[0]);
     Deserialisable::deserialiseFrom(y, node[1]);
-    Deserialisable::deserialiseFrom(x, node[2]);
+    Deserialisable::deserialiseFrom(z, node[2]);
 }
