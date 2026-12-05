@@ -201,7 +201,7 @@ originAtoms = [
 
 [species.sites.H]
 type = "Dynamic"
-element = [
+elements = [
 "H",
 ]
 

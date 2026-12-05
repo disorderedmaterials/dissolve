@@ -113,7 +113,7 @@ originAtoms = [
 
 [species.sites.H-dyn]
 type = "Dynamic"
-element = [
+elements = [
 "H",
 ]
 
@@ -128,7 +128,7 @@ description = "?O, #origin"
 
 [species.sites.O-dyn]
 type = "Dynamic"
-element = [
+elements = [
 "O",
 ]
 

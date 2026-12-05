@@ -544,19 +544,19 @@ void SpeciesSite::deserialise(const SerialisedValue &node)
     switch (type_)
     {
         case SiteType::Static:
-            Deserialisable::deserialiseFrom(indices, node.at("originAtoms"));
+            Deserialisable::deserialiseFrom(indices, {node, "originAtoms"});
             for (auto index : indices)
                 addStaticOriginAtom(index);
-            Deserialisable::deserialiseFrom(indices, node.at("xAxisAtoms"));
+            Deserialisable::deserialiseFrom(indices, {node, "xAxisAtoms"});
             for (auto index : indices)
                 addStaticXAxisAtom(index);
-            Deserialisable::deserialiseFrom(indices, node.at("yAxisAtoms"));
+            Deserialisable::deserialiseFrom(indices, {node, "yAxisAtoms"});
             for (auto index : indices)
                 addStaticYAxisAtom(index);
-            Deserialisable::deserialiseFrom(names, node.at("elements"));
+            Deserialisable::deserialiseFrom(names, {node, "elements"});
             for (auto name : names)
                 addDynamicElement(Elements::element(name));
-            Deserialisable::deserialiseFrom(names, node.at("atomTypes"));
+            Deserialisable::deserialiseFrom(names, {node, "atomTypes"});
             for (auto name : names)
                 addDynamicAtomType(parent_->findAtomType(name));
             break;
@@ -564,7 +564,7 @@ void SpeciesSite::deserialise(const SerialisedValue &node)
             fragment_.create(Deserialisable::extracted<std::string>(node.at("description")));
             break;
         case SiteType::Dynamic:
-            Deserialisable::deserialiseFrom(names, node.at("elements"));
+            Deserialisable::deserialiseFrom(names, {node, "elements"});
             for (auto name : names)
                 addDynamicElement(Elements::element(name));
             break;
