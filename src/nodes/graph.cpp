@@ -331,7 +331,7 @@ void Graph::deserialise(const SerialisedValue &node)
 
                             child->deserialise(value);
                         });
-    Deserialisable::createFrom(edges_, node.at("loopEdges"),
+    Deserialisable::createFrom(edges_, {node, "edges"},
                                [this](const auto &edgeDefinitionNode)
                                {
                                    auto edgeDefinition = Deserialisable::extracted<EdgeDefinition>(edgeDefinitionNode);
