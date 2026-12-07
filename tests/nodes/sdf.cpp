@@ -33,7 +33,7 @@ class SDFNodeWaterTest : public TestGraphFixture
         // Add the analysis module to the iterator
         auto sdf = dynamic_cast<SDFNode *>(iterator->createNode("SDF"));
         ASSERT_TRUE(sdf);
-        auto *water = testGraph_.findNode("Water")->getOutputValue<const Species *>("Species");
+        auto *water = testGraph_.findNode("Water")->getOutputValue<const SpeciesBaseNode *>("Species");
         ASSERT_TRUE(water);
         ASSERT_TRUE(sdf->setOption<SpeciesSites>("SiteA", {{water->findSite("HMidpoint")}}));
         ASSERT_TRUE(sdf->setOption<SpeciesSites>("SiteB", {{water->findSite("HMidpoint")}}));
@@ -91,7 +91,7 @@ class SDFNodeBenzeneTest : public TestGraphFixture
         // Add the analysis module to the iterator
         auto sdf = dynamic_cast<SDFNode *>(iterator->createNode("SDF"));
         ASSERT_TRUE(sdf);
-        auto *benzene = testGraph_.findNode("Benzene")->getOutputValue<const Species *>("Species");
+        auto *benzene = testGraph_.findNode("Benzene")->getOutputValue<const SpeciesBaseNode *>("Species");
         ASSERT_TRUE(benzene);
         ASSERT_TRUE(sdf->setOption<SpeciesSites>("SiteA", {{benzene->findSite("Ring")}}));
         ASSERT_TRUE(sdf->setOption<SpeciesSites>("SiteB", {{benzene->findSite("Ring")}}));
