@@ -35,17 +35,106 @@ struct wo_comment_config
 // The type we use for the nodes of our serialisation tree
 using SerialisedValue = toml::basic_value<wo_comment_config>;
 
-namespace Serialisable
+// Serialisation
+namespace Serialiser
 {
-
+// TODO Do we need these definitions?
 using array = toml::array;
 using table = toml::table;
 
+// We need a way at compile time to detect all the types of smart pointer and classes for things that can be (de)serialised.
+// We'll do that with concepts requiring the presence of (de)serialise() functions in the base class, and subsequent
+// definitions of serialiseOnto() overloads (or type-specific ones defined in the main header).
+
+// PODs
 void serialiseOnto(int a, std::string tag, SerialisedValue &target);
 void serialiseOnto(double a, std::string tag, SerialisedValue &target);
 void serialiseOnto(std::string_view a, std::string tag, SerialisedValue &target);
 void serialiseOnto(std::string a, std::string tag, SerialisedValue &target);
-} // namespace Serialisable
+
+// Smart Pointers
+template <typename T>
+concept SerialisablePointer = requires(T &a, std::string tag, SerialisedValue target) { a->serialise(tag, target); };
+template <SerialisablePointer T> void serialiseOnto(T &a, std::string tag, SerialisedValue &target)
+{
+    a->serialise(tag, target);
+}
+
+// Class Objects
+template <typename T>
+concept SerialisableObject = requires(T &a, std::string tag, SerialisedValue &target) { a.serialise(tag, target); };
+template <SerialisableObject T> void serialiseOnto(T &a, std::string tag, SerialisedValue &target) { a.serialise(tag, target); }
+
+// A Serialisable is anything with a valid serialiseOnto() overload
+template <typename T>
+concept Serialisable = requires(const T a, std::string tag, SerialisedValue &target) { serialiseOnto(a, tag, target); };
+
+// Serialise object and return top-level serialised data
+template <Serialisable T> SerialisedValue extracted(const T &a)
+{
+    SerialisedValue temp;
+    serialiseOnto(a, "inner", temp);
+    return temp["inner"];
+}
+
+// std::vector<Serialisable>
+template <Serialisable T> void serialiseOnto(const std::vector<T> &v, std::string tag, SerialisedValue &target)
+{
+    if (v.empty())
+        return;
+
+    target[tag] = SerialisedValue::array_type{};
+    for (const auto &item : v)
+        target[tag].push_back(extracted(item));
+}
+// std::vector<T> with data extractor
+template <typename T, typename Lambda>
+void serialiseOnto(const std::vector<T> &v, std::string tag, SerialisedValue &target, Lambda extractor)
+{
+    if (v.empty())
+        return;
+
+    target[tag] = SerialisedValue::array_type{};
+    for (const auto &item : v)
+        target[tag].push_back(extractor(item));
+}
+// std::vector<std::vector<Serialisable>>
+template <Serialisable T> void serialiseOnto(const std::vector<std::vector<T>> &v, std::string tag, SerialisedValue &target)
+{
+    if (v.empty())
+        return;
+
+    target[tag] = SerialisedValue::array_type{};
+    for (const auto &innerVector : v)
+    {
+        auto inner = SerialisedValue::array_type{};
+        for (const auto &innerItem : innerVector)
+            inner.push_back(extracted(innerItem));
+
+        target[tag].push_back(inner);
+    }
+}
+// std::map<K, Serialisable>
+template <typename K, Serialisable V, typename Lambda = std::function<bool(const V &)>>
+void serialiseOnto(
+    const std::map<K, V> &map, std::string name, SerialisedValue &node,
+    Lambda shouldSerialise = [](const V &item) { return true; })
+{
+    auto hasData = false;
+
+    SerialisedValue result;
+    for (auto &[key, value] : map)
+        if (shouldSerialise(value))
+        {
+            serialiseOnto(value, std::format("{}", key), result);
+            hasData = true;
+        }
+
+    if (hasData)
+        node[name] = result;
+}
+
+} // namespace Serialiser
 
 namespace Deserialisable
 {

@@ -38,7 +38,7 @@ bool Geometry::operator==(const Geometry &rhs) const
 }
 bool Geometry::operator!=(const Geometry &rhs) const { return !(rhs == *this); }
 
-namespace Serialisable
+namespace Serialiser
 {
 void serialiseOnto(const Geometry::GeometryType &e, std::string tag, SerialisedValue &node)
 {
@@ -54,7 +54,7 @@ void serialiseOnto(const Geometry::GeometryType &e, std::string tag, SerialisedV
             throw std::runtime_error("Unhandled geometry type - can't convert to TOML value.\n");
     }
 }
-}; // namespace Serialisable
+}; // namespace Serialiser
 
 namespace Deserialisable
 {

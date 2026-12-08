@@ -110,7 +110,7 @@ void compareToml(std::string location, SerialisedValue toml, SerialisedValue tom
 template <class T> void tomlRoundTrip(T &a, T &b)
 {
     SerialisedValue serialised;
-    ASSERT_NO_THROW(Serialisable::serialiseOnto(a, "data", serialised));
+    ASSERT_NO_THROW(Serialiser::serialiseOnto(a, "data", serialised));
     ASSERT_NO_THROW(Deserialisable::deserialiseFrom(b, serialised.at("data")));
 }
 }; // namespace UnitTest

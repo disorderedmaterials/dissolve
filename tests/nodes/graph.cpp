@@ -66,7 +66,7 @@ TEST_F(GraphCoreTest, Serialisation)
     createGraph();
 
     // Serialise the constructed data
-    SerialisedValue serialised = Serialisable::ser(root_);
+    SerialisedValue serialised = Serialiser::ser(root_);
     std::cout << serialised << std::endl;
 
     // Load in reference data and compare
@@ -75,7 +75,7 @@ TEST_F(GraphCoreTest, Serialisation)
 
     DissolveGraph copy;
     copy.deserialise(serialised);
-    SerialisedValue repeat = Serialisable::ser(copy);
+    SerialisedValue repeat = Serialiser::ser(copy);
     UnitTest::compareToml("", repeat, contents);
 };
 

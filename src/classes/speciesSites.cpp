@@ -73,8 +73,8 @@ void SpeciesSites::serialise(std::string tag, SerialisedValue &target) const
         return;
 
     SerialisedValue value;
-    value["sites"] = Serialisable::vector(
-        sites_, [](const auto &sites) { return Serialisable::vector(sites, [](const auto isoWeight) { return isoWeight; }); });
+    value["sites"] = Serialiser::vector(sites_, [](const auto &sites)
+                                        { return Serialiser::vector(sites, [](const auto isoWeight) { return isoWeight; }); });
     target[tag] = value;
 }
 

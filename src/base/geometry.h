@@ -42,7 +42,7 @@ class Geometry
 };
 
 // TOML Conversion
-namespace Serialisable
+namespace Serialiser
 {
 void serialiseOnto(const Geometry::GeometryType &e, std::string tag, SerialisedValue &node);
 };

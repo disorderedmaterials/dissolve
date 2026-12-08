@@ -42,7 +42,7 @@ std::optional<SerialisedValue> ConfigurationNode::innerSaveRestart() const
     SerialisedValue result;
     result["temperature"] = configuration_.temperature();
     // TODO DISSOLVE2 Addressed in state data PR
-    // Serialisable::ser(configuration_.atoms(), "atoms", result,
+    // Serialiser::ser(configuration_.atoms(), "atoms", result,
     //                      [](const ConfigurationAtom &atom)
     //                      {
     //                          SerialisedValue result;
