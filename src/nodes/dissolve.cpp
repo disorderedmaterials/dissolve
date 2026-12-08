@@ -61,7 +61,7 @@ bool DissolveGraph::saveTOML(std::string_view filename) const
 {
     std::ofstream outfile;
     outfile.open(std::string(filename));
-    outfile << Serialisable::ser(*this) << std::endl;
+    outfile << Serialiser::ser(*this) << std::endl;
     outfile.close();
     return true;
 }
@@ -217,7 +217,7 @@ std::unique_ptr<ForceKernel> DissolveGraph::createForceKernel(Configuration *cfg
 // Serialise pair potential
 SerialisedValue DissolveGraph::serialisePairPotentials() const
 {
-    SerialisedValue pairPotentials = Serialisable::table{
+    SerialisedValue pairPotentials = Serialiser::table{
         {"range", PairPotential::range()},
         {"delta", PairPotential::delta()},
         {"chargeSource", PairPotential::chargeSources().serialise(PairPotential::chargeSource())},
@@ -228,7 +228,7 @@ SerialisedValue DissolveGraph::serialisePairPotentials() const
     {
         // TODO DISSOLVE2 - Need a serialiser for DoubleKeyedMap
         // pairPotentials["useCombinationRules"] = false;
-        // Serialisable::vector(pairPotentials_, "potentials", pairPotentials,
+        // Serialiser::vector(pairPotentials_, "potentials", pairPotentials,
         //                      [](const auto &term)
         //                      {
         //                          const auto &[at1, at2, pot] = term;
@@ -257,7 +257,7 @@ void DissolveGraph::deserialisePairPotentials(const SerialisedValue &node)
     useCombinationRules_ = toml::find_or<bool>(node, "useCombinationRules", true);
     // if (!useCombinationRules_)
     // {
-    //     Serialisable::toVector(
+    //     Serialiser::toVector(
     //         node, "potentials",
     //         [&](const SerialisedValue &potData)
     //         {
@@ -284,7 +284,7 @@ void DissolveGraph::serialise(std::string tag, SerialisedValue &target) const
 
     Graph::serialise("graph", node);
 
-    Serialisable::serialiseOnto(pairPotentialOverrides_, "pairPotentialOverrides", node);
+    Serialiser::serialiseOnto(pairPotentialOverrides_, "pairPotentialOverrides", node);
 }
 
 // Read values from a serialisable value

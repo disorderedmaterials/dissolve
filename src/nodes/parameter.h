@@ -613,13 +613,13 @@ template <typename DataClass> class SerialisableParameter : public Parameter<Dat
         else if constexpr (std::is_trivial_v<DataClass>)
             result["data"] = Parameter<DataClass>::data_;
         else if constexpr (std::is_convertible<DataClass, Number>::value)
-            result["data"] = Serialisable::ser(Parameter<DataClass>::data_);
+            result["data"] = Serialiser::ser(Parameter<DataClass>::data_);
         else if constexpr (std::is_convertible<DataClass, std::string>::value)
-            result["data"] = Serialisable::ser(Parameter<DataClass>::data_);
+            result["data"] = Serialiser::ser(Parameter<DataClass>::data_);
         else if constexpr (std::is_convertible<DataClass, std::optional<Number>>::value)
-            Serialisable::serialiseOnto(Parameter<DataClass>::data_, "data", result);
-        else if constexpr (Serialisable::Serialisable<DataClass>)
-            result["data"] = Serialisable::ser(Parameter<DataClass>::data_);
+            Serialiser::serialiseOnto(Parameter<DataClass>::data_, "data", result);
+        else if constexpr (Serialiser::Serialisable<DataClass>)
+            result["data"] = Serialiser::ser(Parameter<DataClass>::data_);
         else
             throw(std::runtime_error(std::format("Cannot deserialise type {}", typeid(DataClass).name())));
 

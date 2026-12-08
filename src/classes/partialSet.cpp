@@ -469,15 +469,15 @@ void PartialSet::serialise(std::string tag, SerialisedValue &target) const
 {
     auto &result = target[tag];
 
-    result["realSpeciesPopulations"] = Serialisable::vector(realSpeciesPopulations_);
+    result["realSpeciesPopulations"] = Serialiser::vector(realSpeciesPopulations_);
 
     partials_.serialise("partials", result);
     boundPartials_.serialise("boundPartials", result);
     unboundPartials_.serialise("unboundPartials", result);
 
-    result["total"] = Serialisable::ser(total_);
-    result["boundTotal"] = Serialisable::ser(boundTotal_);
-    result["unboundTotal"] = Serialisable::ser(unboundTotal_);
+    result["total"] = Serialiser::ser(total_);
+    result["boundTotal"] = Serialiser::ser(boundTotal_);
+    result["unboundTotal"] = Serialiser::ser(unboundTotal_);
 }
 
 // Read values from a serialisable value

@@ -184,10 +184,10 @@ bool isMetallic(Element Z);
 }; // namespace Elements
 
 // TOML Conversion
-namespace Serialisable
+namespace Serialiser
 {
 void serialiseOnto(const Elements::Element &elem, std::string tag, SerialisedValue node);
-}; // namespace Serialisable
+}; // namespace Serialiser
 
 namespace Deserialisable
 {

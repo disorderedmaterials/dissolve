@@ -59,7 +59,7 @@ int main(int args, char **argv)
         Messenger::print("Saving input file to '{}'...\n", filename.string());
         bool result;
 
-        auto toml = Serialisable::ser(&dissolve);
+        auto toml = Serialiser::ser(&dissolve);
         std::ofstream outfile;
         outfile.open(options.writeInputFilename().value());
         outfile << toml;

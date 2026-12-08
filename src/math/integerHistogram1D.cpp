@@ -157,14 +157,14 @@ const Data1D &IntegerHistogram1D::accumulatedData() const { return accumulatedDa
 void IntegerHistogram1D::serialise(std::string tag, SerialisedValue &target) const
 {
     target[tag] =
-        Serialisable::table{{"zeroCounter", Serialisable::ser(zeroCounter_)}, {"nBinned", nBinned_}, {"nMissed", nMissed_}};
+        Serialiser::table{{"zeroCounter", Serialiser::ser(zeroCounter_)}, {"nBinned", nBinned_}, {"nMissed", nMissed_}};
 
     if (minimum_)
         target[tag]["minimum"] = *minimum_;
     if (maximum_)
         target[tag]["maximum"] = *maximum_;
 
-    Serialisable::serialiseOnto(averages_, "averages", target);
+    Serialiser::serialiseOnto(averages_, "averages", target);
 }
 
 // Read values from a serialisable value

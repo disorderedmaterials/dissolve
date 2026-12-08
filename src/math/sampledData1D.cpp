@@ -151,8 +151,8 @@ void SampledData1D::operator+=(const std::vector<double> &source)
 // Express as a serialisable value
 void SampledData1D::serialise(std::string tag, SerialisedValue &target) const
 {
-    target[tag] = Serialisable::table{{"x", x_}};
-    Serialisable::serialiseOnto(values_, "values", target[tag]);
+    target[tag] = Serialiser::table{{"x", x_}};
+    Serialiser::serialiseOnto(values_, "values", target[tag]);
 }
 
 // Read values from a serialisable value

@@ -309,9 +309,9 @@ void Structure::unFold()
 void Structure::serialise(std::string tag, SerialisedValue &target) const
 {
     auto &result = target[tag];
-    Serialisable::serialiseOnto(atoms_, "atoms", result);
-    Serialisable::serialiseOnto(bonds_, "bonds", result);
-    Serialisable::serialiseOnto(instances_, "instances", result);
+    Serialiser::serialiseOnto(atoms_, "atoms", result);
+    Serialiser::serialiseOnto(bonds_, "bonds", result);
+    Serialiser::serialiseOnto(instances_, "instances", result);
 }
 
 // Read values from a serialisable value
