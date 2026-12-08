@@ -235,6 +235,16 @@ void createFrom(std::vector<T> &v, const SerialisedValueRef &source, Lambda elem
         for (auto &item : source.node().as_array())
             v.emplace_back(elementCreator(item));
 }
+// KeyedVector<K, Deserialisable>
+template <typename K, Deserialisable V, typename Lambda>
+void get(KeyedVector<K, V> &kv, const SerialisedValueRef &source, Lambda keyExtractor)
+{
+    kv.clear();
+
+    if (source.isValid())
+        for (auto &[key, value] : source.node().as_table())
+            kv.set(keyExtractor(key), extracted<V>(value));
+}
 
 template <Deserialisable T> T deser_or(const SerialisedValue &target, std::string tag, T def)
 {

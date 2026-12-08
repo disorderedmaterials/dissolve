@@ -1,104 +1,84 @@
-
 [species]
 name = "Ethane"
 
 [[species.atoms]]
+q = 0.0
+r = [0.0, 0.0, 0.0]
+z = "C"
 index = 0
-z = "C"
-r = [
-0.0,
-0.0,
-0.0,
-]
-q = 0.0
+
 [[species.atoms]]
+q = 0.0
+r = [0.0, 1.54, 0.0]
+z = "C"
 index = 1
-z = "C"
-r = [
-0.0,
-1.54,
-0.0,
-]
-q = 0.0
+
 [[species.atoms]]
+q = 0.0
+r = [0.0, -0.360511, -1.01805]
+z = "H"
 index = 2
-z = "H"
-r = [
-0.0,
--0.360511,
--1.01805,
-]
-q = 0.0
+
 [[species.atoms]]
+q = 0.0
+r = [0.881973, -0.359744, 0.509026]
+z = "H"
 index = 3
-z = "H"
-r = [
-0.881973,
--0.359744,
-0.509026,
-]
-q = 0.0
+
 [[species.atoms]]
+q = 0.0
+r = [-0.881973, -0.359744, 0.509026]
+z = "H"
 index = 4
-z = "H"
-r = [
--0.881973,
--0.359744,
-0.509026,
-]
-q = 0.0
+
 [[species.atoms]]
+q = 0.0
+r = [0.0, 1.90051, 1.01805]
+z = "H"
 index = 5
-z = "H"
-r = [
-0.0,
-1.90051,
-1.01805,
-]
-q = 0.0
+
 [[species.atoms]]
+q = 0.0
+r = [0.881973, 1.89974, -0.509026]
+z = "H"
 index = 6
-z = "H"
-r = [
-0.881973,
-1.89974,
--0.509026,
-]
-q = 0.0
+
 [[species.atoms]]
-index = 7
-z = "H"
-r = [
--0.881973,
-1.89974,
--0.509026,
-]
 q = 0.0
+r = [-0.881973, 1.89974, -0.509026]
+z = "H"
+index = 7
 
 [[species.bonds]]
 form = "None"
 i = 0
 j = 1
+
 [[species.bonds]]
 form = "None"
 i = 0
 j = 2
+
 [[species.bonds]]
 form = "None"
 i = 0
 j = 3
+
 [[species.bonds]]
 form = "None"
 i = 0
 j = 4
+
 [[species.bonds]]
 form = "None"
 i = 1
 j = 5
+
 [[species.bonds]]
 form = "None"
 i = 1
 j = 6
+
 [[species.bonds]]
 form = "None"
 i = 1

@@ -422,5 +422,6 @@ void CommonTorsion::deserialise(const SerialisedValue &node)
 {
     Deserialisable::deserialiseFrom(name_, {node, "name"});
 
-    SpeciesIntra<SpeciesTorsion, TorsionFunctions>::deserialise(node, [&](auto &form) { return parent_->getCommonTorsion(form); });
+    SpeciesIntra<SpeciesTorsion, TorsionFunctions>::deserialise(node,
+                                                                [&](auto &form) { return parent_->getCommonTorsion(form); });
 }

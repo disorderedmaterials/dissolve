@@ -7,9 +7,34 @@
 
 #include <gtest/gtest.h>
 
-TEST(SpeciesBaseSerialisation, Water)
+TEST(SpeciesBase, SerialisationRoundTrip)
 {
-    SpeciesNode species(nullptr), empty(nullptr);
-    species.load("species/water.toml");
-    UnitTest::tomlRoundTrip(species, empty);
+    for (auto speciesFile : {"bendy.toml",
+                             "benzene.toml",
+                             "difluorobenzene.toml",
+                             "ethane.toml",
+                             "geometric.toml",
+                             "hexane.toml",
+                             "methane.toml",
+                             "methanol.toml",
+                             "n2.toml",
+                             "no.toml",
+                             "ntf2_no_terms.toml",
+                             "ntf2_torsions_only.toml",
+                             "poe_torsions_only.toml",
+                             "ppScaleFactorTest.toml",
+                             "py4oh_impropers_only.toml",
+                             "py4oh_torsions_only.toml",
+                             "py5_impropers_only.toml",
+                             "py5_torsions_only.toml",
+                             "rings.toml",
+                             "tetrahedral-argon.toml",
+                             "water-dlpoly.toml",
+                             "water.toml",
+                             "water-with-lps.toml"})
+    {
+        SpeciesNode species(nullptr), empty(nullptr);
+        species.load("species/water.toml");
+        UnitTest::tomlRoundTrip(species, empty);
+    }
 }

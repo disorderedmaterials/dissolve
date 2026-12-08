@@ -1,25 +1,17 @@
-
 [species]
 name = "Diatomic"
 
 [[species.atoms]]
-index = 0
+q = 0.0
+r = [0.0, 0.0, 0.0]
 z = "N"
-r = [
-0.0,
-0.0,
-0.0,
-]
-q = 0.0
+index = 0
+
 [[species.atoms]]
-index = 1
-z = "O"
-r = [
-0.0,
-1.1,
-0.0,
-]
 q = 0.0
+r = [0.0, 1.1, 0.0]
+z = "O"
+index = 1
 
 [[species.bonds]]
 form = "None"

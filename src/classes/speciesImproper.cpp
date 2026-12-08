@@ -108,5 +108,6 @@ void CommonImproper::deserialise(const SerialisedValue &node)
 {
     Deserialisable::deserialiseFrom(name_, {node, "name"});
 
-    SpeciesIntra<SpeciesImproper, TorsionFunctions>::deserialise(node, [&](auto &form) { return parent_->getCommonImproper(form); });
+    SpeciesIntra<SpeciesImproper, TorsionFunctions>::deserialise(node,
+                                                                 [&](auto &form) { return parent_->getCommonImproper(form); });
 }
