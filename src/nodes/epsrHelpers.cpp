@@ -354,7 +354,7 @@ std::vector<std::pair<std::string, double>> EPSRNamedTargetWeights::value()
 // Express as a serialisable value
 void EPSRNamedTargetWeights::serialise(std::string tag, SerialisedValue &target) const
 {
-    Serialiser::serialiseOnto(weights_, tag, target);
+    Serialiser::put(weights_, tag, target);
 }
 
 // Read values from a serialisable value

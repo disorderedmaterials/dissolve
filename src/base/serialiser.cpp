@@ -5,10 +5,11 @@
 
 namespace Serialiser
 {
-void serialiseOnto(int a, std::string tag, SerialisedValue &target) { target[tag] = a; }
-void serialiseOnto(double a, std::string tag, SerialisedValue &target) { target[tag] = a; }
-void serialiseOnto(std::string_view a, std::string tag, SerialisedValue &target) { target[tag] = std::string(a); }
-void serialiseOnto(std::string a, std::string tag, SerialisedValue &target) { target[tag] = a; }
+// PODs
+void put(int a, std::string tag, SerialisedValue &target) { target[tag] = a; }
+void put(double a, std::string tag, SerialisedValue &target) { target[tag] = a; }
+void put(std::string_view a, std::string tag, SerialisedValue &target) { target[tag] = std::string(a); }
+void put(std::string a, std::string tag, SerialisedValue &target) { target[tag] = a; }
 } // namespace Serialiser
 
 namespace Deserialisable

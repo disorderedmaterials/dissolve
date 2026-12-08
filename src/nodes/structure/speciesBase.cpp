@@ -184,20 +184,20 @@ void SpeciesBaseNode::serialise(std::string tag, SerialisedValue &target) const
     result["name"] = name_;
 
     Serialiser::fromVectorToTable(atomTypes_, "atomTypes", result);
-    Serialiser::serialiseOnto(atoms_, "atoms", result);
+    Serialiser::put(atoms_, "atoms", result);
     Serialiser::fromVectorToTable<>(commonBonds_, "commonBonds", result);
-    Serialiser::serialiseOnto(bonds_, "bonds", result);
+    Serialiser::put(bonds_, "bonds", result);
     Serialiser::fromVectorToTable<>(commonAngles_, "commonAngles", result);
-    Serialiser::serialiseOnto(angles_, "angles", result);
+    Serialiser::put(angles_, "angles", result);
     Serialiser::fromVectorToTable<>(commonTorsions_, "commonTorsions", result);
-    Serialiser::serialiseOnto(torsions_, "torsions", result);
+    Serialiser::put(torsions_, "torsions", result);
     Serialiser::fromVectorToTable<>(commonImpropers_, "commonImpropers", result);
-    Serialiser::serialiseOnto(impropers_, "impropers", result);
+    Serialiser::put(impropers_, "impropers", result);
     Serialiser::fromVectorToTable<>(isotopologues_, "isotopologues", result);
     Serialiser::fromVectorToTable<>(sites_, "sites", result);
     if (box_.type() != Box::BoxType::None)
         result["box"] = Serialiser::ser(box_);
-    Serialiser::serialiseOnto(instances_, "instances", result);
+    Serialiser::put(instances_, "instances", result);
 }
 
 // Read values from a serialisable value

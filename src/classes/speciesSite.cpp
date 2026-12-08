@@ -517,18 +517,17 @@ void SpeciesSite::serialise(std::string tag, SerialisedValue &target) const
     switch (type_)
     {
         case SiteType::Dynamic:
-            Serialiser::serialiseOnto(dynamicElements_, "elements", site, [&](const auto Z) { return Elements::symbol(Z); });
+            Serialiser::put(dynamicElements_, "elements", site, [&](const auto Z) { return Elements::symbol(Z); });
             break;
         case SiteType::Fragment:
             site["description"] = fragment_.definitionString();
             break;
         case SiteType::Static:
-            Serialiser::serialiseOnto(staticOriginAtoms_, "originAtoms", site, [](const auto &item) { return item->index(); });
-            Serialiser::serialiseOnto(staticXAxisAtoms_, "xAxisAtoms", site, [](const auto &item) { return item->index(); });
-            Serialiser::serialiseOnto(staticYAxisAtoms_, "yAxisAtoms", site, [](const auto &item) { return item->index(); });
-            Serialiser::serialiseOnto(dynamicElements_, "elements", site,
-                                      [](const auto &item) { return Elements::symbol(item); });
-            Serialiser::serialiseOnto(dynamicAtomTypes_, "atomTypes", site, [](const auto &item) { return item->name(); });
+            Serialiser::put(staticOriginAtoms_, "originAtoms", site, [](const auto &item) { return item->index(); });
+            Serialiser::put(staticXAxisAtoms_, "xAxisAtoms", site, [](const auto &item) { return item->index(); });
+            Serialiser::put(staticYAxisAtoms_, "yAxisAtoms", site, [](const auto &item) { return item->index(); });
+            Serialiser::put(dynamicElements_, "elements", site, [](const auto &item) { return Elements::symbol(item); });
+            Serialiser::put(dynamicAtomTypes_, "atomTypes", site, [](const auto &item) { return item->name(); });
             break;
     }
 }
