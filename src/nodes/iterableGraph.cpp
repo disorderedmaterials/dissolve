@@ -170,11 +170,17 @@ void IterableGraph::serialise(std::string tag, SerialisedValue &target) const
 void IterableGraph::deserialise(const SerialisedValue &node)
 {
     Graph::deserialise(node);
-    Deserialisable::createFrom(loopEdges_, {node, "loopEdges"},
-                               [this](const auto &edgeDefinitionNode)
-                               {
-                                   auto edgeDefinition = Deserialisable::extracted<EdgeDefinition>(edgeDefinitionNode);
-                                   return Edge::create(this, {edgeDefinition.sourceNode, edgeDefinition.sourceOutput,
-                                                              "LoopBacks", edgeDefinition.targetInput});
-                               });
+
+    // TODO Needs refactor of LoopEdge if we want to use Deserialiser functions
+    if (node.contains("loopEdges"))
+        for (auto &loopEdgeNode : node.at("loopEdges").as_array())
+        {
+            auto edgeDefinition = Deserialisable::extracted<EdgeDefinition>(loopEdgeNode);
+            auto edge = Edge::create(
+                this, {edgeDefinition.sourceNode, edgeDefinition.sourceOutput, "LoopBacks", edgeDefinition.targetInput});
+            if (!edge)
+                continue;
+
+            addLoopEdge(std::move(edge));
+        }
 }
