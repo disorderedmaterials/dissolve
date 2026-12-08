@@ -21,7 +21,6 @@ class ElementColourModel : public QAbstractListModel
     QML_ELEMENT;
 
     private:
-
     public:
     ElementColourHash colours_ = {{Elements::C, QColor(Qt::GlobalColor::cyan)}};
 

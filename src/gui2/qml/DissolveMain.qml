@@ -420,6 +420,7 @@ ApplicationWindow {
         }
         Item {
             id: configurationTab
+
             // Reset the Configuration Model when the user switches
             // tabs to ensure that we have the latest graph setup.
             Connections {
@@ -431,8 +432,9 @@ ApplicationWindow {
             }
             DissolveConfigurationViewer {
                 id: configViewer
-                graph: dissolve.graph
+
                 anchors.fill: parent
+                graph: dissolve.graph
             }
         }
     }

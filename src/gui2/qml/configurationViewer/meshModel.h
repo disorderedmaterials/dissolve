@@ -53,7 +53,7 @@ class MeshModel : public QObject
     // Update the palette of the colours
     void setPalette(const ElementColourHash mapping);
     QColor defaultAtom() const;
-    void setDefaultAtom(const QColor color) ;
+    void setDefaultAtom(const QColor color);
 
     QList<QVector3D> positions() const;
     QList<uint> indexes() const;
