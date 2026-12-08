@@ -617,7 +617,7 @@ template <typename DataClass> class SerialisableParameter : public Parameter<Dat
         else if constexpr (std::is_convertible<DataClass, std::string>::value)
             result["data"] = Serialiser::ser(Parameter<DataClass>::data_);
         else if constexpr (std::is_convertible<DataClass, std::optional<Number>>::value)
-            Serialiser::serialiseOnto(Parameter<DataClass>::data_, "data", result);
+            Serialiser::put(Parameter<DataClass>::data_, "data", result);
         else if constexpr (Serialiser::Serialisable<DataClass>)
             result["data"] = Serialiser::ser(Parameter<DataClass>::data_);
         else

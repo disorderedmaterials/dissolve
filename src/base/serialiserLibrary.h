@@ -16,7 +16,7 @@ namespace Serialiser
 template <Serialisable T> SerialisedValue ser(const T &a)
 {
     SerialisedValue temp;
-    serialiseOnto(a, "inner", temp);
+    put(a, "inner", temp);
     return temp["inner"];
 }
 // A helper function to add elements of a vector to a node under the named heading
@@ -49,7 +49,7 @@ void fromVectorToTable(const std::vector<T> &vec, std::string name, SerialisedVa
         return;
     SerialisedValue group;
     for (const auto &value : vec)
-        serialiseOnto(value, getName(value), group);
+        put(value, getName(value), group);
     node[name] = group;
 };
 // A helper function to add elements of a vector to a node.  This
@@ -125,7 +125,7 @@ void fromMap(const std::map<K, V> &map, std::string name, SerialisedValue &node,
         if (!filter(key, value))
             continue;
         changed = true;
-        serialiseOnto(value, key, result);
+        put(value, key, result);
     }
     if (changed)
         node[name] = result;

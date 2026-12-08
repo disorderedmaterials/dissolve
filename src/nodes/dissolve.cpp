@@ -284,7 +284,7 @@ void DissolveGraph::serialise(std::string tag, SerialisedValue &target) const
 
     Graph::serialise("graph", node);
 
-    Serialiser::serialiseOnto(pairPotentialOverrides_, "pairPotentialOverrides", node);
+    Serialiser::put(pairPotentialOverrides_, "pairPotentialOverrides", node);
 }
 
 // Read values from a serialisable value

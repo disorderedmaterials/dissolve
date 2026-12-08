@@ -317,7 +317,7 @@ void Graph::serialise(std::string tag, SerialisedValue &target) const
     }
     if (!nodeData.is_empty())
         result["nodes"] = nodeData;
-    Serialiser::serialiseOnto(edges_, "edges", result);
+    Serialiser::put(edges_, "edges", result);
 }
 
 // Read values from a serialisable value
