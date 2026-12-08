@@ -4,6 +4,7 @@
 #pragma once
 
 #include "../tests/tempFile.h"
+#include "base/applicative.h"
 #include "base/enumOptions.h"
 #include "nodes/structure/speciesBase.h"
 #include <filesystem>
@@ -12,6 +13,7 @@
 class LigParGenNode : public Node
 {
     using TempDir = UnitTest::TempObject;
+    using ParsedStructureAtom = std::tuple<std::string, Vector3, int, std::vector<int>>;
 
     public:
     LigParGenNode(Graph *parentGraph);
@@ -38,12 +40,12 @@ class LigParGenNode : public Node
      * Data
      */
     private:
+    // Number of atoms parsed from LigParGen's output XYZ file
+    std::optional<int> nAtomsParsed_{0};
     // SMILES string
     std::string smiles_;
     // Input structure
     Structure structure_;
-    // Output species
-    const SpeciesBaseNode *species_{nullptr};
     // Molecule name
     std::string molName_;
     // Residue name
@@ -68,10 +70,20 @@ class LigParGenNode : public Node
     static bool findLPGRoot(std::shared_ptr<TempDir> &root);
     // Initialise the node's output directory references
     void initialise();
+    // Parse a LigParGen output XYZ structure block
+    Parsers::Parser<std::tuple<int, std::vector<ParsedStructureAtom>>> structureBlock();
+    // Parse a LigParGen output XYZ structure atom
+    Parsers::Parser<ParsedStructureAtom> structureAtom();
+    // Read structure from the specified file parser
+    NodeConstants::ProcessResult read(std::istream &input);
 
     public:
     // Return the path to this node's LigParGen output data
     const TempDir *dir() const;
+    // Return the node's contained structure
+    const Structure &structure() const;
+    // Return the number of atoms parsed from LigParGen's output XYZ file
+    std::optional<int> nAtomsParsed() const;
 
     /*
      * Processing

@@ -18,6 +18,8 @@ TEST(LigParGenNodeTest, BasicOutput)
     lpgNode->setInput("SMILES", std::string("Cn1cnc2n(C)c(=O)n(C)c(=O)c12"));
     lpgNode->setOption("MoleculeName", std::string("CAF"));
     ASSERT_FALSE(lpgNode->run() == NodeConstants::ProcessResult::Failed);
+    const auto parsedStructure = lpgNode->structure();
+    const auto nAtomsParsed = lpgNode->nAtomsParsed();
 
     // Check the node has stored the LigParGen output data
     const auto outputPath = lpgNode->dir()->operator std::filesystem::path();
@@ -29,5 +31,8 @@ TEST(LigParGenNodeTest, BasicOutput)
     // Check the LigParGen output data has been cleaned up for this node, once removed
     auto removed = std::filesystem::exists(outputPath);
     ASSERT_FALSE(removed);
+
+    // Check that a structure has been created with the expected number of atoms
+    ASSERT_TRUE(nAtomsParsed.has_value() && *nAtomsParsed == parsedStructure.nAtoms());
 }
 } // namespace UnitTest
