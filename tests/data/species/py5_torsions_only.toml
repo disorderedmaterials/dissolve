@@ -1,1204 +1,1172 @@
-
 [species]
 name = "Py5"
 
-[species.atomTypes]
+[[species.atomTypes]]
+name = "cm"
+z = "C"
+charge = 0.0
+form = "Undefined"
+exchangeable = false
 
-[species.atomTypes.nc]
+[[species.atomTypes]]
+name = "hc_4"
+z = "H"
+charge = 0.0
+form = "Undefined"
+exchangeable = false
+
+[[species.atomTypes]]
+name = "hc_3"
+z = "H"
+charge = 0.0
+form = "Undefined"
+exchangeable = false
+
+[[species.atomTypes]]
+name = "nc"
 z = "N"
 charge = 0.0
 form = "Undefined"
 exchangeable = false
 
-[species.atomTypes.ca_o]
+[[species.atomTypes]]
+name = "ca_o"
 z = "C"
 charge = 0.0
 form = "Undefined"
 exchangeable = false
 
-[species.atomTypes.ca_m]
+[[species.atomTypes]]
+name = "ca_m"
 z = "C"
 charge = 0.0
 form = "Undefined"
 exchangeable = false
 
-[species.atomTypes.ca_p]
+[[species.atomTypes]]
+name = "ca_p"
 z = "C"
 charge = 0.0
 form = "Undefined"
 exchangeable = false
 
-[species.atomTypes.ha_o]
+[[species.atomTypes]]
+name = "ha_o"
 z = "H"
 charge = 0.0
 form = "Undefined"
 exchangeable = false
 
-[species.atomTypes.ha_m]
-z = "H"
-charge = 0.0
-form = "Undefined"
-exchangeable = false
-
-[species.atomTypes.ha_p]
-z = "H"
-charge = 0.0
-form = "Undefined"
-exchangeable = false
-
-[species.atomTypes.ct_1]
+[[species.atomTypes]]
+name = "ct_1"
 z = "C"
 charge = 0.0
 form = "Undefined"
 exchangeable = false
 
-[species.atomTypes.ct_2]
+[[species.atomTypes]]
+name = "ha_m"
+z = "H"
+charge = 0.0
+form = "Undefined"
+exchangeable = false
+
+[[species.atomTypes]]
+name = "hc_2"
+z = "H"
+charge = 0.0
+form = "Undefined"
+exchangeable = false
+
+[[species.atomTypes]]
+name = "ha_p"
+z = "H"
+charge = 0.0
+form = "Undefined"
+exchangeable = false
+
+[[species.atomTypes]]
+name = "hm"
+z = "H"
+charge = 0.0
+form = "Undefined"
+exchangeable = false
+
+[[species.atomTypes]]
+name = "ct_2"
 z = "C"
 charge = 0.0
 form = "Undefined"
 exchangeable = false
 
-[species.atomTypes.hc_1]
+[[species.atomTypes]]
+name = "hc_1"
 z = "H"
 charge = 0.0
 form = "Undefined"
 exchangeable = false
 
-[species.atomTypes.ct_3]
+[[species.atomTypes]]
+name = "ct_3"
 z = "C"
 charge = 0.0
 form = "Undefined"
 exchangeable = false
 
-[species.atomTypes.hc_2]
-z = "H"
-charge = 0.0
-form = "Undefined"
-exchangeable = false
-
-[species.atomTypes.ct_4]
+[[species.atomTypes]]
+name = "ct_4"
 z = "C"
-charge = 0.0
-form = "Undefined"
-exchangeable = false
-
-[species.atomTypes.hc_3]
-z = "H"
-charge = 0.0
-form = "Undefined"
-exchangeable = false
-
-[species.atomTypes.cm]
-z = "C"
-charge = 0.0
-form = "Undefined"
-exchangeable = false
-
-[species.atomTypes.hc_4]
-z = "H"
-charge = 0.0
-form = "Undefined"
-exchangeable = false
-
-[species.atomTypes.hm]
-z = "H"
 charge = 0.0
 form = "Undefined"
 exchangeable = false
 
 [[species.atoms]]
+q = 0.0
+r = [0.0633, -0.0705, 0.2357]
+z = "N"
 index = 0
-z = "N"
-r = [
-0.0633,
--0.0705,
-0.2357,
-]
-q = 0.0
 type = "nc"
+
 [[species.atoms]]
+q = 0.0
+r = [0.1972, -0.1032, 1.5661]
+z = "C"
 index = 1
-z = "C"
-r = [
-0.1972,
--0.1032,
-1.5661,
-]
-q = 0.0
 type = "ca_o"
+
 [[species.atoms]]
+q = 0.0
+r = [1.4368, -0.0915, 2.1585]
+z = "C"
 index = 2
-z = "C"
-r = [
-1.4368,
--0.0915,
-2.1585,
-]
-q = 0.0
 type = "ca_m"
+
 [[species.atoms]]
+q = 0.0
+r = [2.5636, -0.0436, 1.349]
+z = "C"
 index = 3
-z = "C"
-r = [
-2.5636,
--0.0436,
-1.349,
-]
-q = 0.0
 type = "ca_p"
+
 [[species.atoms]]
+q = 0.0
+r = [2.4106, -0.0082, -0.0305]
+z = "C"
 index = 4
-z = "C"
-r = [
-2.4106,
--0.0082,
--0.0305,
-]
-q = 0.0
 type = "ca_m"
+
 [[species.atoms]]
+q = 0.0
+r = [1.141, -0.0225, -0.5553]
+z = "C"
 index = 5
-z = "C"
-r = [
-1.141,
--0.0225,
--0.5553,
-]
-q = 0.0
 type = "ca_o"
+
 [[species.atoms]]
+q = 0.0
+r = [-0.7096, -0.1409, 2.1369]
+z = "H"
 index = 6
-z = "H"
-r = [
--0.7096,
--0.1409,
-2.1369,
-]
-q = 0.0
 type = "ha_o"
+
 [[species.atoms]]
+q = 0.0
+r = [1.5123, -0.1225, 3.2281]
+z = "H"
 index = 7
-z = "H"
-r = [
-1.5123,
--0.1225,
-3.2281,
-]
-q = 0.0
 type = "ha_m"
+
 [[species.atoms]]
+q = 0.0
+r = [3.545, -0.0361, 1.7858]
+z = "H"
 index = 8
-z = "H"
-r = [
-3.545,
--0.0361,
-1.7858,
-]
-q = 0.0
 type = "ha_p"
+
 [[species.atoms]]
+q = 0.0
+r = [3.2555, 0.0265, -0.6903]
+z = "H"
 index = 9
-z = "H"
-r = [
-3.2555,
-0.0265,
--0.6903,
-]
-q = 0.0
 type = "ha_m"
+
 [[species.atoms]]
+q = 0.0
+r = [0.9579, 0.0017, -1.6115]
+z = "H"
 index = 10
-z = "H"
-r = [
-0.9579,
-0.0017,
--1.6115,
-]
-q = 0.0
 type = "ha_o"
+
 [[species.atoms]]
+q = 0.0
+r = [-1.3008, -0.0426, -0.3701]
+z = "C"
 index = 11
-z = "C"
-r = [
--1.3008,
--0.0426,
--0.3701,
-]
-q = 0.0
 type = "ct_1"
+
 [[species.atoms]]
+q = 0.0
+r = [-1.8166, 1.3835, -0.5452]
+z = "C"
 index = 12
-z = "C"
-r = [
--1.8166,
-1.3835,
--0.5452,
-]
-q = 0.0
 type = "ct_2"
+
 [[species.atoms]]
+q = 0.0
+r = [-1.2326, -0.5618, -1.3151]
+z = "H"
 index = 13
-z = "H"
-r = [
--1.2326,
--0.5618,
--1.3151,
-]
-q = 0.0
 type = "hc_1"
+
 [[species.atoms]]
+q = 0.0
+r = [-1.9414, -0.6226, 0.2781]
+z = "H"
 index = 14
-z = "H"
-r = [
--1.9414,
--0.6226,
-0.2781,
-]
-q = 0.0
 type = "hc_1"
+
 [[species.atoms]]
+q = 0.0
+r = [-3.2161, 1.397, -1.1679]
+z = "C"
 index = 15
-z = "C"
-r = [
--3.2161,
-1.397,
--1.1679,
-]
-q = 0.0
 type = "ct_3"
+
 [[species.atoms]]
+q = 0.0
+r = [-1.8369, 1.8808, 0.421]
+z = "H"
 index = 16
-z = "H"
-r = [
--1.8369,
-1.8808,
-0.421,
-]
-q = 0.0
 type = "hc_2"
+
 [[species.atoms]]
+q = 0.0
+r = [-1.1271, 1.9418, -1.1731]
+z = "H"
 index = 17
-z = "H"
-r = [
--1.1271,
-1.9418,
--1.1731,
-]
-q = 0.0
 type = "hc_2"
+
 [[species.atoms]]
+q = 0.0
+r = [-3.7605, 2.8152, -1.3559]
+z = "C"
 index = 18
-z = "C"
-r = [
--3.7605,
-2.8152,
--1.3559,
-]
-q = 0.0
 type = "ct_4"
+
 [[species.atoms]]
+q = 0.0
+r = [-3.1897, 0.8907, -2.1306]
+z = "H"
 index = 19
-z = "H"
-r = [
--3.1897,
-0.8907,
--2.1306,
-]
-q = 0.0
 type = "hc_3"
+
 [[species.atoms]]
+q = 0.0
+r = [-3.8986, 0.8296, -0.5384]
+z = "H"
 index = 20
-z = "H"
-r = [
--3.8986,
-0.8296,
--0.5384,
-]
-q = 0.0
 type = "hc_3"
+
 [[species.atoms]]
-index = 21
+q = 0.0
+r = [-5.1564, 2.8298, -1.9769]
 z = "C"
-r = [
--5.1564,
-2.8298,
--1.9769,
-]
-q = 0.0
+index = 21
 type = "cm"
+
 [[species.atoms]]
+q = 0.0
+r = [-3.7866, 3.3213, -0.3936]
+z = "H"
 index = 22
-z = "H"
-r = [
--3.7866,
-3.3213,
--0.3936,
-]
-q = 0.0
 type = "hc_4"
+
 [[species.atoms]]
+q = 0.0
+r = [-3.0781, 3.3824, -1.9847]
+z = "H"
 index = 23
-z = "H"
-r = [
--3.0781,
-3.3824,
--1.9847,
-]
-q = 0.0
 type = "hc_4"
+
 [[species.atoms]]
+q = 0.0
+r = [-5.5144, 3.8463, -2.0973]
+z = "H"
 index = 24
-z = "H"
-r = [
--5.5144,
-3.8463,
--2.0973,
-]
-q = 0.0
 type = "hm"
+
 [[species.atoms]]
+q = 0.0
+r = [-5.1569, 2.3612, -2.9565]
+z = "H"
 index = 25
-z = "H"
-r = [
--5.1569,
-2.3612,
--2.9565,
-]
-q = 0.0
 type = "hm"
+
 [[species.atoms]]
-index = 26
-z = "H"
-r = [
--5.8705,
-2.2997,
--1.3538,
-]
 q = 0.0
+r = [-5.8705, 2.2997, -1.3538]
+z = "H"
+index = 26
 type = "hm"
 
-[species.commonBonds]
-
-[species.commonBonds.ca_o-nc]
+[[species.commonBonds]]
+name = "cm-hm"
 form = "None"
 
-[species.commonBonds.ct_1-nc]
+[[species.commonBonds]]
+name = "ct_4-hc_4"
 form = "None"
 
-[species.commonBonds.ca_m-ca_o]
+[[species.commonBonds]]
+name = "cm-ct_4"
 form = "None"
 
-[species.commonBonds.ca_o-ha_o]
+[[species.commonBonds]]
+name = "ca_o-nc"
 form = "None"
 
-[species.commonBonds.ca_m-ca_p]
+[[species.commonBonds]]
+name = "ct_1-nc"
 form = "None"
 
-[species.commonBonds.ca_m-ha_m]
+[[species.commonBonds]]
+name = "ca_m-ca_o"
 form = "None"
 
-[species.commonBonds.ca_p-ha_p]
+[[species.commonBonds]]
+name = "ca_o-ha_o"
 form = "None"
 
-[species.commonBonds.ct_1-ct_2]
+[[species.commonBonds]]
+name = "ct_2-ct_3"
 form = "None"
 
-[species.commonBonds.ct_1-hc_1]
+[[species.commonBonds]]
+name = "ca_m-ha_m"
 form = "None"
 
-[species.commonBonds.ct_2-ct_3]
+[[species.commonBonds]]
+name = "ca_p-ha_p"
 form = "None"
 
-[species.commonBonds.ct_2-hc_2]
+[[species.commonBonds]]
+name = "ct_1-hc_1"
 form = "None"
 
-[species.commonBonds.ct_3-ct_4]
+[[species.commonBonds]]
+name = "ca_m-ca_p"
 form = "None"
 
-[species.commonBonds.ct_3-hc_3]
+[[species.commonBonds]]
+name = "ct_2-hc_2"
 form = "None"
 
-[species.commonBonds.cm-ct_4]
+[[species.commonBonds]]
+name = "ct_1-ct_2"
 form = "None"
 
-[species.commonBonds.ct_4-hc_4]
+[[species.commonBonds]]
+name = "ct_3-ct_4"
 form = "None"
 
-[species.commonBonds.cm-hm]
+[[species.commonBonds]]
+name = "ct_3-hc_3"
 form = "None"
-
 
 [[species.bonds]]
 common = "ca_o-nc"
 i = 0
 j = 1
+
 [[species.bonds]]
 common = "ca_o-nc"
 i = 0
 j = 5
+
 [[species.bonds]]
 common = "ct_1-nc"
 i = 0
 j = 11
+
 [[species.bonds]]
 common = "ca_m-ca_o"
 i = 1
 j = 2
+
 [[species.bonds]]
 common = "ca_o-ha_o"
 i = 1
 j = 6
+
 [[species.bonds]]
 common = "ca_m-ca_p"
 i = 2
 j = 3
+
 [[species.bonds]]
 common = "ca_m-ha_m"
 i = 2
 j = 7
+
 [[species.bonds]]
 common = "ca_m-ca_p"
 i = 3
 j = 4
+
 [[species.bonds]]
 common = "ca_p-ha_p"
 i = 3
 j = 8
+
 [[species.bonds]]
 common = "ca_m-ca_o"
 i = 4
 j = 5
+
 [[species.bonds]]
 common = "ca_m-ha_m"
 i = 4
 j = 9
+
 [[species.bonds]]
 common = "ca_o-ha_o"
 i = 5
 j = 10
+
 [[species.bonds]]
 common = "ct_1-ct_2"
 i = 11
 j = 12
+
 [[species.bonds]]
 common = "ct_1-hc_1"
 i = 11
 j = 13
+
 [[species.bonds]]
 common = "ct_1-hc_1"
 i = 11
 j = 14
+
 [[species.bonds]]
 common = "ct_2-ct_3"
 i = 12
 j = 15
+
 [[species.bonds]]
 common = "ct_2-hc_2"
 i = 12
 j = 16
+
 [[species.bonds]]
 common = "ct_2-hc_2"
 i = 12
 j = 17
+
 [[species.bonds]]
 common = "ct_3-ct_4"
 i = 15
 j = 18
+
 [[species.bonds]]
 common = "ct_3-hc_3"
 i = 15
 j = 19
+
 [[species.bonds]]
 common = "ct_3-hc_3"
 i = 15
 j = 20
+
 [[species.bonds]]
 common = "cm-ct_4"
 i = 18
 j = 21
+
 [[species.bonds]]
 common = "ct_4-hc_4"
 i = 18
 j = 22
+
 [[species.bonds]]
 common = "ct_4-hc_4"
 i = 18
 j = 23
+
 [[species.bonds]]
 common = "cm-hm"
 i = 21
 j = 24
+
 [[species.bonds]]
 common = "cm-hm"
 i = 21
 j = 25
+
 [[species.bonds]]
 common = "cm-hm"
 i = 21
 j = 26
 
-[species.commonAngles]
-
-[species.commonAngles.ca_o-nc-ca_o]
+[[species.commonAngles]]
+name = "hm-cm-hm"
 form = "None"
 
-[species.commonAngles.ca_o-nc-ct_1]
+[[species.commonAngles]]
+name = "hc_3-ct_3-hc_3"
 form = "None"
 
-[species.commonAngles.ca_m-ca_o-nc]
+[[species.commonAngles]]
+name = "ct_4-ct_3-hc_3"
 form = "None"
 
-[species.commonAngles.ha_o-ca_o-nc]
+[[species.commonAngles]]
+name = "ct_2-ct_3-ct_4"
 form = "None"
 
-[species.commonAngles.ca_m-ca_o-ha_o]
+[[species.commonAngles]]
+name = "ct_3-ct_2-hc_2"
 form = "None"
 
-[species.commonAngles.ca_o-ca_m-ca_p]
+[[species.commonAngles]]
+name = "ct_1-ct_2-hc_2"
 form = "None"
 
-[species.commonAngles.ca_o-ca_m-ha_m]
+[[species.commonAngles]]
+name = "hc_1-ct_1-hc_1"
 form = "None"
 
-[species.commonAngles.ca_p-ca_m-ha_m]
+[[species.commonAngles]]
+name = "hc_4-ct_4-hc_4"
 form = "None"
 
-[species.commonAngles.ca_m-ca_p-ca_m]
+[[species.commonAngles]]
+name = "hc_2-ct_2-hc_2"
 form = "None"
 
-[species.commonAngles.ca_m-ca_p-ha_p]
+[[species.commonAngles]]
+name = "ca_o-nc-ct_1"
 form = "None"
 
-[species.commonAngles.ct_2-ct_1-nc]
+[[species.commonAngles]]
+name = "ca_m-ca_o-nc"
 form = "None"
 
-[species.commonAngles.hc_1-ct_1-nc]
+[[species.commonAngles]]
+name = "cm-ct_4-hc_4"
 form = "None"
 
-[species.commonAngles.ct_2-ct_1-hc_1]
+[[species.commonAngles]]
+name = "ca_m-ca_o-ha_o"
 form = "None"
 
-[species.commonAngles.hc_1-ct_1-hc_1]
+[[species.commonAngles]]
+name = "ct_2-ct_3-hc_3"
 form = "None"
 
-[species.commonAngles.ct_1-ct_2-ct_3]
+[[species.commonAngles]]
+name = "ca_p-ca_m-ha_m"
 form = "None"
 
-[species.commonAngles.ct_1-ct_2-hc_2]
+[[species.commonAngles]]
+name = "cm-ct_4-ct_3"
 form = "None"
 
-[species.commonAngles.ct_3-ct_2-hc_2]
+[[species.commonAngles]]
+name = "hc_1-ct_1-nc"
 form = "None"
 
-[species.commonAngles.hc_2-ct_2-hc_2]
+[[species.commonAngles]]
+name = "ct_3-ct_4-hc_4"
 form = "None"
 
-[species.commonAngles.ct_2-ct_3-ct_4]
+[[species.commonAngles]]
+name = "ct_1-ct_2-ct_3"
 form = "None"
 
-[species.commonAngles.ct_2-ct_3-hc_3]
+[[species.commonAngles]]
+name = "ha_o-ca_o-nc"
 form = "None"
 
-[species.commonAngles.ct_4-ct_3-hc_3]
+[[species.commonAngles]]
+name = "ca_o-ca_m-ca_p"
 form = "None"
 
-[species.commonAngles.hc_3-ct_3-hc_3]
+[[species.commonAngles]]
+name = "ca_o-nc-ca_o"
 form = "None"
 
-[species.commonAngles.cm-ct_4-ct_3]
+[[species.commonAngles]]
+name = "ca_m-ca_p-ca_m"
 form = "None"
 
-[species.commonAngles.ct_3-ct_4-hc_4]
+[[species.commonAngles]]
+name = "ca_m-ca_p-ha_p"
 form = "None"
 
-[species.commonAngles.cm-ct_4-hc_4]
+[[species.commonAngles]]
+name = "ct_2-ct_1-nc"
 form = "None"
 
-[species.commonAngles.hc_4-ct_4-hc_4]
+[[species.commonAngles]]
+name = "ct_4-cm-hm"
 form = "None"
 
-[species.commonAngles.ct_4-cm-hm]
+[[species.commonAngles]]
+name = "ca_o-ca_m-ha_m"
 form = "None"
 
-[species.commonAngles.hm-cm-hm]
+[[species.commonAngles]]
+name = "ct_2-ct_1-hc_1"
 form = "None"
-
 
 [[species.angles]]
 common = "ca_o-nc-ca_o"
 i = 5
 j = 0
 k = 1
+
 [[species.angles]]
 common = "ca_o-nc-ct_1"
 i = 11
 j = 0
 k = 1
+
 [[species.angles]]
 common = "ca_o-nc-ct_1"
 i = 11
 j = 0
 k = 5
+
 [[species.angles]]
 common = "ca_m-ca_o-nc"
 i = 0
 j = 1
 k = 2
+
 [[species.angles]]
 common = "ha_o-ca_o-nc"
 i = 0
 j = 1
 k = 6
+
 [[species.angles]]
 common = "ca_m-ca_o-ha_o"
 i = 6
 j = 1
 k = 2
+
 [[species.angles]]
 common = "ca_o-ca_m-ca_p"
 i = 1
 j = 2
 k = 3
+
 [[species.angles]]
 common = "ca_o-ca_m-ha_m"
 i = 1
 j = 2
 k = 7
+
 [[species.angles]]
 common = "ca_p-ca_m-ha_m"
 i = 7
 j = 2
 k = 3
+
 [[species.angles]]
 common = "ca_m-ca_p-ca_m"
 i = 2
 j = 3
 k = 4
+
 [[species.angles]]
 common = "ca_m-ca_p-ha_p"
 i = 2
 j = 3
 k = 8
+
 [[species.angles]]
 common = "ca_m-ca_p-ha_p"
 i = 8
 j = 3
 k = 4
+
 [[species.angles]]
 common = "ca_m-ca_o-nc"
 i = 0
 j = 5
 k = 4
+
 [[species.angles]]
 common = "ca_o-ca_m-ca_p"
 i = 3
 j = 4
 k = 5
+
 [[species.angles]]
 common = "ca_p-ca_m-ha_m"
 i = 3
 j = 4
 k = 9
+
 [[species.angles]]
 common = "ca_o-ca_m-ha_m"
 i = 9
 j = 4
 k = 5
+
 [[species.angles]]
 common = "ha_o-ca_o-nc"
 i = 0
 j = 5
 k = 10
+
 [[species.angles]]
 common = "ca_m-ca_o-ha_o"
 i = 4
 j = 5
 k = 10
+
 [[species.angles]]
 common = "ct_2-ct_1-nc"
 i = 0
 j = 11
 k = 12
+
 [[species.angles]]
 common = "hc_1-ct_1-nc"
 i = 0
 j = 11
 k = 13
+
 [[species.angles]]
 common = "ct_2-ct_1-hc_1"
 i = 13
 j = 11
 k = 12
+
 [[species.angles]]
 common = "hc_1-ct_1-nc"
 i = 0
 j = 11
 k = 14
+
 [[species.angles]]
 common = "ct_2-ct_1-hc_1"
 i = 14
 j = 11
 k = 12
+
 [[species.angles]]
 common = "hc_1-ct_1-hc_1"
 i = 14
 j = 11
 k = 13
+
 [[species.angles]]
 common = "ct_1-ct_2-ct_3"
 i = 11
 j = 12
 k = 15
+
 [[species.angles]]
 common = "ct_1-ct_2-hc_2"
 i = 11
 j = 12
 k = 16
+
 [[species.angles]]
 common = "ct_3-ct_2-hc_2"
 i = 16
 j = 12
 k = 15
+
 [[species.angles]]
 common = "ct_1-ct_2-hc_2"
 i = 11
 j = 12
 k = 17
+
 [[species.angles]]
 common = "ct_3-ct_2-hc_2"
 i = 17
 j = 12
 k = 15
+
 [[species.angles]]
 common = "hc_2-ct_2-hc_2"
 i = 17
 j = 12
 k = 16
+
 [[species.angles]]
 common = "ct_2-ct_3-ct_4"
 i = 12
 j = 15
 k = 18
+
 [[species.angles]]
 common = "ct_2-ct_3-hc_3"
 i = 12
 j = 15
 k = 19
+
 [[species.angles]]
 common = "ct_4-ct_3-hc_3"
 i = 19
 j = 15
 k = 18
+
 [[species.angles]]
 common = "ct_2-ct_3-hc_3"
 i = 12
 j = 15
 k = 20
+
 [[species.angles]]
 common = "ct_4-ct_3-hc_3"
 i = 20
 j = 15
 k = 18
+
 [[species.angles]]
 common = "hc_3-ct_3-hc_3"
 i = 20
 j = 15
 k = 19
+
 [[species.angles]]
 common = "cm-ct_4-ct_3"
 i = 15
 j = 18
 k = 21
+
 [[species.angles]]
 common = "ct_3-ct_4-hc_4"
 i = 15
 j = 18
 k = 22
+
 [[species.angles]]
 common = "cm-ct_4-hc_4"
 i = 22
 j = 18
 k = 21
+
 [[species.angles]]
 common = "ct_3-ct_4-hc_4"
 i = 15
 j = 18
 k = 23
+
 [[species.angles]]
 common = "cm-ct_4-hc_4"
 i = 23
 j = 18
 k = 21
+
 [[species.angles]]
 common = "hc_4-ct_4-hc_4"
 i = 23
 j = 18
 k = 22
+
 [[species.angles]]
 common = "ct_4-cm-hm"
 i = 18
 j = 21
 k = 24
+
 [[species.angles]]
 common = "ct_4-cm-hm"
 i = 18
 j = 21
 k = 25
+
 [[species.angles]]
 common = "hm-cm-hm"
 i = 25
 j = 21
 k = 24
+
 [[species.angles]]
 common = "ct_4-cm-hm"
 i = 18
 j = 21
 k = 26
+
 [[species.angles]]
 common = "hm-cm-hm"
 i = 26
 j = 21
 k = 24
+
 [[species.angles]]
 common = "hm-cm-hm"
 i = 26
 j = 21
 k = 25
 
-[species.commonTorsions]
-
-[species.commonTorsions.ca_m-ca_o-nc-ca_o]
+[[species.commonTorsions]]
+name = "hc_4-ct_4-cm-hm"
 form = "Cos"
-q14 = 0.5
-v14 = 0.5
 
-[species.commonTorsions.ca_m-ca_o-nc-ca_o.parameters]
-k = 15.178
-n = 2.0
-eq = 180.0
+[species.commonTorsions.parameters]
+k = 0.0
+n = 3.0
+eq = 0.0
 s = 1.0
 
-[species.commonTorsions.ca_m-ca_o-nc-ct_1]
+[[species.commonTorsions]]
+name = "hc_3-ct_3-ct_4-hc_4"
 form = "Cos"
-q14 = 0.5
-v14 = 0.5
 
-[species.commonTorsions.ca_m-ca_o-nc-ct_1.parameters]
-k = 15.178
-n = 2.0
-eq = 180.0
+[species.commonTorsions.parameters]
+k = 0.0
+n = 3.0
+eq = 0.0
 s = 1.0
 
-
-[species.commonTorsions.ca_o-nc-ca_o-ha_o]
+[[species.commonTorsions]]
+name = "ct_2-ct_3-ct_4-hc_4"
 form = "Cos"
-q14 = 0.5
-v14 = 0.5
 
-[species.commonTorsions.ca_o-nc-ca_o-ha_o.parameters]
-k = 15.178
-n = 2.0
-eq = 180.0
+[species.commonTorsions.parameters]
+k = 0.0
+n = 3.0
+eq = 0.0
 s = 1.0
 
-
-[species.commonTorsions.ct_1-nc-ca_o-ha_o]
+[[species.commonTorsions]]
+name = "hc_2-ct_2-ct_3-hc_3"
 form = "Cos"
-q14 = 0.5
-v14 = 0.5
 
-[species.commonTorsions.ct_1-nc-ca_o-ha_o.parameters]
-k = 15.178
-n = 2.0
-eq = 180.0
+[species.commonTorsions.parameters]
+k = 0.0
+n = 3.0
+eq = 0.0
 s = 1.0
 
-
-[species.commonTorsions.ca_p-ca_m-ca_o-nc]
+[[species.commonTorsions]]
+name = "ct_1-ct_2-ct_3-hc_3"
 form = "Cos"
-q14 = 0.5
-v14 = 0.5
 
-[species.commonTorsions.ca_p-ca_m-ca_o-nc.parameters]
-k = 15.178
-n = 2.0
-eq = 180.0
+[species.commonTorsions.parameters]
+k = 0.0
+n = 3.0
+eq = 0.0
 s = 1.0
 
-
-[species.commonTorsions.ca_p-ca_m-ca_o-ha_o]
+[[species.commonTorsions]]
+name = "ct_4-ct_3-ct_2-hc_2"
 form = "Cos"
-q14 = 0.5
-v14 = 0.5
 
-[species.commonTorsions.ca_p-ca_m-ca_o-ha_o.parameters]
-k = 15.178
-n = 2.0
-eq = 180.0
+[species.commonTorsions.parameters]
+k = 0.0
+n = 3.0
+eq = 0.0
 s = 1.0
 
-
-[species.commonTorsions.ha_m-ca_m-ca_o-nc]
-form = "Cos"
-q14 = 0.5
-v14 = 0.5
-
-[species.commonTorsions.ha_m-ca_m-ca_o-nc.parameters]
-k = 15.178
-n = 2.0
-eq = 180.0
-s = 1.0
-
-
-[species.commonTorsions.ha_m-ca_m-ca_o-ha_o]
-form = "Cos"
-q14 = 0.5
-v14 = 0.5
-
-[species.commonTorsions.ha_m-ca_m-ca_o-ha_o.parameters]
-k = 15.178
-n = 2.0
-eq = 180.0
-s = 1.0
-
-
-[species.commonTorsions.ca_m-ca_p-ca_m-ca_o]
-form = "Cos"
-q14 = 0.5
-v14 = 0.5
-
-[species.commonTorsions.ca_m-ca_p-ca_m-ca_o.parameters]
-k = 15.178
-n = 2.0
-eq = 180.0
-s = 1.0
-
-
-[species.commonTorsions.ca_m-ca_p-ca_m-ha_m]
-form = "Cos"
-q14 = 0.5
-v14 = 0.5
-
-[species.commonTorsions.ca_m-ca_p-ca_m-ha_m.parameters]
-k = 15.178
-n = 2.0
-eq = 180.0
-s = 1.0
-
-
-[species.commonTorsions.ca_o-ca_m-ca_p-ha_p]
-form = "Cos"
-q14 = 0.5
-v14 = 0.5
-
-[species.commonTorsions.ca_o-ca_m-ca_p-ha_p.parameters]
-k = 15.178
-n = 2.0
-eq = 180.0
-s = 1.0
-
-
-[species.commonTorsions.ha_m-ca_m-ca_p-ha_p]
-form = "Cos"
-q14 = 0.5
-v14 = 0.5
-
-[species.commonTorsions.ha_m-ca_m-ca_p-ha_p.parameters]
-k = 15.178
-n = 2.0
-eq = 180.0
-s = 1.0
-
-
-[species.commonTorsions.ca_o-nc-ct_1-ct_2]
+[[species.commonTorsions]]
+name = "ct_1-ct_2-ct_3-ct_4"
 form = "CosN"
-parameters = [
-0.0,
--0.4172,
-0.0,
--0.4759,
-]
-q14 = 0.5
-v14 = 0.5
+parameters = [-0.4882, 0.262, 5.3908, 0.6635, 0.3339]
 
-[species.commonTorsions.ca_o-nc-ct_1-hc_1]
+[[species.commonTorsions]]
+name = "hc_1-ct_1-ct_2-hc_2"
 form = "Cos"
-q14 = 0.5
-v14 = 0.5
 
-[species.commonTorsions.ca_o-nc-ct_1-hc_1.parameters]
+[species.commonTorsions.parameters]
 k = 0.0
 n = 3.0
 eq = 0.0
 s = 1.0
 
-
-[species.commonTorsions.ct_3-ct_2-ct_1-nc]
+[[species.commonTorsions]]
+name = "cm-ct_4-ct_3-ct_2"
 form = "CosN"
-parameters = [
--2.9885,
-0.0,
-6.7221,
-0.3547,
-]
-q14 = 0.5
-v14 = 0.5
+parameters = [0.0, 0.0, 6.0396, 0.5463]
 
-[species.commonTorsions.ct_3-ct_2-ct_1-hc_1]
+[[species.commonTorsions]]
+name = "ct_3-ct_2-ct_1-hc_1"
 form = "Cos"
-q14 = 0.5
-v14 = 0.5
 
-[species.commonTorsions.ct_3-ct_2-ct_1-hc_1.parameters]
+[species.commonTorsions.parameters]
 k = 0.0
 n = 3.0
 eq = 0.0
 s = 1.0
 
-
-[species.commonTorsions.hc_2-ct_2-ct_1-nc]
+[[species.commonTorsions]]
+name = "ca_m-ca_p-ca_m-ca_o"
 form = "Cos"
-q14 = 0.5
-v14 = 0.5
 
-[species.commonTorsions.hc_2-ct_2-ct_1-nc.parameters]
-k = 0.0
-n = 3.0
-eq = 0.0
+[species.commonTorsions.parameters]
+k = 15.178
+n = 2.0
+eq = 180.0
 s = 1.0
 
-
-[species.commonTorsions.hc_1-ct_1-ct_2-hc_2]
+[[species.commonTorsions]]
+name = "ha_m-ca_m-ca_o-nc"
 form = "Cos"
-q14 = 0.5
-v14 = 0.5
 
-[species.commonTorsions.hc_1-ct_1-ct_2-hc_2.parameters]
-k = 0.0
-n = 3.0
-eq = 0.0
+[species.commonTorsions.parameters]
+k = 15.178
+n = 2.0
+eq = 180.0
 s = 1.0
 
-
-[species.commonTorsions.ct_1-ct_2-ct_3-ct_4]
-form = "CosN"
-parameters = [
--0.4882,
-0.262,
-5.3908,
-0.6635,
-0.3339,
-]
-q14 = 0.5
-v14 = 0.5
-
-[species.commonTorsions.ct_4-ct_3-ct_2-hc_2]
+[[species.commonTorsions]]
+name = "ct_3-ct_4-cm-hm"
 form = "Cos"
-q14 = 0.5
-v14 = 0.5
 
-[species.commonTorsions.ct_4-ct_3-ct_2-hc_2.parameters]
-k = 0.0
-n = 3.0
-eq = 0.0
-s = 1.0
-
-
-[species.commonTorsions.ct_1-ct_2-ct_3-hc_3]
-form = "Cos"
-q14 = 0.5
-v14 = 0.5
-
-[species.commonTorsions.ct_1-ct_2-ct_3-hc_3.parameters]
-k = 0.0
-n = 3.0
-eq = 0.0
-s = 1.0
-
-
-[species.commonTorsions.hc_2-ct_2-ct_3-hc_3]
-form = "Cos"
-q14 = 0.5
-v14 = 0.5
-
-[species.commonTorsions.hc_2-ct_2-ct_3-hc_3.parameters]
-k = 0.0
-n = 3.0
-eq = 0.0
-s = 1.0
-
-
-[species.commonTorsions.cm-ct_4-ct_3-ct_2]
-form = "CosN"
-parameters = [
-0.0,
-0.0,
-6.0396,
-0.5463,
-]
-q14 = 0.5
-v14 = 0.5
-
-[species.commonTorsions.cm-ct_4-ct_3-hc_3]
-form = "Cos"
-q14 = 0.5
-v14 = 0.5
-
-[species.commonTorsions.cm-ct_4-ct_3-hc_3.parameters]
-k = 0.0
-n = 3.0
-eq = 0.0
-s = 1.0
-
-
-[species.commonTorsions.ct_2-ct_3-ct_4-hc_4]
-form = "Cos"
-q14 = 0.5
-v14 = 0.5
-
-[species.commonTorsions.ct_2-ct_3-ct_4-hc_4.parameters]
-k = 0.0
-n = 3.0
-eq = 0.0
-s = 1.0
-
-
-[species.commonTorsions.hc_3-ct_3-ct_4-hc_4]
-form = "Cos"
-q14 = 0.5
-v14 = 0.5
-
-[species.commonTorsions.hc_3-ct_3-ct_4-hc_4.parameters]
-k = 0.0
-n = 3.0
-eq = 0.0
-s = 1.0
-
-
-[species.commonTorsions.ct_3-ct_4-cm-hm]
-form = "Cos"
-q14 = 0.5
-v14 = 0.5
-
-[species.commonTorsions.ct_3-ct_4-cm-hm.parameters]
+[species.commonTorsions.parameters]
 k = 1.8773
 n = 3.0
 eq = 0.0
 s = 1.0
 
-
-[species.commonTorsions.hc_4-ct_4-cm-hm]
+[[species.commonTorsions]]
+name = "ca_m-ca_o-nc-ct_1"
 form = "Cos"
-q14 = 0.5
-v14 = 0.5
 
-[species.commonTorsions.hc_4-ct_4-cm-hm.parameters]
+[species.commonTorsions.parameters]
+k = 15.178
+n = 2.0
+eq = 180.0
+s = 1.0
+
+[[species.commonTorsions]]
+name = "ha_m-ca_m-ca_o-ha_o"
+form = "Cos"
+
+[species.commonTorsions.parameters]
+k = 15.178
+n = 2.0
+eq = 180.0
+s = 1.0
+
+[[species.commonTorsions]]
+name = "ct_1-nc-ca_o-ha_o"
+form = "Cos"
+
+[species.commonTorsions.parameters]
+k = 15.178
+n = 2.0
+eq = 180.0
+s = 1.0
+
+[[species.commonTorsions]]
+name = "cm-ct_4-ct_3-hc_3"
+form = "Cos"
+
+[species.commonTorsions.parameters]
 k = 0.0
 n = 3.0
 eq = 0.0
 s = 1.0
 
+[[species.commonTorsions]]
+name = "ca_p-ca_m-ca_o-ha_o"
+form = "Cos"
 
+[species.commonTorsions.parameters]
+k = 15.178
+n = 2.0
+eq = 180.0
+s = 1.0
+
+[[species.commonTorsions]]
+name = "hc_2-ct_2-ct_1-nc"
+form = "Cos"
+
+[species.commonTorsions.parameters]
+k = 0.0
+n = 3.0
+eq = 0.0
+s = 1.0
+
+[[species.commonTorsions]]
+name = "ct_3-ct_2-ct_1-nc"
+form = "CosN"
+parameters = [-2.9885, 0.0, 6.7221, 0.3547]
+
+[[species.commonTorsions]]
+name = "ca_o-nc-ca_o-ha_o"
+form = "Cos"
+
+[species.commonTorsions.parameters]
+k = 15.178
+n = 2.0
+eq = 180.0
+s = 1.0
+
+[[species.commonTorsions]]
+name = "ca_p-ca_m-ca_o-nc"
+form = "Cos"
+
+[species.commonTorsions.parameters]
+k = 15.178
+n = 2.0
+eq = 180.0
+s = 1.0
+
+[[species.commonTorsions]]
+name = "ca_m-ca_p-ca_m-ha_m"
+form = "Cos"
+
+[species.commonTorsions.parameters]
+k = 15.178
+n = 2.0
+eq = 180.0
+s = 1.0
+
+[[species.commonTorsions]]
+name = "ca_o-nc-ct_1-hc_1"
+form = "Cos"
+
+[species.commonTorsions.parameters]
+k = 0.0
+n = 3.0
+eq = 0.0
+s = 1.0
+
+[[species.commonTorsions]]
+name = "ha_m-ca_m-ca_p-ha_p"
+form = "Cos"
+
+[species.commonTorsions.parameters]
+k = 15.178
+n = 2.0
+eq = 180.0
+s = 1.0
+
+[[species.commonTorsions]]
+name = "ca_m-ca_o-nc-ca_o"
+form = "Cos"
+
+[species.commonTorsions.parameters]
+k = 15.178
+n = 2.0
+eq = 180.0
+s = 1.0
+
+[[species.commonTorsions]]
+name = "ca_o-ca_m-ca_p-ha_p"
+form = "Cos"
+
+[species.commonTorsions.parameters]
+k = 15.178
+n = 2.0
+eq = 180.0
+s = 1.0
+
+[[species.commonTorsions]]
+name = "ca_o-nc-ct_1-ct_2"
+form = "CosN"
+parameters = [0.0, -0.4172, 0.0, -0.4759]
 
 [[species.torsions]]
 common = "ca_m-ca_o-nc-ca_o"
@@ -1208,6 +1176,7 @@ k = 1
 l = 2
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ca_m-ca_o-nc-ct_1"
 i = 11
@@ -1216,6 +1185,7 @@ k = 1
 l = 2
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ca_o-nc-ca_o-ha_o"
 i = 5
@@ -1224,6 +1194,7 @@ k = 1
 l = 6
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ct_1-nc-ca_o-ha_o"
 i = 11
@@ -1232,6 +1203,7 @@ k = 1
 l = 6
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ca_p-ca_m-ca_o-nc"
 i = 0
@@ -1240,6 +1212,7 @@ k = 2
 l = 3
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ca_p-ca_m-ca_o-ha_o"
 i = 6
@@ -1248,6 +1221,7 @@ k = 2
 l = 3
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ha_m-ca_m-ca_o-nc"
 i = 0
@@ -1256,6 +1230,7 @@ k = 2
 l = 7
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ha_m-ca_m-ca_o-ha_o"
 i = 6
@@ -1264,6 +1239,7 @@ k = 2
 l = 7
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ca_m-ca_p-ca_m-ca_o"
 i = 1
@@ -1272,6 +1248,7 @@ k = 3
 l = 4
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ca_m-ca_p-ca_m-ha_m"
 i = 7
@@ -1280,6 +1257,7 @@ k = 3
 l = 4
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ca_o-ca_m-ca_p-ha_p"
 i = 1
@@ -1288,6 +1266,7 @@ k = 3
 l = 8
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ha_m-ca_m-ca_p-ha_p"
 i = 7
@@ -1296,6 +1275,7 @@ k = 3
 l = 8
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ca_m-ca_o-nc-ca_o"
 i = 1
@@ -1304,6 +1284,7 @@ k = 5
 l = 4
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ca_m-ca_o-nc-ct_1"
 i = 11
@@ -1312,6 +1293,7 @@ k = 5
 l = 4
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ca_m-ca_p-ca_m-ca_o"
 i = 2
@@ -1320,6 +1302,7 @@ k = 4
 l = 5
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ca_o-ca_m-ca_p-ha_p"
 i = 8
@@ -1328,6 +1311,7 @@ k = 4
 l = 5
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ca_p-ca_m-ca_o-nc"
 i = 3
@@ -1336,6 +1320,7 @@ k = 5
 l = 0
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ca_m-ca_p-ca_m-ha_m"
 i = 2
@@ -1344,6 +1329,7 @@ k = 4
 l = 9
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ha_m-ca_m-ca_p-ha_p"
 i = 8
@@ -1352,6 +1338,7 @@ k = 4
 l = 9
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ha_m-ca_m-ca_o-nc"
 i = 9
@@ -1360,6 +1347,7 @@ k = 5
 l = 0
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ca_o-nc-ca_o-ha_o"
 i = 1
@@ -1368,6 +1356,7 @@ k = 5
 l = 10
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ct_1-nc-ca_o-ha_o"
 i = 11
@@ -1376,6 +1365,7 @@ k = 5
 l = 10
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ca_p-ca_m-ca_o-ha_o"
 i = 3
@@ -1384,6 +1374,7 @@ k = 5
 l = 10
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ha_m-ca_m-ca_o-ha_o"
 i = 9
@@ -1392,6 +1383,7 @@ k = 5
 l = 10
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ca_o-nc-ct_1-ct_2"
 i = 1
@@ -1400,6 +1392,7 @@ k = 11
 l = 12
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ca_o-nc-ct_1-ct_2"
 i = 5
@@ -1408,6 +1401,7 @@ k = 11
 l = 12
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ca_o-nc-ct_1-hc_1"
 i = 1
@@ -1416,6 +1410,7 @@ k = 11
 l = 13
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ca_o-nc-ct_1-hc_1"
 i = 5
@@ -1424,6 +1419,7 @@ k = 11
 l = 13
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ca_o-nc-ct_1-hc_1"
 i = 1
@@ -1432,6 +1428,7 @@ k = 11
 l = 14
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ca_o-nc-ct_1-hc_1"
 i = 5
@@ -1440,6 +1437,7 @@ k = 11
 l = 14
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ct_3-ct_2-ct_1-nc"
 i = 0
@@ -1448,6 +1446,7 @@ k = 12
 l = 15
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ct_3-ct_2-ct_1-hc_1"
 i = 13
@@ -1456,6 +1455,7 @@ k = 12
 l = 15
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ct_3-ct_2-ct_1-hc_1"
 i = 14
@@ -1464,6 +1464,7 @@ k = 12
 l = 15
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "hc_2-ct_2-ct_1-nc"
 i = 0
@@ -1472,6 +1473,7 @@ k = 12
 l = 16
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "hc_1-ct_1-ct_2-hc_2"
 i = 13
@@ -1480,6 +1482,7 @@ k = 12
 l = 16
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "hc_1-ct_1-ct_2-hc_2"
 i = 14
@@ -1488,6 +1491,7 @@ k = 12
 l = 16
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "hc_2-ct_2-ct_1-nc"
 i = 0
@@ -1496,6 +1500,7 @@ k = 12
 l = 17
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "hc_1-ct_1-ct_2-hc_2"
 i = 13
@@ -1504,6 +1509,7 @@ k = 12
 l = 17
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "hc_1-ct_1-ct_2-hc_2"
 i = 14
@@ -1512,6 +1518,7 @@ k = 12
 l = 17
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ct_1-ct_2-ct_3-ct_4"
 i = 11
@@ -1520,6 +1527,7 @@ k = 15
 l = 18
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ct_4-ct_3-ct_2-hc_2"
 i = 16
@@ -1528,6 +1536,7 @@ k = 15
 l = 18
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ct_4-ct_3-ct_2-hc_2"
 i = 17
@@ -1536,6 +1545,7 @@ k = 15
 l = 18
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ct_1-ct_2-ct_3-hc_3"
 i = 11
@@ -1544,6 +1554,7 @@ k = 15
 l = 19
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "hc_2-ct_2-ct_3-hc_3"
 i = 16
@@ -1552,6 +1563,7 @@ k = 15
 l = 19
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "hc_2-ct_2-ct_3-hc_3"
 i = 17
@@ -1560,6 +1572,7 @@ k = 15
 l = 19
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ct_1-ct_2-ct_3-hc_3"
 i = 11
@@ -1568,6 +1581,7 @@ k = 15
 l = 20
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "hc_2-ct_2-ct_3-hc_3"
 i = 16
@@ -1576,6 +1590,7 @@ k = 15
 l = 20
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "hc_2-ct_2-ct_3-hc_3"
 i = 17
@@ -1584,6 +1599,7 @@ k = 15
 l = 20
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "cm-ct_4-ct_3-ct_2"
 i = 12
@@ -1592,6 +1608,7 @@ k = 18
 l = 21
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "cm-ct_4-ct_3-hc_3"
 i = 19
@@ -1600,6 +1617,7 @@ k = 18
 l = 21
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "cm-ct_4-ct_3-hc_3"
 i = 20
@@ -1608,6 +1626,7 @@ k = 18
 l = 21
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ct_2-ct_3-ct_4-hc_4"
 i = 12
@@ -1616,6 +1635,7 @@ k = 18
 l = 22
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "hc_3-ct_3-ct_4-hc_4"
 i = 19
@@ -1624,6 +1644,7 @@ k = 18
 l = 22
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "hc_3-ct_3-ct_4-hc_4"
 i = 20
@@ -1632,6 +1653,7 @@ k = 18
 l = 22
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ct_2-ct_3-ct_4-hc_4"
 i = 12
@@ -1640,6 +1662,7 @@ k = 18
 l = 23
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "hc_3-ct_3-ct_4-hc_4"
 i = 19
@@ -1648,6 +1671,7 @@ k = 18
 l = 23
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "hc_3-ct_3-ct_4-hc_4"
 i = 20
@@ -1656,6 +1680,7 @@ k = 18
 l = 23
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ct_3-ct_4-cm-hm"
 i = 15
@@ -1664,6 +1689,7 @@ k = 21
 l = 24
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "hc_4-ct_4-cm-hm"
 i = 22
@@ -1672,6 +1698,7 @@ k = 21
 l = 24
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "hc_4-ct_4-cm-hm"
 i = 23
@@ -1680,6 +1707,7 @@ k = 21
 l = 24
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ct_3-ct_4-cm-hm"
 i = 15
@@ -1688,6 +1716,7 @@ k = 21
 l = 25
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "hc_4-ct_4-cm-hm"
 i = 22
@@ -1696,6 +1725,7 @@ k = 21
 l = 25
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "hc_4-ct_4-cm-hm"
 i = 23
@@ -1704,6 +1734,7 @@ k = 21
 l = 25
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "ct_3-ct_4-cm-hm"
 i = 15
@@ -1712,6 +1743,7 @@ k = 21
 l = 26
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "hc_4-ct_4-cm-hm"
 i = 22
@@ -1720,6 +1752,7 @@ k = 21
 l = 26
 q14 = 0.5
 v14 = 0.5
+
 [[species.torsions]]
 common = "hc_4-ct_4-cm-hm"
 i = 23

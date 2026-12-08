@@ -1,33 +1,25 @@
-
 [species]
 name = "N2"
 
-[species.atomTypes]
-
-[species.atomTypes.N]
+[[species.atomTypes]]
+name = "N"
 z = "N"
 charge = 0.0
 form = "Undefined"
+exchangeable = false
 
 [[species.atoms]]
+q = 0.0
+r = [0.0, 0.0, 0.0]
+z = "N"
 index = 0
-z = "N"
-r = [
-0.0,
-0.0,
-0.0,
-]
-q = 0.0
 type = "N"
+
 [[species.atoms]]
-index = 1
-z = "N"
-r = [
-1.2,
-0.0,
-0.0,
-]
 q = 0.0
+r = [1.2, 0.0, 0.0]
+z = "N"
+index = 1
 type = "N"
 
 [[species.bonds]]
@@ -35,9 +27,9 @@ form = "None"
 i = 0
 j = 1
 
-[species.isotopologues]
+[[species.isotopologues]]
+name = "N15"
 
-[species.isotopologues.N15]
-N = 15
-
+[species.isotopologues.isotopes]
+N = 20
 

@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "templates/keyedVector.h"
 #include "templates/orderedMap.h"
 #include <toml.hpp>
 #include <vector>
@@ -130,7 +131,21 @@ void put(
     if (hasData)
         node[name] = result;
 }
+// KeyedVector<K, Serialisable>
+template <typename K, Serialisable V, typename Lambda>
+void put(
+    const KeyedVector<K, V> &kv, std::string name, SerialisedValue &node,
+    Lambda keyFormatter = [](const auto &key) { return std::format("{}", key); })
+{
+    if (kv.size() == 0)
+        return;
 
+    SerialisedValue result;
+    for (auto &[key, value] : kv)
+        put(value, keyFormatter(key), result);
+
+    node[name] = result;
+}
 } // namespace Serialiser
 
 namespace Deserialisable

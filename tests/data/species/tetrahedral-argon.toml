@@ -1,88 +1,74 @@
-
 [species]
 name = "TetrahedralArgon"
 
-[species.atomTypes]
-
-[species.atomTypes.Phantom]
-z = "Phantom"
-charge = 0.0
-form = "Undefined"
-
-[species.atomTypes.Ar]
+[[species.atomTypes]]
+name = "Ar"
 z = "Ar"
 charge = 0.0
 form = "Undefined"
+exchangeable = false
+
+[[species.atomTypes]]
+name = "Phantom"
+z = "Phantom"
+charge = 0.0
+form = "Undefined"
+exchangeable = false
 
 [[species.atoms]]
+q = 0.0
+r = [0.0, 0.0, 0.0]
+z = "Ar"
 index = 0
-z = "Ar"
-r = [
-0.0,
-0.0,
-0.0,
-]
-q = 0.0
 type = "Ar"
+
 [[species.atoms]]
+q = 0.0
+r = [0.0, 1.42, 0.0]
+z = "Phantom"
 index = 1
-z = "Phantom"
-r = [
-0.0,
-1.42,
-0.0,
-]
-q = 0.0
 type = "Phantom"
+
 [[species.atoms]]
+q = 0.0
+r = [0.0, 0.474005, -1.33834]
+z = "Phantom"
 index = 2
-z = "Phantom"
-r = [
-0.0,
-0.474005,
--1.33834,
-]
-q = 0.0
 type = "Phantom"
+
 [[species.atoms]]
+q = 0.0
+r = [1.15967, -0.472997, 0.669489]
+z = "Phantom"
 index = 3
-z = "Phantom"
-r = [
-1.15967,
--0.472997,
-0.669489,
-]
-q = 0.0
 type = "Phantom"
+
 [[species.atoms]]
-index = 4
-z = "Phantom"
-r = [
--1.15959,
--0.472997,
-0.669489,
-]
 q = 0.0
+r = [-1.15959, -0.472997, 0.669489]
+z = "Phantom"
+index = 4
 type = "Phantom"
 
-[species.commonBonds]
-
-[species.commonBonds.Ar-Phantom]
+[[species.commonBonds]]
+name = "Ar-Phantom"
 form = "None"
-
 
 [[species.bonds]]
 common = "Ar-Phantom"
 i = 0
 j = 1
+
 [[species.bonds]]
 common = "Ar-Phantom"
 i = 0
 j = 2
+
 [[species.bonds]]
 common = "Ar-Phantom"
 i = 0
 j = 3
+
 [[species.bonds]]
 common = "Ar-Phantom"
 i = 0

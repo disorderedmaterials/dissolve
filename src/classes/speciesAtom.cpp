@@ -190,7 +190,10 @@ void SpeciesAtom::deserialise(const SerialisedValue &node)
                                    auto name = Deserialisable::extracted<std::string>(innerNode);
                                    atomType_ = parent_->findAtomType(name);
                                    if (atomType_ == nullptr)
+                                   {
+                                       printf("ATOM TYPE POINTER IS NULL\n");
                                        atomType_ = parent_->addAtomType(Z_, name);
+                                   }
                                });
 }
 

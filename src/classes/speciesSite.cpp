@@ -510,6 +510,7 @@ std::vector<std::shared_ptr<Site>> SpeciesSite::createFromParent() const
 void SpeciesSite::serialise(std::string tag, SerialisedValue &target) const
 {
     auto &site = target[tag];
+    site["name"] = name_;
     if (type_ != SiteType::Static)
         site["type"] = siteTypes().serialise(type_);
     if (originMassWeighted_)
@@ -535,6 +536,8 @@ void SpeciesSite::serialise(std::string tag, SerialisedValue &target) const
 // Read values from a serialisable value
 void SpeciesSite::deserialise(const SerialisedValue &node)
 {
+    Deserialisable::deserialiseFrom(name_, {node, "name"});
+
     type_ = siteTypes().deserialise(Deserialisable::deser_or(node, "type", std::string("static")));
 
     std::vector<int> indices;

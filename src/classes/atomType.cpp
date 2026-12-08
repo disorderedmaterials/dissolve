@@ -69,6 +69,7 @@ void AtomType::serialise(std::string tag, SerialisedValue &target) const
 {
     auto &atomType = target[tag];
 
+    Serialiser::put(name_, "name", atomType);
     atomType["z"] = Serialiser::ser(Elements::symbol(Z_));
     atomType["charge"] = charge_;
     atomType["form"] = ShortRangeFunctions::forms().keyword(interactionPotential_.form());
@@ -88,6 +89,7 @@ void AtomType::serialise(std::string tag, SerialisedValue &target) const
 // Read values from a serialisable value
 void AtomType::deserialise(SerialisedValue node)
 {
+    Deserialisable::deserialiseFrom(name_, {node, "name"});
     Z_ = Elements::element(Deserialisable::extracted<std::string>(node.at("z")));
     charge_ = Deserialisable::deser_or<double>(node, "charge", 0.0);
     exchangeable_ = Deserialisable::deser_or<bool>(node, "exchangeable", false);
