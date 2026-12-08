@@ -10,6 +10,10 @@
 #include "templates/algorithms.h"
 #include <filesystem>
 
+/*
+ * Partials Data
+ */
+
 // Initialise
 void PartialSet::initialise(const KeyedVector<const SpeciesBaseNode *, int> &speciesPopulations, bool triangular)
 {
@@ -375,6 +379,13 @@ void PartialSet::operator+=(const double delta) { adjust(delta); }
 
 void PartialSet::operator+=(const PartialSet &source)
 {
+    // If we are completely empty, just copy the source data in its entirety
+    if (partials_.empty())
+    {
+        *this = source;
+        return;
+    }
+
     // Full partials
     for (auto &[key, partial] : source.partials_.map())
         partials_.map()[key] += partial;

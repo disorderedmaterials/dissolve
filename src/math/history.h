@@ -14,14 +14,9 @@
 // Requires that the template class T is itself a Serialisable and implements the += and * operators
 template <class T> class History
 {
-    public:
-    History(std::function<T()> initialiser = {}) : initialiser_(std::move(initialiser)) {}
-
     private:
     // Stored historical data
     std::vector<std::unique_ptr<T>> history_;
-    // Object initialisation function (if required)
-    std::function<T()> initialiser_{};
 
     public:
     // Clear all data in the history
@@ -42,7 +37,7 @@ template <class T> class History
     T average() const
     {
         // Perform averaging of the datasets that we have
-        T averaged = initialiser_ ? initialiser_() : T();
+        T averaged;
 
         auto weight = 1.0 / history_.size();
         for (auto &data : history_)
@@ -67,8 +62,7 @@ template <class T> class History
         return Deserialisable::vector(node,
                                       [&](const auto &value)
                                       {
-                                          auto &unique =
-                                              history_.emplace_back(std::make_unique<T>(initialiser_ ? initialiser_() : T()));
+                                          auto &unique = history_.emplace_back(std::make_unique<T>());
                                           unique->deserialise(value);
                                       });
     }

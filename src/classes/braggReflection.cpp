@@ -10,10 +10,13 @@ BraggReflectionVector::BraggReflectionVector(const BraggReflectionVector &other)
 std::vector<BraggReflection> &BraggReflectionVector::values() { return reflections_; }
 
 // Addition in place operator
-void BraggReflectionVector::operator+=(BraggReflectionVector other)
+void BraggReflectionVector::operator+=(const BraggReflectionVector &other)
 {
-    for (auto i = 0; i < values().size(); ++i)
-        (*this)[i] += other[i];
+    if (reflections_.empty())
+        (*this) = other;
+    else
+        for (auto i = 0; i < values().size(); ++i)
+            (*this)[i] += other[i];
 }
 
 // Multiplication operator
