@@ -28,7 +28,9 @@ TEST(EmpiricalFormulaTest, Examples)
     SpeciesNode benzene(nullptr);
     benzene.load("species/benzene.toml");
     EXPECT_EQ(EmpiricalFormula::formula(benzene.atoms(), [](const auto &i) { return i.Z(); }), "C6H6");
-
+    SerialisedValue node;
+    benzene.serialise("node", node);
+    std::cout << node << std::endl;
     SpeciesNode methane(nullptr);
     methane.load("species/methane.toml");
     EXPECT_EQ(EmpiricalFormula::formula(methane.atoms(), [](const auto &i) { return i.Z(); }), "CH4");

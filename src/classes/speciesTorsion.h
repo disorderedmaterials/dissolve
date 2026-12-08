@@ -88,8 +88,7 @@ class SpeciesTorsion : public SpeciesIntra<SpeciesTorsion, TorsionFunctions>
 class CommonTorsion : public SpeciesTorsion
 {
     public:
-    explicit CommonTorsion(std::string_view name) : SpeciesTorsion(), name_{name} {};
-    using SpeciesIntra<SpeciesTorsion, TorsionFunctions>::deserialise;
+    explicit CommonTorsion(std::string_view name = "") : name_{name} {};
 
     /*
      * Identifying Name
@@ -103,4 +102,13 @@ class CommonTorsion : public SpeciesTorsion
     void setName(std::string_view name) override { name_ = name; }
     // Return identifying name
     std::string_view name() const override { return name_; }
+
+    /*
+     * Serialisation
+     */
+    public:
+    // Express as a serialisable value
+    void serialise(std::string tag, SerialisedValue &target) const;
+    // Read values from a serialisable value
+    void deserialise(const SerialisedValue &node);
 };

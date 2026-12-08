@@ -95,3 +95,18 @@ void SpeciesImproper::deserialise(const SerialisedValue &node)
     SpeciesIntra<SpeciesImproper, TorsionFunctions>::deserialise(node,
                                                                  [&](auto &form) { return parent_->getCommonImproper(form); });
 }
+
+// Express as a serialisable value
+void CommonImproper::serialise(std::string tag, SerialisedValue &target) const
+{
+    target[tag]["name"] = name_;
+    SpeciesIntra<SpeciesImproper, TorsionFunctions>::serialise(tag, target);
+}
+
+// Read values from a serialisable value
+void CommonImproper::deserialise(const SerialisedValue &node)
+{
+    Deserialisable::deserialiseFrom(name_, {node, "name"});
+
+    SpeciesIntra<SpeciesImproper, TorsionFunctions>::deserialise(node, [&](auto &form) { return parent_->getCommonImproper(form); });
+}

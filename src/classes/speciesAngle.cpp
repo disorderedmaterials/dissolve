@@ -185,3 +185,18 @@ void SpeciesAngle::deserialise(const SerialisedValue &node)
 
     SpeciesIntra<SpeciesAngle, AngleFunctions>::deserialise(node, [&](auto &form) { return parent_->getCommonAngle(form); });
 }
+
+// Express as a serialisable value
+void CommonAngle::serialise(std::string tag, SerialisedValue &target) const
+{
+    target[tag]["name"] = name_;
+    SpeciesIntra<SpeciesAngle, AngleFunctions>::serialise(tag, target);
+}
+
+// Read values from a serialisable value
+void CommonAngle::deserialise(const SerialisedValue &node)
+{
+    Deserialisable::deserialiseFrom(name_, {node, "name"});
+
+    SpeciesIntra<SpeciesAngle, AngleFunctions>::deserialise(node, [&](auto &form) { return parent_->getCommonAngle(form); });
+}

@@ -66,8 +66,7 @@ class SpeciesAngle : public SpeciesIntra<SpeciesAngle, AngleFunctions>
 class CommonAngle : public SpeciesAngle
 {
     public:
-    explicit CommonAngle(std::string_view name) : SpeciesAngle(), name_{name} {};
-    using SpeciesIntra<SpeciesAngle, AngleFunctions>::deserialise;
+    explicit CommonAngle(std::string_view name = "") : name_{name} {};
 
     /*
      * Identifying Name
@@ -81,4 +80,13 @@ class CommonAngle : public SpeciesAngle
     void setName(std::string_view name) override { name_ = name; }
     // Return identifying name
     std::string_view name() const override { return name_; }
+
+    /*
+     * Serialisation
+     */
+    public:
+    // Express as a serialisable value
+    void serialise(std::string tag, SerialisedValue &target) const;
+    // Read values from a serialisable value
+    void deserialise(const SerialisedValue &node);
 };
