@@ -1,30 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (c) 2026 Team Dissolve and contributors
 
-#include "gui2/models/bondMesh.h"
-#include "nodes/structure/speciesBase.h"
-
-double BondMesh::scale() const { return scale_; }
-
-void BondMesh::setScale(const double scl)
-{
-    scale_ = scl;
-    buildMesh();
-}
-
-const Configuration *BondMesh::configuration() const { return config_; }
-
-void BondMesh::setConfiguration(const Configuration *config)
-{
-    if (config_ != nullptr && config_ == config)
-        updatePositions();
-    else
-    {
-        config_ = config;
-        buildMesh();
-    }
-}
-
+#include "bondMesh.h"
+#include "nodes/structure/species.h"
 void BondMesh::updatePositions(bool emits)
 {
     auto center = config_->box().axisLengths();
@@ -53,10 +31,8 @@ void BondMesh::buildMesh()
     colours_.reserve(config_->atoms().size());
     for (auto &atom : config_->atoms())
     {
-        if (atom.Z() == Elements::C)
-            colours_.append(QVector4D(0.0, 1.0, 0.0, 1.0));
-        else
-            colours_.append(QVector4D(1.0, 1.0, 1.0, 1.0));
+        auto color = mapping_.value(atom.Z(), defaultAtom_);
+        colours_.append(QVector4D(color.redF(), color.greenF(), color.blueF(), color.alphaF()));
     }
 
     for (auto &mol : config_->molecules())
@@ -66,9 +42,3 @@ void BondMesh::buildMesh()
     Q_EMIT(newGeometry());
     Q_EMIT(newConfig());
 }
-
-QList<QVector3D> BondMesh::positions() const { return positions_; }
-
-QList<QVector4D> BondMesh::colours() const { return colours_; }
-
-QList<uint> BondMesh::indexes() const { return indexes_; }
