@@ -409,3 +409,18 @@ void SpeciesTorsion::deserialise(const SerialisedValue &node)
 
     Deserialisable::optionalOn(node, "v14", [this](const auto node) { vdw14Scaling_ = node.as_floating(); });
 }
+
+// Express as a serialisable value
+void CommonTorsion::serialise(std::string tag, SerialisedValue &target) const
+{
+    target[tag]["name"] = name_;
+    SpeciesIntra<SpeciesTorsion, TorsionFunctions>::serialise(tag, target);
+}
+
+// Read values from a serialisable value
+void CommonTorsion::deserialise(const SerialisedValue &node)
+{
+    Deserialisable::deserialiseFrom(name_, {node, "name"});
+
+    SpeciesIntra<SpeciesTorsion, TorsionFunctions>::deserialise(node, [&](auto &form) { return parent_->getCommonTorsion(form); });
+}

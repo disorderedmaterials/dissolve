@@ -183,18 +183,18 @@ void SpeciesBaseNode::serialise(std::string tag, SerialisedValue &target) const
     auto &result = target[tag];
     result["name"] = name_;
 
-    Serialiser::fromVectorToTable(atomTypes_, "atomTypes", result);
+    Serialiser::put(atomTypes_, "atomTypes", result);
     Serialiser::put(atoms_, "atoms", result);
-    Serialiser::fromVectorToTable<>(commonBonds_, "commonBonds", result);
+    Serialiser::put(commonBonds_, "commonBonds", result);
     Serialiser::put(bonds_, "bonds", result);
-    Serialiser::fromVectorToTable<>(commonAngles_, "commonAngles", result);
+    Serialiser::put(commonAngles_, "commonAngles", result);
     Serialiser::put(angles_, "angles", result);
-    Serialiser::fromVectorToTable<>(commonTorsions_, "commonTorsions", result);
+    Serialiser::put(commonTorsions_, "commonTorsions", result);
     Serialiser::put(torsions_, "torsions", result);
-    Serialiser::fromVectorToTable<>(commonImpropers_, "commonImpropers", result);
+    Serialiser::put(commonImpropers_, "commonImpropers", result);
     Serialiser::put(impropers_, "impropers", result);
-    Serialiser::fromVectorToTable<>(isotopologues_, "isotopologues", result);
-    Serialiser::fromVectorToTable<>(sites_, "sites", result);
+    Serialiser::put(isotopologues_, "isotopologues", result);
+    Serialiser::put(sites_, "sites", result);
     if (box_.type() != Box::BoxType::None)
         result["box"] = Serialiser::ser(box_);
     Serialiser::put(instances_, "instances", result);
@@ -205,17 +205,12 @@ void SpeciesBaseNode::deserialise(const SerialisedValue &node)
 {
     Deserialisable::deserialiseFrom(name_, node.at("name"));
 
-    Deserialisable::map(node, "atomTypes", [this](const std::string &name, const auto &data)
-                        { atomTypes_.emplace_back(std::make_shared<AtomType>(name))->deserialise(data); });
+    Deserialisable::deserialiseFrom(atomTypes_, {node, "atomTypes"});
 
-    Deserialisable::map(node, "commonBonds", [this](const std::string &name, const SerialisedValue &bond)
-                        { commonBonds_.emplace_back(std::make_unique<CommonBond>(name))->deserialise(bond); });
-    Deserialisable::map(node, "commonAngles", [this](const std::string &name, const SerialisedValue &bond)
-                        { commonAngles_.emplace_back(std::make_unique<CommonAngle>(name))->deserialise(bond); });
-    Deserialisable::map(node, "commonTorsions", [this](const std::string &name, const SerialisedValue &bond)
-                        { commonTorsions_.emplace_back(std::make_unique<CommonTorsion>(name))->deserialise(bond); });
-    Deserialisable::map(node, "commonImpropers", [this](const std::string &name, const SerialisedValue &bond)
-                        { commonImpropers_.emplace_back(std::make_unique<CommonImproper>(name))->deserialise(bond); });
+    Deserialisable::deserialiseFrom(commonBonds_, {node, "commonBonds"});
+    Deserialisable::deserialiseFrom(commonAngles_, {node, "commonAngles"});
+    Deserialisable::deserialiseFrom(commonTorsions_, {node, "commonTorsions"});
+    Deserialisable::deserialiseFrom(commonImpropers_, {node, "commonImpropers"});
 
     Deserialisable::deserialiseFrom(atoms_, node.at("atoms"), this);
 
