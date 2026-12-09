@@ -331,12 +331,11 @@ void Graph::deserialise(const SerialisedValue &node)
 
                           child->deserialise(value);
                       });
-    Deserialiser::createFrom(edges_, {node, "edges"},
-                             [this](const auto &edgeDefinitionNode)
-                             {
-                                 auto edgeDefinition = Deserialiser::extracted<EdgeDefinition>(edgeDefinitionNode);
-                                 return Edge::create(this, edgeDefinition);
-                             });
+    if (node.contains("edges"))
+    {
+        for (auto &edgeData : node.at("edges").as_array())
+            addEdge(Deserialiser::extracted<EdgeDefinition>(edgeData));
+    }
 }
 
 // Resolve internal resolvable name references with supplied data
