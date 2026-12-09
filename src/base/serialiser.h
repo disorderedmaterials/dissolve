@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "templates/algorithms.h"
 #include "templates/keyedVector.h"
 #include "templates/orderedMap.h"
 #include <toml.hpp>
@@ -148,7 +149,7 @@ void put(
 }
 } // namespace Serialiser
 
-namespace Deserialisable
+namespace Deserialiser
 {
 
 class SerialisedValueRef
@@ -171,10 +172,89 @@ class SerialisedValueRef
     bool isValid() const { return childName_.empty() || node_.contains(childName_); }
 };
 
-void deserialiseFrom(bool &a, const SerialisedValueRef &source);
-void deserialiseFrom(int &a, const SerialisedValueRef &source);
-void deserialiseFrom(long &a, const SerialisedValueRef &source);
-void deserialiseFrom(float &a, const SerialisedValueRef &source);
-void deserialiseFrom(double &a, const SerialisedValueRef &source);
-void deserialiseFrom(std::string &a, const SerialisedValueRef &source);
-} // namespace Deserialisable
+/*
+ * Exactly as with Serialisable above, objects to be deserialised must provide a deserialise(const SerialisedValue &value)
+ * function, enforced via the get() concept.
+ */
+
+// PODs
+void get(bool &a, const SerialisedValueRef &source);
+void get(int &a, const SerialisedValueRef &source);
+void get(long &a, const SerialisedValueRef &source);
+void get(float &a, const SerialisedValueRef &source);
+void get(double &a, const SerialisedValueRef &source);
+void get(std::string &a, const SerialisedValueRef &source);
+
+// Smart Pointers
+template <typename T>
+concept DeserialisablePointer = requires(T &a, std::string tag, const SerialisedValue &source) { a->deserialise(source); };
+template <DeserialisablePointer T> void get(T &a, const SerialisedValueRef &source) { a->deserialise(source.node()); }
+
+// Class Objects
+template <typename T>
+concept DeserialisableObject = requires(T &a, const SerialisedValue &source) { a.deserialise(source); };
+template <DeserialisableObject T> void get(T &a, const SerialisedValueRef &source) { a.deserialise(source.node()); }
+
+// A Deserialisable is anything with a valid get() overload
+template <typename T>
+concept Deserialisable = requires(T &a, const SerialisedValueRef &source) { get(a, source); };
+
+// Deserialise and return extracted value
+template <Deserialisable T> T extracted(const SerialisedValueRef &source)
+{
+    T a;
+    get(a, source);
+    return a;
+}
+
+// std::vector<Deserialisable> with (optional) constructor arguments for the value_type
+template <Deserialisable T, class... ConstructorArgs>
+void get(std::vector<T> &v, const SerialisedValueRef &source, ConstructorArgs... args)
+{
+    v.clear();
+
+    for (auto &item : source.node().as_array())
+    {
+        if constexpr (is_unique_ptr<T>)
+            get(v.emplace_back(std::make_unique<typename T::element_type>(args...)), item);
+        else if constexpr (is_shared_ptr<T>)
+            get(v.emplace_back(std::make_shared<typename T::element_type>(args...)), item);
+        else
+            get(v.emplace_back(args...), item);
+    }
+}
+// std::vector<std::vector<Deserialisable>>
+template <Deserialisable T, class... ConstructorArgs>
+void get(std::vector<std::vector<T>> &v, const SerialisedValueRef &source, ConstructorArgs... args)
+{
+    v.clear();
+
+    for (auto &vectorItem : source.node().as_array())
+    {
+        auto &innerVector = v.emplace_back(args...);
+        get(innerVector, vectorItem);
+    }
+}
+// KeyedVector<K, Deserialisable>
+template <typename K, Deserialisable V, typename Lambda>
+void get(KeyedVector<K, V> &kv, const SerialisedValueRef &source, Lambda keyExtractor)
+{
+    kv.clear();
+
+    if (source.isValid())
+        for (auto &[key, value] : source.node().as_table())
+            kv.set(keyExtractor(key), extracted<V>(value));
+}
+// std::optional<Deserialisable>
+template <Deserialisable T> void get(std::optional<T> &a, const SerialisedValueRef &source)
+{
+    if (source.isValid())
+    {
+        a.emplace();
+        get(*a, source.node());
+    }
+    else
+        a.reset();
+}
+
+} // namespace Deserialiser

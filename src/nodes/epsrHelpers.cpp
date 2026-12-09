@@ -361,10 +361,10 @@ void EPSRNamedTargetWeights::serialise(std::string tag, SerialisedValue &target)
 void EPSRNamedTargetWeights::deserialise(const SerialisedValue &node)
 {
     weights_.clear();
-    return Deserialisable::map(node,
-                               [&](const auto &key, const auto &value)
-                               {
-                                   std::pair<std::string, double> mapping(std::string(key), 1.0);
-                                   weights_.insert(mapping);
-                               });
+    return Deserialiser::map(node,
+                             [&](const auto &key, const auto &value)
+                             {
+                                 std::pair<std::string, double> mapping(std::string(key), 1.0);
+                                 weights_.insert(mapping);
+                             });
 }

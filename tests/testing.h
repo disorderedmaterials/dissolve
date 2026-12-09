@@ -111,6 +111,6 @@ template <class T> void tomlRoundTrip(T &a, T &b)
 {
     SerialisedValue serialised;
     ASSERT_NO_THROW(Serialiser::put(a, "data", serialised));
-    ASSERT_NO_THROW(Deserialisable::deserialiseFrom(b, serialised.at("data")));
+    ASSERT_NO_THROW(Deserialiser::get(b, serialised.at("data")));
 }
 }; // namespace UnitTest

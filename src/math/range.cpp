@@ -58,8 +58,8 @@ void Range::serialise(std::string tag, SerialisedValue &target) const
 // Read values from a serialisable value
 void Range::deserialise(const SerialisedValue &node)
 {
-    Deserialisable::deserialiseFrom(minimum_, node.at("min"));
-    Deserialisable::deserialiseFrom(maximum_, node.at("max"));
+    Deserialiser::get(minimum_, node.at("min"));
+    Deserialiser::get(maximum_, node.at("max"));
 }
 
 // Equality

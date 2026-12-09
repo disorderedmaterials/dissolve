@@ -324,19 +324,19 @@ void Graph::serialise(std::string tag, SerialisedValue &target) const
 void Graph::deserialise(const SerialisedValue &node)
 {
     Node::deserialise(node);
-    Deserialisable::map(node, "nodes",
-                        [this](const auto name, const auto &value)
-                        {
-                            auto child = createNode(Deserialisable::extracted<std::string>(value.at("type")), name);
+    Deserialiser::map(node, "nodes",
+                      [this](const auto name, const auto &value)
+                      {
+                          auto child = createNode(Deserialiser::extracted<std::string>(value.at("type")), name);
 
-                            child->deserialise(value);
-                        });
-    Deserialisable::createFrom(edges_, {node, "edges"},
-                               [this](const auto &edgeDefinitionNode)
-                               {
-                                   auto edgeDefinition = Deserialisable::extracted<EdgeDefinition>(edgeDefinitionNode);
-                                   return Edge::create(this, edgeDefinition);
-                               });
+                          child->deserialise(value);
+                      });
+    Deserialiser::createFrom(edges_, {node, "edges"},
+                             [this](const auto &edgeDefinitionNode)
+                             {
+                                 auto edgeDefinition = Deserialiser::extracted<EdgeDefinition>(edgeDefinitionNode);
+                                 return Edge::create(this, edgeDefinition);
+                             });
 }
 
 // Resolve internal resolvable name references with supplied data

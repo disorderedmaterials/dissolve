@@ -133,72 +133,8 @@ void fromMap(const std::map<K, V> &map, std::string name, SerialisedValue &node,
 
 } // namespace Serialiser
 
-namespace Deserialisable
+namespace Deserialiser
 {
-// Smart Pointers
-template <typename T>
-concept DeserialisablePointer = requires(T &a, std::string tag, const SerialisedValue &source) { a->deserialise(source); };
-template <DeserialisablePointer T> void deserialiseFrom(T &a, const SerialisedValueRef &source)
-{
-    if (source.isValid())
-        a->deserialise(source.node());
-}
-
-// Class Objects
-template <typename T>
-concept DeserialisableObject = requires(T &a, const SerialisedValue &source) { a.deserialise(source); };
-template <DeserialisableObject T> void deserialiseFrom(T &a, const SerialisedValueRef &source)
-{
-    if (source.isValid())
-        a.deserialise(source.node());
-}
-
-// A Deserialisable is anything with a valid deserialiseFrom() overload
-template <typename T>
-concept Deserialisable = requires(T &a, const SerialisedValueRef &source) { deserialiseFrom(a, source); };
-
-// std::vector<Deserialisable> with (optional) constructor arguments for the value_type
-template <Deserialisable T, class... ConstructorArgs>
-void deserialiseFrom(std::vector<T> &v, const SerialisedValueRef &source, ConstructorArgs... args)
-{
-    v.clear();
-
-    if (source.isValid())
-        for (auto &item : source.node().as_array())
-        {
-            if constexpr (is_unique_ptr<T>)
-                deserialiseFrom(v.emplace_back(std::make_unique<typename T::element_type>(args...)), item);
-            else if constexpr (is_shared_ptr<T>)
-                deserialiseFrom(v.emplace_back(std::make_shared<typename T::element_type>(args...)), item);
-            else
-                deserialiseFrom(v.emplace_back(args...), item);
-        }
-}
-// std::vector<std::vector<Deserialisable>>
-template <Deserialisable T, class... ConstructorArgs>
-void deserialiseFrom(std::vector<std::vector<T>> &v, const SerialisedValueRef &source, ConstructorArgs... args)
-{
-    v.clear();
-
-    if (source.isValid())
-        for (auto &vectorItem : source.node().as_array())
-        {
-            auto &innerVector = v.emplace_back(args...);
-            deserialiseFrom(innerVector, vectorItem);
-        }
-}
-// std::optional<Deserialisable>
-template <Deserialisable T> void deserialiseFrom(std::optional<T> &a, const SerialisedValueRef &source)
-{
-    if (source.isValid())
-    {
-        a.emplace();
-        deserialiseFrom(*a, source.node());
-    }
-    else
-        a.reset();
-}
-
 // std::vector<Deserialisable> with custom node data processor
 template <Deserialisable T, typename Lambda>
 void processFrom(std::vector<T> &v, const SerialisedValueRef &source, Lambda nodeProcessor)
@@ -217,14 +153,6 @@ void processFrom(std::vector<T> &v, const SerialisedValueRef &source, Lambda nod
         }
 }
 
-// Deserialise and return extracted value
-template <Deserialisable T> T extracted(const SerialisedValueRef &source)
-{
-    T a;
-    deserialiseFrom(a, source);
-    return a;
-}
-
 // std::vector<Deserialisable> with custom object instantiation
 template <Deserialisable T, typename Lambda>
 void createFrom(std::vector<T> &v, const SerialisedValueRef &source, Lambda elementCreator)
@@ -235,23 +163,13 @@ void createFrom(std::vector<T> &v, const SerialisedValueRef &source, Lambda elem
         for (auto &item : source.node().as_array())
             v.emplace_back(elementCreator(item));
 }
-// KeyedVector<K, Deserialisable>
-template <typename K, Deserialisable V, typename Lambda>
-void get(KeyedVector<K, V> &kv, const SerialisedValueRef &source, Lambda keyExtractor)
-{
-    kv.clear();
-
-    if (source.isValid())
-        for (auto &[key, value] : source.node().as_table())
-            kv.set(keyExtractor(key), extracted<V>(value));
-}
 
 template <Deserialisable T> T deser_or(const SerialisedValue &target, std::string tag, T def)
 {
     T a;
     if (target.contains(tag))
     {
-        deserialiseFrom(a, target.at(tag));
+        get(a, target.at(tag));
         return a;
     }
     else
@@ -313,4 +231,4 @@ template <typename T, typename U> bool getIfPresent(const SerialisedValue &node,
     destination = toml::find<T>(node, name);
     return true;
 }
-} // namespace Deserialisable
+} // namespace Deserialiser

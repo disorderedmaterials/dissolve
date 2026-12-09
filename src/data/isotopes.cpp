@@ -529,17 +529,14 @@ double absorptionXS(Isotope tope) { return sears91Data_[tope].absorptionXS(); }
 // TOML Conversion
 namespace Serialiser
 {
-void serialiseOnto(const Sears91::Isotope &isotope, std::string tag, SerialisedValue node)
-{
-    node[tag] = static_cast<int>(isotope);
-}
+void put(const Sears91::Isotope &isotope, std::string tag, SerialisedValue node) { node[tag] = static_cast<int>(isotope); }
 }; // namespace Serialiser
 
-namespace Deserialisable
+namespace Deserialiser
 {
-void deserialiseFrom(Sears91::Isotope &isotope, const SerialisedValueRef &source)
+void get(Sears91::Isotope &isotope, const SerialisedValueRef &source)
 {
     if (source.isValid())
-        isotope = static_cast<Sears91::Isotope>(Elements::element(Deserialisable::extracted<int>(source.node())));
+        isotope = static_cast<Sears91::Isotope>(Elements::element(Deserialiser::extracted<int>(source.node())));
 }
-}; // namespace Deserialisable
+}; // namespace Deserialiser

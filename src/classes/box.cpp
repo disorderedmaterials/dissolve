@@ -572,5 +572,5 @@ void Box::serialise(std::string tag, SerialisedValue &target) const
 // Read values from a serialisable value
 void Box::deserialise(const SerialisedValue &node)
 {
-    initialise(Deserialisable::extracted<Vector3>(node.at("lengths")), Deserialisable::extracted<Vector3>(node.at("angles")));
+    initialise(Deserialiser::extracted<Vector3>(node.at("lengths")), Deserialiser::extracted<Vector3>(node.at("angles")));
 }

@@ -40,7 +40,7 @@ bool Geometry::operator!=(const Geometry &rhs) const { return !(rhs == *this); }
 
 namespace Serialiser
 {
-void serialiseOnto(const Geometry::GeometryType &e, std::string tag, SerialisedValue &node)
+void put(const Geometry::GeometryType &e, std::string tag, SerialisedValue &node)
 {
     switch (e)
     {
@@ -56,9 +56,9 @@ void serialiseOnto(const Geometry::GeometryType &e, std::string tag, SerialisedV
 }
 }; // namespace Serialiser
 
-namespace Deserialisable
+namespace Deserialiser
 {
-void deserialiseFrom(Geometry::GeometryType &e, const SerialisedValue &target)
+void get(Geometry::GeometryType &e, const SerialisedValue &target)
 {
     auto typeString = target.as_string();
     if (typeString == "angle")
@@ -72,4 +72,4 @@ void deserialiseFrom(Geometry::GeometryType &e, const SerialisedValue &target)
             std::format("Unhandled geometry type '{}' - can't convert from TOML value.\n", std::string(typeString)),
             target.location());
 }
-} // namespace Deserialisable
+} // namespace Deserialiser

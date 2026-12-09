@@ -481,22 +481,22 @@ void PairPotential::serialise(std::string tag, SerialisedValue &target) const
 // Read values from a serialisable value
 void PairPotential::deserialise(const SerialisedValue &node)
 {
-    Deserialisable::deserialiseFrom(nameI_, node.at("nameI"));
-    Deserialisable::deserialiseFrom(nameJ_, node.at("nameJ"));
+    Deserialiser::get(nameI_, node.at("nameI"));
+    Deserialiser::get(nameJ_, node.at("nameJ"));
 
     Functions1D::Form form;
-    Deserialisable::optionalOn(node, "form", [&](const auto node)
-                               { form = Functions1D::forms().enumeration(std::string(node.as_string())); });
+    Deserialiser::optionalOn(node, "form",
+                             [&](const auto node) { form = Functions1D::forms().enumeration(std::string(node.as_string())); });
 
     std::vector<double> parameters;
-    Deserialisable::optionalOn(node, "parameters",
-                               [&](const auto node)
-                               {
-                                   auto &parameterNames = Functions1D::parameters(form);
-                                   std::transform(parameterNames.begin(), parameterNames.end(), std::back_inserter(parameters),
-                                                  [&node](const auto parameterName)
-                                                  { return node.at(parameterName).as_floating(); });
-                               });
+    Deserialiser::optionalOn(node, "parameters",
+                             [&](const auto node)
+                             {
+                                 auto &parameterNames = Functions1D::parameters(form);
+                                 std::transform(parameterNames.begin(), parameterNames.end(), std::back_inserter(parameters),
+                                                [&node](const auto parameterName)
+                                                { return node.at(parameterName).as_floating(); });
+                             });
 
     setInteractionPotential({form, parameters});
 }

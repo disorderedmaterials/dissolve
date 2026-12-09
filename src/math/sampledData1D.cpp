@@ -158,6 +158,6 @@ void SampledData1D::serialise(std::string tag, SerialisedValue &target) const
 // Read values from a serialisable value
 void SampledData1D::deserialise(const SerialisedValue &node)
 {
-    Deserialisable::deserialiseFrom(x_, node.at("x"));
-    Deserialisable::deserialiseFrom(values_, node.at("values"));
+    Deserialiser::get(x_, node.at("x"));
+    Deserialiser::get(values_, node.at("values"));
 }

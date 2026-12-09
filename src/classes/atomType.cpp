@@ -89,22 +89,22 @@ void AtomType::serialise(std::string tag, SerialisedValue &target) const
 // Read values from a serialisable value
 void AtomType::deserialise(SerialisedValue node)
 {
-    Deserialisable::deserialiseFrom(name_, {node, "name"});
-    Z_ = Elements::element(Deserialisable::extracted<std::string>(node.at("z")));
-    charge_ = Deserialisable::deser_or<double>(node, "charge", 0.0);
-    exchangeable_ = Deserialisable::deser_or<bool>(node, "exchangeable", false);
+    Deserialiser::get(name_, {node, "name"});
+    Z_ = Elements::element(Deserialiser::extracted<std::string>(node.at("z")));
+    charge_ = Deserialiser::deser_or<double>(node, "charge", 0.0);
+    exchangeable_ = Deserialiser::deser_or<bool>(node, "exchangeable", false);
 
-    Deserialisable::optionalOn(
+    Deserialiser::optionalOn(
         node, "form", [this](const auto node)
         { interactionPotential_.setForm(ShortRangeFunctions::forms().enumeration(std::string(node.as_string()))); });
 
-    Deserialisable::optionalOn(node, "parameters",
-                               [this](const auto node)
-                               {
-                                   auto &parameters = ShortRangeFunctions::parameters(interactionPotential_.form());
-                                   std::vector<double> values;
-                                   std::transform(parameters.begin(), parameters.end(), std::back_inserter(values),
-                                                  [&node](const auto parameter) { return node.at(parameter).as_floating(); });
-                                   interactionPotential_.setFormAndParameters(interactionPotential_.form(), values);
-                               });
+    Deserialiser::optionalOn(node, "parameters",
+                             [this](const auto node)
+                             {
+                                 auto &parameters = ShortRangeFunctions::parameters(interactionPotential_.form());
+                                 std::vector<double> values;
+                                 std::transform(parameters.begin(), parameters.end(), std::back_inserter(values),
+                                                [&node](const auto parameter) { return node.at(parameter).as_floating(); });
+                                 interactionPotential_.setFormAndParameters(interactionPotential_.form(), values);
+                             });
 }

@@ -44,10 +44,10 @@ class Geometry
 // TOML Conversion
 namespace Serialiser
 {
-void serialiseOnto(const Geometry::GeometryType &e, std::string tag, SerialisedValue &node);
+void put(const Geometry::GeometryType &e, std::string tag, SerialisedValue &node);
 };
 
-namespace Deserialisable
+namespace Deserialiser
 {
-void deserialiseFrom(Geometry::GeometryType &e, const SerialisedValue &target);
+void get(Geometry::GeometryType &e, const SerialisedValue &target);
 }

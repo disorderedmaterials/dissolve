@@ -177,24 +177,24 @@ void SpeciesAtom::serialise(std::string tag, SerialisedValue &target) const
 // Read values from a serialisable value
 void SpeciesAtom::deserialise(const SerialisedValue &node)
 {
-    Deserialisable::deserialiseFrom(index_, node.at("index"));
+    Deserialiser::get(index_, node.at("index"));
 
-    set(Elements::element(Deserialisable::extracted<std::string>(node.at("z"))),
-        Deserialisable::extracted<Vector3>(node.at("r")), Deserialisable::deser_or<double>(node, "q", 0));
+    set(Elements::element(Deserialiser::extracted<std::string>(node.at("z"))), Deserialiser::extracted<Vector3>(node.at("r")),
+        Deserialiser::deser_or<double>(node, "q", 0));
 
-    Deserialisable::optionalOn(node, "type",
-                               [&](const auto innerNode)
-                               {
-                                   if (Z_ == Elements::Unknown)
-                                       return;
-                                   auto name = Deserialisable::extracted<std::string>(innerNode);
-                                   atomType_ = parent_->findAtomType(name);
-                                   if (atomType_ == nullptr)
-                                   {
-                                       printf("ATOM TYPE POINTER IS NULL\n");
-                                       atomType_ = parent_->addAtomType(Z_, name);
-                                   }
-                               });
+    Deserialiser::optionalOn(node, "type",
+                             [&](const auto innerNode)
+                             {
+                                 if (Z_ == Elements::Unknown)
+                                     return;
+                                 auto name = Deserialiser::extracted<std::string>(innerNode);
+                                 atomType_ = parent_->findAtomType(name);
+                                 if (atomType_ == nullptr)
+                                 {
+                                     printf("ATOM TYPE POINTER IS NULL\n");
+                                     atomType_ = parent_->addAtomType(Z_, name);
+                                 }
+                             });
 }
 
 const std::shared_ptr<Molecule> &SpeciesAtom::molecule() const
