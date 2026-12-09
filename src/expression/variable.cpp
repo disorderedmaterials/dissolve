@@ -62,7 +62,8 @@ ExpressionValue *ExpressionVariable::valuePointer() { return &value_; }
 // Express as a serialisable value
 void ExpressionVariable::serialise(std::string tag, SerialisedValue &target) const
 {
-    target[tag] = Serialiser::table{{"name", Serialiser::ser(baseName_)}, {"value", Serialiser::ser(value_)}};
+    Serialiser::put(baseName_, "name", target[tag]);
+    Serialiser::put(value_, "value", target[tag]);
 }
 
 // Read values from a serialisable value

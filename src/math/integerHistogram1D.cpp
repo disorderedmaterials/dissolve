@@ -156,8 +156,10 @@ const Data1D &IntegerHistogram1D::accumulatedData() const { return accumulatedDa
 // Express as a serialisable value
 void IntegerHistogram1D::serialise(std::string tag, SerialisedValue &target) const
 {
-    target[tag] =
-        Serialiser::table{{"zeroCounter", Serialiser::ser(zeroCounter_)}, {"nBinned", nBinned_}, {"nMissed", nMissed_}};
+    Serialiser::put(zeroCounter_, "zeroCounter", target[tag]);
+    Serialiser::put(nBinned_, "nBinned", target[tag]);
+    Serialiser::put(nMissed_, "nMissed", target[tag]);
+
 
     if (minimum_)
         target[tag]["minimum"] = *minimum_;

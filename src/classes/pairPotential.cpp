@@ -500,3 +500,36 @@ void PairPotential::deserialise(const SerialisedValue &source)
 
     // setInteractionPotential({form, parameters});
 }
+
+// TOML Conversion
+namespace Serialiser
+{
+void put(PairPotential::ChargeSource chargeSource, std::string tag, SerialisedValue &target)
+{
+    target[tag] = PairPotential::chargeSources().keyword(chargeSource).data();
+}
+void put(PairPotential::CoulombTruncationScheme scheme, std::string tag, SerialisedValue &target)
+{
+    target[tag] = PairPotential::coulombTruncationSchemes().keyword(scheme).data();
+}
+void put(PairPotential::ShortRangeTruncationScheme scheme, std::string tag, SerialisedValue &target)
+{
+    target[tag] = PairPotential::shortRangeTruncationSchemes().keyword(scheme).data();
+}
+}; // namespace Serialiser
+
+namespace Deserialiser
+{
+void get(PairPotential::ChargeSource &chargeSource, const SerialisedValueRef &source)
+{
+   chargeSource = PairPotential::chargeSources().enumeration(Deserialiser::extracted<std::string>(source.node()));
+}
+void get(PairPotential::CoulombTruncationScheme &scheme, const SerialisedValueRef &source)
+{
+    scheme = PairPotential::coulombTruncationSchemes().enumeration(Deserialiser::extracted<std::string>(source.node()));
+}
+void get(PairPotential::ShortRangeTruncationScheme &scheme, const SerialisedValueRef &source)
+{
+    scheme = PairPotential::shortRangeTruncationSchemes().enumeration(Deserialiser::extracted<std::string>(source.node()));
+}
+}

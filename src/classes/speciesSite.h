@@ -189,6 +189,16 @@ class SpeciesSite
     void deserialise(const SerialisedValue &source);
 };
 
+// TOML Conversion
+namespace Serialiser
+{
+void put(const SpeciesSite::SiteType &siteType, std::string tag, SerialisedValue &target);
+}; // namespace Serialiser
+
+namespace Deserialiser
+{
+void get(SpeciesSite::SiteType &siteType, const SerialisedValueRef &source);
+}
 template <> struct Context<const SpeciesSite *>
 {
     using type = Configuration *;

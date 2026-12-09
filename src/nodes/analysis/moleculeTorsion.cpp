@@ -11,7 +11,7 @@ MoleculeTorsionNode::MoleculeTorsionNode(Graph *parentGraph) : Node(parentGraph)
     addInput("Configuration", "Set target configuration for the module", configuration_)->setFlags({ParameterBase::Required});
 
     // Options
-    addOption("Species", "Target species containing the torsion", species_);
+    // addOption("Species", "Target species containing the torsion", species_);
     addOption("I", "Index of atom i in the torsion i-j-k-l", i_);
     addOption("J", "Index of atom j in the torsion i-j-k-l", j_);
     addOption("K", "Index of atom k in the torsion i-j-k-l", k_);
