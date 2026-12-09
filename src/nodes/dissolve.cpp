@@ -61,7 +61,7 @@ bool DissolveGraph::saveTOML(std::string_view filename) const
 {
     std::ofstream outfile;
     outfile.open(std::string(filename));
-    outfile << Serialiser::ser(*this) << std::endl;
+    outfile << serialise() << std::endl;
     outfile.close();
     return true;
 }
@@ -271,10 +271,10 @@ void DissolveGraph::deserialisePairPotentials(const SerialisedValue &node)
     // TODO DISSOLVE2
 }
 
-// Express as a serialisable value
-void DissolveGraph::serialise(std::string tag, SerialisedValue &target) const
+// Return as a serialisable value
+SerialisedValue DissolveGraph::serialise() const
 {
-    auto &node = target[tag];
+    SerialisedValue node;
 
     node["version"] = Version::semantic();
 
@@ -283,6 +283,8 @@ void DissolveGraph::serialise(std::string tag, SerialisedValue &target) const
     Graph::serialise("graph", node);
 
     Serialiser::put(pairPotentialOverrides_, "pairPotentialOverrides", node);
+
+    return node;
 }
 
 // Read values from a serialisable value

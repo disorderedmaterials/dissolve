@@ -123,15 +123,15 @@ TEST_F(SubGraphTest, RoundTrip)
 
     // Serialised graph TOML
     SerialisedValue graphTOML;
-    ASSERT_NO_THROW(graphTOML = Serialiser::ser(root_));
+    ASSERT_NO_THROW(graphTOML = root_.serialise());
 
     // Deserialise from the stored TOML
-    auto deserialisedGraph = std::make_unique<DissolveGraph>();
-    ASSERT_NO_THROW(deserialisedGraph->deserialise(graphTOML));
+    DissolveGraph deserialisedGraph;
+    ASSERT_NO_THROW(deserialisedGraph.deserialise(graphTOML));
 
     // Complete round trip - re-serialise the result and compare it to the original TOML
     SerialisedValue compareTOML;
-    ASSERT_NO_THROW(compareTOML = Serialiser::ser(deserialisedGraph));
+    ASSERT_NO_THROW(compareTOML = deserialisedGraph.serialise());
     ASSERT_NO_THROW(UnitTest::compareToml("", graphTOML, compareTOML));
 }
 

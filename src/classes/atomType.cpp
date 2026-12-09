@@ -91,7 +91,7 @@ void AtomType::deserialise(const SerialisedValue &source)
 {
     Deserialiser::get(name_, {source, "name"});
     Deserialiser::get(Z_, {source, "z"});
-    Deserialiser::maybeOr(charge_, {source, "z"}, 0.0);
+    Deserialiser::maybeOr(charge_, {source, "charge"}, 0.0);
     Deserialiser::maybeOr(exchangeable_, {source, "exchangeable"}, false);
 
     // Deserialiser::optionalOn(

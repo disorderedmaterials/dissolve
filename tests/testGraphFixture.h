@@ -31,7 +31,7 @@ class TestGraphFixture : public testing::Test
     {
         try
         {
-            testGraph_.serialise("graph", graphTOML_);
+            graphTOML_ = testGraph_.serialise();
         }
         catch (std::exception &ex)
         {
@@ -82,7 +82,7 @@ class TestGraphFixture : public testing::Test
         currentGraph_ = deserialisedGraph_;
 
         // Deserialise from the stored TOML
-        ASSERT_NO_THROW(deserialisedGraph_.deserialise(graphTOML_["graph"]));
+        ASSERT_NO_THROW(deserialisedGraph_.deserialise(graphTOML_));
         // Run the graph
         ASSERT_NO_THROW(runGraph());
         // Run the tests
