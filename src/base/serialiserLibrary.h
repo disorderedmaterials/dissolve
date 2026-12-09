@@ -135,18 +135,6 @@ void fromMap(const std::map<K, V> &map, std::string name, SerialisedValue &node,
 
 namespace Deserialiser
 {
-
-// std::vector<Deserialisable> with custom object instantiation
-template <Deserialisable T, typename Lambda>
-void createFrom(std::vector<T> &v, const SerialisedValueRef &source, Lambda elementCreator)
-{
-    v.clear();
-
-    if (source.isValid())
-        for (auto &item : source.node().as_array())
-            v.emplace_back(elementCreator(item));
-}
-
 template <Deserialisable T> T deser_or(const SerialisedValue &target, std::string tag, T def)
 {
     T a;
