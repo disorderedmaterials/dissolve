@@ -27,15 +27,12 @@ LigParGenNode::LigParGenNode(Graph *parentGraph)
 }
 
 // Return enum option info for PartialsMethod
-EnumOptions<LigParGenNode::LPGChargeModel> LigParGenNode::lpgChargeModels()
+EnumOptions<LigParGenNode::ChargeModel> LigParGenNode::lpgChargeModels()
 {
-    return EnumOptions<LigParGenNode::LPGChargeModel>("PartialsMethod",
-                                                      {{LigParGenNode::CM1A, "CM1A"}, {LigParGenNode::CM1A_LBCC, "CM1A-LBCC"}});
+    return EnumOptions<LigParGenNode::ChargeModel>("PartialsMethod",
+                                                   {{LigParGenNode::CM1A, "CM1A"}, {LigParGenNode::CM1A_LBCC, "CM1A-LBCC"}});
 }
-EnumOptions<LigParGenNode::LPGChargeModel> getEnumOptions(LigParGenNode::LPGChargeModel)
-{
-    return LigParGenNode::lpgChargeModels();
-}
+EnumOptions<LigParGenNode::ChargeModel> getEnumOptions(LigParGenNode::ChargeModel) { return LigParGenNode::lpgChargeModels(); }
 
 /*
  * Definition
@@ -50,22 +47,9 @@ std::string_view LigParGenNode::summary() const
     return "Create a species from LigParGen, using a structure or SMILES string";
 }
 
-// Find the temporary directory in which all LigParGen output will be stored
-bool LigParGenNode::findLPGRoot(std::shared_ptr<LigParGenNode::TempDir> &root)
-{
-    globalLPGRoot_ = root;
-    return root != nullptr;
-}
-
 // Initialise the node's output directory references
-void LigParGenNode::initialise()
+void LigParGenNode::initialiseOutputDirectory()
 {
-    static auto lpgRootFound = findLPGRoot(lpgRoot_);
-    if (!lpgRootFound)
-        warn("Could not find the LigParGen output directory in location {}", lpgRoot_->operator std::string());
-
-    lpgRoot_ = globalLPGRoot_.lock();
-
     // Generate name for output tempdir
     if (molName_.empty())
         molName_ = "MOL";
@@ -77,10 +61,10 @@ void LigParGenNode::initialise()
         if (item == molName_)
             ++idMatchCount;
     }
-    auto [dirName, _] = lpgOutputDirs_.insert(std::string(molName_ + "_" + std::format("{}", idMatchCount)));
+    auto [dirName, _] = lpgOutputDirs_.insert(std::string("dissolve_lpg_" + molName_ + "_" + std::format("{}", idMatchCount)));
 
-    if (thisLPGDir_ == nullptr)
-        thisLPGDir_ = std::make_unique<TempDir>(lpgRoot_->operator std::filesystem::path(), *dirName);
+    if (!dir_)
+        dir_.emplace(static_cast<std::filesystem::path>(TempDir{}), *dirName);
 }
 
 // Parse a LigParGen output XYZ structure atom
@@ -98,7 +82,6 @@ Parsers::Parser<std::tuple<int, std::vector<LigParGenNode::ParsedStructureAtom>>
     using namespace Parsers;
     auto parser =
         maybe(inlineSpaces()) >> natural() << newlines() & some(structureAtom() << maybe(inlineSpaces()) << maybe(newlines()));
-    // maybe(inlines() >> newlines()) >> some(structureAtom() << maybe(inlineSpaces()) << maybe(newlines()));
     return parser;
 }
 
@@ -112,7 +95,6 @@ NodeConstants::ProcessResult LigParGenNode::read(std::istream &input)
         return NodeConstants::ProcessResult::Failed;
     auto &rest = std::get<1>(*xyz);
     auto &[nAtoms, atoms] = std::get<0>(*xyz);
-    nAtomsParsed_.emplace(nAtoms);
 
     structure_.clear();
     for (auto &[elem, v, atomType, bondIndices] : atoms)
@@ -123,13 +105,10 @@ NodeConstants::ProcessResult LigParGenNode::read(std::istream &input)
 }
 
 // Return the path to this node's LigParGen output data
-const LigParGenNode::TempDir *LigParGenNode::dir() const { return thisLPGDir_.get(); }
+const std::optional<LigParGenNode::TempDir> &LigParGenNode::dir() const { return dir_; }
 
 // Return the node's contained structure
 const Structure &LigParGenNode::structure() const { return structure_; }
-
-// Return the number of atoms parsed from LigParGen's output XYZ file
-std::optional<int> LigParGenNode::nAtomsParsed() const { return nAtomsParsed_; }
 
 /*
  * Processing
@@ -138,17 +117,19 @@ std::optional<int> LigParGenNode::nAtomsParsed() const { return nAtomsParsed_; }
 // Perform processing
 NodeConstants::ProcessResult LigParGenNode::process()
 {
-    initialise();
+    initialiseOutputDirectory();
 
     // Check LigParGen can actually be called
     if (std::system("ligpargen --version") != 0)
         return error("Attempted to call executable 'ligpargen', but none was found.\n");
+    else if (!dir_)
+        return error("No temporary directory for LigPargGen output was found.\n");
     else
-        message("Found ligpargen executable, output will be temporarily stored at {}\n", thisLPGDir_->operator std::string());
+        message("Found ligpargen executable, output will be temporarily stored at {}\n", dir_->operator std::string());
 
     auto lpgCmd = "ligpargen -s " + smiles_ + " -n " + molName_ + " -r " +
                   std::string(residueName_.empty() ? molName_ : residueName_) + " -c 0 -cgen " +
-                  lpgChargeModels().keywordFromInt(chargeModel_) + " -p " + thisLPGDir_->operator std::string();
+                  lpgChargeModels().keywordFromInt(chargeModel_) + " -p " + dir_->operator std::string();
 
     // Call LigParGen
     auto res = std::system(lpgCmd.c_str());
@@ -158,10 +139,10 @@ NodeConstants::ProcessResult LigParGenNode::process()
 
     // Find the output xyz file for the molecule and create a structure from it
     auto xyzName = molName_ + ".tinker.xyz";
-    if (!thisLPGDir_->childExists(xyzName))
+    if (!dir_->childExists(xyzName))
         error("LigParGen output file '{}' does not exist", xyzName);
 
-    const auto xyzFilePath = (thisLPGDir_->operator std::filesystem::path() / xyzName).string();
+    const auto xyzFilePath = (dir_->operator std::filesystem::path() / xyzName).string();
 
     message("Reading XYZ structure from '{}'...\n", xyzFilePath);
 
@@ -171,5 +152,12 @@ NodeConstants::ProcessResult LigParGenNode::process()
     if (!infile)
         return error("Couldn't open file '{}' for loading XYZ data.\n", xyzFilePath);
 
-    return read(infile);
+    auto status = read(infile);
+
+    if (infile.is_open())
+        infile.close();
+
+    dir_.reset();
+
+    return status;
 }

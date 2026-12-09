@@ -50,6 +50,12 @@ runs:
     run: |
       set -ex
 
+      MOCK_LIGPARGEN_PATH="/build/MOCK_LIGPARGEN/bin"
+      export PATH="${MOCK_LIGPARGEN_PATH}:${PATH}"
+
+      echo "added mock path"
+      echo "$PATH"
+
       git submodule update --init --recursive
 
       # Build Singularity target

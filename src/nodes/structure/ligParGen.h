@@ -17,15 +17,15 @@ class LigParGenNode : public Node
 
     public:
     LigParGenNode(Graph *parentGraph);
-    ~LigParGenNode() override { lpgOutputDirs_.erase(thisLPGDir_->operator std::filesystem::path().filename().string()); }
+    ~LigParGenNode() override = default;
 
-    enum LPGChargeModel
+    enum ChargeModel
     {
         CM1A,
         CM1A_LBCC
     };
     // Return enum option info for LPGChargeModels
-    static EnumOptions<LPGChargeModel> lpgChargeModels();
+    static EnumOptions<ChargeModel> lpgChargeModels();
 
     /*
      * Definition
@@ -51,25 +51,17 @@ class LigParGenNode : public Node
     // Residue name
     std::string residueName_;
     // Charge model to be used by LigParGen
-    LigParGenNode::LPGChargeModel chargeModel_{CM1A_LBCC};
-
-    protected:
-    // Filesystem path to lpg temporary directory root
-    inline static std::weak_ptr<TempDir> globalLPGRoot_;
+    LigParGenNode::ChargeModel chargeModel_{CM1A_LBCC};
 
     private:
     // Set of existing lpg output directory names
     inline static std::set<std::string> lpgOutputDirs_;
-    // Local shared ptr to the lpg output root directory
-    inline static std::shared_ptr<TempDir> lpgRoot_{std::make_shared<TempDir>("lpg")};
     // Output directory for this node
-    std::unique_ptr<TempDir> thisLPGDir_{nullptr};
+    std::optional<TempDir> dir_;
 
     private:
-    // Find the temporary directory in which all LigParGen output will be stored
-    static bool findLPGRoot(std::shared_ptr<TempDir> &root);
     // Initialise the node's output directory references
-    void initialise();
+    void initialiseOutputDirectory();
     // Parse a LigParGen output XYZ structure block
     Parsers::Parser<std::tuple<int, std::vector<ParsedStructureAtom>>> structureBlock();
     // Parse a LigParGen output XYZ structure atom
@@ -79,11 +71,9 @@ class LigParGenNode : public Node
 
     public:
     // Return the path to this node's LigParGen output data
-    const TempDir *dir() const;
+    const std::optional<TempDir> &dir() const;
     // Return the node's contained structure
     const Structure &structure() const;
-    // Return the number of atoms parsed from LigParGen's output XYZ file
-    std::optional<int> nAtomsParsed() const;
 
     /*
      * Processing
@@ -93,4 +83,4 @@ class LigParGenNode : public Node
     NodeConstants::ProcessResult process() override;
 };
 
-EnumOptions<LigParGenNode::LPGChargeModel> getEnumOptions(LigParGenNode::LPGChargeModel);
+EnumOptions<LigParGenNode::ChargeModel> getEnumOptions(LigParGenNode::ChargeModel);
