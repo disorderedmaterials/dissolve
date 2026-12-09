@@ -241,13 +241,13 @@ void get(KeyedVector<K, V> &kv, const SerialisedValueRef &source, Lambda keyExtr
 {
     kv.clear();
 
-    if (source.isValid())
-        for (auto &[key, value] : source.node().as_table())
-            kv.set(keyExtractor(key), extracted<V>(value));
+    for (auto &[key, value] : source.node().as_table())
+        kv.set(keyExtractor(key), extracted<V>(value));
 }
 // std::optional<Deserialisable>
 template <Deserialisable T> void get(std::optional<T> &a, const SerialisedValueRef &source)
 {
+    // Optionals are the exception to the "node must exist" rule for get() since it may legitimately be absent.
     if (source.isValid())
     {
         a.emplace();
@@ -257,4 +257,22 @@ template <Deserialisable T> void get(std::optional<T> &a, const SerialisedValueR
         a.reset();
 }
 
+// Maybe - the serialsed value may not exist, but we don't mind
+template <typename T> void maybe(T &a, const SerialisedValueRef &source)
+{
+    if (source.isValid())
+        get(a, source);
+}
+// ... with a lambda of some kind
+template <typename T, typename Lambda> void maybe(T &a, const SerialisedValueRef &source, Lambda lambda)
+{
+    if (source.isValid())
+        get(a, source, lambda);
+}
+// ... with constructor arguments
+template <typename T, class... ConstructorArgs> void maybe(T &a, const SerialisedValueRef &source, ConstructorArgs... args)
+{
+    if (source.isValid())
+        get(a, source, args...);
+}
 } // namespace Deserialiser

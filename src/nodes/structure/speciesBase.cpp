@@ -205,28 +205,28 @@ void SpeciesBaseNode::deserialise(const SerialisedValue &node)
 {
     Deserialiser::get(name_, node.at("name"));
 
-    Deserialiser::get(atomTypes_, {node, "atomTypes"});
+    Deserialiser::maybe(atomTypes_, {node, "atomTypes"});
 
-    Deserialiser::get(commonBonds_, {node, "commonBonds"});
-    Deserialiser::get(commonAngles_, {node, "commonAngles"});
-    Deserialiser::get(commonTorsions_, {node, "commonTorsions"});
-    Deserialiser::get(commonImpropers_, {node, "commonImpropers"});
+    Deserialiser::maybe(commonBonds_, {node, "commonBonds"});
+    Deserialiser::maybe(commonAngles_, {node, "commonAngles"});
+    Deserialiser::maybe(commonTorsions_, {node, "commonTorsions"});
+    Deserialiser::maybe(commonImpropers_, {node, "commonImpropers"});
 
     Deserialiser::get(atoms_, node.at("atoms"), this);
 
-    Deserialiser::get(bonds_, {node, "bonds"}, this, nullptr, nullptr);
-    Deserialiser::get(angles_, {node, "angles"}, this, nullptr, nullptr, nullptr);
-    Deserialiser::get(torsions_, {node, "torsions"}, this, nullptr, nullptr, nullptr, nullptr);
-    Deserialiser::get(impropers_, {node, "impropers"}, this, nullptr, nullptr, nullptr, nullptr);
+    Deserialiser::maybe(bonds_, {node, "bonds"}, this, nullptr, nullptr);
+    Deserialiser::maybe(angles_, {node, "angles"}, this, nullptr, nullptr, nullptr);
+    Deserialiser::maybe(torsions_, {node, "torsions"}, this, nullptr, nullptr, nullptr, nullptr);
+    Deserialiser::maybe(impropers_, {node, "impropers"}, this, nullptr, nullptr, nullptr, nullptr);
 
     // We must finalise the intramolecular data before we attempt to add sites as Fragment sites need the bond connectivity
     finaliseIntramolecularData(false);
 
-    Deserialiser::get(isotopologues_, {node, "isotopologues"}, this);
+    Deserialiser::maybe(isotopologues_, {node, "isotopologues"}, this);
 
-    Deserialiser::get(sites_, {node, "sites"}, this);
+    Deserialiser::maybe(sites_, {node, "sites"}, this);
 
-    Deserialiser::get(box_, {node, "box"});
+    Deserialiser::maybe(box_, {node, "box"});
     //
     // Deserialiser::vector(node, "instances",
     //                        [this](const SerialisedValue &instanceNode)
