@@ -135,23 +135,6 @@ void fromMap(const std::map<K, V> &map, std::string name, SerialisedValue &node,
 
 namespace Deserialiser
 {
-// std::vector<Deserialisable> with custom node data processor
-template <Deserialisable T, typename Lambda>
-void processFrom(std::vector<T> &v, const SerialisedValueRef &source, Lambda nodeProcessor)
-{
-    v.clear();
-
-    if (source.isValid())
-        for (auto &item : source.node().as_array())
-        {
-            if constexpr (is_unique_ptr<T>)
-                nodeProcessor(v.emplace_back(std::make_unique<typename T::element_type>()), item);
-            else if constexpr (is_shared_ptr<T>)
-                nodeProcessor(v.emplace_back(std::make_shared<typename T::element_type>()), item);
-            else
-                nodeProcessor(v.emplace_back(), item);
-        }
-}
 
 // std::vector<Deserialisable> with custom object instantiation
 template <Deserialisable T, typename Lambda>
