@@ -638,32 +638,32 @@ template <typename DataClass> class SerialisableParameter : public Parameter<Dat
             Parameter<DataClass>::data_ = getEnumOptions(proxy).enumeration(toml::find<std::string>(node, "data"));
         }
         else if constexpr (std::is_trivial_v<DataClass>)
-            Deserialisable::deserialiseFrom(Parameter<DataClass>::data_, node.at("data"));
+            Deserialiser::get(Parameter<DataClass>::data_, node.at("data"));
         else if constexpr (std::is_same_v<DataClass, std::optional<double>>)
         {
             if (node.contains("data"))
-                Parameter<DataClass>::data_ = Deserialisable::extracted<double>(node);
+                Parameter<DataClass>::data_ = Deserialiser::extracted<double>(node);
             else
                 Parameter<DataClass>::data_ = {};
         }
         else if constexpr (std::is_same_v<DataClass, std::optional<Number>>)
         {
             if (node.contains("data"))
-                Parameter<DataClass>::data_ = Deserialisable::extracted<Number>(node);
+                Parameter<DataClass>::data_ = Deserialiser::extracted<Number>(node);
             else
                 Parameter<DataClass>::data_ = {};
         }
         else if constexpr (std::is_same_v<DataClass, std::optional<Data1D>>)
         {
             if (node.contains("data"))
-                Parameter<DataClass>::data_ = Deserialisable::extracted<Data1D>(node.at("data"));
+                Parameter<DataClass>::data_ = Deserialiser::extracted<Data1D>(node.at("data"));
             else
                 Parameter<DataClass>::data_ = {};
         }
         else if constexpr (std::is_same_v<DataClass, std::filesystem::path>)
             Parameter<DataClass>::data_ = toml::find<std::string>(node, "data");
-        else if constexpr (Deserialisable::Deserialisable<DataClass>)
-            Deserialisable::deserialiseFrom(Parameter<DataClass>::data_, node.at("data"));
+        else if constexpr (Deserialiser::Deserialisable<DataClass>)
+            Deserialiser::get(Parameter<DataClass>::data_, node.at("data"));
         else
             throw(std::runtime_error(std::format("Cannot deserialise type {}", typeid(DataClass).name())));
     }

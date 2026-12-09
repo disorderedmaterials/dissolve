@@ -143,10 +143,10 @@ void AtomBase::serialise(std::string tag, SerialisedValue &target) const
 // Read values from a serialisable value
 void AtomBase::deserialise(const SerialisedValue &node)
 {
-    Deserialisable::deserialiseFrom(index_, node.at("index"));
+    Deserialiser::get(index_, node.at("index"));
 
-    set(Elements::element(Deserialisable::extracted<std::string>(node.at("z"))),
-        Deserialisable::extracted<Vector3>(node.at("r")), Deserialisable::deser_or<double>(node, "q", 0));
+    set(Elements::element(Deserialiser::extracted<std::string>(node.at("z"))), Deserialiser::extracted<Vector3>(node.at("r")),
+        Deserialiser::deser_or<double>(node, "q", 0));
 }
 
 void AtomBase::setCell(Cell<AtomBase> *cell) { cell_ = cell; }

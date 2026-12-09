@@ -83,13 +83,13 @@ void SpeciesSites::deserialise(const SerialisedValue &node)
 {
     clear();
 
-    Deserialisable::map(node, "sites",
-                        [&](const std::string &speciesName, const SerialisedValue &sites)
-                        {
-                            auto &set = sites_[speciesName];
-                            Deserialisable::map(sites, [&](const std::string &siteName, const SerialisedValue &population)
-                                                { set[siteName] = population.as_floating(); });
-                        });
+    Deserialiser::map(node, "sites",
+                      [&](const std::string &speciesName, const SerialisedValue &sites)
+                      {
+                          auto &set = sites_[speciesName];
+                          Deserialiser::map(sites, [&](const std::string &siteName, const SerialisedValue &population)
+                                            { set[siteName] = population.as_floating(); });
+                      });
 }
 
 // Resolve internal resolvable name references with supplied data

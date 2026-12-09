@@ -12,36 +12,12 @@ void put(std::string_view a, std::string tag, SerialisedValue &target) { target[
 void put(std::string a, std::string tag, SerialisedValue &target) { target[tag] = a; }
 } // namespace Serialiser
 
-namespace Deserialisable
+namespace Deserialiser
 {
-void deserialiseFrom(bool &a, const SerialisedValueRef &source)
-{
-    if (source.isValid())
-        a = source.node().as_boolean();
-}
-void deserialiseFrom(int &a, const SerialisedValueRef &source)
-{
-    if (source.isValid())
-        a = source.node().as_integer();
-}
-void deserialiseFrom(long &a, const SerialisedValueRef &source)
-{
-    if (source.isValid())
-        a = source.node().as_integer();
-}
-void deserialiseFrom(float &a, const SerialisedValueRef &source)
-{
-    if (source.isValid())
-        a = source.node().as_floating();
-}
-void deserialiseFrom(double &a, const SerialisedValueRef &source)
-{
-    if (source.isValid())
-        a = source.node().as_floating();
-}
-void deserialiseFrom(std::string &a, const SerialisedValueRef &source)
-{
-    if (source.isValid())
-        a = source.node().as_string();
-}
-} // namespace Deserialisable
+void get(bool &a, const SerialisedValueRef &source) { a = source.node().as_boolean(); }
+void get(int &a, const SerialisedValueRef &source) { a = source.node().as_integer(); }
+void get(long &a, const SerialisedValueRef &source) { a = source.node().as_integer(); }
+void get(float &a, const SerialisedValueRef &source) { a = source.node().as_floating(); }
+void get(double &a, const SerialisedValueRef &source) { a = source.node().as_floating(); }
+void get(std::string &a, const SerialisedValueRef &source) { a = source.node().as_string(); }
+} // namespace Deserialiser

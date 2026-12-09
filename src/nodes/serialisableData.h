@@ -54,7 +54,7 @@ template <typename DataClass> class SerialisableClass : public SerialisableData
                                                                                           return outer["inner"];
                                                                                       });
                                                         }),
-          dataDeserialiser_([&](const SerialisedValue &value) { Deserialisable::deserialiseFrom(data_, value); }),
+          dataDeserialiser_([&](const SerialisedValue &value) { Deserialiser::get(data_, value); }),
           dataChecker_([&]() { return targetData.has_value() && !targetData.value().empty(); }),
           dataResolver_(
               [&](const std::map<std::string, const SpeciesBaseNode *> &reachableSpecies)
@@ -98,7 +98,7 @@ template <typename DataClass> class SerialisableClass : public SerialisableData
                                                                                           return outer["inner"];
                                                                                       });
                                                         }),
-          dataDeserialiser_([&](const SerialisedValue &value) { Deserialisable::deserialiseFrom(data_, value); }),
+          dataDeserialiser_([&](const SerialisedValue &value) { Deserialiser::get(data_, value); }),
           dataChecker_([&]() { return !targetData.empty(); }),
           dataResolver_(
               [&](const std::map<std::string, const SpeciesBaseNode *> &reachableSpecies)
@@ -133,7 +133,7 @@ template <typename DataClass> class SerialisableClass : public SerialisableData
     DataSerialiser dataSerialiser_{[&]() { return Serialiser::ser(data_); }};
     // Deserialiser for target data
     using DataDeserialiser = std::function<void(const SerialisedValue &value)>;
-    DataDeserialiser dataDeserialiser_{[&](const SerialisedValue &value) { Deserialisable::deserialiseFrom(data_, value); }};
+    DataDeserialiser dataDeserialiser_{[&](const SerialisedValue &value) { Deserialiser::get(data_, value); }};
     // Value checker for data, returning whether there is actually data to write
     using ValueChecker = std::function<bool()>;
     ValueChecker dataChecker_{[&]() { return true; }};

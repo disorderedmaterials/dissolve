@@ -73,23 +73,23 @@ void PairPotentialOverride::serialise(std::string tag, SerialisedValue &target) 
 // Read values from a serialisable value
 void PairPotentialOverride::deserialise(const SerialisedValue &node)
 {
-    Deserialisable::deserialiseFrom(matchI_, node.at("matchI"));
-    Deserialisable::deserialiseFrom(matchJ_, node.at("matchJ"));
+    Deserialiser::get(matchI_, node.at("matchI"));
+    Deserialiser::get(matchJ_, node.at("matchJ"));
 
-    Deserialisable::optionalOn(node, "type", [this](const auto node)
-                               { type_ = pairPotentialOverrideTypes().enumeration(std::string(node.as_string())); });
+    Deserialiser::optionalOn(node, "type", [this](const auto node)
+                             { type_ = pairPotentialOverrideTypes().enumeration(std::string(node.as_string())); });
 
-    Deserialisable::optionalOn(
+    Deserialiser::optionalOn(
         node, "form", [this](const auto node)
         { interactionPotential_.setForm(Functions1D::forms().enumeration(std::string(node.as_string()))); });
 
-    Deserialisable::optionalOn(node, "parameters",
-                               [this](const auto node)
-                               {
-                                   auto &parameters = Functions1D::parameters(interactionPotential_.form());
-                                   std::vector<double> values;
-                                   std::transform(parameters.begin(), parameters.end(), std::back_inserter(values),
-                                                  [&node](const auto parameter) { return node.at(parameter).as_floating(); });
-                                   interactionPotential_.setFormAndParameters(interactionPotential_.form(), values);
-                               });
+    Deserialiser::optionalOn(node, "parameters",
+                             [this](const auto node)
+                             {
+                                 auto &parameters = Functions1D::parameters(interactionPotential_.form());
+                                 std::vector<double> values;
+                                 std::transform(parameters.begin(), parameters.end(), std::back_inserter(values),
+                                                [&node](const auto parameter) { return node.at(parameter).as_floating(); });
+                                 interactionPotential_.setFormAndParameters(interactionPotential_.form(), values);
+                             });
 }

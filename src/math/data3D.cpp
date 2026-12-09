@@ -340,16 +340,16 @@ void Data3D::serialise(std::string tag, SerialisedValue &target) const
 // Read values from a serialisable value
 void Data3D::deserialise(const SerialisedValue &node)
 {
-    Deserialisable::deserialiseFrom(tag_, node.at("tag"));
-    Deserialisable::deserialiseFrom(x_, node.at("x"));
-    Deserialisable::deserialiseFrom(y_, node.at("y"));
-    Deserialisable::deserialiseFrom(z_, node.at("z"));
-    Deserialisable::deserialiseFrom(values_.linearArray(), node.at("values"));
+    Deserialiser::get(tag_, node.at("tag"));
+    Deserialiser::get(x_, node.at("x"));
+    Deserialiser::get(y_, node.at("y"));
+    Deserialiser::get(z_, node.at("z"));
+    Deserialiser::get(values_.linearArray(), node.at("values"));
 
-    Deserialisable::optionalOn(node, "errors",
-                               [this](const auto errors)
-                               {
-                                   hasError_ = true;
-                                   Deserialisable::deserialiseFrom(errors_.linearArray(), errors);
-                               });
+    Deserialiser::optionalOn(node, "errors",
+                             [this](const auto errors)
+                             {
+                                 hasError_ = true;
+                                 Deserialiser::get(errors_.linearArray(), errors);
+                             });
 }

@@ -317,15 +317,15 @@ void Structure::serialise(std::string tag, SerialisedValue &target) const
 // Read values from a serialisable value
 void Structure::deserialise(const SerialisedValue &node)
 {
-    Deserialisable::deserialiseFrom(atoms_, node.at("atoms"));
+    Deserialiser::get(atoms_, node.at("atoms"));
 
-    Deserialisable::processFrom(bonds_, node.at("bonds"),
-                                [this](const std::unique_ptr<Bond<StructureAtom>> &bond, const SerialisedValue &bondData)
-                                {
-                                    auto &i = atoms_.at(Deserialisable::extracted<int>(bondData.at("i")));
-                                    auto &j = atoms_.at(Deserialisable::extracted<int>(bondData.at("j")));
-                                    bond->set(i.get(), j.get());
-                                });
+    Deserialiser::processFrom(bonds_, node.at("bonds"),
+                              [this](const std::unique_ptr<Bond<StructureAtom>> &bond, const SerialisedValue &bondData)
+                              {
+                                  auto &i = atoms_.at(Deserialiser::extracted<int>(bondData.at("i")));
+                                  auto &j = atoms_.at(Deserialiser::extracted<int>(bondData.at("j")));
+                                  bond->set(i.get(), j.get());
+                              });
 
-    Deserialisable::deserialiseFrom(instances_, node.at("instances"));
+    Deserialiser::get(instances_, node.at("instances"));
 }

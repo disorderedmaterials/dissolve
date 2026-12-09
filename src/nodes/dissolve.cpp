@@ -296,11 +296,11 @@ void DissolveGraph::deserialise(const SerialisedValue &node)
         Messenger::warn("File does not contain version information.  Assuming the current version: {}", Version::semantic());
     const SerialisedValue versionNode = hasVersion ? dissolve::backwardsUpgrade(node) : node;
 
-    Deserialisable::optionalOn(node, "graph", [this](const auto node) { Graph::deserialise(node); });
+    Deserialiser::optionalOn(node, "graph", [this](const auto node) { Graph::deserialise(node); });
 
-    Deserialisable::optionalOn(node, "pairPotentials", [this](const auto node) { deserialisePairPotentials(node); });
+    Deserialiser::optionalOn(node, "pairPotentials", [this](const auto node) { deserialisePairPotentials(node); });
 
-    Deserialisable::deserialiseFrom(pairPotentialOverrides_, {node, "pairPotentialOverrides"});
+    Deserialiser::get(pairPotentialOverrides_, {node, "pairPotentialOverrides"});
 
     resolve();
 }

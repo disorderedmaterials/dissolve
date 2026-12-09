@@ -105,13 +105,13 @@ void IsotopologueSet::deserialise(const SerialisedValue &node)
 {
     clear();
 
-    Deserialisable::map(node, "set",
-                        [&](const std::string &speciesName, const SerialisedValue &topes)
-                        {
-                            auto &set = isotopologues_[speciesName];
-                            Deserialisable::map(topes, [&](const std::string &isoName, const SerialisedValue &population)
-                                                { set[isoName] = population.as_floating(); });
-                        });
+    Deserialiser::map(node, "set",
+                      [&](const std::string &speciesName, const SerialisedValue &topes)
+                      {
+                          auto &set = isotopologues_[speciesName];
+                          Deserialiser::map(topes, [&](const std::string &isoName, const SerialisedValue &population)
+                                            { set[isoName] = population.as_floating(); });
+                      });
 }
 
 // Resolve internal resolvable name references with supplied data

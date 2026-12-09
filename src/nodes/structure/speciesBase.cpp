@@ -203,37 +203,37 @@ void SpeciesBaseNode::serialise(std::string tag, SerialisedValue &target) const
 // Read values from a serialisable value
 void SpeciesBaseNode::deserialise(const SerialisedValue &node)
 {
-    Deserialisable::deserialiseFrom(name_, node.at("name"));
+    Deserialiser::get(name_, node.at("name"));
 
-    Deserialisable::deserialiseFrom(atomTypes_, {node, "atomTypes"});
+    Deserialiser::get(atomTypes_, {node, "atomTypes"});
 
-    Deserialisable::deserialiseFrom(commonBonds_, {node, "commonBonds"});
-    Deserialisable::deserialiseFrom(commonAngles_, {node, "commonAngles"});
-    Deserialisable::deserialiseFrom(commonTorsions_, {node, "commonTorsions"});
-    Deserialisable::deserialiseFrom(commonImpropers_, {node, "commonImpropers"});
+    Deserialiser::get(commonBonds_, {node, "commonBonds"});
+    Deserialiser::get(commonAngles_, {node, "commonAngles"});
+    Deserialiser::get(commonTorsions_, {node, "commonTorsions"});
+    Deserialiser::get(commonImpropers_, {node, "commonImpropers"});
 
-    Deserialisable::deserialiseFrom(atoms_, node.at("atoms"), this);
+    Deserialiser::get(atoms_, node.at("atoms"), this);
 
-    Deserialisable::deserialiseFrom(bonds_, {node, "bonds"}, this, nullptr, nullptr);
-    Deserialisable::deserialiseFrom(angles_, {node, "angles"}, this, nullptr, nullptr, nullptr);
-    Deserialisable::deserialiseFrom(torsions_, {node, "torsions"}, this, nullptr, nullptr, nullptr, nullptr);
-    Deserialisable::deserialiseFrom(impropers_, {node, "impropers"}, this, nullptr, nullptr, nullptr, nullptr);
+    Deserialiser::get(bonds_, {node, "bonds"}, this, nullptr, nullptr);
+    Deserialiser::get(angles_, {node, "angles"}, this, nullptr, nullptr, nullptr);
+    Deserialiser::get(torsions_, {node, "torsions"}, this, nullptr, nullptr, nullptr, nullptr);
+    Deserialiser::get(impropers_, {node, "impropers"}, this, nullptr, nullptr, nullptr, nullptr);
 
     // We must finalise the intramolecular data before we attempt to add sites as Fragment sites need the bond connectivity
     finaliseIntramolecularData(false);
 
-    Deserialisable::deserialiseFrom(isotopologues_, {node, "isotopologues"}, this);
+    Deserialiser::get(isotopologues_, {node, "isotopologues"}, this);
 
-    Deserialisable::deserialiseFrom(sites_, {node, "sites"}, this);
+    Deserialiser::get(sites_, {node, "sites"}, this);
 
-    Deserialisable::deserialiseFrom(box_, {node, "box"});
+    Deserialiser::get(box_, {node, "box"});
     //
-    // Deserialisable::vector(node, "instances",
+    // Deserialiser::vector(node, "instances",
     //                        [this](const SerialisedValue &instanceNode)
     //                        {
     //                            auto &instance = instances_.emplace_back();
-    //                            Deserialisable::vector(instanceNode, [instance](const auto &vector3Node)
-    //                                                   { return Deserialisable::deser<Vector3>(vector3Node); });
+    //                            Deserialiser::vector(instanceNode, [instance](const auto &vector3Node)
+    //                                                   { return Deserialiser::deser<Vector3>(vector3Node); });
     //                        });
 
     // Always update type indexing after deserialisation

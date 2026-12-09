@@ -220,10 +220,10 @@ void EdgeDefinition::serialise(std::string tag, SerialisedValue &target) const
 // Read values from a serialisable value
 void EdgeDefinition::deserialise(const SerialisedValue &node)
 {
-    Deserialisable::deserialiseFrom(sourceNode, node.at("sourceNode"));
-    Deserialisable::deserialiseFrom(sourceOutput, node.at("sourceOutput"));
-    Deserialisable::deserialiseFrom(targetNode, node.at("targetNode"));
-    Deserialisable::deserialiseFrom(targetInput, node.at("targetInput"));
+    Deserialiser::get(sourceNode, node.at("sourceNode"));
+    Deserialiser::get(sourceOutput, node.at("sourceOutput"));
+    Deserialiser::get(targetNode, node.at("targetNode"));
+    Deserialiser::get(targetInput, node.at("targetInput"));
 }
 
 // Pull the data from the source node to the target, returning a ProcessResult

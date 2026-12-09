@@ -34,7 +34,7 @@ TEST(SpeciesBase, SerialisationRoundTrip)
                              "water-with-lps.toml"})
     {
         SpeciesNode species(nullptr), empty(nullptr);
-        species.load("species/water.toml");
+        species.load(std::format("species/{}", speciesFile));
         UnitTest::tomlRoundTrip(species, empty);
     }
 }

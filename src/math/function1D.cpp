@@ -594,5 +594,5 @@ void Function1DWrapper::deserialise(const SerialisedValue &node)
     Functions1D::Form proxy;
     form_ = getEnumOptions(proxy).deserialise(node.at("form"));
 
-    Deserialisable::deserialiseFrom(parameters_, node.at("parameters"));
+    Deserialiser::get(parameters_, node.at("parameters"));
 }

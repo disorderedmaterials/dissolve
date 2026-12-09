@@ -397,17 +397,17 @@ void SpeciesTorsion::serialise(std::string tag, SerialisedValue &target) const
 // Read values from a serialisable value
 void SpeciesTorsion::deserialise(const SerialisedValue &node)
 {
-    i_ = &parent_->atom(Deserialisable::extracted<int>(node.at("i")));
-    j_ = &parent_->atom(Deserialisable::extracted<int>(node.at("j")));
-    k_ = &parent_->atom(Deserialisable::extracted<int>(node.at("k")));
-    l_ = &parent_->atom(Deserialisable::extracted<int>(node.at("l")));
+    i_ = &parent_->atom(Deserialiser::extracted<int>(node.at("i")));
+    j_ = &parent_->atom(Deserialiser::extracted<int>(node.at("j")));
+    k_ = &parent_->atom(Deserialiser::extracted<int>(node.at("k")));
+    l_ = &parent_->atom(Deserialiser::extracted<int>(node.at("l")));
 
     SpeciesIntra<SpeciesTorsion, TorsionFunctions>::deserialise(node,
                                                                 [&](auto &form) { return parent_->getCommonTorsion(form); });
 
-    electrostatic14Scaling_ = Deserialisable::deser_or<double>(node, "q14", 0.5);
+    electrostatic14Scaling_ = Deserialiser::deser_or<double>(node, "q14", 0.5);
 
-    Deserialisable::optionalOn(node, "v14", [this](const auto node) { vdw14Scaling_ = node.as_floating(); });
+    Deserialiser::optionalOn(node, "v14", [this](const auto node) { vdw14Scaling_ = node.as_floating(); });
 }
 
 // Express as a serialisable value
@@ -420,7 +420,7 @@ void CommonTorsion::serialise(std::string tag, SerialisedValue &target) const
 // Read values from a serialisable value
 void CommonTorsion::deserialise(const SerialisedValue &node)
 {
-    Deserialisable::deserialiseFrom(name_, {node, "name"});
+    Deserialiser::get(name_, {node, "name"});
 
     SpeciesIntra<SpeciesTorsion, TorsionFunctions>::deserialise(node,
                                                                 [&](auto &form) { return parent_->getCommonTorsion(form); });

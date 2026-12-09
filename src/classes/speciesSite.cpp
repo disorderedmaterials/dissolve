@@ -536,42 +536,42 @@ void SpeciesSite::serialise(std::string tag, SerialisedValue &target) const
 // Read values from a serialisable value
 void SpeciesSite::deserialise(const SerialisedValue &node)
 {
-    Deserialisable::deserialiseFrom(name_, {node, "name"});
+    Deserialiser::get(name_, {node, "name"});
 
-    type_ = siteTypes().deserialise(Deserialisable::deser_or(node, "type", std::string("static")));
+    type_ = siteTypes().deserialise(Deserialiser::deser_or(node, "type", std::string("static")));
 
     std::vector<int> indices;
     std::vector<std::string> names;
     switch (type_)
     {
         case SiteType::Static:
-            Deserialisable::deserialiseFrom(indices, {node, "originAtoms"});
+            Deserialiser::get(indices, {node, "originAtoms"});
             for (auto index : indices)
                 addStaticOriginAtom(index);
-            Deserialisable::deserialiseFrom(indices, {node, "xAxisAtoms"});
+            Deserialiser::get(indices, {node, "xAxisAtoms"});
             for (auto index : indices)
                 addStaticXAxisAtom(index);
-            Deserialisable::deserialiseFrom(indices, {node, "yAxisAtoms"});
+            Deserialiser::get(indices, {node, "yAxisAtoms"});
             for (auto index : indices)
                 addStaticYAxisAtom(index);
-            Deserialisable::deserialiseFrom(names, {node, "elements"});
+            Deserialiser::get(names, {node, "elements"});
             for (auto name : names)
                 addDynamicElement(Elements::element(name));
-            Deserialisable::deserialiseFrom(names, {node, "atomTypes"});
+            Deserialiser::get(names, {node, "atomTypes"});
             for (auto name : names)
                 addDynamicAtomType(parent_->findAtomType(name));
             break;
         case SiteType::Fragment:
-            fragment_.create(Deserialisable::extracted<std::string>(node.at("description")));
+            fragment_.create(Deserialiser::extracted<std::string>(node.at("description")));
             break;
         case SiteType::Dynamic:
-            Deserialisable::deserialiseFrom(names, {node, "elements"});
+            Deserialiser::get(names, {node, "elements"});
             for (auto name : names)
                 addDynamicElement(Elements::element(name));
             break;
     }
 
-    originMassWeighted_ = Deserialisable::deser_or<bool>(node, "originMassWeighted", false);
+    originMassWeighted_ = Deserialiser::deser_or<bool>(node, "originMassWeighted", false);
 
     generateInstances();
 }
