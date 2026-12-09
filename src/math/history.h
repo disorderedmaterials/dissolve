@@ -53,10 +53,10 @@ template <class T> class History
     // Express as a serialisable value
     void serialise(std::string tag, SerialisedValue &target) const { return Serialiser::put(history_, tag, target); }
     // Read values from a serialisable value
-    void deserialise(const SerialisedValue &node)
+    void deserialise(const SerialisedValue &source)
     {
         history_.clear();
-        return Deserialiser::get(history_, node);
+        return Deserialiser::get(history_, source);
     }
 };
 
@@ -105,5 +105,5 @@ template <class T> class PODHistory
         Serialiser::put(history_, "tag", target);
     }
     // Read values from a serialisable value
-    void deserialise(const SerialisedValue &node) { Deserialiser::get(history_, node); }
+    void deserialise(const SerialisedValue &source) { Deserialiser::get(history_, source); }
 };

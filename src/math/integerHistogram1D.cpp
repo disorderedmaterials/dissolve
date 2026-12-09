@@ -168,17 +168,17 @@ void IntegerHistogram1D::serialise(std::string tag, SerialisedValue &target) con
 }
 
 // Read values from a serialisable value
-void IntegerHistogram1D::deserialise(const SerialisedValue &node)
+void IntegerHistogram1D::deserialise(const SerialisedValue &source)
 {
     clear();
 
-    Deserialiser::getIfPresent<int>(node, "minimum", minimum_);
-    Deserialiser::getIfPresent<int>(node, "maximum", maximum_);
+    Deserialiser::get(minimum_, {source, "minimum"});
+    Deserialiser::get(maximum_, {source, "maximum"});
 
-    Deserialiser::get(nBinned_, node.at("nBinned"));
-    Deserialiser::get(nMissed_, node.at("nMissed"));
-    Deserialiser::get(zeroCounter_, node.at("nMissed"));
-    Deserialiser::map(node, "averages",
+    Deserialiser::get(nBinned_, source.at("nBinned"));
+    Deserialiser::get(nMissed_, source.at("nMissed"));
+    Deserialiser::get(zeroCounter_, source.at("zeroCounter"));
+    Deserialiser::map(source, "averages",
                       [&](const auto &key, const auto &value) { averages_[std::stoi(key)].deserialise(value); });
 
     updateAccumulatedData();

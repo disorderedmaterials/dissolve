@@ -6,6 +6,10 @@
 
 Range::Range(std::optional<double> minimum, std::optional<double> maximum) { set(minimum, maximum); }
 
+bool Range::operator==(const Range &rhs) const { return minimum() == rhs.minimum_ && maximum() == rhs.maximum_; }
+
+bool Range::operator!=(const Range &rhs) const { return !(rhs == *this); }
+
 /*
  * Data
  */
@@ -49,6 +53,10 @@ bool Range::contains(double d) const { return isDefined() && (d >= minimum_) && 
 
 bool Range::isDefined() const { return (minimum_ && maximum_); }
 
+/*
+ * Serialisation
+ */
+
 // Express as a serialisable value
 void Range::serialise(std::string tag, SerialisedValue &target) const
 {
@@ -56,13 +64,8 @@ void Range::serialise(std::string tag, SerialisedValue &target) const
 }
 
 // Read values from a serialisable value
-void Range::deserialise(const SerialisedValue &node)
+void Range::deserialise(const SerialisedValue &source)
 {
-    Deserialiser::get(minimum_, node.at("min"));
-    Deserialiser::get(maximum_, node.at("max"));
+    Deserialiser::get(minimum_, source.at("min"));
+    Deserialiser::get(maximum_, source.at("max"));
 }
-
-// Equality
-bool Range::operator==(const Range &rhs) const { return minimum() == rhs.minimum_ && maximum() == rhs.maximum_; }
-
-bool Range::operator!=(const Range &rhs) const { return !(rhs == *this); }

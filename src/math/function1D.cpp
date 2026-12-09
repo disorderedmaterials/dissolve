@@ -589,10 +589,10 @@ void Function1DWrapper::serialise(std::string tag, SerialisedValue &target) cons
 }
 
 // Read values from a serialisable value
-void Function1DWrapper::deserialise(const SerialisedValue &node)
+void Function1DWrapper::deserialise(const SerialisedValue &source)
 {
     Functions1D::Form proxy;
-    form_ = getEnumOptions(proxy).deserialise(node.at("form"));
+    form_ = getEnumOptions(proxy).deserialise(source.at("form"));
 
-    Deserialiser::get(parameters_, node.at("parameters"));
+    Deserialiser::get(parameters_, source.at("parameters"));
 }

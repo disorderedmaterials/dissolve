@@ -174,10 +174,10 @@ void Number::serialise(std::string tag, SerialisedValue &target) const
 }
 
 // Read values from a serialisable value
-void Number::deserialise(const SerialisedValue &node)
+void Number::deserialise(const SerialisedValue &source)
 {
-    if (node.is_floating())
-        set(node.as_floating());
+    if (source.is_floating())
+        set(source.as_floating());
     else
-        set((int)node.as_integer());
+        set(static_cast<int>(source.as_integer()));
 }

@@ -171,12 +171,12 @@ void SpeciesBond::serialise(std::string tag, SerialisedValue &target) const
 }
 
 // Read values from a serialisable value
-void SpeciesBond::deserialise(const SerialisedValue &node)
+void SpeciesBond::deserialise(const SerialisedValue &source)
 {
-    i_ = &parent_->atom(Deserialiser::extracted<int>(node.at("i")));
-    j_ = &parent_->atom(Deserialiser::extracted<int>(node.at("j")));
+    i_ = &parent_->atom(Deserialiser::extracted<int>(source.at("i")));
+    j_ = &parent_->atom(Deserialiser::extracted<int>(source.at("j")));
 
-    SpeciesIntra<SpeciesBond, BondFunctions>::deserialise(node, [&](auto &form) { return parent_->getCommonBond(form); });
+    SpeciesIntra<SpeciesBond, BondFunctions>::deserialise(source, [&](auto &form) { return parent_->getCommonBond(form); });
 }
 
 // Express as a serialisable value
@@ -187,9 +187,9 @@ void CommonBond::serialise(std::string tag, SerialisedValue &target) const
 }
 
 // Read values from a serialisable value
-void CommonBond::deserialise(const SerialisedValue &node)
+void CommonBond::deserialise(const SerialisedValue &source)
 {
-    Deserialiser::get(name_, {node, "name"});
+    Deserialiser::get(name_, {source, "name"});
 
-    SpeciesIntra<SpeciesBond, BondFunctions>::deserialise(node, [&](auto &form) { return parent_->getCommonBond(form); });
+    SpeciesIntra<SpeciesBond, BondFunctions>::deserialise(source, [&](auto &form) { return parent_->getCommonBond(form); });
 }

@@ -188,32 +188,32 @@ template <class Intra, class Functions> class SpeciesIntra
         }
     }
     // Read values from a serialisable value
-    template <typename Lambda> void deserialise(const SerialisedValue &node, Lambda lambda)
+    template <typename Lambda> void deserialise(const SerialisedValue &source, Lambda lambda)
     {
         // Common tag - used by individual species terms (not the common terms themselves) to specify a reference to a common
         // term. If it doesn't exist, serialise form and parameters as normal.
-        if (node.contains("common"))
+        if (source.contains("common"))
         {
-            std::string cmmn = node.at("common").as_string();
+            std::string cmmn = source.at("common").as_string();
             auto common = lambda(cmmn);
             if (!common)
                 throw std::runtime_error("Common Term not found.");
             setCommonTerm(&common->get());
         }
         else
-            SpeciesIntra::deserialise(node);
+            SpeciesIntra::deserialise(source);
     }
     // Read values from a serialisable value
-    void deserialise(const SerialisedValue &node)
+    void deserialise(const SerialisedValue &source)
     {
-        if (node.contains("form"))
+        if (source.contains("form"))
         {
-            std::string form = node.at("form").as_string();
+            std::string form = source.at("form").as_string();
             setInteractionForm(Functions::forms().enumeration(form));
         }
-        if (node.contains("parameters"))
+        if (source.contains("parameters"))
         {
-            auto params = node.at("parameters");
+            auto params = source.at("parameters");
             auto names = Functions::parameters(interactionForm());
             std::vector<double> values;
             std::map<std::string, double> map;

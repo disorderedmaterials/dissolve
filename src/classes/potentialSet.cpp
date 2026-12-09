@@ -68,4 +68,4 @@ void PotentialSet::serialise(std::string tag, SerialisedValue &target) const
 }
 
 // Read values from a serialisable value
-void PotentialSet::deserialise(SerialisedValue node) { potentials_.deserialise(node["potentials"]); }
+void PotentialSet::deserialise(const SerialisedValue &source) { potentials_.deserialise(source.at("potentials")); }

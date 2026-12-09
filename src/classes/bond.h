@@ -43,7 +43,7 @@ template <class AtomClass> class Bond
         target[tag] = Serialiser::table{{"i", i_->index()}, {"j", j_->index()}};
     }
     // Read values from a serialisable value
-    void deserialise(const SerialisedValue &node)
+    void deserialise(const SerialisedValue &source)
     {
         throw(std::runtime_error("Can't call Bond::deserialise() directly - handle in a parent function.\n"));
     }

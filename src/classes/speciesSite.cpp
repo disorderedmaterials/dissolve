@@ -534,44 +534,44 @@ void SpeciesSite::serialise(std::string tag, SerialisedValue &target) const
 }
 
 // Read values from a serialisable value
-void SpeciesSite::deserialise(const SerialisedValue &node)
+void SpeciesSite::deserialise(const SerialisedValue &source)
 {
-    Deserialiser::get(name_, {node, "name"});
+    Deserialiser::get(name_, {source, "name"});
 
-    type_ = siteTypes().deserialise(Deserialiser::deser_or(node, "type", std::string("static")));
+    type_ = siteTypes().deserialise(Deserialiser::deser_or(source, "type", std::string("static")));
 
     std::vector<int> indices;
     std::vector<std::string> names;
     switch (type_)
     {
         case SiteType::Static:
-            Deserialiser::maybe(indices, {node, "originAtoms"});
+            Deserialiser::maybe(indices, {source, "originAtoms"});
             for (auto index : indices)
                 addStaticOriginAtom(index);
-            Deserialiser::maybe(indices, {node, "xAxisAtoms"});
+            Deserialiser::maybe(indices, {source, "xAxisAtoms"});
             for (auto index : indices)
                 addStaticXAxisAtom(index);
-            Deserialiser::maybe(indices, {node, "yAxisAtoms"});
+            Deserialiser::maybe(indices, {source, "yAxisAtoms"});
             for (auto index : indices)
                 addStaticYAxisAtom(index);
-            Deserialiser::maybe(names, {node, "elements"});
+            Deserialiser::maybe(names, {source, "elements"});
             for (auto name : names)
                 addDynamicElement(Elements::element(name));
-            Deserialiser::maybe(names, {node, "atomTypes"});
+            Deserialiser::maybe(names, {source, "atomTypes"});
             for (auto name : names)
                 addDynamicAtomType(parent_->findAtomType(name));
             break;
         case SiteType::Fragment:
-            fragment_.create(Deserialiser::extracted<std::string>(node.at("description")));
+            fragment_.create(Deserialiser::extracted<std::string>(source.at("description")));
             break;
         case SiteType::Dynamic:
-            Deserialiser::get(names, {node, "elements"});
+            Deserialiser::get(names, {source, "elements"});
             for (auto name : names)
                 addDynamicElement(Elements::element(name));
             break;
     }
 
-    originMassWeighted_ = Deserialiser::deser_or<bool>(node, "originMassWeighted", false);
+    Deserialiser::maybeOr(originMassWeighted_, {source, "originMassWeighted"}, false);
 
     generateInstances();
 }

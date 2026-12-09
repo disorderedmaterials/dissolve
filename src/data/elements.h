@@ -191,5 +191,5 @@ void put(const Elements::Element &elem, std::string tag, SerialisedValue node);
 
 namespace Deserialiser
 {
-void get(Elements::Element &elem, const SerialisedValue &node);
+void get(Elements::Element &elem, const SerialisedValueRef &node);
 }; // namespace Deserialiser

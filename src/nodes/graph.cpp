@@ -321,19 +321,19 @@ void Graph::serialise(std::string tag, SerialisedValue &target) const
 }
 
 // Read values from a serialisable value
-void Graph::deserialise(const SerialisedValue &node)
+void Graph::deserialise(const SerialisedValue &source)
 {
-    Node::deserialise(node);
-    Deserialiser::map(node, "nodes",
+    Node::deserialise(source);
+    Deserialiser::map(source, "nodes",
                       [this](const auto name, const auto &value)
                       {
                           auto child = createNode(Deserialiser::extracted<std::string>(value.at("type")), name);
 
                           child->deserialise(value);
                       });
-    if (node.contains("edges"))
+    if (source.contains("edges"))
     {
-        for (auto &edgeData : node.at("edges").as_array())
+        for (auto &edgeData : source.at("edges").as_array())
             addEdge(Deserialiser::extracted<EdgeDefinition>(edgeData));
     }
 }

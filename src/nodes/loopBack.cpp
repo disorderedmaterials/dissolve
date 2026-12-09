@@ -77,4 +77,4 @@ bool LoopBacksNode::shouldSerialise() const { return false; }
 void LoopBacksNode::serialise(std::string tag, SerialisedValue &target) const {}
 
 // Read values from a serialisable value
-void LoopBacksNode::deserialise(const SerialisedValue &node) {};
+void LoopBacksNode::deserialise(const SerialisedValue &source) {};

@@ -395,19 +395,18 @@ void SpeciesTorsion::serialise(std::string tag, SerialisedValue &target) const
 }
 
 // Read values from a serialisable value
-void SpeciesTorsion::deserialise(const SerialisedValue &node)
+void SpeciesTorsion::deserialise(const SerialisedValue &source)
 {
-    i_ = &parent_->atom(Deserialiser::extracted<int>(node.at("i")));
-    j_ = &parent_->atom(Deserialiser::extracted<int>(node.at("j")));
-    k_ = &parent_->atom(Deserialiser::extracted<int>(node.at("k")));
-    l_ = &parent_->atom(Deserialiser::extracted<int>(node.at("l")));
+    i_ = &parent_->atom(Deserialiser::extracted<int>(source.at("i")));
+    j_ = &parent_->atom(Deserialiser::extracted<int>(source.at("j")));
+    k_ = &parent_->atom(Deserialiser::extracted<int>(source.at("k")));
+    l_ = &parent_->atom(Deserialiser::extracted<int>(source.at("l")));
 
-    SpeciesIntra<SpeciesTorsion, TorsionFunctions>::deserialise(node,
+    SpeciesIntra<SpeciesTorsion, TorsionFunctions>::deserialise(source,
                                                                 [&](auto &form) { return parent_->getCommonTorsion(form); });
 
-    electrostatic14Scaling_ = Deserialiser::deser_or<double>(node, "q14", 0.5);
-
-    Deserialiser::optionalOn(node, "v14", [this](const auto node) { vdw14Scaling_ = node.as_floating(); });
+    Deserialiser::maybeOr(electrostatic14Scaling_, {source, "q14"}, 0.5);
+    Deserialiser::maybeOr(vdw14Scaling_, {source, "v14"}, 0.5);
 }
 
 // Express as a serialisable value
@@ -418,10 +417,10 @@ void CommonTorsion::serialise(std::string tag, SerialisedValue &target) const
 }
 
 // Read values from a serialisable value
-void CommonTorsion::deserialise(const SerialisedValue &node)
+void CommonTorsion::deserialise(const SerialisedValue &source)
 {
-    Deserialiser::get(name_, {node, "name"});
+    Deserialiser::get(name_, {source, "name"});
 
-    SpeciesIntra<SpeciesTorsion, TorsionFunctions>::deserialise(node,
+    SpeciesIntra<SpeciesTorsion, TorsionFunctions>::deserialise(source,
                                                                 [&](auto &form) { return parent_->getCommonTorsion(form); });
 }

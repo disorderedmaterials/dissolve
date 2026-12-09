@@ -390,7 +390,7 @@ class Node
     // Express as a serialisable value
     virtual void serialise(std::string tag, SerialisedValue &target) const;
     // Read values from a serialisable value
-    virtual void deserialise(const SerialisedValue &node);
+    virtual void deserialise(const SerialisedValue &source);
     // Resolve internal resolvable name references with supplied data
     virtual void resolve();
     // Save node in restart file

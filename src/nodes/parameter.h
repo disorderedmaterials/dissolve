@@ -187,7 +187,7 @@ class ParameterBase
     // Express as a serialised value
     virtual void serialise(std::string tag, SerialisedValue &target) const {}
     // Read from a serialised value
-    virtual void deserialise(const SerialisedValue &node) { return; }
+    virtual void deserialise(const SerialisedValue &source) { return; }
 };
 
 namespace ParameterFactory
@@ -626,7 +626,7 @@ template <typename DataClass> class SerialisableParameter : public Parameter<Dat
         target[tag] = result;
     };
     // Read from a serialised value
-    void deserialise(const SerialisedValue &node)
+    void deserialise(const SerialisedValue &source)
     {
         if constexpr (std::is_pointer<DataClass>::value)
             Parameter<DataClass>::data_ = nullptr;
@@ -635,35 +635,35 @@ template <typename DataClass> class SerialisableParameter : public Parameter<Dat
         else if constexpr (HasEnumOptions<DataClass>)
         {
             DataClass proxy; // Fake T value to get the correct overload
-            Parameter<DataClass>::data_ = getEnumOptions(proxy).enumeration(toml::find<std::string>(node, "data"));
+            Parameter<DataClass>::data_ = getEnumOptions(proxy).enumeration(toml::find<std::string>(source, "data"));
         }
         else if constexpr (std::is_trivial_v<DataClass>)
-            Deserialiser::get(Parameter<DataClass>::data_, node.at("data"));
+            Deserialiser::get(Parameter<DataClass>::data_, source.at("data"));
         else if constexpr (std::is_same_v<DataClass, std::optional<double>>)
         {
-            if (node.contains("data"))
-                Parameter<DataClass>::data_ = Deserialiser::extracted<double>(node);
+            if (source.contains("data"))
+                Parameter<DataClass>::data_ = Deserialiser::extracted<double>(source);
             else
                 Parameter<DataClass>::data_ = {};
         }
         else if constexpr (std::is_same_v<DataClass, std::optional<Number>>)
         {
-            if (node.contains("data"))
-                Parameter<DataClass>::data_ = Deserialiser::extracted<Number>(node);
+            if (source.contains("data"))
+                Parameter<DataClass>::data_ = Deserialiser::extracted<Number>(source);
             else
                 Parameter<DataClass>::data_ = {};
         }
         else if constexpr (std::is_same_v<DataClass, std::optional<Data1D>>)
         {
-            if (node.contains("data"))
-                Parameter<DataClass>::data_ = Deserialiser::extracted<Data1D>(node.at("data"));
+            if (source.contains("data"))
+                Parameter<DataClass>::data_ = Deserialiser::extracted<Data1D>(source.at("data"));
             else
                 Parameter<DataClass>::data_ = {};
         }
         else if constexpr (std::is_same_v<DataClass, std::filesystem::path>)
-            Parameter<DataClass>::data_ = toml::find<std::string>(node, "data");
+            Parameter<DataClass>::data_ = toml::find<std::string>(source, "data");
         else if constexpr (Deserialiser::Deserialisable<DataClass>)
-            Deserialiser::get(Parameter<DataClass>::data_, node.at("data"));
+            Deserialiser::get(Parameter<DataClass>::data_, source.at("data"));
         else
             throw(std::runtime_error(std::format("Cannot deserialise type {}", typeid(DataClass).name())));
     }
