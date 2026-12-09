@@ -608,7 +608,9 @@ template <typename DataClass> class SerialisableParameter : public Parameter<Dat
     {
         SerialisedValue result = {};
 
-        if constexpr (HasEnumOptions<DataClass>)
+        if constexpr (std::is_pointer_v<DataClass>)
+            return;
+        else if constexpr (HasEnumOptions<DataClass>)
             Serialiser::put(Parameter<DataClass>::data_, "data", result);
         else if constexpr (std::is_trivial_v<DataClass>)
             Serialiser::put(Parameter<DataClass>::data_, "data", result);
