@@ -215,9 +215,9 @@ template <class E> class EnumOptions : public EnumOptionsBase
 // TOML Conversion
 namespace Serialiser
 {
-template<class E> requires (std::is_enum_v<E>) void put(E chargeSource, std::string tag, SerialisedValue &target)
+template<class E> requires (std::is_enum_v<E>) void put(E value, std::string tag, SerialisedValue &target)
 {
-    target[tag] = EnumOptions<E>().keyword(chargeSource).data();
+    target[tag] = EnumOptions<E>().keyword(value).data();
 }
 }
 template <typename T>
