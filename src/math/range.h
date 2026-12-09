@@ -12,6 +12,8 @@ class Range
 {
     public:
     Range(std::optional<double> minimum = std::nullopt, std::optional<double> maximum = std::nullopt);
+    bool operator==(const Range &rhs) const;
+    bool operator!=(const Range &rhs) const;
 
     /*
      * Data
@@ -39,10 +41,13 @@ class Range
     bool contains(double d) const;
     // Return whether or not the range has been fully defined
     bool isDefined() const;
+
+    /*
+     * Serialisation
+     */
+    public:
     // Express as a serialisable value
     void serialise(std::string tag, SerialisedValue &target) const;
     // Read values from a serialisable value
-    void deserialise(const SerialisedValue &node);
-    bool operator==(const Range &rhs) const;
-    bool operator!=(const Range &rhs) const;
+    void deserialise(const SerialisedValue &source);
 };

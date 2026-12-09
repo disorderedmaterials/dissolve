@@ -479,17 +479,17 @@ void PairPotential::serialise(std::string tag, SerialisedValue &target) const
 }
 
 // Read values from a serialisable value
-void PairPotential::deserialise(const SerialisedValue &node)
+void PairPotential::deserialise(const SerialisedValue &source)
 {
-    Deserialiser::get(nameI_, node.at("nameI"));
-    Deserialiser::get(nameJ_, node.at("nameJ"));
+    Deserialiser::get(nameI_, source.at("nameI"));
+    Deserialiser::get(nameJ_, source.at("nameJ"));
 
     Functions1D::Form form;
-    Deserialiser::optionalOn(node, "form",
+    Deserialiser::optionalOn(source, "form",
                              [&](const auto node) { form = Functions1D::forms().enumeration(std::string(node.as_string())); });
 
     std::vector<double> parameters;
-    Deserialiser::optionalOn(node, "parameters",
+    Deserialiser::optionalOn(source, "parameters",
                              [&](const auto node)
                              {
                                  auto &parameterNames = Functions1D::parameters(form);

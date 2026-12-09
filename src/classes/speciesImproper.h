@@ -63,7 +63,7 @@ class SpeciesImproper : public SpeciesIntra<SpeciesImproper, TorsionFunctions>
     // Express as a serialisable value
     void serialise(std::string tag, SerialisedValue &target) const;
     // Read values from a serialisable value
-    void deserialise(const SerialisedValue &node);
+    void deserialise(const SerialisedValue &source);
 };
 
 // CommonImproper Definition
@@ -92,5 +92,5 @@ class CommonImproper : public SpeciesImproper
     // Express as a serialisable value
     void serialise(std::string tag, SerialisedValue &target) const;
     // Read values from a serialisable value
-    void deserialise(const SerialisedValue &node);
+    void deserialise(const SerialisedValue &source);
 };

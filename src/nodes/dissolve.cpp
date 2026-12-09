@@ -288,19 +288,20 @@ void DissolveGraph::serialise(std::string tag, SerialisedValue &target) const
 }
 
 // Read values from a serialisable value
-void DissolveGraph::deserialise(const SerialisedValue &node)
+void DissolveGraph::deserialise(const SerialisedValue &source)
 {
     // Default to current version if no version info is given.
-    auto hasVersion = node.contains("version");
+    auto hasVersion = source.contains("version");
     if (!hasVersion)
         Messenger::warn("File does not contain version information.  Assuming the current version: {}", Version::semantic());
-    const SerialisedValue versionNode = hasVersion ? dissolve::backwardsUpgrade(node) : node;
+    const SerialisedValue versionNode = hasVersion ? dissolve::backwardsUpgrade(source) : source;
 
-    Deserialiser::optionalOn(node, "graph", [this](const auto node) { Graph::deserialise(node); });
+    Graph::deserialise(source.at("graph"));
 
-    Deserialiser::optionalOn(node, "pairPotentials", [this](const auto node) { deserialisePairPotentials(node); });
+    // TODO DIssolve2
+    // Deserialiser::optionalOn(source, "pairPotentials", [this](const auto node) { deserialisePairPotentials(node); });
 
-    Deserialiser::maybe(pairPotentialOverrides_, {node, "pairPotentialOverrides"});
+    Deserialiser::maybe(pairPotentialOverrides_, {source, "pairPotentialOverrides"});
 
     resolve();
 }

@@ -101,11 +101,11 @@ void IsotopologueSet::serialise(std::string tag, SerialisedValue &target) const
 }
 
 // Read values from a serialisable value
-void IsotopologueSet::deserialise(const SerialisedValue &node)
+void IsotopologueSet::deserialise(const SerialisedValue &source)
 {
     clear();
 
-    Deserialiser::map(node, "set",
+    Deserialiser::map(source, "set",
                       [&](const std::string &speciesName, const SerialisedValue &topes)
                       {
                           auto &set = isotopologues_[speciesName];

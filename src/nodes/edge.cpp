@@ -218,12 +218,12 @@ void EdgeDefinition::serialise(std::string tag, SerialisedValue &target) const
 }
 
 // Read values from a serialisable value
-void EdgeDefinition::deserialise(const SerialisedValue &node)
+void EdgeDefinition::deserialise(const SerialisedValue &source)
 {
-    Deserialiser::get(sourceNode, node.at("sourceNode"));
-    Deserialiser::get(sourceOutput, node.at("sourceOutput"));
-    Deserialiser::get(targetNode, node.at("targetNode"));
-    Deserialiser::get(targetInput, node.at("targetInput"));
+    Deserialiser::get(sourceNode, source.at("sourceNode"));
+    Deserialiser::get(sourceOutput, source.at("sourceOutput"));
+    Deserialiser::get(targetNode, source.at("targetNode"));
+    Deserialiser::get(targetInput, source.at("targetInput"));
 }
 
 // Pull the data from the source node to the target, returning a ProcessResult
@@ -306,7 +306,7 @@ void Edge::serialise(std::string tag, SerialisedValue &target) const { return de
 // SerialisableValue type implementation, but we actually deserialise
 // Edges through an EdgeConnection.  I've added this error to
 // immediately alert us in case this function is ever called.
-void Edge::deserialise(const SerialisedValue &node)
+void Edge::deserialise(const SerialisedValue &source)
 {
     throw std::runtime_error("Cannot directly deserialise edges.  Please contact the Dissolve development team if you are "
                              "seeing this error - this is a bug and NOT your fault.\n");
@@ -321,4 +321,4 @@ void LoopEdge::serialise(std::string tag, SerialisedValue &target) const
 }
 
 // Read values from a serialisable value
-void LoopEdge::deserialise(const SerialisedValue &node) { Edge::deserialise(node); }
+void LoopEdge::deserialise(const SerialisedValue &source) { Edge::deserialise(source); }

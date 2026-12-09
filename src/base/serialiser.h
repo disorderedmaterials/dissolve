@@ -285,4 +285,19 @@ template <typename T, class... ConstructorArgs> void maybe(T &a, const Serialise
     if (source.isValid())
         get(a, source, args...);
 }
+
+/*
+ * maybeOr()
+ * Deserialise data into a variable - the source data might not exist, but this is not an error, and we set the supplied
+ * default value if this is the case.
+ */
+
+// Direct deserialisation
+template <typename T> void maybeOr(T &a, const SerialisedValueRef &source, const T &valueIfMissing)
+{
+    if (source.isValid())
+        get(a, source);
+    else
+        a = valueIfMissing;
+}
 } // namespace Deserialiser

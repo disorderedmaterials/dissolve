@@ -529,7 +529,7 @@ double absorptionXS(Isotope tope) { return sears91Data_[tope].absorptionXS(); }
 // TOML Conversion
 namespace Serialiser
 {
-void put(const Sears91::Isotope &isotope, std::string tag, SerialisedValue node) { node[tag] = static_cast<int>(isotope); }
+void put(const Sears91::Isotope &isotope, std::string tag, SerialisedValue &target) { target[tag] = static_cast<int>(isotope); }
 }; // namespace Serialiser
 
 namespace Deserialiser

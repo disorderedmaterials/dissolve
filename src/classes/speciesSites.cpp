@@ -79,11 +79,11 @@ void SpeciesSites::serialise(std::string tag, SerialisedValue &target) const
 }
 
 // Read values from a serialisable value
-void SpeciesSites::deserialise(const SerialisedValue &node)
+void SpeciesSites::deserialise(const SerialisedValue &source)
 {
     clear();
 
-    Deserialiser::map(node, "sites",
+    Deserialiser::map(source, "sites",
                       [&](const std::string &speciesName, const SerialisedValue &sites)
                       {
                           auto &set = sites_[speciesName];

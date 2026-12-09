@@ -48,4 +48,4 @@ bool OutputsNode::shouldSerialise() const { return false; }
 void OutputsNode::serialise(std::string tag, SerialisedValue &target) const {}
 
 // Read values from a serialisable value
-void OutputsNode::deserialise(const SerialisedValue &node) {};
+void OutputsNode::deserialise(const SerialisedValue &source) {};

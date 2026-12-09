@@ -74,4 +74,4 @@ Vector3 RangedVector3::value() const { return value_; }
 void RangedVector3::serialise(std::string tag, SerialisedValue &target) const { value_.serialise(tag, target); }
 
 // Read values from a serialisable value
-void RangedVector3::deserialise(const SerialisedValue &node) { value_.deserialise(node); }
+void RangedVector3::deserialise(const SerialisedValue &source) { value_.deserialise(source); }

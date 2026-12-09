@@ -135,32 +135,6 @@ void fromMap(const std::map<K, V> &map, std::string name, SerialisedValue &node,
 
 namespace Deserialiser
 {
-template <Deserialisable T> T deser_or(const SerialisedValue &target, std::string tag, T def)
-{
-    T a;
-    if (target.contains(tag))
-    {
-        get(a, target.at(tag));
-        return a;
-    }
-    else
-        return def;
-}
-
-// Perform an action on a child node in a table if the node exists.
-// This cuts out quite a bit of boilerplate.
-template <typename Lambda> bool optionalOn(const SerialisedValue &node, std::string name, Lambda action)
-{
-    if (node.contains(name))
-    {
-        auto child = toml::find(node, name);
-        if (!child.is_empty())
-            action(child);
-        return true;
-    }
-
-    return false;
-}
 // Act over each value in a node table, if the key exists
 template <typename Lambda> void map(const SerialisedValue &node, Lambda action)
 {
@@ -177,29 +151,5 @@ template <typename Lambda> void map(const SerialisedValue &node, std::string key
     for (auto &[subKey, value] : toml::find<SerialisedValue::table_type>(node, key))
         action(subKey, value);
 }
-//
-// // Act over each value in a node array
-// template <typename Lambda> void vector(const SerialisedValue &node, Lambda action)
-// {
-//     for (auto &item : node.as_array())
-//         action(item);
-// }
-//
-// // Act over each value in a node table, if the key exists
-// template <typename Lambda> void vector(const SerialisedValue &node, std::string key, Lambda action)
-// {
-//     if (!node.contains(key))
-//         return;
-//
-//     vector(node.at(key), action);
-// }
 
-// Place the named value into the supplied object, but only if it exists
-template <typename T, typename U> bool getIfPresent(const SerialisedValue &node, std::string name, U &destination)
-{
-    if (!node.contains(name))
-        return false;
-    destination = toml::find<T>(node, name);
-    return true;
-}
 } // namespace Deserialiser

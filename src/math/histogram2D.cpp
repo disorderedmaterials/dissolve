@@ -230,16 +230,16 @@ void Histogram2D::serialise(std::string tag, SerialisedValue &target) const
 }
 
 // Read values from a serialisable value
-void Histogram2D::deserialise(const SerialisedValue &node)
+void Histogram2D::deserialise(const SerialisedValue &source)
 {
     clear();
 
-    initialise(Deserialiser::extracted<double>(node.at("xMinimum")), Deserialiser::extracted<double>(node.at("xMaximum")),
-               Deserialiser::extracted<double>(node.at("yBinWidth")), Deserialiser::extracted<double>(node.at("yMinimum")),
-               Deserialiser::extracted<double>(node.at("yMaximum")), Deserialiser::extracted<double>(node.at("yBinWidth")));
-    Deserialiser::get(nBinned_, node.at("nBinned"));
-    Deserialiser::get(nMissed_, node.at("nMissed"));
-    Deserialiser::get(averages_.linearArray(), node.at("averages"));
+    initialise(Deserialiser::extracted<double>(source.at("xMinimum")), Deserialiser::extracted<double>(source.at("xMaximum")),
+               Deserialiser::extracted<double>(source.at("yBinWidth")), Deserialiser::extracted<double>(source.at("yMinimum")),
+               Deserialiser::extracted<double>(source.at("yMaximum")), Deserialiser::extracted<double>(source.at("yBinWidth")));
+    Deserialiser::get(nBinned_, source.at("nBinned"));
+    Deserialiser::get(nMissed_, source.at("nMissed"));
+    Deserialiser::get(averages_.linearArray(), source.at("averages"));
 
     updateAccumulatedData();
 }
