@@ -66,17 +66,17 @@ TEST_F(GraphCoreTest, Serialisation)
     createGraph();
 
     // Serialise the constructed data
-    SerialisedValue serialised = Serialiser::ser(root_);
+    SerialisedValue serialised = root_.serialise();
     std::cout << serialised << std::endl;
 
     // Load in reference data and compare
     SerialisedValue contents = toml::parse("graph/simple_addition_graph.toml");
-    UnitTest::compareToml("", serialised, contents);
+    compareToml("", serialised, contents);
 
     DissolveGraph copy;
     copy.deserialise(serialised);
-    SerialisedValue repeat = Serialiser::ser(copy);
-    UnitTest::compareToml("", repeat, contents);
+    SerialisedValue repeat = copy.serialise();
+    compareToml("", repeat, contents);
 };
 
 TEST_F(GraphCoreTest, UniqueNaming)

@@ -84,23 +84,30 @@ HW = 3
 OW = 21
 
 [[species.sites]]
+type = "Static"
 name = "HMidpoint"
+originMassWeighted = false
 originAtoms = [0, 2]
 xAxisAtoms = [2]
 yAxisAtoms = [1]
 
 [[species.sites]]
+type = "Static"
 name = "Origin"
+originMassWeighted = false
 originAtoms = [1]
 xAxisAtoms = [0, 2]
 yAxisAtoms = [2]
 
 [[species.sites]]
+type = "Static"
+originMassWeighted = false
 name = "O"
 originAtoms = [1]
 
 [[species.sites]]
 name = "Origin-frag"
+originMassWeighted = false
 type = "Fragment"
 description = "?O, #origin, -H(#x), -H(#x, #y)"
 
@@ -111,34 +118,43 @@ originMassWeighted = true
 description = "?O, #origin, -H(#origin), -H(#origin)"
 
 [[species.sites]]
+type = "Static"
 name = "H1"
+originMassWeighted = false
 originAtoms = [0]
 
 [[species.sites]]
 name = "O-dyn"
+originMassWeighted = false
 type = "Dynamic"
 elements = ["O"]
 
 [[species.sites]]
 name = "O-frag"
 type = "Fragment"
+originMassWeighted = false
 description = "?O, #origin"
 
 [[species.sites]]
+type = "Static"
 name = "H2"
+originMassWeighted = false
 originAtoms = [2]
 
 [[species.sites]]
 name = "H-dyn"
 type = "Dynamic"
+originMassWeighted = false
 elements = ["H"]
 
 [[species.sites]]
+type = "Static"
 name = "COM"
 originMassWeighted = true
 originAtoms = [0, 1, 2]
 
 [[species.sites]]
+originMassWeighted = false
 name = "H-frag"
 type = "Fragment"
 description = "?H, #origin"

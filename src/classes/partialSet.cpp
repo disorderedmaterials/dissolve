@@ -475,9 +475,9 @@ void PartialSet::serialise(std::string tag, SerialisedValue &target) const
     boundPartials_.serialise("boundPartials", result);
     unboundPartials_.serialise("unboundPartials", result);
 
-    result["total"] = Serialiser::ser(total_);
-    result["boundTotal"] = Serialiser::ser(boundTotal_);
-    result["unboundTotal"] = Serialiser::ser(unboundTotal_);
+    Serialiser::put(total_, "total", result);
+    Serialiser::put(boundTotal_, "boundTotal", result);
+    Serialiser::put(unboundTotal_, "unboundTotal", result);
 }
 
 // Read values from a serialisable value
@@ -491,9 +491,9 @@ void PartialSet::deserialise(const SerialisedValue &source)
     boundPartials_.deserialise(source.at("boundPartials"));
     unboundPartials_.deserialise(source.at("unboundPartials"));
 
-    total_.deserialise(source.at("total"));
-    boundTotal_.deserialise(source.at("boundTotal"));
-    unboundTotal_.deserialise(source.at("unboundTotal"));
+    Deserialiser::get(total_, {source, "total"});
+    Deserialiser::get(boundTotal_, {source, "boundTotal"});
+    Deserialiser::get(unboundTotal_, {source, "unboundTotal"});
 }
 
 // Resolve internal resolvable name references with supplied data

@@ -169,29 +169,39 @@ OW = 21
 HW = 3
 
 [[species.sites]]
+type = "Static"
 name = "COM"
 originMassWeighted = true
 originAtoms = [0, 1, 2]
 
 [[species.sites]]
+type = "Static"
+originMassWeighted = false
 name = "H2"
 originAtoms = [2]
 
 [[species.sites]]
+type = "Static"
+originMassWeighted = false
 name = "H1"
 originAtoms = [0]
 
 [[species.sites]]
 name = "H"
+originMassWeighted = false
 type = "Dynamic"
 elements = ["H"]
 
 [[species.sites]]
+type = "Static"
+originMassWeighted = false
 name = "O"
 originAtoms = [1]
 
 [[species.sites]]
+type = "Static"
 name = "Origin"
+originMassWeighted = false
 originAtoms = [1]
 xAxisAtoms = [0, 2]
 yAxisAtoms = [2]

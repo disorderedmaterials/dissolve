@@ -59,10 +59,9 @@ int main(int args, char **argv)
         Messenger::print("Saving input file to '{}'...\n", filename.string());
         bool result;
 
-        auto toml = Serialiser::ser(&dissolve);
         std::ofstream outfile;
         outfile.open(options.writeInputFilename().value());
-        outfile << toml;
+        outfile << dissolve.serialise();
         outfile.close();
         result = true;
 

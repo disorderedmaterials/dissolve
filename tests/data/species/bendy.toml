@@ -62,6 +62,8 @@ k = 1.0
 eq = 100.0
 
 [[species.sites]]
+originMassWeighted = false
+type = "Static"
 name = "Origin"
 originAtoms = [1]
 xAxisAtoms = [0]

@@ -558,12 +558,16 @@ CA = 15
 HA = 3
 
 [[species.sites]]
+originMassWeighted = false
+type = "Static"
 name = "Ring"
 originAtoms = [0, 6]
 xAxisAtoms = [6]
 yAxisAtoms = [11, 9]
 
 [[species.sites]]
+originMassWeighted = false
+type = "Static"
 name = "COG"
 originAtoms = [0, 2, 4, 6, 8, 10]
 xAxisAtoms = [3]

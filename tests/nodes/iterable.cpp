@@ -75,29 +75,28 @@ TEST_F(IterableGraphTest, RoundTrip)
 {
     createGraph();
 
-    // Serialised graph TOML
+    // Serialise graph TOML
     SerialisedValue graphTOML;
-    ASSERT_NO_THROW(root_.serialise("graph", graphTOML));
-    std::cout << graphTOML << std::endl;
+    ASSERT_NO_THROW(graphTOML = root_.serialise());
 
-    // Confirm that loop edges were rebuilt
+    // Confirm loop edge count
     auto loop = dynamic_cast<IterableGraph *>(root_.findNode("Iterator"));
     ASSERT_TRUE(loop);
     ASSERT_EQ(loop->loopEdges().size(), 1);
 
     // Deserialise from the stored TOML
-    auto deserialisedGraph = std::make_unique<DissolveGraph>();
-    ASSERT_NO_THROW(deserialisedGraph->deserialise(graphTOML["graph"]));
+    DissolveGraph deserialisedGraph;
+    ASSERT_NO_THROW(deserialisedGraph.deserialise(graphTOML));
 
     // Complete round trip - re-serialise the result and compare it to the original TOML
     SerialisedValue compareTOML;
-    ASSERT_NO_THROW(deserialisedGraph->serialise("graph", compareTOML));
-    // ASSERT_NO_THROW(UnitTest::compareToml("", graphTOML, compareTOML));
+    ASSERT_NO_THROW(compareTOML = deserialisedGraph.serialise());
+    ASSERT_NO_THROW(UnitTest::compareToml("", graphTOML, compareTOML));
 
-    // // Confirm that loop edges were rebuilt
-    // loop = dynamic_cast<IterableGraph *>(deserialisedGraph->findNode("Iterator"));
-    // ASSERT_TRUE(loop);
-    // ASSERT_EQ(loop->loopEdges().size(), correctEdges);
+    // Confirm that loop edges were rebuilt
+    auto rebuiltLoop = dynamic_cast<IterableGraph *>(deserialisedGraph.findNode("Iterator"));
+    ASSERT_TRUE(rebuiltLoop);
+    ASSERT_EQ(rebuiltLoop->loopEdges().size(), loop->loopEdges().size());
 }
 
 TEST_F(IterableGraphTest, BasicNonLoopingSeries)
