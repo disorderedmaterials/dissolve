@@ -195,8 +195,7 @@ void SpeciesBaseNode::serialise(std::string tag, SerialisedValue &target) const
     Serialiser::put(impropers_, "impropers", result);
     Serialiser::put(isotopologues_, "isotopologues", result);
     Serialiser::put(sites_, "sites", result);
-    if (box_.type() != Box::BoxType::None)
-        result["box"] = Serialiser::ser(box_);
+    Serialiser::put(box_, "box", result);
     Serialiser::put(instances_, "instances", result);
 }
 

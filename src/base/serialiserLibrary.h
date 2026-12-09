@@ -13,12 +13,12 @@
 // OLD FUNCTIONS START HERE
 namespace Serialiser
 {
-template <Serialisable T> SerialisedValue ser(const T &a)
-{
-    SerialisedValue temp;
-    put(a, "inner", temp);
-    return temp["inner"];
-}
+// template <Serialisable T> SerialisedValue ser(const T &a)
+// {
+//     SerialisedValue temp;
+//     put(a, "inner", temp);
+//     return temp["inner"];
+// }
 // A helper function to add elements of a vector to a node under the named heading
 template <SerialisablePointer T> void fromVectorToTable(const std::vector<T> &vec, std::string name, SerialisedValue &node)
 {

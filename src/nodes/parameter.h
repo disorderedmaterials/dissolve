@@ -609,22 +609,23 @@ template <typename DataClass> class SerialisableParameter : public Parameter<Dat
         SerialisedValue result = {};
 
         if constexpr (HasEnumOptions<DataClass>)
-            result["data"] = getEnumOptions(Parameter<DataClass>::data_).serialise(Parameter<DataClass>::data_);
+            Serialiser::put(Parameter<DataClass>::data_, "data", result);
         else if constexpr (std::is_trivial_v<DataClass>)
-            result["data"] = Parameter<DataClass>::data_;
+            Serialiser::put(Parameter<DataClass>::data_, "data", result);
         else if constexpr (std::is_convertible<DataClass, Number>::value)
-            result["data"] = Serialiser::ser(Parameter<DataClass>::data_);
+            Serialiser::put(Parameter<DataClass>::data_, "data", result);
         else if constexpr (std::is_convertible<DataClass, std::string>::value)
-            result["data"] = Serialiser::ser(Parameter<DataClass>::data_);
+            Serialiser::put(Parameter<DataClass>::data_, "data", result);
         else if constexpr (std::is_convertible<DataClass, std::optional<Number>>::value)
             Serialiser::put(Parameter<DataClass>::data_, "data", result);
         else if constexpr (Serialiser::Serialisable<DataClass>)
-            result["data"] = Serialiser::ser(Parameter<DataClass>::data_);
+            Serialiser::put(Parameter<DataClass>::data_, "data", result);
         else
             throw(std::runtime_error(std::format("Cannot deserialise type {}", typeid(DataClass).name())));
 
+
         target[tag] = result;
-    };
+    }
     // Read from a serialised value
     void deserialise(const SerialisedValue &source)
     {

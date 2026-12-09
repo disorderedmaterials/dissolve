@@ -137,8 +137,10 @@ bool AtomBase::isGeometry(AtomGeometry geom) const { return geometry() == geom; 
 // Express as a serialisable value
 void AtomBase::serialise(std::string tag, SerialisedValue &target) const
 {
-    target[tag] = Serialiser::table{
-        {"index", index_}, {"z", Serialiser::ser(Elements::symbol(Z_))}, {"r", Serialiser::ser(r_)}, {"q", q_}};
+    Serialiser::put(index_, "index", target[tag]);
+    Serialiser::put(Z_, "z", target[tag]);
+    Serialiser::put(r_, "r", target[tag]);
+    Serialiser::put(q_, "q", target[tag]);
 }
 // Read values from a serialisable value
 void AtomBase::deserialise(const SerialisedValue &source)

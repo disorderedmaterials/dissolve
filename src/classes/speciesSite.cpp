@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (c) 2026 Team Dissolve and contributors
 
+#include "speciesSite.h"
 #include "classes/speciesSite.h"
 #include "base/serialiserLibrary.h"
 #include "classes/site.h"
@@ -510,11 +511,10 @@ std::vector<std::shared_ptr<Site>> SpeciesSite::createFromParent() const
 void SpeciesSite::serialise(std::string tag, SerialisedValue &target) const
 {
     auto &site = target[tag];
-    site["name"] = name_;
-    if (type_ != SiteType::Static)
-        site["type"] = siteTypes().serialise(type_);
-    if (originMassWeighted_)
-        site["originMassWeighted"] = originMassWeighted_;
+    Serialiser::put(name_, "name", site);
+    Serialiser::put(type_, "type", site);
+    Serialiser::put(originMassWeighted_, "originMassWeighted", site);
+
     switch (type_)
     {
         case SiteType::Dynamic:
@@ -538,7 +538,7 @@ void SpeciesSite::deserialise(const SerialisedValue &source)
 {
     Deserialiser::get(name_, {source, "name"});
 
-    // type_ = siteTypes().deserialise(Deserialiser::deser_or(source, "type", std::string("static")));
+    Deserialiser::get(type_, {source, "type"});
 
     std::vector<int> indices;
     std::vector<std::string> names;
@@ -571,7 +571,24 @@ void SpeciesSite::deserialise(const SerialisedValue &source)
             break;
     }
 
-    Deserialiser::maybeOr(originMassWeighted_, {source, "originMassWeighted"}, false);
+    Deserialiser::get(originMassWeighted_, {source, "originMassWeighted"});
 
     generateInstances();
+}
+
+// TOML Conversion
+namespace Serialiser
+{
+void put(const SpeciesSite::SiteType &siteType, std::string tag, SerialisedValue &target)
+{
+    target[tag] = SpeciesSite::siteTypes().keyword(siteType).data();
+}
+}; // namespace Serialiser
+
+namespace Deserialiser
+{
+void get(SpeciesSite::SiteType &siteType, const SerialisedValueRef &source)
+{
+    siteType = SpeciesSite::siteTypes().enumeration(Deserialiser::extracted<std::string>(source.node()));
+}
 }

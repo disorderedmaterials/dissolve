@@ -219,11 +219,12 @@ SerialisedValue DissolveGraph::serialisePairPotentials() const
 {
     SerialisedValue pairPotentials = Serialiser::table{
         {"range", PairPotential::range()},
-        {"delta", PairPotential::delta()},
-        {"chargeSource", PairPotential::chargeSources().serialise(PairPotential::chargeSource())},
-        {"coulombTruncation", PairPotential::coulombTruncationSchemes().serialise(PairPotential::coulombTruncationScheme())},
-        {"shortRangeTruncation",
-         PairPotential::shortRangeTruncationSchemes().serialise(PairPotential::shortRangeTruncationScheme())}};
+        {"delta", PairPotential::delta()}
+    };
+    Serialiser::put(PairPotential::chargeSource(), "chargeSource", pairPotentials);
+    Serialiser::put(PairPotential::coulombTruncationScheme(), "coulombTruncation", pairPotentials);
+    Serialiser::put(PairPotential::shortRangeTruncationScheme(), "shortRangeTruncation", pairPotentials);
+
     if (!useCombinationRules_)
     {
         // TODO DISSOLVE2 - Need a serialiser for DoubleKeyedMap
@@ -247,12 +248,9 @@ SerialisedValue DissolveGraph::serialisePairPotentials() const
 void DissolveGraph::deserialisePairPotentials(const SerialisedValue &node)
 {
     PairPotential::setRange(toml::find_or<double>(node, "range", 15.0), toml::find_or<double>(node, "delta", 0.005));
-    PairPotential::setChargeSource(
-        PairPotential::chargeSources().deserialise(toml::find_or<std::string>(node, "chargeSource", "Automatic")));
-    PairPotential::setCoulombTruncationScheme(PairPotential::coulombTruncationSchemes().deserialise(
-        toml::find_or<std::string>(node, "coulombTruncation", "Shifted")));
-    PairPotential::setShortRangeTruncationScheme(PairPotential::shortRangeTruncationSchemes().deserialise(
-        toml::find_or<std::string>(node, "shortRangeTruncation", "Shifted")));
+    PairPotential::setChargeSource(Deserialiser::extractedOr<PairPotential::ChargeSource>({node, "chargeSource"}, PairPotential::ChargeSource::Automatic));
+    PairPotential::setCoulombTruncationScheme(Deserialiser::extractedOr<PairPotential::CoulombTruncationScheme>({node, "coulombTruncation"}, PairPotential::CoulombTruncationScheme::ShiftedCoulombTruncation));
+    PairPotential::setShortRangeTruncationScheme(Deserialiser::extractedOr<PairPotential::ShortRangeTruncationScheme>({node, "shortRangeTruncation"}, PairPotential::ShortRangeTruncationScheme::ShiftedShortRangeTruncation));
 
     useCombinationRules_ = toml::find_or<bool>(node, "useCombinationRules", true);
     // if (!useCombinationRules_)

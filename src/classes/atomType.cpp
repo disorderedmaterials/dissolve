@@ -70,10 +70,10 @@ void AtomType::serialise(std::string tag, SerialisedValue &target) const
     auto &atomType = target[tag];
 
     Serialiser::put(name_, "name", atomType);
-    atomType["z"] = Serialiser::ser(Elements::symbol(Z_));
-    atomType["charge"] = charge_;
+    Serialiser::put(Z_, "z", atomType);
+    Serialiser::put(charge_, "charge", atomType);
     atomType["form"] = ShortRangeFunctions::forms().keyword(interactionPotential_.form());
-    atomType["exchangeable"] = exchangeable_;
+    Serialiser::put(exchangeable_, "exchangeable", atomType);
 
     auto &values = interactionPotential().parameters();
     if (!values.empty())

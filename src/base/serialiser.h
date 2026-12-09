@@ -50,6 +50,7 @@ using table = toml::table;
 
 // PODs
 void put(int a, std::string tag, SerialisedValue &target);
+void put(long int a, std::string tag, SerialisedValue &target);
 void put(double a, std::string tag, SerialisedValue &target);
 void put(std::string_view a, std::string tag, SerialisedValue &target);
 void put(std::string a, std::string tag, SerialisedValue &target);
@@ -206,6 +207,18 @@ template <Deserialisable T> T extracted(const SerialisedValueRef &source)
     get(a, source);
     return a;
 }
+// Deserialise and return extracted value, or the default if it doesn't exist
+template <Deserialisable T> T extractedOr(const SerialisedValueRef &source, T valueIfMissing)
+{
+    if (source.isValid())
+    {
+        T a;
+        get(a, source);
+        return a;
+    }
+
+    return valueIfMissing;
+}
 
 /*
  * get()
@@ -261,6 +274,17 @@ template <Deserialisable T> void get(std::optional<T> &a, const SerialisedValueR
     else
         a.reset();
 }
+// // enum
+// template <class E> requires (std::is_enum_v<E>) void get(E &a, const EnumOptions<E> &options, const SerialisedValueRef &source, E defaultValue)
+// {
+//     if (source.isValid())
+//         a  = options.enumeration(source.node().as_string());
+//     else
+//         a = defaultValue;
+//     // SerialisedValue serialise(E value) const { return keyword(value); }
+//     //
+//     // E deserialise(const SerialisedValue &source) { return enumeration(std::string(source.as_string())); }
+// }
 
 /*
  * maybe()

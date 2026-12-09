@@ -68,7 +68,7 @@ template <typename DataClass> class SerialisableClass : public SerialisableData
     // Optional Serialisable
     SerialisableClass(std::string_view key, DataClass &targetData)
         requires(is_optional<DataClass> && Serialiser::Serialisable<typename DataClass::value_type>)
-        : SerialisableData(key), data_(targetData), dataSerialiser_([&]() { return Serialiser::ser(data_.value()); }),
+        : SerialisableData(key), data_(targetData), dataSerialiser_([&]() { return SerialisedValue(); /* Serialiser::ser(data_.value()); */ }),
           dataDeserialiser_(
               [&](const SerialisedValue &value)
               {
@@ -130,7 +130,7 @@ template <typename DataClass> class SerialisableClass : public SerialisableData
     DataClass &data_;
     // Serialiser for target data
     using DataSerialiser = std::function<SerialisedValue()>;
-    DataSerialiser dataSerialiser_{[&]() { return Serialiser::ser(data_); }};
+    DataSerialiser dataSerialiser_{[&]() { return SerialisedValue(); /*Serialiser::ser(data_); */ }};
     // Deserialiser for target data
     using DataDeserialiser = std::function<void(const SerialisedValue &value)>;
     DataDeserialiser dataDeserialiser_{[&](const SerialisedValue &value) { Deserialiser::get(data_, value); }};
