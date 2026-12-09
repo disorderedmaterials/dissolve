@@ -485,18 +485,18 @@ void PairPotential::deserialise(const SerialisedValue &source)
     Deserialiser::get(nameJ_, source.at("nameJ"));
 
     Functions1D::Form form;
-    Deserialiser::optionalOn(source, "form",
-                             [&](const auto node) { form = Functions1D::forms().enumeration(std::string(node.as_string())); });
+    // Deserialiser::optionalOn(source, "form",
+    //                          [&](const auto node) { form = Functions1D::forms().enumeration(std::string(node.as_string())); });
+    //
+    // std::vector<double> parameters;
+    // Deserialiser::optionalOn(source, "parameters",
+    //                          [&](const auto node)
+    //                          {
+    //                              auto &parameterNames = Functions1D::parameters(form);
+    //                              std::transform(parameterNames.begin(), parameterNames.end(), std::back_inserter(parameters),
+    //                                             [&node](const auto parameterName)
+    //                                             { return node.at(parameterName).as_floating(); });
+    //                          });
 
-    std::vector<double> parameters;
-    Deserialiser::optionalOn(source, "parameters",
-                             [&](const auto node)
-                             {
-                                 auto &parameterNames = Functions1D::parameters(form);
-                                 std::transform(parameterNames.begin(), parameterNames.end(), std::back_inserter(parameters),
-                                                [&node](const auto parameterName)
-                                                { return node.at(parameterName).as_floating(); });
-                             });
-
-    setInteractionPotential({form, parameters});
+    // setInteractionPotential({form, parameters});
 }

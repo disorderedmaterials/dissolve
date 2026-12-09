@@ -538,7 +538,7 @@ void SpeciesSite::deserialise(const SerialisedValue &source)
 {
     Deserialiser::get(name_, {source, "name"});
 
-    type_ = siteTypes().deserialise(Deserialiser::deser_or(source, "type", std::string("static")));
+    // type_ = siteTypes().deserialise(Deserialiser::deser_or(source, "type", std::string("static")));
 
     std::vector<int> indices;
     std::vector<std::string> names;
