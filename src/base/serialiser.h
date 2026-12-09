@@ -207,6 +207,11 @@ template <Deserialisable T> T extracted(const SerialisedValueRef &source)
     return a;
 }
 
+/*
+ * get()
+ * Deserialise data into a variable - the source data _must_ exist
+ */
+
 // std::vector<Deserialisable> with (optional) constructor arguments for the value_type
 template <Deserialisable T, class... ConstructorArgs>
 void get(std::vector<T> &v, const SerialisedValueRef &source, ConstructorArgs... args)
@@ -257,7 +262,12 @@ template <Deserialisable T> void get(std::optional<T> &a, const SerialisedValueR
         a.reset();
 }
 
-// Maybe - the serialsed value may not exist, but we don't mind
+/*
+ * maybe()
+ * Deserialise data into a variable - the source data might not exist, but this is not an error.
+ */
+
+// Direct deserialisation
 template <typename T> void maybe(T &a, const SerialisedValueRef &source)
 {
     if (source.isValid())
