@@ -545,19 +545,19 @@ void SpeciesSite::deserialise(const SerialisedValue &node)
     switch (type_)
     {
         case SiteType::Static:
-            Deserialiser::get(indices, {node, "originAtoms"});
+            Deserialiser::maybe(indices, {node, "originAtoms"});
             for (auto index : indices)
                 addStaticOriginAtom(index);
-            Deserialiser::get(indices, {node, "xAxisAtoms"});
+            Deserialiser::maybe(indices, {node, "xAxisAtoms"});
             for (auto index : indices)
                 addStaticXAxisAtom(index);
-            Deserialiser::get(indices, {node, "yAxisAtoms"});
+            Deserialiser::maybe(indices, {node, "yAxisAtoms"});
             for (auto index : indices)
                 addStaticYAxisAtom(index);
-            Deserialiser::get(names, {node, "elements"});
+            Deserialiser::maybe(names, {node, "elements"});
             for (auto name : names)
                 addDynamicElement(Elements::element(name));
-            Deserialiser::get(names, {node, "atomTypes"});
+            Deserialiser::maybe(names, {node, "atomTypes"});
             for (auto name : names)
                 addDynamicAtomType(parent_->findAtomType(name));
             break;
