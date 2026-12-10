@@ -463,42 +463,17 @@ void PairPotential::setAdditionalPotential(Data1D &newUAdditional)
 void PairPotential::serialise(std::string tag, SerialisedValue &target) const
 {
     auto &result = target[tag];
-    result["nameI"] = nameI_;
-    result["nameJ"] = nameJ_;
-    result["form"] = Functions1D::forms().keyword(interactionPotential_.form());
-
-    auto &values = interactionPotential().parameters();
-    if (!values.empty())
-    {
-        SerialisedValue potentialParameters;
-        auto &parameters = Functions1D::parameters(interactionPotential_.form());
-        for (auto &&[parameter, value] : zip(parameters, values))
-            potentialParameters[parameter] = value;
-        result["parameters"] = potentialParameters;
-    }
+    Serialiser::put(nameI_, "nameI", result);
+    Serialiser::put(nameJ_, "nameJ", result);
+    Serialiser::put(interactionPotential_, "potential", result);
 }
 
 // Read values from a serialisable value
 void PairPotential::deserialise(const SerialisedValue &source)
 {
-    Deserialiser::get(nameI_, source.at("nameI"));
-    Deserialiser::get(nameJ_, source.at("nameJ"));
-
-    Functions1D::Form form;
-    // Deserialiser::optionalOn(source, "form",
-    //                          [&](const auto node) { form = Functions1D::forms().enumeration(std::string(node.as_string())); });
-    //
-    // std::vector<double> parameters;
-    // Deserialiser::optionalOn(source, "parameters",
-    //                          [&](const auto node)
-    //                          {
-    //                              auto &parameterNames = Functions1D::parameters(form);
-    //                              std::transform(parameterNames.begin(), parameterNames.end(), std::back_inserter(parameters),
-    //                                             [&node](const auto parameterName)
-    //                                             { return node.at(parameterName).as_floating(); });
-    //                          });
-
-    // setInteractionPotential({form, parameters});
+    Deserialiser::get(nameI_, {source, "nameI"});
+    Deserialiser::get(nameJ_, {source, "nameJ"});
+    Deserialiser::get(interactionPotential_, {source, "potential"});
 }
 
 // TOML Conversion

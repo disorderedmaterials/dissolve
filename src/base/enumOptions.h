@@ -220,5 +220,12 @@ template<class E> requires (std::is_enum_v<E>) void put(E value, std::string tag
     target[tag] = EnumOptions<E>().keyword(value).data();
 }
 }
+namespace Deserialiser
+{
+template<class E> requires (std::is_enum_v<E>) void get(E &value, const SerialisedValueRef &source)
+{
+    value = EnumOptions<E>().enumeration(Deserialiser::extracted<std::string>(source.node()));
+}
+}
 template <typename T>
 concept HasEnumOptions = requires(T a) { getEnumOptions(a); };
