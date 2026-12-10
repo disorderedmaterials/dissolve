@@ -35,11 +35,7 @@ TEST(SpeciesBase, SerialisationRoundTrip)
     {
         std::cout << speciesFile << std::endl;
         SpeciesNode species(nullptr), empty(nullptr);
-        species.load(std::format("species/{}.orig", speciesFile));
+        species.load(std::format("species/{}", speciesFile));
         UnitTest::tomlRoundTrip(species, empty);
-        // std::ofstream of(std::format("species/{}", speciesFile), std::ios_base::out);
-        // SerialisedValue value;
-        // species.serialise("species", value);
-        // of << value << std::endl;
     }
 }
