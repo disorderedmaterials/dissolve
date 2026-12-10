@@ -5,294 +5,328 @@ name = "Py4OH"
 name = "ho"
 z = "H"
 charge = 0.0
-form = "Undefined"
 exchangeable = false
+
+[species.atomTypes.potential]
+form = "Undefined"
 
 [[species.atomTypes]]
 name = "hc_4"
 z = "H"
 charge = 0.0
-form = "Undefined"
 exchangeable = false
+
+[species.atomTypes.potential]
+form = "Undefined"
 
 [[species.atomTypes]]
 name = "oh"
 z = "O"
 charge = 0.0
-form = "Undefined"
 exchangeable = false
+
+[species.atomTypes.potential]
+form = "Undefined"
 
 [[species.atomTypes]]
 name = "hc_3"
 z = "H"
 charge = 0.0
-form = "Undefined"
 exchangeable = false
+
+[species.atomTypes.potential]
+form = "Undefined"
 
 [[species.atomTypes]]
 name = "nc"
 z = "N"
 charge = 0.0
-form = "Undefined"
 exchangeable = false
+
+[species.atomTypes.potential]
+form = "Undefined"
 
 [[species.atomTypes]]
 name = "ca_o"
 z = "C"
 charge = 0.0
-form = "Undefined"
 exchangeable = false
+
+[species.atomTypes.potential]
+form = "Undefined"
 
 [[species.atomTypes]]
 name = "ca_m"
 z = "C"
 charge = 0.0
-form = "Undefined"
 exchangeable = false
+
+[species.atomTypes.potential]
+form = "Undefined"
 
 [[species.atomTypes]]
 name = "ca_p"
 z = "C"
 charge = 0.0
-form = "Undefined"
 exchangeable = false
+
+[species.atomTypes.potential]
+form = "Undefined"
 
 [[species.atomTypes]]
 name = "ha_o"
 z = "H"
 charge = 0.0
-form = "Undefined"
 exchangeable = false
+
+[species.atomTypes.potential]
+form = "Undefined"
 
 [[species.atomTypes]]
 name = "ct_1"
 z = "C"
 charge = 0.0
-form = "Undefined"
 exchangeable = false
+
+[species.atomTypes.potential]
+form = "Undefined"
 
 [[species.atomTypes]]
 name = "ha_m"
 z = "H"
 charge = 0.0
-form = "Undefined"
 exchangeable = false
+
+[species.atomTypes.potential]
+form = "Undefined"
 
 [[species.atomTypes]]
 name = "hc_2"
 z = "H"
 charge = 0.0
-form = "Undefined"
 exchangeable = false
+
+[species.atomTypes.potential]
+form = "Undefined"
 
 [[species.atomTypes]]
 name = "ha_p"
 z = "H"
 charge = 0.0
-form = "Undefined"
 exchangeable = false
+
+[species.atomTypes.potential]
+form = "Undefined"
 
 [[species.atomTypes]]
 name = "ct_2"
 z = "C"
 charge = 0.0
-form = "Undefined"
 exchangeable = false
+
+[species.atomTypes.potential]
+form = "Undefined"
 
 [[species.atomTypes]]
 name = "hc_1"
 z = "H"
 charge = 0.0
-form = "Undefined"
 exchangeable = false
+
+[species.atomTypes.potential]
+form = "Undefined"
 
 [[species.atomTypes]]
 name = "ct_3"
 z = "C"
 charge = 0.0
-form = "Undefined"
 exchangeable = false
+
+[species.atomTypes.potential]
+form = "Undefined"
 
 [[species.atomTypes]]
 name = "ct_4"
 z = "C"
 charge = 0.0
-form = "Undefined"
 exchangeable = false
 
+[species.atomTypes.potential]
+form = "Undefined"
+
 [[species.atoms]]
-q = 0.0
-r = [0.1088, 0.0484, 0.0628]
-z = "N"
 index = 0
+z = "N"
+r = [0.1088, 0.0484, 0.0628]
+q = 0.0
 type = "nc"
 
 [[species.atoms]]
-q = 0.0
-r = [0.1022, 0.0506, 1.4006]
-z = "C"
 index = 1
+z = "C"
+r = [0.1022, 0.0506, 1.4006]
+q = 0.0
 type = "ca_o"
 
 [[species.atoms]]
-q = 0.0
-r = [1.2731, 0.0563, 2.1191]
-z = "C"
 index = 2
+z = "C"
+r = [1.2731, 0.0563, 2.1191]
+q = 0.0
 type = "ca_m"
 
 [[species.atoms]]
-q = 0.0
-r = [2.479, 0.0597, 1.4313]
-z = "C"
 index = 3
+z = "C"
+r = [2.479, 0.0597, 1.4313]
+q = 0.0
 type = "ca_p"
 
 [[species.atoms]]
-q = 0.0
-r = [2.4718, 0.0563, 0.0429]
-z = "C"
 index = 4
+z = "C"
+r = [2.4718, 0.0563, 0.0429]
+q = 0.0
 type = "ca_m"
 
 [[species.atoms]]
-q = 0.0
-r = [1.264, 0.0506, -0.6118]
-z = "C"
 index = 5
+z = "C"
+r = [1.264, 0.0506, -0.6118]
+q = 0.0
 type = "ca_o"
 
 [[species.atoms]]
-q = 0.0
-r = [-0.86, 0.0501, 1.8738]
-z = "H"
 index = 6
+z = "H"
+r = [-0.86, 0.0501, 1.8738]
+q = 0.0
 type = "ha_o"
 
 [[species.atoms]]
-q = 0.0
-r = [1.2359, 0.0618, 3.1912]
-z = "H"
 index = 7
+z = "H"
+r = [1.2359, 0.0618, 3.1912]
+q = 0.0
 type = "ha_m"
 
 [[species.atoms]]
-q = 0.0
-r = [3.4093, 0.0672, 1.9684]
-z = "H"
 index = 8
+z = "H"
+r = [3.4093, 0.0672, 1.9684]
+q = 0.0
 type = "ha_p"
 
 [[species.atoms]]
-q = 0.0
-r = [3.3816, 0.0618, -0.5253]
-z = "H"
 index = 9
+z = "H"
+r = [3.3816, 0.0618, -0.5253]
+q = 0.0
 type = "ha_m"
 
 [[species.atoms]]
-q = 0.0
-r = [1.1928, 0.0501, -1.6817]
-z = "H"
 index = 10
+z = "H"
+r = [1.1928, 0.0501, -1.6817]
+q = 0.0
 type = "ha_o"
 
 [[species.atoms]]
-q = 0.0
-r = [-1.1827, 0.0043, -0.6829]
-z = "C"
 index = 11
+z = "C"
+r = [-1.1827, 0.0043, -0.6829]
+q = 0.0
 type = "ct_1"
 
 [[species.atoms]]
-q = 0.0
-r = [-1.6411, -1.4276, -0.9475]
-z = "C"
 index = 12
+z = "C"
+r = [-1.6411, -1.4276, -0.9475]
+q = 0.0
 type = "ct_2"
 
 [[species.atoms]]
-q = 0.0
-r = [-1.9037, 0.5501, -0.0919]
-z = "H"
 index = 13
-type = "hc_1"
-
-[[species.atoms]]
-q = 0.0
-r = [-1.0314, 0.5501, -1.6027]
 z = "H"
-index = 14
+r = [-1.9037, 0.5501, -0.0919]
+q = 0.0
 type = "hc_1"
 
 [[species.atoms]]
+index = 14
+z = "H"
+r = [-1.0314, 0.5501, -1.6027]
 q = 0.0
-r = [-2.9667, -1.4367, -1.7128]
-z = "C"
+type = "hc_1"
+
+[[species.atoms]]
 index = 15
+z = "C"
+r = [-2.9667, -1.4367, -1.7128]
+q = 0.0
 type = "ct_3"
 
 [[species.atoms]]
-q = 0.0
-r = [-0.8758, -1.9516, -1.5144]
-z = "H"
 index = 16
-type = "hc_2"
-
-[[species.atoms]]
-q = 0.0
-r = [-1.7495, -1.9516, -0.0013]
 z = "H"
-index = 17
+r = [-0.8758, -1.9516, -1.5144]
+q = 0.0
 type = "hc_2"
 
 [[species.atoms]]
+index = 17
+z = "H"
+r = [-1.7495, -1.9516, -0.0013]
 q = 0.0
-r = [-3.4661, -2.8444, -2.0011]
-z = "C"
+type = "hc_2"
+
+[[species.atoms]]
 index = 18
+z = "C"
+r = [-3.4661, -2.8444, -2.0011]
+q = 0.0
 type = "ct_4"
 
 [[species.atoms]]
-q = 0.0
-r = [-3.7319, -0.9134, -1.1469]
-z = "H"
 index = 19
-type = "hc_3"
-
-[[species.atoms]]
-q = 0.0
-r = [-2.8591, -0.9134, -2.6585]
 z = "H"
-index = 20
+r = [-3.7319, -0.9134, -1.1469]
+q = 0.0
 type = "hc_3"
 
 [[species.atoms]]
+index = 20
+z = "H"
+r = [-2.8591, -0.9134, -2.6585]
 q = 0.0
-r = [-4.6707, -2.7104, -2.6966]
-z = "O"
+type = "hc_3"
+
+[[species.atoms]]
 index = 21
+z = "O"
+r = [-4.6707, -2.7104, -2.6966]
+q = 0.0
 type = "oh"
 
 [[species.atoms]]
-q = 0.0
-r = [-2.7344, -3.3887, -2.5946]
-z = "H"
 index = 22
+z = "H"
+r = [-2.7344, -3.3887, -2.5946]
+q = 0.0
 type = "hc_4"
 
 [[species.atoms]]
-q = 0.0
-r = [-3.6142, -3.3887, -1.0708]
-z = "H"
 index = 23
+z = "H"
+r = [-3.6142, -3.3887, -1.0708]
+q = 0.0
 type = "hc_4"
 
 [[species.atoms]]
-q = 0.0
-r = [-5.0394, -3.5569, -2.9095]
-z = "H"
 index = 24
+z = "H"
+r = [-5.0394, -3.5569, -2.9095]
+q = 0.0
 type = "ho"
 
 [[species.bonds]]
@@ -1269,4 +1303,9 @@ i = 5
 j = 0
 k = 4
 l = 10
+
+[species.box]
+lengths = [6.91441e-310, 1.05038e-320, 6.91441e-310]
+angles = [0.0, 6.91441e-310, 2.09209e-317]
+
 

@@ -1,4 +1,9 @@
-#include "integrator.h"
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (c) 2026 Team Dissolve and contributors
+
+#include "nodes/math/integrator.h"
+#include "base/serialiser.h"
+#include "math/integrator.h"
 
 Integrator1DNode::Integrator1DNode(Graph *parentGraph) : Node(parentGraph)
 {

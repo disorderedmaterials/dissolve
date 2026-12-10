@@ -52,6 +52,7 @@ using table = toml::table;
 void put(int a, std::string tag, SerialisedValue &target);
 void put(long int a, std::string tag, SerialisedValue &target);
 void put(double a, std::string tag, SerialisedValue &target);
+void put(bool a, std::string tag, SerialisedValue &target);
 void put(std::string_view a, std::string tag, SerialisedValue &target);
 void put(std::string a, std::string tag, SerialisedValue &target);
 
@@ -65,9 +66,16 @@ template <typename T>
 concept SerialisableObject = requires(T &a, std::string tag, SerialisedValue &target) { a.serialise(tag, target); };
 template <SerialisableObject T> void put(T &a, std::string tag, SerialisedValue &target) { a.serialise(tag, target); }
 
+template <typename E>
+concept SerialisableEnum = requires(E a) { getEnumOptions(a); };
+template <SerialisableEnum E> void put(E a, std::string tag, SerialisedValue &target)
+{
+    target[tag] = getEnumOptions(a).serialise(a);
+}
+
 // A Serialisable is anything with a valid put() overload
 template <typename T>
-concept Serialisable = requires(const T a, std::string tag, SerialisedValue &target) { put(a, tag, target); };
+concept Serialisable = requires(const T &a, std::string tag, SerialisedValue &target) { put(a, tag, target); };
 
 // Serialise object and return top-level serialised data
 template <Serialisable T> SerialisedValue extracted(const T &a)
@@ -196,6 +204,14 @@ template <typename T>
 concept DeserialisableObject = requires(T &a, const SerialisedValue &source) { a.deserialise(source); };
 template <DeserialisableObject T> void get(T &a, const SerialisedValueRef &source) { a.deserialise(source.node()); }
 
+// Enums (via EnumOptions)
+template <typename E>
+concept DeserialisableEnum = requires(E &a) { getEnumOptions(a); };
+template <DeserialisableEnum E> void get(E &a, const SerialisedValueRef &source)
+{
+    a = getEnumOptions(a).enumeration(source.node().as_string());
+}
+
 // A Deserialisable is anything with a valid get() overload
 template <typename T>
 concept Deserialisable = requires(T &a, const SerialisedValueRef &source) { get(a, source); };
@@ -275,7 +291,8 @@ template <Deserialisable T> void get(std::optional<T> &a, const SerialisedValueR
         a.reset();
 }
 // // enum
-// template <class E> requires (std::is_enum_v<E>) void get(E &a, const EnumOptions<E> &options, const SerialisedValueRef &source, E defaultValue)
+// template <class E> requires (std::is_enum_v<E>) void get(E &a, const EnumOptions<E> &options, const SerialisedValueRef
+// &source, E defaultValue)
 // {
 //     if (source.isValid())
 //         a  = options.enumeration(source.node().as_string());

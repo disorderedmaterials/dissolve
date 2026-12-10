@@ -5,10 +5,12 @@ name = "Hexane"
 name = "CT"
 z = "C"
 charge = 0.0
-form = "LJGeometric"
 exchangeable = false
 
-[species.atomTypes.parameters]
+[species.atomTypes.potential]
+form = "LJGeometric"
+
+[species.atomTypes.potential.parameters]
 epsilon = 0.276144
 sigma = 3.5
 
@@ -16,151 +18,153 @@ sigma = 3.5
 name = "HC"
 z = "H"
 charge = 0.0
-form = "LJGeometric"
 exchangeable = false
 
-[species.atomTypes.parameters]
+[species.atomTypes.potential]
+form = "LJGeometric"
+
+[species.atomTypes.potential.parameters]
 epsilon = 0.12552
 sigma = 2.5
 
 [[species.atoms]]
-q = -0.12
-r = [1.39441, 0.87918, -1.0343]
-z = "C"
 index = 0
+z = "C"
+r = [1.39441, 0.87918, -1.0343]
+q = -0.12
 type = "CT"
 
 [[species.atoms]]
-q = -0.18
-r = [2.85416, 0.616768, -1.54741]
-z = "C"
 index = 1
-type = "CT"
-
-[[species.atoms]]
-q = 0.06
-r = [0.827064, 1.40688, -1.7899]
-z = "H"
-index = 2
-type = "HC"
-
-[[species.atoms]]
-q = -0.12
-r = [0.467798, -0.253944, -0.621617]
 z = "C"
-index = 3
-type = "CT"
-
-[[species.atoms]]
-q = 0.06
-r = [1.42555, 1.55494, -0.188621]
-z = "H"
-index = 4
-type = "HC"
-
-[[species.atoms]]
-q = 0.06
-r = [2.94128, -0.178066, -2.26141]
-z = "H"
-index = 5
-type = "HC"
-
-[[species.atoms]]
-q = 0.06
-r = [3.2682, 1.43824, -2.04254]
-z = "H"
-index = 6
-type = "HC"
-
-[[species.atoms]]
-q = 0.06
-r = [3.5558, 0.375074, -0.677249]
-z = "H"
-index = 7
-type = "HC"
-
-[[species.atoms]]
-q = 0.06
-r = [0.094379, -0.811092, -1.51655]
-z = "H"
-index = 8
-type = "HC"
-
-[[species.atoms]]
-q = 0.06
-r = [1.00598, -0.955768, 0.031426]
-z = "H"
-index = 9
-type = "HC"
-
-[[species.atoms]]
-q = -0.12
-r = [-1.35069, -0.93134, 1.11395]
-z = "C"
-index = 10
-type = "CT"
-
-[[species.atoms]]
+r = [2.85416, 0.616768, -1.54741]
 q = -0.18
-r = [-2.69905, -0.563668, 1.69893]
-z = "C"
-index = 11
 type = "CT"
 
 [[species.atoms]]
-q = 0.06
-r = [-1.5003, -1.88143, 0.64823]
+index = 2
 z = "H"
-index = 12
+r = [0.827064, 1.40688, -1.7899]
+q = 0.06
 type = "HC"
 
 [[species.atoms]]
+index = 3
+z = "C"
+r = [0.467798, -0.253944, -0.621617]
 q = -0.12
-r = [-0.665486, 0.211048, 0.274056]
-z = "C"
-index = 13
 type = "CT"
 
 [[species.atoms]]
-q = 0.06
-r = [-0.667963, -1.18523, 1.90884]
+index = 4
 z = "H"
+r = [1.42555, 1.55494, -0.188621]
+q = 0.06
+type = "HC"
+
+[[species.atoms]]
+index = 5
+z = "H"
+r = [2.94128, -0.178066, -2.26141]
+q = 0.06
+type = "HC"
+
+[[species.atoms]]
+index = 6
+z = "H"
+r = [3.2682, 1.43824, -2.04254]
+q = 0.06
+type = "HC"
+
+[[species.atoms]]
+index = 7
+z = "H"
+r = [3.5558, 0.375074, -0.677249]
+q = 0.06
+type = "HC"
+
+[[species.atoms]]
+index = 8
+z = "H"
+r = [0.094379, -0.811092, -1.51655]
+q = 0.06
+type = "HC"
+
+[[species.atoms]]
+index = 9
+z = "H"
+r = [1.00598, -0.955768, 0.031426]
+q = 0.06
+type = "HC"
+
+[[species.atoms]]
+index = 10
+z = "C"
+r = [-1.35069, -0.93134, 1.11395]
+q = -0.12
+type = "CT"
+
+[[species.atoms]]
+index = 11
+z = "C"
+r = [-2.69905, -0.563668, 1.69893]
+q = -0.18
+type = "CT"
+
+[[species.atoms]]
+index = 12
+z = "H"
+r = [-1.5003, -1.88143, 0.64823]
+q = 0.06
+type = "HC"
+
+[[species.atoms]]
+index = 13
+z = "C"
+r = [-0.665486, 0.211048, 0.274056]
+q = -0.12
+type = "CT"
+
+[[species.atoms]]
 index = 14
+z = "H"
+r = [-0.667963, -1.18523, 1.90884]
+q = 0.06
 type = "HC"
 
 [[species.atoms]]
-q = 0.06
-r = [-2.8605, 0.511084, 1.77212]
-z = "H"
 index = 15
+z = "H"
+r = [-2.8605, 0.511084, 1.77212]
+q = 0.06
 type = "HC"
 
 [[species.atoms]]
-q = 0.06
-r = [-3.48226, -0.915899, 1.04435]
-z = "H"
 index = 16
+z = "H"
+r = [-3.48226, -0.915899, 1.04435]
+q = 0.06
 type = "HC"
 
 [[species.atoms]]
-q = 0.06
-r = [-3.06981, -1.00219, 2.60831]
-z = "H"
 index = 17
+z = "H"
+r = [-3.06981, -1.00219, 2.60831]
+q = 0.06
 type = "HC"
 
 [[species.atoms]]
-q = 0.06
-r = [-1.29775, 0.735327, -0.364927]
-z = "H"
 index = 18
+z = "H"
+r = [-1.29775, 0.735327, -0.364927]
+q = 0.06
 type = "HC"
 
 [[species.atoms]]
-q = 0.06
-r = [-0.24082, 0.950092, 0.94431]
-z = "H"
 index = 19
+z = "H"
+r = [-0.24082, 0.950092, 0.94431]
+q = 0.06
 type = "HC"
 
 [[species.commonBonds]]
@@ -168,7 +172,7 @@ name = "CT-CT"
 form = "Harmonic"
 
 [species.commonBonds.parameters]
-k = 2242.624
+k = 2242.62
 eq = 1.529
 
 [[species.commonBonds]]
@@ -279,7 +283,7 @@ name = "CT-CT-CT"
 form = "Harmonic"
 
 [species.commonAngles.parameters]
-k = 488.2728
+k = 488.273
 eq = 112.7
 
 [[species.commonAngles]]
@@ -945,4 +949,9 @@ k = 13
 l = 19
 q14 = 0.5
 v14 = 0.5
+
+[species.box]
+lengths = [6.91441e-310, 1.05038e-320, 6.91441e-310]
+angles = [0.0, 6.91441e-310, 2.09209e-317]
+
 

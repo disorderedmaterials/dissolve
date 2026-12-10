@@ -225,17 +225,6 @@ class PairPotential
     void deserialise(const SerialisedValue &source);
 };
 
-// TOML Conversion
-namespace Serialiser
-{
-void put(PairPotential::ChargeSource chargeSource, std::string tag, SerialisedValue &target);
-void put(PairPotential::CoulombTruncationScheme scheme, std::string tag, SerialisedValue &target);
-void put(PairPotential::ShortRangeTruncationScheme scheme, std::string tag, SerialisedValue &target);
-}; // namespace Serialiser
-
-namespace Deserialiser
-{
-void get(PairPotential::ChargeSource &chargeSource, const SerialisedValueRef &source);
-void get(PairPotential::CoulombTruncationScheme &scheme, const SerialisedValueRef &source);
-void get(PairPotential::ShortRangeTruncationScheme &scheme, const SerialisedValueRef &source);
-}
+EnumOptions<PairPotential::CoulombTruncationScheme> getEnumOptions(PairPotential::CoulombTruncationScheme);
+EnumOptions<PairPotential::ShortRangeTruncationScheme> getEnumOptions(PairPotential::ShortRangeTruncationScheme);
+EnumOptions<PairPotential::ChargeSource> getEnumOptions(PairPotential::ChargeSource);

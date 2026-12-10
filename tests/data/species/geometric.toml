@@ -2,226 +2,226 @@
 name = "Geometric"
 
 [[species.atoms]]
-q = 0.0
-r = [-5.824, 3.981, 0.0]
-z = "P"
 index = 0
+z = "P"
+r = [-5.824, 3.981, 0.0]
+q = 0.0
 
 [[species.atoms]]
-q = 0.0
-r = [-1.824, 3.981, 0.0]
-z = "P"
 index = 1
+z = "P"
+r = [-1.824, 3.981, 0.0]
+q = 0.0
 
 [[species.atoms]]
-q = 0.0
-r = [-1.824, 4.981, 0.0]
-z = "F"
 index = 2
+z = "F"
+r = [-1.824, 4.981, 0.0]
+q = 0.0
 
 [[species.atoms]]
-q = 0.0
-r = [2.176, 3.981, 0.0]
-z = "P"
 index = 3
+z = "P"
+r = [2.176, 3.981, 0.0]
+q = 0.0
 
 [[species.atoms]]
-q = 0.0
-r = [2.176, 4.981, 0.0]
-z = "F"
 index = 4
+z = "F"
+r = [2.176, 4.981, 0.0]
+q = 0.0
 
 [[species.atoms]]
-q = 0.0
-r = [2.176, 2.981, 0.0]
-z = "F"
 index = 5
+z = "F"
+r = [2.176, 2.981, 0.0]
+q = 0.0
 
 [[species.atoms]]
-q = 0.0
-r = [6.176, 4.003, 0.0]
-z = "P"
 index = 6
+z = "P"
+r = [6.176, 4.003, 0.0]
+q = 0.0
 
 [[species.atoms]]
-q = 0.0
-r = [6.176, 5.003, 0.0]
-z = "F"
 index = 7
+z = "F"
+r = [6.176, 5.003, 0.0]
+q = 0.0
 
 [[species.atoms]]
-q = 0.0
-r = [5.241, 3.463, 0.0]
-z = "F"
 index = 8
+z = "F"
+r = [5.241, 3.463, 0.0]
+q = 0.0
 
 [[species.atoms]]
-q = 0.0
-r = [7.111, 3.463, 0.0]
-z = "F"
 index = 9
+z = "F"
+r = [7.111, 3.463, 0.0]
+q = 0.0
 
 [[species.atoms]]
-q = 0.0
-r = [-5.0, 0.0, 0.0]
-z = "P"
 index = 10
+z = "P"
+r = [-5.0, 0.0, 0.0]
+q = 0.0
 
 [[species.atoms]]
-q = 0.0
-r = [-5.0, 1.08, 0.0]
-z = "F"
 index = 11
+z = "F"
+r = [-5.0, 1.08, 0.0]
+q = 0.0
 
 [[species.atoms]]
-q = 0.0
-r = [-5.0, -0.361, -1.018]
-z = "F"
 index = 12
+z = "F"
+r = [-5.0, -0.361, -1.018]
+q = 0.0
 
 [[species.atoms]]
-q = 0.0
-r = [-4.118, -0.36, 0.509]
-z = "F"
 index = 13
+z = "F"
+r = [-4.118, -0.36, 0.509]
+q = 0.0
 
 [[species.atoms]]
-q = 0.0
-r = [-5.882, -0.36, 0.509]
-z = "F"
 index = 14
+z = "F"
+r = [-5.882, -0.36, 0.509]
+q = 0.0
 
 [[species.atoms]]
-q = 0.0
-r = [0.0, 0.0, 0.0]
-z = "P"
 index = 15
+z = "P"
+r = [0.0, 0.0, 0.0]
+q = 0.0
 
 [[species.atoms]]
-q = 0.0
-r = [0.0, 1.2, 0.0]
-z = "F"
 index = 16
+z = "F"
+r = [0.0, 1.2, 0.0]
+q = 0.0
 
 [[species.atoms]]
-q = 0.0
-r = [0.0, -1.2, 0.0]
-z = "F"
 index = 17
+z = "F"
+r = [0.0, -1.2, 0.0]
+q = 0.0
 
 [[species.atoms]]
-q = 0.0
-r = [-1.28, 0.0, 0.0]
-z = "F"
 index = 18
+z = "F"
+r = [-1.28, 0.0, 0.0]
+q = 0.0
 
 [[species.atoms]]
-q = 0.0
-r = [1.28, 0.0, 0.0]
-z = "F"
 index = 19
+z = "F"
+r = [1.28, 0.0, 0.0]
+q = 0.0
 
 [[species.atoms]]
-q = 0.0
-r = [0.0, 0.0, -1.2]
-z = "F"
 index = 20
+z = "F"
+r = [0.0, 0.0, -1.2]
+q = 0.0
 
 [[species.atoms]]
-q = 0.0
-r = [0.0, 0.0, 1.2]
-z = "F"
 index = 21
+z = "F"
+r = [0.0, 0.0, 1.2]
+q = 0.0
 
 [[species.atoms]]
-q = 0.0
-r = [4.8, -0.02, 0.0]
-z = "P"
 index = 22
+z = "P"
+r = [4.8, -0.02, 0.0]
+q = 0.0
 
 [[species.atoms]]
-q = 0.0
-r = [4.8, 1.18, 0.0]
-z = "F"
 index = 23
+z = "F"
+r = [4.8, 1.18, 0.0]
+q = 0.0
 
 [[species.atoms]]
-q = 0.0
-r = [3.865, -0.56, 0.0]
-z = "F"
 index = 24
+z = "F"
+r = [3.865, -0.56, 0.0]
+q = 0.0
 
 [[species.atoms]]
-q = 0.0
-r = [5.735, -0.56, 0.0]
-z = "F"
 index = 25
+z = "F"
+r = [5.735, -0.56, 0.0]
+q = 0.0
 
 [[species.atoms]]
-q = 0.0
-r = [4.8, -0.02, -1.2]
-z = "F"
 index = 26
+z = "F"
+r = [4.8, -0.02, -1.2]
+q = 0.0
 
 [[species.atoms]]
-q = 0.0
-r = [4.8, -0.02, 1.2]
-z = "F"
 index = 27
+z = "F"
+r = [4.8, -0.02, 1.2]
+q = 0.0
 
 [[species.atoms]]
-q = 0.0
-r = [-3.0, -4.3, 0.0]
-z = "P"
 index = 28
-
-[[species.atoms]]
-q = 0.0
-r = [-3.0, -3.1, 0.0]
-z = "F"
-index = 29
-
-[[species.atoms]]
-q = 0.0
-r = [-4.28, -4.3, 0.0]
-z = "F"
-index = 30
-
-[[species.atoms]]
-q = 0.0
-r = [-1.72, -4.3, 0.0]
-z = "F"
-index = 31
-
-[[species.atoms]]
-q = 0.0
-r = [3.0, -4.0, 0.0]
 z = "P"
+r = [-3.0, -4.3, 0.0]
+q = 0.0
+
+[[species.atoms]]
+index = 29
+z = "F"
+r = [-3.0, -3.1, 0.0]
+q = 0.0
+
+[[species.atoms]]
+index = 30
+z = "F"
+r = [-4.28, -4.3, 0.0]
+q = 0.0
+
+[[species.atoms]]
+index = 31
+z = "F"
+r = [-1.72, -4.3, 0.0]
+q = 0.0
+
+[[species.atoms]]
 index = 32
+z = "P"
+r = [3.0, -4.0, 0.0]
+q = 0.0
 
 [[species.atoms]]
-q = 0.0
-r = [3.0, -2.8, 0.0]
-z = "F"
 index = 33
+z = "F"
+r = [3.0, -2.8, 0.0]
+q = 0.0
 
 [[species.atoms]]
-q = 0.0
-r = [3.0, -5.2, 0.0]
-z = "F"
 index = 34
+z = "F"
+r = [3.0, -5.2, 0.0]
+q = 0.0
 
 [[species.atoms]]
-q = 0.0
-r = [1.72, -4.0, 0.0]
-z = "F"
 index = 35
+z = "F"
+r = [1.72, -4.0, 0.0]
+q = 0.0
 
 [[species.atoms]]
-q = 0.0
-r = [4.28, -4.0, 0.0]
-z = "F"
 index = 36
+z = "F"
+r = [4.28, -4.0, 0.0]
+q = 0.0
 
 [[species.bonds]]
 form = "None"
@@ -362,4 +362,9 @@ j = 35
 form = "None"
 i = 32
 j = 36
+
+[species.box]
+lengths = [6.91441e-310, 1.05038e-320, 6.91441e-310]
+angles = [0.0, 6.91441e-310, 2.09209e-317]
+
 

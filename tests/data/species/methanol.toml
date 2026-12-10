@@ -5,10 +5,12 @@ name = "Methanol"
 name = "CT"
 z = "C"
 charge = -0.18
-form = "LJGeometric"
 exchangeable = false
 
-[species.atomTypes.parameters]
+[species.atomTypes.potential]
+form = "LJGeometric"
+
+[species.atomTypes.potential.parameters]
 epsilon = 0.276
 sigma = 3.55
 
@@ -16,10 +18,12 @@ sigma = 3.55
 name = "HC"
 z = "H"
 charge = 0.06
-form = "LJGeometric"
 exchangeable = false
 
-[species.atomTypes.parameters]
+[species.atomTypes.potential]
+form = "LJGeometric"
+
+[species.atomTypes.potential.parameters]
 epsilon = 0.126
 sigma = 2.5
 
@@ -27,10 +31,12 @@ sigma = 2.5
 name = "OH"
 z = "O"
 charge = -0.68
-form = "LJGeometric"
 exchangeable = false
 
-[species.atomTypes.parameters]
+[species.atomTypes.potential]
+form = "LJGeometric"
+
+[species.atomTypes.potential.parameters]
 epsilon = 0.711
 sigma = 3.12
 
@@ -38,53 +44,55 @@ sigma = 3.12
 name = "HO"
 z = "H"
 charge = 0.68
-form = "LJGeometric"
 exchangeable = true
 
-[species.atomTypes.parameters]
+[species.atomTypes.potential]
+form = "LJGeometric"
+
+[species.atomTypes.potential.parameters]
 epsilon = 0.126
 sigma = 2.4
 
 [[species.atoms]]
-q = -0.18
-r = [0.0, 0.0, 0.0]
-z = "C"
 index = 0
+z = "C"
+r = [0.0, 0.0, 0.0]
+q = -0.18
 type = "CT"
 
 [[species.atoms]]
-q = 0.06
-r = [1.1187, 0.0, 0.0]
-z = "H"
 index = 1
+z = "H"
+r = [1.1187, 0.0, 0.0]
+q = 0.06
 type = "HC"
 
 [[species.atoms]]
-q = -0.68
-r = [-0.3683, 1.3617, 0.0]
-z = "O"
 index = 2
+z = "O"
+r = [-0.3683, 1.3617, 0.0]
+q = -0.68
 type = "OH"
 
 [[species.atoms]]
-q = 0.06
-r = [-0.3834, -0.5181, -0.9144]
-z = "H"
 index = 3
-type = "HC"
-
-[[species.atoms]]
+z = "H"
+r = [-0.3834, -0.5181, -0.9144]
 q = 0.06
-r = [-0.3834, -0.5177, 0.9146]
-z = "H"
-index = 4
 type = "HC"
 
 [[species.atoms]]
-q = 0.68
-r = [-1.3318, 1.3955, -0.17]
+index = 4
 z = "H"
+r = [-0.3834, -0.5177, 0.9146]
+q = 0.06
+type = "HC"
+
+[[species.atoms]]
 index = 5
+z = "H"
+r = [-1.3318, 1.3955, -0.17]
+q = 0.68
 type = "HO"
 
 [[species.commonBonds]]
@@ -206,26 +214,31 @@ k = 0
 name = "Deuteriated"
 
 [species.isotopologues.isotopes]
-CT = 15
-HC = 3
-OH = 21
 HO = 3
+OH = 21
+HC = 3
+CT = 15
 
 [[species.isotopologues]]
 name = "MethylD-OH"
 
 [species.isotopologues.isotopes]
-CT = 15
-HC = 3
-OH = 21
 HO = 1
+OH = 21
+HC = 3
+CT = 15
 
 [[species.isotopologues]]
 name = "OD-MethylH"
 
 [species.isotopologues.isotopes]
-CT = 15
-HC = 1
-OH = 21
 HO = 3
+OH = 21
+HC = 1
+CT = 15
+
+[species.box]
+lengths = [6.91441e-310, 1.05038e-320, 6.91441e-310]
+angles = [0.0, 6.91441e-310, 2.09209e-317]
+
 

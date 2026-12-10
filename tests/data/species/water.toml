@@ -5,10 +5,12 @@ name = "Water"
 name = "HW"
 z = "H"
 charge = 0.41
-form = "LJ"
 exchangeable = true
 
-[species.atomTypes.parameters]
+[species.atomTypes.potential]
+form = "LJ"
+
+[species.atomTypes.potential.parameters]
 epsilon = 0.0
 sigma = 0.0
 
@@ -16,32 +18,34 @@ sigma = 0.0
 name = "OW"
 z = "O"
 charge = -0.82
-form = "LJ"
 exchangeable = false
 
-[species.atomTypes.parameters]
+[species.atomTypes.potential]
+form = "LJ"
+
+[species.atomTypes.potential.parameters]
 epsilon = 0.6503
-sigma = 3.165492
+sigma = 3.16549
 
 [[species.atoms]]
-q = 0.0
-r = [0.0, 0.0, 0.0]
-z = "O"
 index = 0
+z = "O"
+r = [0.0, 0.0, 0.0]
+q = 0.0
 type = "OW"
 
 [[species.atoms]]
-q = 0.0
-r = [1.0, 0.0, 0.0]
-z = "H"
 index = 1
+z = "H"
+r = [1.0, 0.0, 0.0]
+q = 0.0
 type = "HW"
 
 [[species.atoms]]
-q = 0.0
-r = [-0.394583, 0.91886, 0.0]
-z = "H"
 index = 2
+z = "H"
+r = [-0.394583, 0.91886, 0.0]
+q = 0.0
 type = "HW"
 
 [[species.commonBonds]]
@@ -67,7 +71,7 @@ name = "HW-OW-HW"
 form = "Harmonic"
 
 [species.commonAngles.parameters]
-k = 317.5656
+k = 317.566
 eq = 113.24
 
 [[species.angles]]
@@ -80,61 +84,69 @@ k = 2
 name = "D2O"
 
 [species.isotopologues.isotopes]
-HW = 3
 OW = 21
+HW = 3
 
 [[species.sites]]
 name = "COM"
 type = "Static"
 originMassWeighted = true
 originAtoms = [0, 1, 2]
+xAxisAtoms = [0, 1, 2]
+yAxisAtoms = [0, 1, 2]
 
 [[species.sites]]
 name = "H2"
 type = "Static"
 originMassWeighted = false
 originAtoms = [2]
+xAxisAtoms = [2]
+yAxisAtoms = [2]
 
 [[species.sites]]
 name = "H-dyn"
-originMassWeighted = false
 type = "Dynamic"
+originMassWeighted = false
 elements = ["H"]
 
 [[species.sites]]
 name = "H1"
-originMassWeighted = false
 type = "Static"
+originMassWeighted = false
 originAtoms = [1]
+xAxisAtoms = [1]
+yAxisAtoms = [1]
 
 [[species.sites]]
 name = "O-dyn"
-originMassWeighted = false
 type = "Dynamic"
+originMassWeighted = false
 elements = ["O"]
 
 [[species.sites]]
 name = "O-frag"
-originMassWeighted = false
 type = "Fragment"
+originMassWeighted = false
 description = "?O, #origin"
 
 [[species.sites]]
 name = "H"
-originMassWeighted = false
 type = "Dynamic"
+originMassWeighted = false
 elements = ["H"]
 
 [[species.sites]]
+name = "O"
 type = "Static"
 originMassWeighted = false
-name = "O"
 originAtoms = [0]
+xAxisAtoms = [0]
+yAxisAtoms = [0]
 
 [[species.sites]]
 name = "Origin-frag"
-originMassWeighted = false
 type = "Fragment"
+originMassWeighted = false
 description = "?O, #origin, -H(#x), -H(#x, #y)"
 
 [[species.sites]]
@@ -144,8 +156,8 @@ originMassWeighted = true
 description = "?O, #origin, -H(#origin), -H(#origin)"
 
 [[species.sites]]
-type = "Static"
 name = "Origin"
+type = "Static"
 originMassWeighted = false
 originAtoms = [0]
 xAxisAtoms = [1, 2]
@@ -153,7 +165,12 @@ yAxisAtoms = [2]
 
 [[species.sites]]
 name = "H-frag"
-originMassWeighted = false
 type = "Fragment"
+originMassWeighted = false
 description = "?H, #origin"
+
+[species.box]
+lengths = [6.91441e-310, 1.05038e-320, 6.91441e-310]
+angles = [0.0, 6.91441e-310, 2.09209e-317]
+
 

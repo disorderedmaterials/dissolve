@@ -2,76 +2,76 @@
 name = "Difluorobenzene"
 
 [[species.atoms]]
-q = 0.0
-r = [-1.399, 0.16, 0.0]
-z = "C"
 index = 0
+z = "C"
+r = [-1.399, 0.16, 0.0]
+q = 0.0
 
 [[species.atoms]]
-q = 0.0
-r = [-0.561, 1.293, 0.0]
-z = "C"
 index = 1
+z = "C"
+r = [-0.561, 1.293, 0.0]
+q = 0.0
 
 [[species.atoms]]
-q = 0.0
-r = [0.839, 1.132, 0.0]
-z = "C"
 index = 2
+z = "C"
+r = [0.839, 1.132, 0.0]
+q = 0.0
 
 [[species.atoms]]
-q = 0.0
-r = [1.399, -0.16, 0.0]
-z = "C"
 index = 3
+z = "C"
+r = [1.399, -0.16, 0.0]
+q = 0.0
 
 [[species.atoms]]
-q = 0.0
-r = [0.56, -1.293, 0.0]
-z = "C"
 index = 4
-
-[[species.atoms]]
-q = 0.0
-r = [-0.839, -1.132, 0.0]
 z = "C"
+r = [0.56, -1.293, 0.0]
+q = 0.0
+
+[[species.atoms]]
 index = 5
+z = "C"
+r = [-0.839, -1.132, 0.0]
+q = 0.0
 
 [[species.atoms]]
-q = 0.0
-r = [1.483, 2.001, 0.0]
-z = "F"
 index = 6
-
-[[species.atoms]]
-q = 0.0
-r = [2.472, -0.284, 0.0]
-z = "H"
-index = 7
-
-[[species.atoms]]
-q = 0.0
-r = [0.991, -2.284, 0.0]
-z = "H"
-index = 8
-
-[[species.atoms]]
-q = 0.0
-r = [-1.483, -2.0, 0.0]
 z = "F"
+r = [1.483, 2.001, 0.0]
+q = 0.0
+
+[[species.atoms]]
+index = 7
+z = "H"
+r = [2.472, -0.284, 0.0]
+q = 0.0
+
+[[species.atoms]]
+index = 8
+z = "H"
+r = [0.991, -2.284, 0.0]
+q = 0.0
+
+[[species.atoms]]
 index = 9
+z = "F"
+r = [-1.483, -2.0, 0.0]
+q = 0.0
 
 [[species.atoms]]
-q = 0.0
-r = [-2.472, 0.282, 0.0]
-z = "H"
 index = 10
+z = "H"
+r = [-2.472, 0.282, 0.0]
+q = 0.0
 
 [[species.atoms]]
-q = 0.0
-r = [-0.99, 2.284, 0.0]
-z = "H"
 index = 11
+z = "H"
+r = [-0.99, 2.284, 0.0]
+q = 0.0
 
 [[species.bonds]]
 form = "None"
@@ -132,4 +132,9 @@ j = 8
 form = "None"
 i = 5
 j = 9
+
+[species.box]
+lengths = [6.91441e-310, 1.05038e-320, 6.91441e-310]
+angles = [0.0, 6.91441e-310, 2.09209e-317]
+
 

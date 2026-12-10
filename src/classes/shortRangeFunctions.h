@@ -36,3 +36,5 @@ class ShortRangeFunctions
     static std::optional<InteractionPotential<Functions1D>> combine(const InteractionPotential<ShortRangeFunctions> &srI,
                                                                     const InteractionPotential<ShortRangeFunctions> &srJ);
 };
+
+EnumOptions<ShortRangeFunctions::Form> getEnumOptions(ShortRangeFunctions::Form);

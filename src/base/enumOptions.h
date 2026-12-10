@@ -6,9 +6,9 @@
 #include "base/enumOption.h"
 #include "base/enumOptionsBase.h"
 #include "base/messenger.h"
+#include "base/serialiser.h"
 #include "base/sysFunc.h"
 #include "templates/algorithms.h"
-#include "base/serialiser.h"
 
 // Enum Options
 template <class E> class EnumOptions : public EnumOptionsBase
@@ -210,22 +210,11 @@ template <class E> class EnumOptions : public EnumOptionsBase
 
         return false;
     }
+
+    SerialisedValue serialise(E value) const { return keyword(value); }
+
+    E deserialise(const SerialisedValue &source) { return enumeration(std::string(source.as_string())); }
 };
 
-// TOML Conversion
-namespace Serialiser
-{
-template<class E> requires (std::is_enum_v<E>) void put(E value, std::string tag, SerialisedValue &target)
-{
-    target[tag] = EnumOptions<E>().keyword(value).data();
-}
-}
-namespace Deserialiser
-{
-template<class E> requires (std::is_enum_v<E>) void get(E &value, const SerialisedValueRef &source)
-{
-    value = EnumOptions<E>().enumeration(Deserialiser::extracted<std::string>(source.node()));
-}
-}
 template <typename T>
 concept HasEnumOptions = requires(T a) { getEnumOptions(a); };

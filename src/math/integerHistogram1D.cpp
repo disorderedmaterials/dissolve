@@ -160,7 +160,6 @@ void IntegerHistogram1D::serialise(std::string tag, SerialisedValue &target) con
     Serialiser::put(nBinned_, "nBinned", target[tag]);
     Serialiser::put(nMissed_, "nMissed", target[tag]);
 
-
     if (minimum_)
         target[tag]["minimum"] = *minimum_;
     if (maximum_)

@@ -168,3 +168,5 @@ class Function1DWrapper
     // Read values from a serialisable value
     void deserialise(const SerialisedValue &source);
 };
+
+EnumOptions<Functions1D::Form> getEnumOptions(Functions1D::Form);

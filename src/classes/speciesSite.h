@@ -192,7 +192,7 @@ class SpeciesSite
 // TOML Conversion
 namespace Serialiser
 {
-void put(const SpeciesSite::SiteType &siteType, std::string tag, SerialisedValue &target);
+void put(SpeciesSite::SiteType siteType, std::string tag, SerialisedValue &target);
 }; // namespace Serialiser
 
 namespace Deserialiser
