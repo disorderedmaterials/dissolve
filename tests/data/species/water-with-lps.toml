@@ -12,7 +12,7 @@ form = "LJ"
 
 [species.atomTypes.potential.parameters]
 epsilon = 0.6503
-sigma = 3.16549
+sigma = 3.165492
 
 [[species.atomTypes]]
 name = "HW"
@@ -112,7 +112,7 @@ name = "HW-OW-HW"
 form = "Harmonic"
 
 [species.commonAngles.parameters]
-k = 317.566
+k = 317.5656
 eq = 113.24
 
 [[species.commonAngles]]

@@ -172,7 +172,7 @@ name = "CT-CT"
 form = "Harmonic"
 
 [species.commonBonds.parameters]
-k = 2242.62
+k = 2242.624
 eq = 1.529
 
 [[species.commonBonds]]
@@ -283,7 +283,7 @@ name = "CT-CT-CT"
 form = "Harmonic"
 
 [species.commonAngles.parameters]
-k = 488.273
+k = 488.2728
 eq = 112.7
 
 [[species.commonAngles]]

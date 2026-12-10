@@ -153,7 +153,6 @@ template <class Functions> void put(const InteractionPotential<Functions> &poten
 {
     SerialisedValue result;
     Serialiser::put(potential.form(), "form", result);
-    // result["form"] = Functions::forms().keyword(potential.form());
 
     auto &values = potential.parameters();
     if (!values.empty())
@@ -173,14 +172,14 @@ namespace Deserialiser
 template <class Functions> void get(InteractionPotential<Functions> &potential, const SerialisedValueRef &source)
 {
     typename Functions::Form form;
-
     Deserialiser::get(form, {source.node(), "form"});
-    if (!form)
-        return;
 
     std::string parameters;
-    for (auto &[key, value] : source.node().at("parameters").as_table())
-        parameters += key + "=" + std::to_string(value.as_floating());
+    if (source.node().contains("parameters"))
+    {
+        for (auto &[key, value] : source.node().at("parameters").as_table())
+            parameters += key + "=" + std::to_string(value.as_floating()) + " ";
+    }
     potential.setFormAndParameters(form, parameters);
 }
 } // namespace Deserialiser
