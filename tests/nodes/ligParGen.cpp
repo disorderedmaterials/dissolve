@@ -18,7 +18,7 @@ class MockLigParGen
     {
         // Compile a mock LigParGen executable and add to PATH
         writeCMakeLists();
-        writeHeader();
+        writeSource();
         auto buildDir = static_cast<std::string>(mockExeDir_);
         compileCmd_ = "cmake -S \"" + buildDir + "\" -B \"" + buildDir + "\" -DCMAKE_RUNTIME_OUTPUT_DIRECTORY=\"" + buildDir +
                       "\" && cmake --build \"" + buildDir + "\"";
@@ -39,7 +39,7 @@ class MockLigParGen
                    << "endif()";
         cmakeLists.close();
     }
-    void writeHeader()
+    void writeSource()
     {
         auto path = static_cast<std::string>(mockExeDir_) + "/mockLigParGen.cpp";
         std::ofstream lpgSource(path);
