@@ -116,7 +116,7 @@ name = "CA-HA"
 form = "Harmonic"
 
 [species.commonBonds.parameters]
-k = 3071.06
+k = 3071.056
 eq = 1.08
 
 [[species.commonBonds]]
@@ -124,7 +124,7 @@ name = "CA-CA"
 form = "Harmonic"
 
 [species.commonBonds.parameters]
-k = 3924.59
+k = 3924.592
 eq = 1.4
 
 [[species.bonds]]

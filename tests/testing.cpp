@@ -77,8 +77,8 @@ namespace UnitTest
     auto error = Error::error(errorType, dataA.values().linearArray(), dataB.values().linearArray()).error;
     if (std::isnan(error) || error > threshold)
         return testing::AssertionFailure() << std::format(
-                   "Internal data '{}' has error of {} with external data '{}' which exceeds the threshold of {}\n", nameA, error,
-                   nameB, threshold);
+                   "Internal data '{}' has error of {} with external data '{}' which exceeds the threshold of {}\n", nameA,
+                   error, nameB, threshold);
 
     return testing::AssertionSuccess();
 }
@@ -393,20 +393,23 @@ checkIntramolecularTerms(const std::string &term, const InteractionPotential<Int
         auto calculatedForce = ppForce + geometryForce;
         if (fabs(calculatedForce.x - referenceForce.x) > threshold)
         {
-            std::cout << std::format("calculatedForce.x differs by {} from referenceForce.x which exceeds the threshold of {}\n",
-                                     calculatedForce.x - referenceForce.x, threshold);
+            std::cout << std::format(
+                "calculatedForce.x differs by {} from referenceForce.x which exceeds the threshold of {}\n",
+                calculatedForce.x - referenceForce.x, threshold);
             ++nFailed;
         }
         if (fabs(calculatedForce.y - referenceForce.y) > threshold)
         {
-            std::cout << std::format("calculatedForce.y differs by {} from referenceForce.y which exceeds the threshold of {}\n",
-                                     calculatedForce.y - referenceForce.y, threshold);
+            std::cout << std::format(
+                "calculatedForce.y differs by {} from referenceForce.y which exceeds the threshold of {}\n",
+                calculatedForce.y - referenceForce.y, threshold);
             ++nFailed;
         }
         if (fabs(calculatedForce.z - referenceForce.z) > threshold)
         {
-            std::cout << std::format("calculatedForce.z differs by {} from referenceForce.z which exceeds the threshold of {}\n",
-                                     calculatedForce.z - referenceForce.z, threshold);
+            std::cout << std::format(
+                "calculatedForce.z differs by {} from referenceForce.z which exceeds the threshold of {}\n",
+                calculatedForce.z - referenceForce.z, threshold);
             ++nFailed;
         }
     }
