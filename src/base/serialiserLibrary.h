@@ -13,11 +13,6 @@
 // OLD FUNCTIONS START HERE
 namespace Serialiser
 {
-// A helper function to add elements of a vector to a node under the named heading
-template <SerialisablePointer T> void fromVectorToTable(const std::vector<T> &vec, std::string name, SerialisedValue &node)
-{
-    fromVectorToTable(vec, name, node, [](const auto &item) { return item->name().data(); });
-}
 // A helper function to add elements of a ResolvableKeyedVector to a node
 template <typename KeyClass, typename ValueClass>
 SerialisedValue vector(const ResolvableKeyedVector<KeyClass, ValueClass> &keyedVector)
@@ -35,58 +30,6 @@ SerialisedValue vector(const ResolvableKeyedVector<KeyClass, ValueClass> &keyedV
         group[std::string(resolvable.name())] = getInner(value);
     return group;
 }
-// A helper function to add elements of a vector to a node under the named heading
-template <typename T, typename Lambda>
-void fromVectorToTable(const std::vector<T> &vec, std::string name, SerialisedValue &node, Lambda getName)
-{
-    if (vec.empty())
-        return;
-    SerialisedValue group;
-    for (const auto &value : vec)
-        put(value, getName(value), group);
-    node[name] = group;
-};
-// A helper function to add elements of a vector to a node.  This
-// is more generic than fromVectorToTable and the later could be
-// be implemented in terms of this function, but the two template
-// types conflict with the resolution of other overloads.  While
-// this could be solved with C++20 Concepts, it's probably better
-// to just remove the other overloads.  That should be another
-// issue before TOML is merged.
-template <typename T, typename Lambda, typename Lambda2>
-SerialisedValue fromVectorToMap(const std::vector<T> &vec, Lambda getName, Lambda2 getValue)
-    requires requires(T x) { std::is_same<std::string, decltype(getName(x))>::value; }
-{
-    SerialisedValue group;
-    for (auto &value : vec)
-        group[getName(value)] = getValue(value);
-    return group;
-}
-// A helper function to add the elements of a ranged object to a node under a name
-template <std::ranges::input_range Range, typename Lambda> SerialisedValue fromRange(const Range &range, Lambda toSerial)
-{
-    SerialisedValue result = SerialisedValue::array_type{};
-    std::ranges::transform(range, std::back_inserter(result), toSerial);
-    return result;
-}
-// A helper function to add the elements of a map to a node under a name
-// Only add values that pass the test lambda
-template <typename K, typename V, typename Lambda>
-void fromMap(const std::map<K, V> &map, std::string name, SerialisedValue &node, Lambda filter)
-{
-    SerialisedValue result;
-    bool changed = false;
-    for (auto &[key, value] : map)
-    {
-        if (!filter(key, value))
-            continue;
-        changed = true;
-        put(value, key, result);
-    }
-    if (changed)
-        node[name] = result;
-}
-
 } // namespace Serialiser
 
 namespace Deserialiser
