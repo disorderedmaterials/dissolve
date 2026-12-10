@@ -27,15 +27,12 @@ LigParGenNode::LigParGenNode(Graph *parentGraph)
 }
 
 // Return enum option info for PartialsMethod
-EnumOptions<LigParGenNode::LPGChargeModel> LigParGenNode::lpgChargeModels()
+EnumOptions<LigParGenNode::ChargeModel> LigParGenNode::lpgChargeModels()
 {
-    return EnumOptions<LigParGenNode::LPGChargeModel>("PartialsMethod",
-                                                      {{LigParGenNode::CM1A, "CM1A"}, {LigParGenNode::CM1A_LBCC, "CM1A-LBCC"}});
+    return EnumOptions<LigParGenNode::ChargeModel>("PartialsMethod",
+                                                   {{LigParGenNode::CM1A, "CM1A"}, {LigParGenNode::CM1A_LBCC, "CM1A-LBCC"}});
 }
-EnumOptions<LigParGenNode::LPGChargeModel> getEnumOptions(LigParGenNode::LPGChargeModel)
-{
-    return LigParGenNode::lpgChargeModels();
-}
+EnumOptions<LigParGenNode::ChargeModel> getEnumOptions(LigParGenNode::ChargeModel) { return LigParGenNode::lpgChargeModels(); }
 
 /*
  * Definition
@@ -51,7 +48,7 @@ std::string_view LigParGenNode::summary() const
 }
 
 // Initialise the node's output directory references
-void LigParGenNode::initialise()
+void LigParGenNode::initialiseOutputDirectory()
 {
     // Generate name for output tempdir
     if (molName_.empty())
@@ -64,7 +61,7 @@ void LigParGenNode::initialise()
         if (item == molName_)
             ++idMatchCount;
     }
-    auto [dirName, _] = lpgOutputDirs_.insert(std::string(molName_ + "_" + std::format("{}", idMatchCount)));
+    auto [dirName, _] = lpgOutputDirs_.insert(std::string("dissolve_lpg_" + molName_ + "_" + std::format("{}", idMatchCount)));
 
     if (!dir_)
         dir_.emplace(static_cast<std::filesystem::path>(TempDir{}), *dirName);
@@ -98,7 +95,6 @@ NodeConstants::ProcessResult LigParGenNode::read(std::istream &input)
         return NodeConstants::ProcessResult::Failed;
     auto &rest = std::get<1>(*xyz);
     auto &[nAtoms, atoms] = std::get<0>(*xyz);
-    nAtomsParsed_.emplace(nAtoms);
 
     structure_.clear();
     for (auto &[elem, v, atomType, bondIndices] : atoms)
@@ -114,9 +110,6 @@ const std::optional<LigParGenNode::TempDir> &LigParGenNode::dir() const { return
 // Return the node's contained structure
 const Structure &LigParGenNode::structure() const { return structure_; }
 
-// Return the number of atoms parsed from LigParGen's output XYZ file
-std::optional<int> LigParGenNode::nAtomsParsed() const { return nAtomsParsed_; }
-
 /*
  * Processing
  */
@@ -124,7 +117,7 @@ std::optional<int> LigParGenNode::nAtomsParsed() const { return nAtomsParsed_; }
 // Perform processing
 NodeConstants::ProcessResult LigParGenNode::process()
 {
-    initialise();
+    initialiseOutputDirectory();
 
     // Check LigParGen can actually be called
     if (std::system("ligpargen --version") != 0)
@@ -160,6 +153,9 @@ NodeConstants::ProcessResult LigParGenNode::process()
         return error("Couldn't open file '{}' for loading XYZ data.\n", xyzFilePath);
 
     auto status = read(infile);
+
+    if (infile.is_open())
+        infile.close();
 
     dir_.reset();
 
