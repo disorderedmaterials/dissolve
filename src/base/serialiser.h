@@ -291,18 +291,6 @@ template <Deserialisable T> void get(std::optional<T> &a, const SerialisedValueR
     else
         a.reset();
 }
-// // enum
-// template <class E> requires (std::is_enum_v<E>) void get(E &a, const EnumOptions<E> &options, const SerialisedValueRef
-// &source, E defaultValue)
-// {
-//     if (source.isValid())
-//         a  = options.enumeration(source.node().as_string());
-//     else
-//         a = defaultValue;
-//     // SerialisedValue serialise(E value) const { return keyword(value); }
-//     //
-//     // E deserialise(const SerialisedValue &source) { return enumeration(std::string(source.as_string())); }
-// }
 
 /*
  * maybe()
