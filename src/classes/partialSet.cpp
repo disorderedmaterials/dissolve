@@ -469,7 +469,7 @@ void PartialSet::serialise(std::string tag, SerialisedValue &target) const
 {
     auto &result = target[tag];
 
-    result["realSpeciesPopulations"] = Serialiser::vector(realSpeciesPopulations_);
+    Serialiser::put(realSpeciesPopulations_, "realSpeciesPopulations", result);
 
     partials_.serialise("partials", result);
     boundPartials_.serialise("boundPartials", result);
@@ -489,7 +489,6 @@ void PartialSet::deserialise(const SerialisedValue &source)
 
     partials_.deserialise(source.at("partials"));
     boundPartials_.deserialise(source.at("boundPartials"));
-    unboundPartials_.deserialise(source.at("unboundPartials"));
 
     Deserialiser::get(total_, {source, "total"});
     Deserialiser::get(boundTotal_, {source, "boundTotal"});

@@ -6,12 +6,12 @@
 namespace Serialiser
 {
 // PODs
-void put(int a, std::string tag, SerialisedValue &target) { target[tag] = a; }
-void put(long int a, std::string tag, SerialisedValue &target) { target[tag] = a; }
-void put(double a, std::string tag, SerialisedValue &target) { target[tag] = a; }
-void put(bool a, std::string tag, SerialisedValue &target) { target[tag] = a; }
-void put(std::string_view a, std::string tag, SerialisedValue &target) { target[tag] = std::string(a); }
-void put(std::string a, std::string tag, SerialisedValue &target) { target[tag] = a; }
+void put(const int &a, std::string tag, SerialisedValue &target) { target[tag] = a; }
+void put(const long int &a, std::string tag, SerialisedValue &target) { target[tag] = a; }
+void put(const double &a, std::string tag, SerialisedValue &target) { target[tag] = a; }
+void put(const bool &a, std::string tag, SerialisedValue &target) { target[tag] = a; }
+void put(const std::string_view &a, std::string tag, SerialisedValue &target) { target[tag] = std::string(a); }
+void put(const std::string &a, std::string tag, SerialisedValue &target) { target[tag] = a; }
 } // namespace Serialiser
 
 namespace Deserialiser

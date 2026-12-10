@@ -94,10 +94,12 @@ void IsotopologueSet::serialise(std::string tag, SerialisedValue &target) const
     if (isotopologues_.size() == 0)
         return;
 
-    SerialisedValue value;
-    value["set"] = Serialiser::vector(isotopologues_, [](const auto &topes)
-                                      { return Serialiser::vector(topes, [](const auto isoWeight) { return isoWeight; }); });
-    target[tag] = value;
+    throw(std::runtime_error("Serialisation of IsotopologueSet does not currently exist.\n"));
+
+    // SerialisedValue value;
+    // value["set"] = Serialiser::vector(isotopologues_, [](const auto &topes)
+                                      // { return Serialiser::vector(topes, [](const auto isoWeight) { return isoWeight; }); });
+    // target[tag] = value;
 }
 
 // Read values from a serialisable value
@@ -105,13 +107,15 @@ void IsotopologueSet::deserialise(const SerialisedValue &source)
 {
     clear();
 
-    Deserialiser::map(source, "set",
-                      [&](const std::string &speciesName, const SerialisedValue &topes)
-                      {
-                          auto &set = isotopologues_[speciesName];
-                          Deserialiser::map(topes, [&](const std::string &isoName, const SerialisedValue &population)
-                                            { set[isoName] = population.as_floating(); });
-                      });
+    throw(std::runtime_error("Deserialisation of IsotopologueSet does not currently exist.\n"));
+
+    // Deserialiser::map(source, "set",
+    //                   [&](const std::string &speciesName, const SerialisedValue &topes)
+    //                   {
+    //                       auto &set = isotopologues_[speciesName];
+    //                       Deserialiser::map(topes, [&](const std::string &isoName, const SerialisedValue &population)
+    //                                         { set[isoName] = population.as_floating(); });
+    //                   });
 }
 
 // Resolve internal resolvable name references with supplied data
