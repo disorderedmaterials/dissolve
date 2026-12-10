@@ -46,13 +46,7 @@ template <typename DataClass> class SerialisableClass : public SerialisableData
         : SerialisableData(key), data_(targetData), dataSerialiser_(
                                                         [&]()
                                                         {
-                                                            return Serialiser::vector(data_.value(),
-                                                                                      [&](const auto &item)
-                                                                                      {
-                                                                                          SerialisedValue outer;
-                                                                                          item.serialise("inner", outer);
-                                                                                          return outer["inner"];
-                                                                                      });
+                                                            return Serialiser::extracted(data_.value());
                                                         }),
           dataDeserialiser_([&](const SerialisedValue &value) { Deserialiser::get(data_, value); }),
           dataChecker_([&]() { return targetData.has_value() && !targetData.value().empty(); }),
@@ -94,13 +88,7 @@ template <typename DataClass> class SerialisableClass : public SerialisableData
         : SerialisableData(key), data_(targetData), dataSerialiser_(
                                                         [&]()
                                                         {
-                                                            return Serialiser::vector(data_,
-                                                                                      [&](const auto &item)
-                                                                                      {
-                                                                                          SerialisedValue outer;
-                                                                                          item.serialise("inner", outer);
-                                                                                          return outer["inner"];
-                                                                                      });
+                                                            return Serialiser::extracted(data_.value());
                                                         }),
           dataDeserialiser_([&](const SerialisedValue &value) { Deserialiser::get(data_, value); }),
           dataChecker_([&]() { return !targetData.empty(); }),

@@ -5,6 +5,7 @@
 
 #include "templates/algorithms.h"
 #include "templates/keyedVector.h"
+#include "templates/resolvableKeyedVector.h"
 #include "templates/orderedMap.h"
 #include <toml.hpp>
 #include <vector>
@@ -49,26 +50,26 @@ using table = toml::table;
 // definitions of put() overloads (or type-specific ones defined below).
 
 // PODs
-void put(int a, std::string tag, SerialisedValue &target);
-void put(long int a, std::string tag, SerialisedValue &target);
-void put(double a, std::string tag, SerialisedValue &target);
-void put(bool a, std::string tag, SerialisedValue &target);
-void put(std::string_view a, std::string tag, SerialisedValue &target);
-void put(std::string a, std::string tag, SerialisedValue &target);
+void put(const int &a, std::string tag, SerialisedValue &target);
+void put(const long int &a, std::string tag, SerialisedValue &target);
+void put(const double &a, std::string tag, SerialisedValue &target);
+void put(const bool &a, std::string tag, SerialisedValue &target);
+void put(const std::string_view &a, std::string tag, SerialisedValue &target);
+void put(const std::string &a, std::string tag, SerialisedValue &target);
 
 // Smart Pointers
 template <typename T>
-concept SerialisablePointer = requires(T &a, std::string tag, SerialisedValue target) { a->serialise(tag, target); };
-template <SerialisablePointer T> void put(T &a, std::string tag, SerialisedValue &target) { a->serialise(tag, target); }
+concept SerialisablePointer = requires(const T &a, std::string tag, SerialisedValue target) { a->serialise(tag, target); };
+template <SerialisablePointer T> void put(const T &a, std::string tag, SerialisedValue &target) { a->serialise(tag, target); }
 
 // Class Objects
 template <typename T>
-concept SerialisableObject = requires(T &a, std::string tag, SerialisedValue &target) { a.serialise(tag, target); };
-template <SerialisableObject T> void put(T &a, std::string tag, SerialisedValue &target) { a.serialise(tag, target); }
+concept SerialisableObject = requires(const T &a, std::string tag, SerialisedValue &target) { a.serialise(tag, target); };
+template <SerialisableObject T> void put(const T &a, std::string tag, SerialisedValue &target) { a.serialise(tag, target); }
 
 template <typename E>
-concept SerialisableEnum = requires(E a) { getEnumOptions(a); };
-template <SerialisableEnum E> void put(E a, std::string tag, SerialisedValue &target)
+concept SerialisableEnum = requires(const E a) { getEnumOptions(a); };
+template <SerialisableEnum E> void put(const E &a, std::string tag, SerialisedValue &target)
 {
     target[tag] = getEnumOptions(a).serialise(a);
 }
@@ -156,6 +157,20 @@ void put(
 
     node[name] = result;
 }
+// ResolvableKeyedVector<K, Serialisable>
+template <typename K, Serialisable V>
+void put(
+    const ResolvableKeyedVector<K, V> &kv, std::string name, SerialisedValue &node)
+{
+    if (kv.size() == 0)
+        return;
+
+    SerialisedValue result;
+    for (auto &[key, value] : kv)
+        put(value, std::string(key.name()), result);
+
+    node[name] = result;
+}
 } // namespace Serialiser
 
 namespace Deserialiser
@@ -186,7 +201,7 @@ class SerialisedValueRef
  * function, enforced via the get() concept.
  */
 
-// PODs
+// PODs and stdlib classes requiring conversion
 void get(bool &a, const SerialisedValueRef &source);
 void get(int &a, const SerialisedValueRef &source);
 void get(long &a, const SerialisedValueRef &source);
@@ -278,6 +293,15 @@ void get(KeyedVector<K, V> &kv, const SerialisedValueRef &source, Lambda keyExtr
 
     for (auto &[key, value] : source.node().as_table())
         kv.set(keyExtractor(key), extracted<V>(value));
+}
+// ResolvableKeyedVector<K, Deserialisable>
+template <typename K, Deserialisable V, typename Lambda>
+void get(ResolvableKeyedVector<K, V> &kv, const SerialisedValueRef &source)
+{
+    kv.clear();
+
+    for (auto &[key, value] : source.node().as_table())
+        kv.set(key, extracted<V>(value));
 }
 // std::optional<Deserialisable>
 template <Deserialisable T> void get(std::optional<T> &a, const SerialisedValueRef &source)
