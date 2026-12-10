@@ -269,7 +269,7 @@ template <Deserialisable T> void get(std::optional<T> &a, const SerialisedValueR
     if (source.isValid())
     {
         a.emplace();
-        get(*a, source.node());
+        get(*a, source);
     }
     else
         a.reset();

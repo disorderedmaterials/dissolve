@@ -144,3 +144,41 @@ template <class Functions> class InteractionPotential
                            [&](const auto &value) { return std::format("{}={}", Functions::parameter(form(), id++), value); });
     }
 };
+
+// TOML Conversion
+namespace Serialiser
+{
+template<class Functions> void put(const InteractionPotential<Functions> &potential, std::string tag, SerialisedValue &target)
+{
+    SerialisedValue result;
+    Serialiser::put(potential.form(), "form", result);
+    // result["form"] = Functions::forms().keyword(potential.form());
+
+    auto &values = potential.parameters();
+    if (!values.empty())
+    {
+        SerialisedValue potentialParameters;
+        auto &parameters = Functions::parameters(potential.form());
+        for (auto &&[parameter, value] : zip(parameters, values))
+            potentialParameters[parameter] = value;
+        result["parameters"] = potentialParameters;
+    }
+
+    target[tag] = result;
+}
+}
+namespace Deserialiser
+{
+template<class Functions> void get(InteractionPotential<Functions> &potential, const SerialisedValueRef &source)
+{
+    std::optional<typename Functions::Form> form;
+    Deserialiser::get(form, {source.node(), "form"});
+    if (!form)
+        return;
+
+    std::string parameters;
+    for (auto &[key, value] : source.node().at("parameters").as_table())
+        parameters += key + "=" + std::to_string(value.as_floating());
+    potential.setFormAndParameters(*form, parameters);
+}
+}

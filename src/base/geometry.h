@@ -40,14 +40,3 @@ class Geometry
     bool operator==(const Geometry &rhs) const;
     bool operator!=(const Geometry &rhs) const;
 };
-
-// TOML Conversion
-namespace Serialiser
-{
-void put(const Geometry::GeometryType &e, std::string tag, SerialisedValue &node);
-};
-
-namespace Deserialiser
-{
-void get(Geometry::GeometryType &e, const SerialisedValue &target);
-}
