@@ -3,7 +3,6 @@
 
 #include "data/isotopes.h"
 #include "base/messenger.h"
-#include "base/serialiserLibrary.h"
 
 #include <algorithm>
 #include <format>

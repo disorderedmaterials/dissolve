@@ -2,7 +2,6 @@
 // Copyright (c) 2026 Team Dissolve and contributors
 
 #include "classes/atom.h"
-#include "base/serialiserLibrary.h"
 #include "classes/box.h"
 
 /*

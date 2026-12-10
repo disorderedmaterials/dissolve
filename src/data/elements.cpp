@@ -3,7 +3,6 @@
 
 #include "data/elements.h"
 #include "base/messenger.h"
-#include "base/serialiserLibrary.h"
 #include "base/sysFunc.h"
 #include <cassert>
 #include <cctype>

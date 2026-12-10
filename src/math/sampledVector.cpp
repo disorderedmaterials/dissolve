@@ -3,7 +3,6 @@
 
 #include "math/sampledVector.h"
 #include "base/messenger.h"
-#include "base/serialiserLibrary.h"
 #include "templates/algorithms.h"
 #include <cmath>
 
