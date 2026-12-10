@@ -193,6 +193,7 @@ void get(long &a, const SerialisedValueRef &source);
 void get(float &a, const SerialisedValueRef &source);
 void get(double &a, const SerialisedValueRef &source);
 void get(std::string &a, const SerialisedValueRef &source);
+void get(std::filesystem::path &a, const SerialisedValueRef &source);
 
 // Smart Pointers
 template <typename T>

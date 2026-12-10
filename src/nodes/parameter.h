@@ -606,67 +606,18 @@ template <typename DataClass> class SerialisableParameter : public Parameter<Dat
     // Express as a serialised value
     void serialise(std::string tag, SerialisedValue &target) const
     {
-        SerialisedValue result = {};
-
+        // Catch datatypes which we can't serialise
         if constexpr (std::is_pointer_v<DataClass>)
-            return;
-        else if constexpr (HasEnumOptions<DataClass>)
-            result["data"] = getEnumOptions(Parameter<DataClass>::data_).serialise(Parameter<DataClass>::data_);
-        else if constexpr (std::is_trivial_v<DataClass>)
-            Serialiser::put(Parameter<DataClass>::data_, "data", result);
-        else if constexpr (std::is_convertible<DataClass, Number>::value)
-            Serialiser::put(Parameter<DataClass>::data_, "data", result);
-        else if constexpr (std::is_convertible<DataClass, std::string>::value)
-            Serialiser::put(Parameter<DataClass>::data_, "data", result);
-        else if constexpr (std::is_convertible<DataClass, std::optional<Number>>::value)
-            Serialiser::put(Parameter<DataClass>::data_, "data", result);
-        else if constexpr (Serialiser::Serialisable<DataClass>)
-            Serialiser::put(Parameter<DataClass>::data_, "data", result);
+            printf("Can't serialise a pointer-type parameter - should it really exist?\n");
         else
-            throw(std::runtime_error(std::format("Cannot deserialise type {}", typeid(DataClass).name())));
-
-        target[tag] = result;
+            Serialiser::put(Parameter<DataClass>::data_, tag, target);
     }
     // Read from a serialised value
     void deserialise(const SerialisedValue &source)
     {
-        if constexpr (std::is_pointer<DataClass>::value)
-            Parameter<DataClass>::data_ = nullptr;
-        else if constexpr (is_ptr_vector<DataClass>::value)
-            Parameter<DataClass>::data_.clear();
-        else if constexpr (HasEnumOptions<DataClass>)
-        {
-            DataClass proxy; // Fake T value to get the correct overload
-            Parameter<DataClass>::data_ = getEnumOptions(proxy).enumeration(toml::find<std::string>(source, "data"));
-        }
-        else if constexpr (std::is_trivial_v<DataClass>)
-            Deserialiser::get(Parameter<DataClass>::data_, source.at("data"));
-        else if constexpr (std::is_same_v<DataClass, std::optional<double>>)
-        {
-            if (source.contains("data"))
-                Parameter<DataClass>::data_ = Deserialiser::extracted<double>(source);
-            else
-                Parameter<DataClass>::data_ = {};
-        }
-        else if constexpr (std::is_same_v<DataClass, std::optional<Number>>)
-        {
-            if (source.contains("data"))
-                Parameter<DataClass>::data_ = Deserialiser::extracted<Number>(source);
-            else
-                Parameter<DataClass>::data_ = {};
-        }
-        else if constexpr (std::is_same_v<DataClass, std::optional<Data1D>>)
-        {
-            if (source.contains("data"))
-                Parameter<DataClass>::data_ = Deserialiser::extracted<Data1D>(source.at("data"));
-            else
-                Parameter<DataClass>::data_ = {};
-        }
-        else if constexpr (std::is_same_v<DataClass, std::filesystem::path>)
-            Parameter<DataClass>::data_ = toml::find<std::string>(source, "data");
-        else if constexpr (Deserialiser::Deserialisable<DataClass>)
-            Deserialiser::get(Parameter<DataClass>::data_, source.at("data"));
+        if constexpr (std::is_pointer_v<DataClass>)
+            printf("Can't serialise a pointer-type parameter - should it really exist?\n");
         else
-            throw(std::runtime_error(std::format("Cannot deserialise type {}", typeid(DataClass).name())));
+            Deserialiser::get(Parameter<DataClass>::data_, source);
     }
 };

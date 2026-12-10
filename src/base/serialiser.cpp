@@ -22,4 +22,5 @@ void get(long &a, const SerialisedValueRef &source) { a = source.node().as_integ
 void get(float &a, const SerialisedValueRef &source) { a = source.node().as_floating(); }
 void get(double &a, const SerialisedValueRef &source) { a = source.node().as_floating(); }
 void get(std::string &a, const SerialisedValueRef &source) { a = source.node().as_string(); }
+void get(std::filesystem::path &a, const SerialisedValueRef &source) { a = source.node().as_string(); }
 } // namespace Deserialiser
