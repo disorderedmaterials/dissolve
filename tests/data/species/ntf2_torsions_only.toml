@@ -5,140 +5,150 @@ name = "NTf2"
 name = "O"
 z = "O"
 charge = 0.0
-form = "Undefined"
 exchangeable = false
+
+[species.atomTypes.potential]
+form = "Undefined"
 
 [[species.atomTypes]]
 name = "F"
 z = "F"
 charge = 0.0
-form = "Undefined"
 exchangeable = false
+
+[species.atomTypes.potential]
+form = "Undefined"
 
 [[species.atomTypes]]
 name = "N"
 z = "N"
 charge = 0.0
-form = "Undefined"
 exchangeable = false
+
+[species.atomTypes.potential]
+form = "Undefined"
 
 [[species.atomTypes]]
 name = "S"
 z = "S"
 charge = 0.0
-form = "Undefined"
 exchangeable = false
+
+[species.atomTypes.potential]
+form = "Undefined"
 
 [[species.atomTypes]]
 name = "C"
 z = "C"
 charge = 0.0
-form = "Undefined"
 exchangeable = false
 
+[species.atomTypes.potential]
+form = "Undefined"
+
 [[species.atoms]]
-q = 0.0
-r = [2.4921, 0.3796, -0.0662]
-z = "C"
 index = 0
+z = "C"
+r = [2.4921, 0.3796, -0.0662]
+q = 0.0
 type = "C"
 
 [[species.atoms]]
-q = 0.0
-r = [1.1449, -0.8304, 0.1205]
-z = "S"
 index = 1
+z = "S"
+r = [1.1449, -0.8304, 0.1205]
+q = 0.0
 type = "S"
 
 [[species.atoms]]
-q = 0.0
-r = [0.0001, -0.0, 0.8148]
-z = "N"
 index = 2
+z = "N"
+r = [0.0001, -0.0, 0.8148]
+q = 0.0
 type = "N"
 
 [[species.atoms]]
-q = 0.0
-r = [-1.1448, 0.8303, 0.1206]
-z = "S"
 index = 3
+z = "S"
+r = [-1.1448, 0.8303, 0.1206]
+q = 0.0
 type = "S"
 
 [[species.atoms]]
-q = 0.0
-r = [-2.4921, -0.3796, -0.0661]
-z = "C"
 index = 4
+z = "C"
+r = [-2.4921, -0.3796, -0.0661]
+q = 0.0
 type = "C"
 
 [[species.atoms]]
-q = 0.0
-r = [2.1321, 1.3966, -0.8122]
-z = "F"
 index = 5
+z = "F"
+r = [2.1321, 1.3966, -0.8122]
+q = 0.0
 type = "F"
 
 [[species.atoms]]
-q = 0.0
-r = [2.8798, 0.8421, 1.1017]
-z = "F"
 index = 6
+z = "F"
+r = [2.8798, 0.8421, 1.1017]
+q = 0.0
 type = "F"
 
 [[species.atoms]]
-q = 0.0
-r = [3.5276, -0.2044, -0.6363]
-z = "F"
 index = 7
+z = "F"
+r = [3.5276, -0.2044, -0.6363]
+q = 0.0
 type = "F"
 
 [[species.atoms]]
-q = 0.0
-r = [0.8757, -1.269, -1.2148]
-z = "O"
 index = 8
+z = "O"
+r = [0.8757, -1.269, -1.2148]
+q = 0.0
 type = "O"
 
 [[species.atoms]]
-q = 0.0
-r = [1.6699, -1.7748, 1.0571]
-z = "O"
 index = 9
+z = "O"
+r = [1.6699, -1.7748, 1.0571]
+q = 0.0
 type = "O"
 
 [[species.atoms]]
-q = 0.0
-r = [-1.6699, 1.775, 1.0569]
-z = "O"
 index = 10
-type = "O"
-
-[[species.atoms]]
-q = 0.0
-r = [-0.8757, 1.2687, -1.2148]
 z = "O"
-index = 11
+r = [-1.6699, 1.775, 1.0569]
+q = 0.0
 type = "O"
 
 [[species.atoms]]
+index = 11
+z = "O"
+r = [-0.8757, 1.2687, -1.2148]
 q = 0.0
-r = [-3.5274, 0.2043, -0.6367]
-z = "F"
+type = "O"
+
+[[species.atoms]]
 index = 12
+z = "F"
+r = [-3.5274, 0.2043, -0.6367]
+q = 0.0
 type = "F"
 
 [[species.atoms]]
-q = 0.0
-r = [-2.88, -0.8419, 1.1019]
-z = "F"
 index = 13
+z = "F"
+r = [-2.88, -0.8419, 1.1019]
+q = 0.0
 type = "F"
 
 [[species.atoms]]
-q = 0.0
-r = [-2.1321, -1.3966, -0.812]
-z = "F"
 index = 14
+z = "F"
+r = [-2.1321, -1.3966, -0.812]
+q = 0.0
 type = "F"
 
 [[species.commonBonds]]
@@ -643,4 +653,9 @@ k = 4
 l = 14
 q14 = 0.5
 v14 = 0.5
+
+[species.box]
+lengths = [6.91441e-310, 1.05038e-320, 6.91441e-310]
+angles = [0.0, 6.91441e-310, 2.09209e-317]
+
 

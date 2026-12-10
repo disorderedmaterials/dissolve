@@ -2,19 +2,24 @@
 name = "Diatomic"
 
 [[species.atoms]]
-q = 0.0
-r = [0.0, 0.0, 0.0]
-z = "N"
 index = 0
+z = "N"
+r = [0.0, 0.0, 0.0]
+q = 0.0
 
 [[species.atoms]]
-q = 0.0
-r = [0.0, 1.1, 0.0]
-z = "O"
 index = 1
+z = "O"
+r = [0.0, 1.1, 0.0]
+q = 0.0
 
 [[species.bonds]]
 form = "None"
 i = 0
 j = 1
+
+[species.box]
+lengths = [6.91441e-310, 1.05038e-320, 6.91441e-310]
+angles = [0.0, 6.91441e-310, 2.09209e-317]
+
 

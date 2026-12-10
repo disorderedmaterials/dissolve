@@ -5,63 +5,69 @@ name = "POE"
 name = "C2"
 z = "C"
 charge = 0.0
-form = "Undefined"
 exchangeable = false
+
+[species.atomTypes.potential]
+form = "Undefined"
 
 [[species.atomTypes]]
 name = "O"
 z = "O"
 charge = 0.0
-form = "Undefined"
 exchangeable = false
+
+[species.atomTypes.potential]
+form = "Undefined"
 
 [[species.atomTypes]]
 name = "C3"
 z = "C"
 charge = 0.0
-form = "Undefined"
 exchangeable = false
 
+[species.atomTypes.potential]
+form = "Undefined"
+
 [[species.atoms]]
-q = 0.0
-r = [0.0, 0.0, 0.0]
-z = "C"
 index = 0
+z = "C"
+r = [0.0, 0.0, 0.0]
+q = 0.0
 type = "C3"
 
 [[species.atoms]]
-q = 0.0
-r = [0.0, 0.0, 1.4]
-z = "O"
 index = 1
-type = "O"
-
-[[species.atoms]]
-q = 0.0
-r = [0.0, -1.31994, 1.86664]
-z = "C"
-index = 2
-type = "C2"
-
-[[species.atoms]]
-q = 0.0
-r = [0.0, -1.31994, 3.37664]
-z = "C"
-index = 3
-type = "C2"
-
-[[species.atoms]]
-q = 0.0
-r = [0.0, -2.63989, 3.84328]
 z = "O"
-index = 4
+r = [0.0, 0.0, 1.4]
+q = 0.0
 type = "O"
 
 [[species.atoms]]
-q = 0.0
-r = [0.0, -2.63989, 4.93328]
+index = 2
 z = "C"
+r = [0.0, -1.31994, 1.86664]
+q = 0.0
+type = "C2"
+
+[[species.atoms]]
+index = 3
+z = "C"
+r = [0.0, -1.31994, 3.37664]
+q = 0.0
+type = "C2"
+
+[[species.atoms]]
+index = 4
+z = "O"
+r = [0.0, -2.63989, 3.84328]
+q = 0.0
+type = "O"
+
+[[species.atoms]]
 index = 5
+z = "C"
+r = [0.0, -2.63989, 4.93328]
+q = 0.0
 type = "C3"
 
 [[species.commonBonds]]
@@ -183,4 +189,9 @@ k = 4
 l = 5
 q14 = 0.5
 v14 = 0.5
+
+[species.box]
+lengths = [6.91441e-310, 1.05038e-320, 6.91441e-310]
+angles = [0.0, 6.91441e-310, 2.09209e-317]
+
 

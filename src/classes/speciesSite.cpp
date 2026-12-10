@@ -2,9 +2,9 @@
 // Copyright (c) 2026 Team Dissolve and contributors
 
 #include "speciesSite.h"
-#include "classes/speciesSite.h"
 #include "base/serialiserLibrary.h"
 #include "classes/site.h"
+#include "classes/speciesSite.h"
 #include "data/atomicMasses.h"
 #include "neta/matchedGroup.h"
 #include "neta/neta.h"
@@ -579,7 +579,7 @@ void SpeciesSite::deserialise(const SerialisedValue &source)
 // TOML Conversion
 namespace Serialiser
 {
-void put(const SpeciesSite::SiteType &siteType, std::string tag, SerialisedValue &target)
+void put(SpeciesSite::SiteType siteType, std::string tag, SerialisedValue &target)
 {
     target[tag] = SpeciesSite::siteTypes().keyword(siteType).data();
 }
@@ -591,4 +591,4 @@ void get(SpeciesSite::SiteType &siteType, const SerialisedValueRef &source)
 {
     siteType = SpeciesSite::siteTypes().enumeration(Deserialiser::extracted<std::string>(source.node()));
 }
-}
+} // namespace Deserialiser

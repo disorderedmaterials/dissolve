@@ -611,7 +611,7 @@ template <typename DataClass> class SerialisableParameter : public Parameter<Dat
         if constexpr (std::is_pointer_v<DataClass>)
             return;
         else if constexpr (HasEnumOptions<DataClass>)
-            Serialiser::put(Parameter<DataClass>::data_, "data", result);
+            result["data"] = getEnumOptions(Parameter<DataClass>::data_).serialise(Parameter<DataClass>::data_);
         else if constexpr (std::is_trivial_v<DataClass>)
             Serialiser::put(Parameter<DataClass>::data_, "data", result);
         else if constexpr (std::is_convertible<DataClass, Number>::value)
@@ -624,7 +624,6 @@ template <typename DataClass> class SerialisableParameter : public Parameter<Dat
             Serialiser::put(Parameter<DataClass>::data_, "data", result);
         else
             throw(std::runtime_error(std::format("Cannot deserialise type {}", typeid(DataClass).name())));
-
 
         target[tag] = result;
     }

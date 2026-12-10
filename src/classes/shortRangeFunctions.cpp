@@ -101,3 +101,5 @@ ShortRangeFunctions::combine(const InteractionPotential<ShortRangeFunctions> &sr
 
     return {};
 }
+
+EnumOptions<ShortRangeFunctions::Form> getEnumOptions(ShortRangeFunctions::Form) { return ShortRangeFunctions::forms(); }

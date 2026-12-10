@@ -5,21 +5,23 @@ name = "N2"
 name = "N"
 z = "N"
 charge = 0.0
-form = "Undefined"
 exchangeable = false
 
+[species.atomTypes.potential]
+form = "Undefined"
+
 [[species.atoms]]
-q = 0.0
-r = [0.0, 0.0, 0.0]
-z = "N"
 index = 0
+z = "N"
+r = [0.0, 0.0, 0.0]
+q = 0.0
 type = "N"
 
 [[species.atoms]]
-q = 0.0
-r = [1.2, 0.0, 0.0]
-z = "N"
 index = 1
+z = "N"
+r = [1.2, 0.0, 0.0]
+q = 0.0
 type = "N"
 
 [[species.bonds]]
@@ -32,4 +34,9 @@ name = "N15"
 
 [species.isotopologues.isotopes]
 N = 20
+
+[species.box]
+lengths = [6.91441e-310, 1.05038e-320, 6.91441e-310]
+angles = [0.0, 6.91441e-310, 2.09209e-317]
+
 

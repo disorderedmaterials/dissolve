@@ -152,4 +152,19 @@ template <typename Lambda> void map(const SerialisedValue &node, std::string key
         action(subKey, value);
 }
 
+// Perform an action on a child node in a table if the node exists.
+// This cuts out quite a bit of boilerplate.
+template <typename Lambda> bool optionalOn(const SerialisedValue &node, std::string name, Lambda action)
+{
+    if (node.contains(name))
+    {
+        auto child = toml::find(node, name);
+        if (!child.is_empty())
+            action(child);
+        return true;
+    }
+
+    return false;
+}
+
 } // namespace Deserialiser

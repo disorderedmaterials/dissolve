@@ -5,10 +5,12 @@ name = "Unnamed"
 name = "C1"
 z = "C"
 charge = -0.1
-form = "LJ"
 exchangeable = false
 
-[species.atomTypes.parameters]
+[species.atomTypes.potential]
+form = "LJ"
+
+[species.atomTypes.potential.parameters]
 epsilon = 1.0
 sigma = 3.0
 
@@ -16,39 +18,41 @@ sigma = 3.0
 name = "C2"
 z = "C"
 charge = 0.1
-form = "LJ"
 exchangeable = false
 
-[species.atomTypes.parameters]
+[species.atomTypes.potential]
+form = "LJ"
+
+[species.atomTypes.potential.parameters]
 epsilon = 1.0
 sigma = 3.0
 
 [[species.atoms]]
-q = -0.2
-r = [-1.39, 0.0, 0.0]
-z = "C"
 index = 0
+z = "C"
+r = [-1.39, 0.0, 0.0]
+q = -0.2
 type = "C1"
 
 [[species.atoms]]
-q = 0.2
-r = [-0.695, 1.20378, 0.0]
-z = "C"
 index = 1
-type = "C2"
-
-[[species.atoms]]
+z = "C"
+r = [-0.695, 1.20378, 0.0]
 q = 0.2
-r = [0.695, 1.20378, 0.0]
-z = "C"
-index = 2
 type = "C2"
 
 [[species.atoms]]
-q = -0.2
-r = [1.39, 0.0, 0.0]
+index = 2
 z = "C"
+r = [0.695, 1.20378, 0.0]
+q = 0.2
+type = "C2"
+
+[[species.atoms]]
 index = 3
+z = "C"
+r = [1.39, 0.0, 0.0]
+q = -0.2
 type = "C1"
 
 [[species.bonds]]
@@ -74,4 +78,9 @@ k = 2
 l = 3
 q14 = 0.5
 v14 = 0.5
+
+[species.box]
+lengths = [6.91441e-310, 1.05038e-320, 6.91441e-310]
+angles = [0.0, 6.91441e-310, 2.09209e-317]
+
 

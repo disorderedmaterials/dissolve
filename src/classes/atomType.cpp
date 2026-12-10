@@ -67,23 +67,14 @@ bool AtomType::sameParametersAs(const AtomType *other, bool checkCharge) const
 // Express as a serialisable value
 void AtomType::serialise(std::string tag, SerialisedValue &target) const
 {
-    auto &atomType = target[tag];
+    auto &node = target[tag];
 
-    Serialiser::put(name_, "name", atomType);
-    Serialiser::put(Z_, "z", atomType);
-    Serialiser::put(charge_, "charge", atomType);
-    atomType["form"] = ShortRangeFunctions::forms().keyword(interactionPotential_.form());
-    Serialiser::put(exchangeable_, "exchangeable", atomType);
+    Serialiser::put(name_, "name", node);
+    Serialiser::put(Z_, "z", node);
+    Serialiser::put(charge_, "charge", node);
+    Serialiser::put(exchangeable_, "exchangeable", node);
 
-    auto &values = interactionPotential().parameters();
-    if (!values.empty())
-    {
-        SerialisedValue atomTypeParameters;
-        auto &parameters = ShortRangeFunctions::parameters(interactionPotential_.form());
-        for (auto &&[parameter, value] : zip(parameters, values))
-            atomTypeParameters[parameter] = value;
-        atomType["parameters"] = atomTypeParameters;
-    }
+    Serialiser::put(interactionPotential_, "potential", node);
 }
 
 // Read values from a serialisable value
@@ -94,17 +85,19 @@ void AtomType::deserialise(const SerialisedValue &source)
     Deserialiser::maybeOr(charge_, {source, "charge"}, 0.0);
     Deserialiser::maybeOr(exchangeable_, {source, "exchangeable"}, false);
 
-    // Deserialiser::optionalOn(
-    //     source, "form", [this](const auto node)
-    //     { interactionPotential_.setForm(ShortRangeFunctions::forms().enumeration(std::string(node.as_string()))); });
-    //
-    // Deserialiser::optionalOn(source, "parameters",
-    //                          [this](const auto node)
-    //                          {
-    //                              auto &parameters = ShortRangeFunctions::parameters(interactionPotential_.form());
-    //                              std::vector<double> values;
-    //                              std::transform(parameters.begin(), parameters.end(), std::back_inserter(values),
-    //                                             [&node](const auto parameter) { return node.at(parameter).as_floating(); });
-    //                              interactionPotential_.setFormAndParameters(interactionPotential_.form(), values);
-    //                          });
+    // Deserialiser::get(interactionPotential_, {source, "potential"});
+
+    Deserialiser::optionalOn(
+        source, "form", [this](const auto node)
+        { interactionPotential_.setForm(ShortRangeFunctions::forms().enumeration(std::string(node.as_string()))); });
+
+    Deserialiser::optionalOn(source, "parameters",
+                             [this](const auto node)
+                             {
+                                 auto &parameters = ShortRangeFunctions::parameters(interactionPotential_.form());
+                                 std::vector<double> values;
+                                 std::transform(parameters.begin(), parameters.end(), std::back_inserter(values),
+                                                [&node](const auto parameter) { return node.at(parameter).as_floating(); });
+                                 interactionPotential_.setFormAndParameters(interactionPotential_.form(), values);
+                             });
 }
