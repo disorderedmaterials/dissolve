@@ -6,6 +6,7 @@
 #include "nodes/math/add.h"
 #include "nodes/registry.h"
 #include "tests/testGraph.h"
+#include "base/cbor.h"
 
 namespace UnitTest
 {
@@ -60,7 +61,7 @@ class GraphCoreTest : public ::testing::Test
     DissolveGraph root_;
     AddNode *x_{nullptr}, *y_{nullptr}, *z_{nullptr};
 };
-#include "base/cbor.h"
+
 TEST_F(GraphCoreTest, Serialisation)
 {
     createGraph();
@@ -68,10 +69,7 @@ TEST_F(GraphCoreTest, Serialisation)
     // Serialise the constructed data
     SerialisedValue serialised = root_.serialise();
     std::cout << serialised << std::endl;
-    std::ofstream outfile("graphs/simple_addition_graph.cbor", std::ios::binary | std::ios::out);
-    auto data = CBOR::to(serialised);
-    outfile.write(reinterpret_cast<const char *>(data.data()), data.size());
-    outfile.close();
+
     // Load in reference data and compare
     SerialisedValue contents = toml::parse("graph/simple_addition_graph.toml");
     compareToml("", serialised, contents);
