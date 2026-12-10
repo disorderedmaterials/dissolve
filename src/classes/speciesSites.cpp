@@ -2,7 +2,6 @@
 // Copyright (c) 2026 Team Dissolve and contributors
 
 #include "classes/speciesSites.h"
-#include "base/serialiserLibrary.h"
 #include "nodes/structure/speciesBase.h"
 
 SpeciesSites::SpeciesSites(const std::vector<const SpeciesSite *> &sites)
@@ -81,13 +80,8 @@ void SpeciesSites::deserialise(const SerialisedValue &source)
 {
     clear();
 
-    Deserialiser::map(source, "sites",
-                      [&](const std::string &speciesName, const SerialisedValue &sites)
-                      {
-                          auto &set = sites_[speciesName];
-                          Deserialiser::map(sites, [&](const std::string &siteName, const SerialisedValue &population)
-                                            { set[siteName] = population.as_floating(); });
-                      });
+    // TODO Dissolve2
+    // Deserialiser::get(sites_, source);
 }
 
 // Resolve internal resolvable name references with supplied data

@@ -3,7 +3,6 @@
 
 #include "nodes/structure/configuration.h"
 #include "base/serialiser.h"
-#include "base/serialiserLibrary.h"
 #include <algorithm>
 
 ConfigurationNode::ConfigurationNode(Graph *parentGraph) : Node(parentGraph)

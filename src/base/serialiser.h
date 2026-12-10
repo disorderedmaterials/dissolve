@@ -295,13 +295,13 @@ void get(KeyedVector<K, V> &kv, const SerialisedValueRef &source, Lambda keyExtr
         kv.set(keyExtractor(key), extracted<V>(value));
 }
 // ResolvableKeyedVector<K, Deserialisable>
-template <typename K, Deserialisable V, typename Lambda>
+template <typename K, Deserialisable V>
 void get(ResolvableKeyedVector<K, V> &kv, const SerialisedValueRef &source)
 {
     kv.clear();
 
     for (auto &[key, value] : source.node().as_table())
-        kv.set(key, extracted<V>(value));
+        kv[key] = extracted<V>(value);
 }
 // std::optional<Deserialisable>
 template <Deserialisable T> void get(std::optional<T> &a, const SerialisedValueRef &source)

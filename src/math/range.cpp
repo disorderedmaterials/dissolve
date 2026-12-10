@@ -2,7 +2,6 @@
 // Copyright (c) 2026 Team Dissolve and contributors
 
 #include "math/range.h"
-#include "base/serialiserLibrary.h"
 
 Range::Range(std::optional<double> minimum, std::optional<double> maximum) { set(minimum, maximum); }
 

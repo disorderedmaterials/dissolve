@@ -484,8 +484,7 @@ void PartialSet::serialise(std::string tag, SerialisedValue &target) const
 void PartialSet::deserialise(const SerialisedValue &source)
 {
     // Real species populations
-    Deserialiser::map(source, "realSpeciesPopulations", [&](const std::string &name, const SerialisedValue &population)
-                      { realSpeciesPopulations_[name] = population.as_floating(); });
+    Deserialiser::get(realSpeciesPopulations_, {source, "realSpeciesPopulations"});
 
     partials_.deserialise(source.at("partials"));
     boundPartials_.deserialise(source.at("boundPartials"));
