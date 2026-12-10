@@ -21,7 +21,7 @@ namespace UnitTest
     if (delta <= threshold)
         return testing::AssertionSuccess();
 
-    return testing::AssertionFailure() << std::format("{} values {} and {} differ by {} which exceeds the threshold of {}",
+    return testing::AssertionFailure() << std::format("{} values {} and {} differ by {} which exceeds the threshold of {}\n",
                                                       quantity, A, B, delta, threshold);
 }
 
@@ -63,7 +63,7 @@ namespace UnitTest
     auto error = Error::error(errorType, dataA.values().linearArray(), dataB.values().linearArray()).error;
     if (std::isnan(error) || error > threshold)
         return testing::AssertionFailure() << std::format(
-                   "Data '{}' has error of {} with data '{}' which exceeds the threshold of {}", nameA, error, nameB,
+                   "Data '{}' has error of {} with data '{}' which exceeds the threshold of {}\n", nameA, error, nameB,
                    threshold);
 
     return testing::AssertionSuccess();
@@ -77,7 +77,7 @@ namespace UnitTest
     auto error = Error::error(errorType, dataA.values().linearArray(), dataB.values().linearArray()).error;
     if (std::isnan(error) || error > threshold)
         return testing::AssertionFailure() << std::format(
-                   "Internal data '{}' has error of {} with external data '{}' which exceeds the threshold of {}", nameA, error,
+                   "Internal data '{}' has error of {} with external data '{}' which exceeds the threshold of {}\n", nameA, error,
                    nameB, threshold);
 
     return testing::AssertionSuccess();
@@ -216,7 +216,7 @@ checkIntramolecularTerms(const std::string &term, const InteractionPotential<Int
 
             if (errorReport.error > testThreshold)
                 return testing::AssertionFailure() << std::format(
-                           "{} '{}' in map B has {} error of {}{} with data in map A which exceeds the threshold of {}",
+                           "{} '{}' in map B has {} error of {}{} with data in map A which exceeds the threshold of {}\n",
                            mapContents, key, Error::errorTypes().keyword(errorReport.errorType), errorReport.error,
                            errorReport.errorType == Error::ErrorType::PercentError ? "%" : "", testThreshold);
         }
@@ -318,21 +318,21 @@ checkIntramolecularTerms(const std::string &term, const InteractionPotential<Int
             if (fabs(pairPotentialProductionForce.x - pairPotentialTestForce.x) > ppThreshold)
             {
                 std::cout << std::format("pairPotentialProductionForce.x differs by {} from pairPotentialTestForce.x which "
-                                         "exceeds the threshold of {}",
+                                         "exceeds the threshold of {}\n",
                                          pairPotentialProductionForce.x - pairPotentialTestForce.x, ppThreshold);
                 ++nPPFailed;
             }
             if (fabs(pairPotentialProductionForce.y - pairPotentialTestForce.y) > ppThreshold)
             {
                 std::cout << std::format("pairPotentialProductionForce.y differs by {} from pairPotentialTestForce.y which "
-                                         "exceeds the threshold of {}",
+                                         "exceeds the threshold of {}\n",
                                          pairPotentialProductionForce.y - pairPotentialTestForce.y, ppThreshold);
                 ++nPPFailed;
             }
             if (fabs(pairPotentialProductionForce.z - pairPotentialTestForce.z) > ppThreshold)
             {
                 std::cout << std::format("pairPotentialProductionForce.z differs by {} from pairPotentialTestForce.z which "
-                                         "exceeds the threshold of {}",
+                                         "exceeds the threshold of {}\n",
                                          pairPotentialProductionForce.z - pairPotentialTestForce.z, ppThreshold);
                 ++nPPFailed;
             }
@@ -346,21 +346,21 @@ checkIntramolecularTerms(const std::string &term, const InteractionPotential<Int
             if (fabs(geometryProductionForce.x - geometryTestForce.x) > geomThreshold)
             {
                 std::cout << std::format(
-                    "geometryProductionForce.x differs by {} from geometryTestForce.x which exceeds the threshold of {}",
+                    "geometryProductionForce.x differs by {} from geometryTestForce.x which exceeds the threshold of {}\n",
                     geometryProductionForce.x - geometryTestForce.x, geomThreshold);
                 ++nGeometryFailed;
             }
             if (fabs(geometryProductionForce.y - geometryTestForce.y) > geomThreshold)
             {
                 std::cout << std::format(
-                    "geometryProductionForce.y differs by {} from geometryTestForce.y which exceeds the threshold of {}",
+                    "geometryProductionForce.y differs by {} from geometryTestForce.y which exceeds the threshold of {}\n",
                     geometryProductionForce.y - geometryTestForce.y, geomThreshold);
                 ++nGeometryFailed;
             }
             if (fabs(geometryProductionForce.z - geometryTestForce.z) > geomThreshold)
             {
                 std::cout << std::format(
-                    "geometryProductionForce.z differs by {} from geometryTestForce.z which exceeds the threshold of {}",
+                    "geometryProductionForce.z differs by {} from geometryTestForce.z which exceeds the threshold of {}\n",
                     geometryProductionForce.z - geometryTestForce.z, geomThreshold);
                 ++nGeometryFailed;
             }
@@ -393,19 +393,19 @@ checkIntramolecularTerms(const std::string &term, const InteractionPotential<Int
         auto calculatedForce = ppForce + geometryForce;
         if (fabs(calculatedForce.x - referenceForce.x) > threshold)
         {
-            std::cout << std::format("calculatedForce.x differs by {} from referenceForce.x which exceeds the threshold of {}",
+            std::cout << std::format("calculatedForce.x differs by {} from referenceForce.x which exceeds the threshold of {}\n",
                                      calculatedForce.x - referenceForce.x, threshold);
             ++nFailed;
         }
         if (fabs(calculatedForce.y - referenceForce.y) > threshold)
         {
-            std::cout << std::format("calculatedForce.y differs by {} from referenceForce.y which exceeds the threshold of {}",
+            std::cout << std::format("calculatedForce.y differs by {} from referenceForce.y which exceeds the threshold of {}\n",
                                      calculatedForce.y - referenceForce.y, threshold);
             ++nFailed;
         }
         if (fabs(calculatedForce.z - referenceForce.z) > threshold)
         {
-            std::cout << std::format("calculatedForce.z differs by {} from referenceForce.z which exceeds the threshold of {}",
+            std::cout << std::format("calculatedForce.z differs by {} from referenceForce.z which exceeds the threshold of {}\n",
                                      calculatedForce.z - referenceForce.z, threshold);
             ++nFailed;
         }
