@@ -224,144 +224,200 @@ r = [4.28, -4.0, 0.0]
 q = 0.0
 
 [[species.bonds]]
-form = "None"
 i = 1
 j = 2
 
-[[species.bonds]]
+[species.bonds.potential]
 form = "None"
+
+[[species.bonds]]
 i = 3
 j = 4
 
-[[species.bonds]]
+[species.bonds.potential]
 form = "None"
+
+[[species.bonds]]
 i = 3
 j = 5
 
-[[species.bonds]]
+[species.bonds.potential]
 form = "None"
+
+[[species.bonds]]
 i = 6
 j = 7
 
-[[species.bonds]]
+[species.bonds.potential]
 form = "None"
+
+[[species.bonds]]
 i = 6
 j = 8
 
-[[species.bonds]]
+[species.bonds.potential]
 form = "None"
+
+[[species.bonds]]
 i = 6
 j = 9
 
-[[species.bonds]]
+[species.bonds.potential]
 form = "None"
+
+[[species.bonds]]
 i = 10
 j = 11
 
-[[species.bonds]]
+[species.bonds.potential]
 form = "None"
+
+[[species.bonds]]
 i = 10
 j = 12
 
-[[species.bonds]]
+[species.bonds.potential]
 form = "None"
+
+[[species.bonds]]
 i = 10
 j = 13
 
-[[species.bonds]]
+[species.bonds.potential]
 form = "None"
+
+[[species.bonds]]
 i = 10
 j = 14
 
-[[species.bonds]]
+[species.bonds.potential]
 form = "None"
+
+[[species.bonds]]
 i = 15
 j = 16
 
-[[species.bonds]]
+[species.bonds.potential]
 form = "None"
+
+[[species.bonds]]
 i = 15
 j = 17
 
-[[species.bonds]]
+[species.bonds.potential]
 form = "None"
+
+[[species.bonds]]
 i = 15
 j = 18
 
-[[species.bonds]]
+[species.bonds.potential]
 form = "None"
+
+[[species.bonds]]
 i = 15
 j = 19
 
-[[species.bonds]]
+[species.bonds.potential]
 form = "None"
+
+[[species.bonds]]
 i = 15
 j = 20
 
-[[species.bonds]]
+[species.bonds.potential]
 form = "None"
+
+[[species.bonds]]
 i = 15
 j = 21
 
-[[species.bonds]]
+[species.bonds.potential]
 form = "None"
+
+[[species.bonds]]
 i = 22
 j = 23
 
-[[species.bonds]]
+[species.bonds.potential]
 form = "None"
+
+[[species.bonds]]
 i = 22
 j = 24
 
-[[species.bonds]]
+[species.bonds.potential]
 form = "None"
+
+[[species.bonds]]
 i = 22
 j = 25
 
-[[species.bonds]]
+[species.bonds.potential]
 form = "None"
+
+[[species.bonds]]
 i = 22
 j = 26
 
-[[species.bonds]]
+[species.bonds.potential]
 form = "None"
+
+[[species.bonds]]
 i = 22
 j = 27
 
-[[species.bonds]]
+[species.bonds.potential]
 form = "None"
+
+[[species.bonds]]
 i = 28
 j = 29
 
-[[species.bonds]]
+[species.bonds.potential]
 form = "None"
+
+[[species.bonds]]
 i = 28
 j = 30
 
-[[species.bonds]]
+[species.bonds.potential]
 form = "None"
+
+[[species.bonds]]
 i = 28
 j = 31
 
-[[species.bonds]]
+[species.bonds.potential]
 form = "None"
+
+[[species.bonds]]
 i = 32
 j = 33
 
-[[species.bonds]]
+[species.bonds.potential]
 form = "None"
+
+[[species.bonds]]
 i = 32
 j = 34
 
-[[species.bonds]]
+[species.bonds.potential]
 form = "None"
+
+[[species.bonds]]
 i = 32
 j = 35
 
-[[species.bonds]]
+[species.bonds.potential]
 form = "None"
+
+[[species.bonds]]
 i = 32
 j = 36
+
+[species.bonds.potential]
+form = "None"
 
 [species.box]
 lengths = [6.91441e-310, 1.05038e-320, 6.91441e-310]

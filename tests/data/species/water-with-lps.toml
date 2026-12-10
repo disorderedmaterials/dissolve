@@ -73,106 +73,116 @@ type = "LP"
 
 [[species.commonBonds]]
 name = "HW-OW"
+
+[species.commonBonds.potential]
 form = "Harmonic"
 
-[species.commonBonds.parameters]
+[species.commonBonds.potential.parameters]
 k = 4431.53
 eq = 1.0
 
 [[species.commonBonds]]
 name = "LP-OW"
+
+[species.commonBonds.potential]
 form = "Harmonic"
 
-[species.commonBonds.parameters]
+[species.commonBonds.potential.parameters]
 k = 300.0
 eq = 0.995
 
 [[species.bonds]]
-common = "HW-OW"
 i = 0
 j = 1
+common = "HW-OW"
 
 [[species.bonds]]
-common = "HW-OW"
 i = 0
 j = 2
+common = "HW-OW"
 
 [[species.bonds]]
-common = "LP-OW"
 i = 0
 j = 3
+common = "LP-OW"
 
 [[species.bonds]]
-common = "LP-OW"
 i = 0
 j = 4
+common = "LP-OW"
 
 [[species.commonAngles]]
 name = "HW-OW-HW"
+
+[species.commonAngles.potential]
 form = "Harmonic"
 
-[species.commonAngles.parameters]
+[species.commonAngles.potential.parameters]
 k = 317.5656
 eq = 113.24
 
 [[species.commonAngles]]
 name = "HW-OW-LP"
+
+[species.commonAngles.potential]
 form = "Harmonic"
 
-[species.commonAngles.parameters]
+[species.commonAngles.potential.parameters]
 k = 40.0
 eq = 109.5
 
 [[species.commonAngles]]
 name = "LP-OW-LP"
+
+[species.commonAngles.potential]
 form = "Harmonic"
 
-[species.commonAngles.parameters]
+[species.commonAngles.potential.parameters]
 k = 40.0
 eq = 109.5
 
 [[species.angles]]
-common = "HW-OW-HW"
 i = 1
 j = 0
 k = 2
+common = "HW-OW-HW"
 
 [[species.angles]]
-common = "HW-OW-LP"
 i = 1
 j = 0
 k = 3
+common = "HW-OW-LP"
 
 [[species.angles]]
-common = "HW-OW-LP"
 i = 1
 j = 0
 k = 4
+common = "HW-OW-LP"
 
 [[species.angles]]
-common = "HW-OW-LP"
 i = 2
 j = 0
 k = 3
+common = "HW-OW-LP"
 
 [[species.angles]]
-common = "HW-OW-LP"
 i = 2
 j = 0
 k = 4
+common = "HW-OW-LP"
 
 [[species.angles]]
-common = "LP-OW-LP"
 i = 3
 j = 0
 k = 4
+common = "LP-OW-LP"
 
 [[species.isotopologues]]
 name = "D2O"
 
 [species.isotopologues.isotopes]
-HW = 3
 OW = 21
+HW = 3
 
 [[species.sites]]
 name = "COM"

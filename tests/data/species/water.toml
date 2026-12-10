@@ -50,42 +50,46 @@ type = "HW"
 
 [[species.commonBonds]]
 name = "HW-OW"
+
+[species.commonBonds.potential]
 form = "Harmonic"
 
-[species.commonBonds.parameters]
+[species.commonBonds.potential.parameters]
 k = 4431.53
 eq = 1.0
 
 [[species.bonds]]
-common = "HW-OW"
 i = 0
 j = 1
+common = "HW-OW"
 
 [[species.bonds]]
-common = "HW-OW"
 i = 0
 j = 2
+common = "HW-OW"
 
 [[species.commonAngles]]
 name = "HW-OW-HW"
+
+[species.commonAngles.potential]
 form = "Harmonic"
 
-[species.commonAngles.parameters]
+[species.commonAngles.potential.parameters]
 k = 317.5656
 eq = 113.24
 
 [[species.angles]]
-common = "HW-OW-HW"
 i = 1
 j = 0
 k = 2
+common = "HW-OW-HW"
 
 [[species.isotopologues]]
 name = "D2O"
 
 [species.isotopologues.isotopes]
-OW = 21
 HW = 3
+OW = 21
 
 [[species.sites]]
 name = "COM"

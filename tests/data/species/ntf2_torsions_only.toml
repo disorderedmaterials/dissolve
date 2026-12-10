@@ -153,320 +153,356 @@ type = "F"
 
 [[species.commonBonds]]
 name = "O-S"
+
+[species.commonBonds.potential]
 form = "None"
 
 [[species.commonBonds]]
 name = "N-S"
+
+[species.commonBonds.potential]
 form = "None"
 
 [[species.commonBonds]]
 name = "C-F"
+
+[species.commonBonds.potential]
 form = "None"
 
 [[species.commonBonds]]
 name = "C-S"
+
+[species.commonBonds.potential]
 form = "None"
 
 [[species.bonds]]
-common = "C-S"
 i = 0
 j = 1
+common = "C-S"
 
 [[species.bonds]]
-common = "C-F"
 i = 0
 j = 5
+common = "C-F"
 
 [[species.bonds]]
-common = "C-F"
 i = 0
 j = 6
+common = "C-F"
 
 [[species.bonds]]
-common = "C-F"
 i = 0
 j = 7
+common = "C-F"
 
 [[species.bonds]]
-common = "N-S"
 i = 1
 j = 2
+common = "N-S"
 
 [[species.bonds]]
-common = "O-S"
 i = 1
 j = 8
+common = "O-S"
 
 [[species.bonds]]
-common = "O-S"
 i = 1
 j = 9
+common = "O-S"
 
 [[species.bonds]]
-common = "N-S"
 i = 2
 j = 3
+common = "N-S"
 
 [[species.bonds]]
-common = "C-S"
 i = 3
 j = 4
+common = "C-S"
 
 [[species.bonds]]
-common = "O-S"
 i = 3
 j = 10
+common = "O-S"
 
 [[species.bonds]]
-common = "O-S"
 i = 3
 j = 11
+common = "O-S"
 
 [[species.bonds]]
-common = "C-F"
 i = 4
 j = 12
+common = "C-F"
 
 [[species.bonds]]
-common = "C-F"
 i = 4
 j = 13
+common = "C-F"
 
 [[species.bonds]]
-common = "C-F"
 i = 4
 j = 14
+common = "C-F"
 
 [[species.commonAngles]]
 name = "S-N-S"
+
+[species.commonAngles.potential]
 form = "None"
 
 [[species.commonAngles]]
 name = "N-S-O"
+
+[species.commonAngles.potential]
 form = "None"
 
 [[species.commonAngles]]
 name = "C-S-O"
+
+[species.commonAngles.potential]
 form = "None"
 
 [[species.commonAngles]]
 name = "C-S-N"
+
+[species.commonAngles.potential]
 form = "None"
 
 [[species.commonAngles]]
 name = "O-S-O"
+
+[species.commonAngles.potential]
 form = "None"
 
 [[species.commonAngles]]
 name = "F-C-F"
+
+[species.commonAngles.potential]
 form = "None"
 
 [[species.commonAngles]]
 name = "F-C-S"
+
+[species.commonAngles.potential]
 form = "None"
 
 [[species.angles]]
-common = "F-C-S"
 i = 5
 j = 0
 k = 1
+common = "F-C-S"
 
 [[species.angles]]
-common = "F-C-S"
 i = 6
 j = 0
 k = 1
+common = "F-C-S"
 
 [[species.angles]]
-common = "F-C-F"
 i = 6
 j = 0
 k = 5
+common = "F-C-F"
 
 [[species.angles]]
-common = "F-C-S"
 i = 7
 j = 0
 k = 1
+common = "F-C-S"
 
 [[species.angles]]
-common = "F-C-F"
 i = 7
 j = 0
 k = 5
+common = "F-C-F"
 
 [[species.angles]]
-common = "F-C-F"
 i = 7
 j = 0
 k = 6
+common = "F-C-F"
 
 [[species.angles]]
-common = "C-S-N"
 i = 0
 j = 1
 k = 2
+common = "C-S-N"
 
 [[species.angles]]
-common = "C-S-O"
 i = 0
 j = 1
 k = 8
+common = "C-S-O"
 
 [[species.angles]]
-common = "N-S-O"
 i = 8
 j = 1
 k = 2
+common = "N-S-O"
 
 [[species.angles]]
-common = "C-S-O"
 i = 0
 j = 1
 k = 9
+common = "C-S-O"
 
 [[species.angles]]
-common = "N-S-O"
 i = 9
 j = 1
 k = 2
+common = "N-S-O"
 
 [[species.angles]]
-common = "O-S-O"
 i = 9
 j = 1
 k = 8
+common = "O-S-O"
 
 [[species.angles]]
-common = "S-N-S"
 i = 1
 j = 2
 k = 3
+common = "S-N-S"
 
 [[species.angles]]
-common = "C-S-N"
 i = 2
 j = 3
 k = 4
+common = "C-S-N"
 
 [[species.angles]]
-common = "N-S-O"
 i = 2
 j = 3
 k = 10
+common = "N-S-O"
 
 [[species.angles]]
-common = "C-S-O"
 i = 10
 j = 3
 k = 4
+common = "C-S-O"
 
 [[species.angles]]
-common = "N-S-O"
 i = 2
 j = 3
 k = 11
+common = "N-S-O"
 
 [[species.angles]]
-common = "C-S-O"
 i = 11
 j = 3
 k = 4
+common = "C-S-O"
 
 [[species.angles]]
-common = "O-S-O"
 i = 11
 j = 3
 k = 10
+common = "O-S-O"
 
 [[species.angles]]
-common = "F-C-S"
 i = 3
 j = 4
 k = 12
+common = "F-C-S"
 
 [[species.angles]]
-common = "F-C-S"
 i = 3
 j = 4
 k = 13
+common = "F-C-S"
 
 [[species.angles]]
-common = "F-C-F"
 i = 13
 j = 4
 k = 12
+common = "F-C-F"
 
 [[species.angles]]
-common = "F-C-S"
 i = 3
 j = 4
 k = 14
+common = "F-C-S"
 
 [[species.angles]]
-common = "F-C-F"
 i = 14
 j = 4
 k = 12
+common = "F-C-F"
 
 [[species.angles]]
-common = "F-C-F"
 i = 14
 j = 4
 k = 13
+common = "F-C-F"
 
 [[species.commonTorsions]]
 name = "O-S-N-S"
+
+[species.commonTorsions.potential]
 form = "None"
 
 [[species.commonTorsions]]
 name = "C-S-N-S"
+
+[species.commonTorsions.potential]
 form = "CosN"
-parameters = [23.7647, 6.2081, -2.3684, -0.0298, 0.6905, 1.0165]
+
+[species.commonTorsions.potential.parameters]
+k1 = 23.7647
+k2 = 6.2081
+k3 = -2.3684
+k4 = -0.0298
+k5 = 0.6905
+k6 = 1.0165
 
 [[species.commonTorsions]]
 name = "F-C-S-O"
+
+[species.commonTorsions.potential]
 form = "None"
 
 [[species.commonTorsions]]
 name = "F-C-S-N"
+
+[species.commonTorsions.potential]
 form = "Cos"
 
-[species.commonTorsions.parameters]
+[species.commonTorsions.potential.parameters]
 k = 2.0401
 n = 3.0
 eq = 0.0
 s = 1.0
 
 [[species.torsions]]
-common = "F-C-S-N"
 i = 5
 j = 0
 k = 1
 l = 2
+common = "F-C-S-N"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "F-C-S-N"
 i = 6
 j = 0
 k = 1
 l = 2
+common = "F-C-S-N"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "F-C-S-N"
 i = 7
 j = 0
 k = 1
 l = 2
+common = "F-C-S-N"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-form = "None"
 i = 5
 j = 0
 k = 1
@@ -474,8 +510,10 @@ l = 8
 q14 = 0.5
 v14 = 0.5
 
-[[species.torsions]]
+[species.torsions.potential]
 form = "None"
+
+[[species.torsions]]
 i = 6
 j = 0
 k = 1
@@ -483,8 +521,10 @@ l = 8
 q14 = 0.5
 v14 = 0.5
 
-[[species.torsions]]
+[species.torsions.potential]
 form = "None"
+
+[[species.torsions]]
 i = 7
 j = 0
 k = 1
@@ -492,8 +532,10 @@ l = 8
 q14 = 0.5
 v14 = 0.5
 
-[[species.torsions]]
+[species.torsions.potential]
 form = "None"
+
+[[species.torsions]]
 i = 5
 j = 0
 k = 1
@@ -501,8 +543,10 @@ l = 9
 q14 = 0.5
 v14 = 0.5
 
-[[species.torsions]]
+[species.torsions.potential]
 form = "None"
+
+[[species.torsions]]
 i = 6
 j = 0
 k = 1
@@ -510,8 +554,10 @@ l = 9
 q14 = 0.5
 v14 = 0.5
 
-[[species.torsions]]
+[species.torsions.potential]
 form = "None"
+
+[[species.torsions]]
 i = 7
 j = 0
 k = 1
@@ -519,17 +565,19 @@ l = 9
 q14 = 0.5
 v14 = 0.5
 
+[species.torsions.potential]
+form = "None"
+
 [[species.torsions]]
-common = "C-S-N-S"
 i = 0
 j = 1
 k = 2
 l = 3
+common = "C-S-N-S"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-form = "None"
 i = 8
 j = 1
 k = 2
@@ -537,8 +585,10 @@ l = 3
 q14 = 0.5
 v14 = 0.5
 
-[[species.torsions]]
+[species.torsions.potential]
 form = "None"
+
+[[species.torsions]]
 i = 9
 j = 1
 k = 2
@@ -546,17 +596,19 @@ l = 3
 q14 = 0.5
 v14 = 0.5
 
+[species.torsions.potential]
+form = "None"
+
 [[species.torsions]]
-common = "C-S-N-S"
 i = 1
 j = 2
 k = 3
 l = 4
+common = "C-S-N-S"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-form = "None"
 i = 1
 j = 2
 k = 3
@@ -564,8 +616,10 @@ l = 10
 q14 = 0.5
 v14 = 0.5
 
-[[species.torsions]]
+[species.torsions.potential]
 form = "None"
+
+[[species.torsions]]
 i = 1
 j = 2
 k = 3
@@ -573,17 +627,19 @@ l = 11
 q14 = 0.5
 v14 = 0.5
 
+[species.torsions.potential]
+form = "None"
+
 [[species.torsions]]
-common = "F-C-S-N"
 i = 2
 j = 3
 k = 4
 l = 12
+common = "F-C-S-N"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-form = "None"
 i = 10
 j = 3
 k = 4
@@ -591,8 +647,10 @@ l = 12
 q14 = 0.5
 v14 = 0.5
 
-[[species.torsions]]
+[species.torsions.potential]
 form = "None"
+
+[[species.torsions]]
 i = 11
 j = 3
 k = 4
@@ -600,17 +658,19 @@ l = 12
 q14 = 0.5
 v14 = 0.5
 
+[species.torsions.potential]
+form = "None"
+
 [[species.torsions]]
-common = "F-C-S-N"
 i = 2
 j = 3
 k = 4
 l = 13
+common = "F-C-S-N"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-form = "None"
 i = 10
 j = 3
 k = 4
@@ -618,8 +678,10 @@ l = 13
 q14 = 0.5
 v14 = 0.5
 
-[[species.torsions]]
+[species.torsions.potential]
 form = "None"
+
+[[species.torsions]]
 i = 11
 j = 3
 k = 4
@@ -627,17 +689,19 @@ l = 13
 q14 = 0.5
 v14 = 0.5
 
+[species.torsions.potential]
+form = "None"
+
 [[species.torsions]]
-common = "F-C-S-N"
 i = 2
 j = 3
 k = 4
 l = 14
+common = "F-C-S-N"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-form = "None"
 i = 10
 j = 3
 k = 4
@@ -645,14 +709,19 @@ l = 14
 q14 = 0.5
 v14 = 0.5
 
-[[species.torsions]]
+[species.torsions.potential]
 form = "None"
+
+[[species.torsions]]
 i = 11
 j = 3
 k = 4
 l = 14
 q14 = 0.5
 v14 = 0.5
+
+[species.torsions.potential]
+form = "None"
 
 [species.box]
 lengths = [6.91441e-310, 1.05038e-320, 6.91441e-310]

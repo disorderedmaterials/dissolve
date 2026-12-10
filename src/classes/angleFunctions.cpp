@@ -32,3 +32,5 @@ std::optional<int> AngleFunctions::parameterIndex(Form form, std::string_view na
 {
     return DissolveSys::indexOf(parameters(form), name);
 }
+
+EnumOptions<AngleFunctions::Form> getEnumOptions(AngleFunctions::Form) { return AngleFunctions::forms(); }

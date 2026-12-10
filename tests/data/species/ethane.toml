@@ -50,39 +50,53 @@ r = [-0.881973, 1.89974, -0.509026]
 q = 0.0
 
 [[species.bonds]]
-form = "None"
 i = 0
 j = 1
 
-[[species.bonds]]
+[species.bonds.potential]
 form = "None"
+
+[[species.bonds]]
 i = 0
 j = 2
 
-[[species.bonds]]
+[species.bonds.potential]
 form = "None"
+
+[[species.bonds]]
 i = 0
 j = 3
 
-[[species.bonds]]
+[species.bonds.potential]
 form = "None"
+
+[[species.bonds]]
 i = 0
 j = 4
 
-[[species.bonds]]
+[species.bonds.potential]
 form = "None"
+
+[[species.bonds]]
 i = 1
 j = 5
 
-[[species.bonds]]
+[species.bonds.potential]
 form = "None"
+
+[[species.bonds]]
 i = 1
 j = 6
 
-[[species.bonds]]
+[species.bonds.potential]
 form = "None"
+
+[[species.bonds]]
 i = 1
 j = 7
+
+[species.bonds.potential]
+form = "None"
 
 [species.box]
 lengths = [6.91441e-310, 1.05038e-320, 6.91441e-310]

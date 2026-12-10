@@ -379,19 +379,18 @@ double SpeciesTorsion::force(double phi) const { return force(phi, interactionFo
 // Express as a serialisable value
 void SpeciesTorsion::serialise(std::string tag, SerialisedValue &target) const
 {
-    SpeciesIntra<SpeciesTorsion, TorsionFunctions>::serialise(tag, target);
-    auto &torsion = target[tag];
+    Serialiser::put(i_->index(), "i", target[tag]);
+    Serialiser::put(j_->index(), "j", target[tag]);
+    Serialiser::put(k_->index(), "k", target[tag]);
+    Serialiser::put(l_->index(), "l", target[tag]);
 
-    if (i_ && j_ && k_ && l_)
-    {
-        torsion["i"] = i_->index();
-        torsion["j"] = j_->index();
-        torsion["k"] = k_->index();
-        torsion["l"] = l_->index();
-    }
+    if (commonTerm_)
+        Serialiser::put(commonTerm_->name(), "common", target[tag]);
+    else
+        Serialiser::put(interactionPotential_, "potential", target[tag]);
 
-    torsion["q14"] = electrostatic14Scaling_;
-    torsion["v14"] = vdw14Scaling_;
+    Serialiser::put(electrostatic14Scaling_, "q14", target[tag]);
+    Serialiser::put(vdw14Scaling_, "v14", target[tag]);
 }
 
 // Read values from a serialisable value
@@ -402,8 +401,16 @@ void SpeciesTorsion::deserialise(const SerialisedValue &source)
     k_ = &parent_->atom(Deserialiser::extracted<int>(source.at("k")));
     l_ = &parent_->atom(Deserialiser::extracted<int>(source.at("l")));
 
-    SpeciesIntra<SpeciesTorsion, TorsionFunctions>::deserialise(source,
-                                                                [&](auto &form) { return parent_->getCommonTorsion(form); });
+    // SpeciesIntra<SpeciesTorsion, TorsionFunctions>::deserialise(source,
+    // [&](auto &form) { return parent_->getCommonTorsion(form); });
+    if (source.contains("common"))
+    {
+        auto optCommon = parent_->getCommonTorsion(Deserialiser::extracted<std::string>(source.at("common")));
+        if (optCommon)
+            commonTerm_ = &optCommon->get();
+    }
+    else
+        Deserialiser::maybe(interactionPotential_, {source, "potential"});
 
     Deserialiser::maybeOr(electrostatic14Scaling_, {source, "q14"}, 0.5);
     Deserialiser::maybeOr(vdw14Scaling_, {source, "v14"}, 0.5);
@@ -412,8 +419,9 @@ void SpeciesTorsion::deserialise(const SerialisedValue &source)
 // Express as a serialisable value
 void CommonTorsion::serialise(std::string tag, SerialisedValue &target) const
 {
-    target[tag]["name"] = name_;
-    SpeciesIntra<SpeciesTorsion, TorsionFunctions>::serialise(tag, target);
+    Serialiser::put(name_, "name", target[tag]);
+
+    Serialiser::put(interactionPotential_, "potential", target[tag]);
 }
 
 // Read values from a serialisable value
@@ -421,6 +429,5 @@ void CommonTorsion::deserialise(const SerialisedValue &source)
 {
     Deserialiser::get(name_, {source, "name"});
 
-    SpeciesIntra<SpeciesTorsion, TorsionFunctions>::deserialise(source,
-                                                                [&](auto &form) { return parent_->getCommonTorsion(form); });
+    Deserialiser::maybe(interactionPotential_, {source, "potential"});
 }

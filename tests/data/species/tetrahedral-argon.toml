@@ -56,27 +56,29 @@ type = "Phantom"
 
 [[species.commonBonds]]
 name = "Ar-Phantom"
+
+[species.commonBonds.potential]
 form = "None"
 
 [[species.bonds]]
-common = "Ar-Phantom"
 i = 0
 j = 1
+common = "Ar-Phantom"
 
 [[species.bonds]]
-common = "Ar-Phantom"
 i = 0
 j = 2
+common = "Ar-Phantom"
 
 [[species.bonds]]
-common = "Ar-Phantom"
 i = 0
 j = 3
+common = "Ar-Phantom"
 
 [[species.bonds]]
-common = "Ar-Phantom"
 i = 0
 j = 4
+common = "Ar-Phantom"
 
 [species.box]
 lengths = [6.91441e-310, 1.05038e-320, 6.91441e-310]

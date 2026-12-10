@@ -72,16 +72,15 @@ double SpeciesImproper::force(double phi) const
 // Express as a serialisable value
 void SpeciesImproper::serialise(std::string tag, SerialisedValue &target) const
 {
-    SpeciesIntra<SpeciesImproper, TorsionFunctions>::serialise(tag, target);
-    auto &improper = target.at(tag);
+    Serialiser::put(i_->index(), "i", target[tag]);
+    Serialiser::put(j_->index(), "j", target[tag]);
+    Serialiser::put(k_->index(), "k", target[tag]);
+    Serialiser::put(l_->index(), "l", target[tag]);
 
-    if (i_ && j_ && k_ && l_)
-    {
-        improper["i"] = i_->index();
-        improper["j"] = j_->index();
-        improper["k"] = k_->index();
-        improper["l"] = l_->index();
-    }
+    if (commonTerm_)
+        Serialiser::put(commonTerm_->name(), "common", target[tag]);
+    else
+        Serialiser::put(interactionPotential_, "potential", target[tag]);
 }
 
 // Read values from a serialisable value
@@ -92,15 +91,22 @@ void SpeciesImproper::deserialise(const SerialisedValue &source)
     k_ = &parent_->atom(Deserialiser::extracted<int>(source.at("k")));
     l_ = &parent_->atom(Deserialiser::extracted<int>(source.at("l")));
 
-    SpeciesIntra<SpeciesImproper, TorsionFunctions>::deserialise(source,
-                                                                 [&](auto &form) { return parent_->getCommonImproper(form); });
+    if (source.contains("common"))
+    {
+        auto optCommon = parent_->getCommonImproper(Deserialiser::extracted<std::string>(source.at("common")));
+        if (optCommon)
+            commonTerm_ = &optCommon->get();
+    }
+    else
+        Deserialiser::maybe(interactionPotential_, {source, "potential"});
 }
 
 // Express as a serialisable value
 void CommonImproper::serialise(std::string tag, SerialisedValue &target) const
 {
-    target[tag]["name"] = name_;
-    SpeciesIntra<SpeciesImproper, TorsionFunctions>::serialise(tag, target);
+    Serialiser::put(name_, "name", target[tag]);
+
+    Serialiser::put(interactionPotential_, "potential", target[tag]);
 }
 
 // Read values from a serialisable value
@@ -108,6 +114,5 @@ void CommonImproper::deserialise(const SerialisedValue &source)
 {
     Deserialiser::get(name_, {source, "name"});
 
-    SpeciesIntra<SpeciesImproper, TorsionFunctions>::deserialise(source,
-                                                                 [&](auto &form) { return parent_->getCommonImproper(form); });
+    Deserialiser::maybe(interactionPotential_, {source, "potential"});
 }
