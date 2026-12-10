@@ -169,784 +169,800 @@ type = "HC"
 
 [[species.commonBonds]]
 name = "CT-CT"
+
+[species.commonBonds.potential]
 form = "Harmonic"
 
-[species.commonBonds.parameters]
+[species.commonBonds.potential.parameters]
 k = 2242.624
 eq = 1.529
 
 [[species.commonBonds]]
 name = "CT-HC"
+
+[species.commonBonds.potential]
 form = "Harmonic"
 
-[species.commonBonds.parameters]
+[species.commonBonds.potential.parameters]
 k = 2845.12
 eq = 1.09
 
 [[species.bonds]]
-common = "CT-CT"
 i = 0
 j = 1
+common = "CT-CT"
 
 [[species.bonds]]
-common = "CT-CT"
 i = 0
 j = 3
+common = "CT-CT"
 
 [[species.bonds]]
-common = "CT-CT"
 i = 3
 j = 13
+common = "CT-CT"
 
 [[species.bonds]]
-common = "CT-CT"
 i = 10
 j = 11
+common = "CT-CT"
 
 [[species.bonds]]
-common = "CT-CT"
 i = 10
 j = 13
+common = "CT-CT"
 
 [[species.bonds]]
-common = "CT-HC"
 i = 0
 j = 2
+common = "CT-HC"
 
 [[species.bonds]]
-common = "CT-HC"
 i = 0
 j = 4
+common = "CT-HC"
 
 [[species.bonds]]
-common = "CT-HC"
 i = 1
 j = 5
+common = "CT-HC"
 
 [[species.bonds]]
-common = "CT-HC"
 i = 1
 j = 6
+common = "CT-HC"
 
 [[species.bonds]]
-common = "CT-HC"
 i = 1
 j = 7
+common = "CT-HC"
 
 [[species.bonds]]
-common = "CT-HC"
 i = 3
 j = 8
+common = "CT-HC"
 
 [[species.bonds]]
-common = "CT-HC"
 i = 3
 j = 9
+common = "CT-HC"
 
 [[species.bonds]]
-common = "CT-HC"
 i = 10
 j = 12
+common = "CT-HC"
 
 [[species.bonds]]
-common = "CT-HC"
 i = 10
 j = 14
+common = "CT-HC"
 
 [[species.bonds]]
-common = "CT-HC"
 i = 11
 j = 15
+common = "CT-HC"
 
 [[species.bonds]]
-common = "CT-HC"
 i = 11
 j = 16
+common = "CT-HC"
 
 [[species.bonds]]
-common = "CT-HC"
 i = 11
 j = 17
+common = "CT-HC"
 
 [[species.bonds]]
-common = "CT-HC"
 i = 13
 j = 18
+common = "CT-HC"
 
 [[species.bonds]]
-common = "CT-HC"
 i = 13
 j = 19
+common = "CT-HC"
 
 [[species.commonAngles]]
 name = "CT-CT-CT"
+
+[species.commonAngles.potential]
 form = "Harmonic"
 
-[species.commonAngles.parameters]
+[species.commonAngles.potential.parameters]
 k = 488.2728
 eq = 112.7
 
 [[species.commonAngles]]
 name = "CT-CT-HC"
+
+[species.commonAngles.potential]
 form = "Harmonic"
 
-[species.commonAngles.parameters]
+[species.commonAngles.potential.parameters]
 k = 313.8
 eq = 110.7
 
 [[species.commonAngles]]
 name = "HC-CT-HC"
+
+[species.commonAngles.potential]
 form = "Harmonic"
 
-[species.commonAngles.parameters]
+[species.commonAngles.potential.parameters]
 k = 276.144
 eq = 107.8
 
 [[species.angles]]
-common = "CT-CT-CT"
 i = 1
 j = 0
 k = 3
+common = "CT-CT-CT"
 
 [[species.angles]]
-common = "CT-CT-CT"
 i = 3
 j = 13
 k = 10
+common = "CT-CT-CT"
 
 [[species.angles]]
-common = "CT-CT-CT"
 i = 0
 j = 3
 k = 13
+common = "CT-CT-CT"
 
 [[species.angles]]
-common = "CT-CT-CT"
 i = 11
 j = 10
 k = 13
+common = "CT-CT-CT"
 
 [[species.angles]]
-common = "CT-CT-HC"
 i = 1
 j = 0
 k = 2
+common = "CT-CT-HC"
 
 [[species.angles]]
-common = "CT-CT-HC"
 i = 1
 j = 0
 k = 4
+common = "CT-CT-HC"
 
 [[species.angles]]
-common = "CT-CT-HC"
 i = 2
 j = 0
 k = 3
+common = "CT-CT-HC"
 
 [[species.angles]]
-common = "CT-CT-HC"
 i = 3
 j = 0
 k = 4
+common = "CT-CT-HC"
 
 [[species.angles]]
-common = "CT-CT-HC"
 i = 0
 j = 1
 k = 5
+common = "CT-CT-HC"
 
 [[species.angles]]
-common = "CT-CT-HC"
 i = 0
 j = 1
 k = 6
+common = "CT-CT-HC"
 
 [[species.angles]]
-common = "CT-CT-HC"
 i = 0
 j = 1
 k = 7
+common = "CT-CT-HC"
 
 [[species.angles]]
-common = "CT-CT-HC"
 i = 0
 j = 3
 k = 8
+common = "CT-CT-HC"
 
 [[species.angles]]
-common = "CT-CT-HC"
 i = 0
 j = 3
 k = 9
+common = "CT-CT-HC"
 
 [[species.angles]]
-common = "CT-CT-HC"
 i = 8
 j = 3
 k = 13
+common = "CT-CT-HC"
 
 [[species.angles]]
-common = "CT-CT-HC"
 i = 9
 j = 3
 k = 13
+common = "CT-CT-HC"
 
 [[species.angles]]
-common = "CT-CT-HC"
 i = 11
 j = 10
 k = 12
+common = "CT-CT-HC"
 
 [[species.angles]]
-common = "CT-CT-HC"
 i = 11
 j = 10
 k = 14
+common = "CT-CT-HC"
 
 [[species.angles]]
-common = "CT-CT-HC"
 i = 12
 j = 10
 k = 13
+common = "CT-CT-HC"
 
 [[species.angles]]
-common = "CT-CT-HC"
 i = 13
 j = 10
 k = 14
+common = "CT-CT-HC"
 
 [[species.angles]]
-common = "CT-CT-HC"
 i = 10
 j = 11
 k = 15
+common = "CT-CT-HC"
 
 [[species.angles]]
-common = "CT-CT-HC"
 i = 10
 j = 11
 k = 16
+common = "CT-CT-HC"
 
 [[species.angles]]
-common = "CT-CT-HC"
 i = 10
 j = 11
 k = 17
+common = "CT-CT-HC"
 
 [[species.angles]]
-common = "CT-CT-HC"
 i = 3
 j = 13
 k = 18
+common = "CT-CT-HC"
 
 [[species.angles]]
-common = "CT-CT-HC"
 i = 3
 j = 13
 k = 19
+common = "CT-CT-HC"
 
 [[species.angles]]
-common = "CT-CT-HC"
 i = 10
 j = 13
 k = 18
+common = "CT-CT-HC"
 
 [[species.angles]]
-common = "CT-CT-HC"
 i = 10
 j = 13
 k = 19
+common = "CT-CT-HC"
 
 [[species.angles]]
-common = "HC-CT-HC"
 i = 2
 j = 0
 k = 4
+common = "HC-CT-HC"
 
 [[species.angles]]
-common = "HC-CT-HC"
 i = 5
 j = 1
 k = 6
+common = "HC-CT-HC"
 
 [[species.angles]]
-common = "HC-CT-HC"
 i = 5
 j = 1
 k = 7
+common = "HC-CT-HC"
 
 [[species.angles]]
-common = "HC-CT-HC"
 i = 6
 j = 1
 k = 7
+common = "HC-CT-HC"
 
 [[species.angles]]
-common = "HC-CT-HC"
 i = 18
 j = 13
 k = 19
+common = "HC-CT-HC"
 
 [[species.angles]]
-common = "HC-CT-HC"
 i = 8
 j = 3
 k = 9
+common = "HC-CT-HC"
 
 [[species.angles]]
-common = "HC-CT-HC"
 i = 12
 j = 10
 k = 14
+common = "HC-CT-HC"
 
 [[species.angles]]
-common = "HC-CT-HC"
 i = 15
 j = 11
 k = 16
+common = "HC-CT-HC"
 
 [[species.angles]]
-common = "HC-CT-HC"
 i = 15
 j = 11
 k = 17
+common = "HC-CT-HC"
 
 [[species.angles]]
-common = "HC-CT-HC"
 i = 16
 j = 11
 k = 17
+common = "HC-CT-HC"
 
 [[species.commonTorsions]]
 name = "CT-CT-CT-CT"
+
+[species.commonTorsions.potential]
 form = "Cos3"
 
-[species.commonTorsions.parameters]
+[species.commonTorsions.potential.parameters]
 k1 = 5.4392
 k2 = -0.2092
 k3 = 0.8368
 
 [[species.commonTorsions]]
 name = "CT-CT-CT-HC"
+
+[species.commonTorsions.potential]
 form = "Cos3"
 
-[species.commonTorsions.parameters]
+[species.commonTorsions.potential.parameters]
 k1 = 0.0
 k2 = 0.0
 k3 = 1.2552
 
 [[species.commonTorsions]]
 name = "HC-CT-CT-HC"
+
+[species.commonTorsions.potential]
 form = "Cos3"
 
-[species.commonTorsions.parameters]
+[species.commonTorsions.potential.parameters]
 k1 = 0.0
 k2 = 0.0
 k3 = 1.2552
 
 [[species.torsions]]
-common = "CT-CT-CT-CT"
 i = 11
 j = 10
 k = 13
 l = 3
+common = "CT-CT-CT-CT"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "CT-CT-CT-CT"
 i = 0
 j = 3
 k = 13
 l = 10
+common = "CT-CT-CT-CT"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "CT-CT-CT-CT"
 i = 1
 j = 0
 k = 3
 l = 13
+common = "CT-CT-CT-CT"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "CT-CT-CT-HC"
 i = 9
 j = 3
 k = 13
 l = 10
+common = "CT-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "HC-CT-CT-HC"
 i = 9
 j = 3
 k = 13
 l = 18
+common = "HC-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "HC-CT-CT-HC"
 i = 9
 j = 3
 k = 13
 l = 19
+common = "HC-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "CT-CT-CT-HC"
 i = 11
 j = 10
 k = 13
 l = 18
+common = "CT-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "CT-CT-CT-HC"
 i = 11
 j = 10
 k = 13
 l = 19
+common = "CT-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "HC-CT-CT-HC"
 i = 12
 j = 10
 k = 11
 l = 15
+common = "HC-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "HC-CT-CT-HC"
 i = 12
 j = 10
 k = 11
 l = 16
+common = "HC-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "HC-CT-CT-HC"
 i = 12
 j = 10
 k = 11
 l = 17
+common = "HC-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "HC-CT-CT-HC"
 i = 12
 j = 10
 k = 13
 l = 18
+common = "HC-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "HC-CT-CT-HC"
 i = 12
 j = 10
 k = 13
 l = 19
+common = "HC-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "CT-CT-CT-HC"
 i = 12
 j = 10
 k = 13
 l = 3
+common = "CT-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "CT-CT-CT-HC"
 i = 13
 j = 10
 k = 11
 l = 15
+common = "CT-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "CT-CT-CT-HC"
 i = 13
 j = 10
 k = 11
 l = 16
+common = "CT-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "CT-CT-CT-HC"
 i = 13
 j = 10
 k = 11
 l = 17
+common = "CT-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "CT-CT-CT-HC"
 i = 0
 j = 3
 k = 13
 l = 18
+common = "CT-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "CT-CT-CT-HC"
 i = 0
 j = 3
 k = 13
 l = 19
+common = "CT-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "HC-CT-CT-HC"
 i = 14
 j = 10
 k = 11
 l = 15
+common = "HC-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "HC-CT-CT-HC"
 i = 14
 j = 10
 k = 11
 l = 16
+common = "HC-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "HC-CT-CT-HC"
 i = 14
 j = 10
 k = 11
 l = 17
+common = "HC-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "HC-CT-CT-HC"
 i = 14
 j = 10
 k = 13
 l = 18
+common = "HC-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "HC-CT-CT-HC"
 i = 14
 j = 10
 k = 13
 l = 19
+common = "HC-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "CT-CT-CT-HC"
 i = 14
 j = 10
 k = 13
 l = 3
+common = "CT-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "CT-CT-CT-HC"
 i = 1
 j = 0
 k = 3
 l = 9
+common = "CT-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "CT-CT-CT-HC"
 i = 1
 j = 0
 k = 3
 l = 8
+common = "CT-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "HC-CT-CT-HC"
 i = 2
 j = 0
 k = 1
 l = 5
+common = "HC-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "HC-CT-CT-HC"
 i = 2
 j = 0
 k = 1
 l = 6
+common = "HC-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "HC-CT-CT-HC"
 i = 2
 j = 0
 k = 1
 l = 7
+common = "HC-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "HC-CT-CT-HC"
 i = 2
 j = 0
 k = 3
 l = 9
+common = "HC-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "CT-CT-CT-HC"
 i = 2
 j = 0
 k = 3
 l = 13
+common = "CT-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "HC-CT-CT-HC"
 i = 2
 j = 0
 k = 3
 l = 8
+common = "HC-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "CT-CT-CT-HC"
 i = 3
 j = 0
 k = 1
 l = 5
+common = "CT-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "CT-CT-CT-HC"
 i = 3
 j = 0
 k = 1
 l = 6
+common = "CT-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "CT-CT-CT-HC"
 i = 3
 j = 0
 k = 1
 l = 7
+common = "CT-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "HC-CT-CT-HC"
 i = 4
 j = 0
 k = 1
 l = 5
+common = "HC-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "HC-CT-CT-HC"
 i = 4
 j = 0
 k = 1
 l = 6
+common = "HC-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "HC-CT-CT-HC"
 i = 4
 j = 0
 k = 1
 l = 7
+common = "HC-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "HC-CT-CT-HC"
 i = 4
 j = 0
 k = 3
 l = 9
+common = "HC-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "CT-CT-CT-HC"
 i = 4
 j = 0
 k = 3
 l = 13
+common = "CT-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "HC-CT-CT-HC"
 i = 4
 j = 0
 k = 3
 l = 8
+common = "HC-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "CT-CT-CT-HC"
 i = 8
 j = 3
 k = 13
 l = 10
+common = "CT-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "HC-CT-CT-HC"
 i = 8
 j = 3
 k = 13
 l = 18
+common = "HC-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 
 [[species.torsions]]
-common = "HC-CT-CT-HC"
 i = 8
 j = 3
 k = 13
 l = 19
+common = "HC-CT-CT-HC"
 q14 = 0.5
 v14 = 0.5
 

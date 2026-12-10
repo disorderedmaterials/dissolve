@@ -166,31 +166,39 @@ double SpeciesAngle::force(double theta) const
 // Express as a serialisable value
 void SpeciesAngle::serialise(std::string tag, SerialisedValue &target) const
 {
-    SpeciesIntra<SpeciesAngle, AngleFunctions>::serialise(tag, target);
-    auto &angle = target[tag];
+    Serialiser::put(i_->index(), "i", target[tag]);
+    Serialiser::put(j_->index(), "j", target[tag]);
+    Serialiser::put(k_->index(), "k", target[tag]);
 
-    if (i_ && j_ && k_)
-    {
-        angle["i"] = i_->index();
-        angle["j"] = j_->index();
-        angle["k"] = k_->index();
-    }
+    if (commonTerm_)
+        Serialiser::put(commonTerm_->name(), "common", target[tag]);
+    else
+        Serialiser::put(interactionPotential_, "potential", target[tag]);
 }
+
 // Read values from a serialisable value
 void SpeciesAngle::deserialise(const SerialisedValue &source)
 {
-    i_ = &parent_->atom(Deserialiser::extracted<int>(source.at("i")));
-    j_ = &parent_->atom(Deserialiser::extracted<int>(source.at("j")));
-    k_ = &parent_->atom(Deserialiser::extracted<int>(source.at("k")));
+    i_ = &parent_->atom(Deserialiser::extracted<int>({source, "i"}));
+    j_ = &parent_->atom(Deserialiser::extracted<int>({source, "j"}));
+    k_ = &parent_->atom(Deserialiser::extracted<int>({source, "k"}));
 
-    SpeciesIntra<SpeciesAngle, AngleFunctions>::deserialise(source, [&](auto &form) { return parent_->getCommonAngle(form); });
+    if (source.contains("common"))
+    {
+        auto optCommon = parent_->getCommonAngle(Deserialiser::extracted<std::string>(source.at("common")));
+        if (optCommon)
+            commonTerm_ = &optCommon->get();
+    }
+    else
+        Deserialiser::maybe(interactionPotential_, {source, "potential"});
 }
 
 // Express as a serialisable value
 void CommonAngle::serialise(std::string tag, SerialisedValue &target) const
 {
-    target[tag]["name"] = name_;
-    SpeciesIntra<SpeciesAngle, AngleFunctions>::serialise(tag, target);
+    Serialiser::put(name_, "name", target[tag]);
+
+    Serialiser::put(interactionPotential_, "potential", target[tag]);
 }
 
 // Read values from a serialisable value
@@ -198,5 +206,5 @@ void CommonAngle::deserialise(const SerialisedValue &source)
 {
     Deserialiser::get(name_, {source, "name"});
 
-    SpeciesIntra<SpeciesAngle, AngleFunctions>::deserialise(source, [&](auto &form) { return parent_->getCommonAngle(form); });
+    Deserialiser::maybe(interactionPotential_, {source, "potential"});
 }

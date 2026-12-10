@@ -25,3 +25,5 @@ class AngleFunctions
     // Return index of parameter in the given form
     static std::optional<int> parameterIndex(Form form, std::string_view name);
 };
+
+EnumOptions<AngleFunctions::Form> getEnumOptions(AngleFunctions::Form);

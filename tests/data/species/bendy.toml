@@ -50,20 +50,24 @@ q = 0.0
 type = "Dy"
 
 [[species.bonds]]
-form = "Harmonic"
 i = 0
 j = 1
 
-[species.bonds.parameters]
+[species.bonds.potential]
+form = "Harmonic"
+
+[species.bonds.potential.parameters]
 k = 1.0
 eq = 100.0
 
 [[species.bonds]]
-form = "Harmonic"
 i = 1
 j = 2
 
-[species.bonds.parameters]
+[species.bonds.potential]
+form = "Harmonic"
+
+[species.bonds.potential.parameters]
 k = 1.0
 eq = 100.0
 
