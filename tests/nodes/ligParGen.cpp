@@ -1,0 +1,104 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (c) 2026 Team Dissolve and contributors
+
+#include "nodes/structure/ligParGen.h"
+#include "nodes/dissolve.h"
+#include "nodes/registry.h"
+#include "tests/testGraph.h"
+#include "tests/testing.h"
+#include <cstdlib>
+#include <gtest/gtest.h>
+
+namespace UnitTest
+{
+class MockLigParGen
+{
+    public:
+    MockLigParGen(std::string molName) : molName_(molName)
+    {
+        // Compile a mock LigParGen executable and add to PATH
+        writeCMakeLists();
+        writeSource();
+        auto buildDir = static_cast<std::string>(mockExeDir_);
+        std::filesystem::create_directory(mockExeDir_ / std::filesystem::path("bin"));
+        compileCmd_ = "cmake -S \"" + buildDir + "\" -B \"" + buildDir + "\" -DCMAKE_RUNTIME_OUTPUT_DIRECTORY=\"" + buildDir +
+                      "/bin\"" + " && cmake --build \"" + buildDir + "\"";
+    }
+
+    private:
+    void writeCMakeLists()
+    {
+        auto path = static_cast<std::string>(mockExeDir_) + "/CMakeLists.txt";
+        std::ofstream cmakeLists(path);
+        if (!cmakeLists.is_open())
+            cmakeLists.open(path);
+        cmakeLists << "cmake_minimum_required(VERSION 3.8)\n"
+                   << "project(ligpargen)\n"
+                   << "add_executable(ligpargen mockLigParGen.cpp)\n"
+                   << "if (CMAKE_VERSION VERSION_GREATER 3.12)\n"
+                   << "set_property(TARGET ligpargen PROPERTY CXX_STANDARD 20)\n"
+                   << "endif()";
+        cmakeLists.close();
+    }
+    void writeSource()
+    {
+        auto path = static_cast<std::string>(mockExeDir_) + "/mockLigParGen.cpp";
+        std::ofstream lpgSource(path);
+        if (!lpgSource.is_open())
+            lpgSource.open(path);
+        auto xyzSourcePath = std::filesystem::absolute("xyz/ligParGen/" + molName_ + ".tinker.xyz");
+        auto xyzDestPath = "std::string(argv[argc - 1]) + \"/\" + \"" + molName_ + ".tinker.xyz";
+        lpgSource << "#include <iostream>\n"
+                  << "#include <filesystem>\n"
+                  << "int main(int argc, char *argv[])\n"
+                  << "{\n"
+                  << "for (int i = 0; i < argc; ++i)\n"
+                  << "  std::cout << std::string(argv[i]) << std::endl;\n"
+                  << "if (std::string(argv[argc-1]) == \"--version\") { return 0; }\n"
+                  << "auto xyzSourcePath = " << xyzSourcePath << ";\n"
+                  << "std::cout << \"Copying LigParGen output from \" << xyzSourcePath << \" to location \" << "
+                     "std::string(argv[argc - 1]) << std::endl;\n"
+                  << "if (!std::filesystem::exists(" << xyzDestPath << "\"))\n"
+                  << "  std::filesystem::copy(xyzSourcePath, " << xyzDestPath << "\");\n"
+                  << "return 0;\n"
+                  << "}\n";
+        lpgSource.close();
+    }
+
+    public:
+    bool compile()
+    {
+        auto absPath = std::filesystem::absolute(static_cast<std::filesystem::path>(mockExeDir_));
+        std::cout << "Compiling mock ligpargen... build directory: " << absPath << std::endl;
+        return std::system(compileCmd_.c_str()) == 0;
+    }
+
+    protected:
+    TempObject mockExeDir_{"MOCK_LIGPARGEN"};
+    std::string molName_;
+    std::string compileCmd_;
+};
+
+TEST(LigParGenNodeTest, BasicOutput)
+{
+    // Set up the test graph, using the molecule caffeine as an example
+    TestGraph testGraph;
+    testGraph.createNode("LigParGen", "lpg");
+    auto lpgNode = static_cast<LigParGenNode *>(testGraph.findNode("lpg"));
+    lpgNode->setInput("SMILES", std::string("Cn1cnc2n(C)c(=O)n(C)c(=O)c12"));
+    lpgNode->setOption("MoleculeName", std::string("CAF"));
+
+    // Compile the mock ligpargen executable
+    MockLigParGen mockLigParGen(lpgNode->findOption("MoleculeName")->get<std::string>());
+    ASSERT_TRUE(mockLigParGen.compile());
+
+    ASSERT_FALSE(lpgNode->run() == NodeConstants::ProcessResult::Failed);
+    const auto parsedStructure = lpgNode->structure();
+
+    // Check that a structure has been created with the expected number of atoms
+    ASSERT_TRUE(parsedStructure.nAtoms() == 24);
+
+    // Run a second time to check that the output dir with contant name is properly cleaned up afterwards
+    ASSERT_FALSE(lpgNode->run() == NodeConstants::ProcessResult::Failed);
+}
+} // namespace UnitTest
