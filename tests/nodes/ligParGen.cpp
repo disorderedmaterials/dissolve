@@ -69,9 +69,8 @@ class MockLigParGen
     bool compile()
     {
         auto absPath = std::filesystem::absolute(static_cast<std::filesystem::path>(mockExeDir_));
-        std::cout << "Compiling mock ligpargen... build directory: "
-                  << absPath << std::endl;
-        return std::system(compileCmd_.c_str()) == 0 && (std::filesystem::exists(absPath / std::filesystem::path("Debug")) || std::filesystem::exists(absPath / std::filesystem::path("Debug/bin")));
+        std::cout << "Compiling mock ligpargen... build directory: " << absPath << std::endl;
+        return std::system(compileCmd_.c_str()) == 0 && std::filesystem::exists(absPath / std::filesystem::path("bin"));
     }
 
     protected:
