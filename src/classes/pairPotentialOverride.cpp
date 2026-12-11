@@ -72,17 +72,17 @@ void PairPotentialOverride::serialise(std::string tag, SerialisedValue &target) 
 // Read values from a serialisable value
 void PairPotentialOverride::deserialise(const SerialisedValue &source)
 {
-    Deserialiser::get(matchI_, {"matchI", source});
-    Deserialiser::get(matchJ_, {"matchJ", source});
+    Serialiser::get(matchI_, {"matchI", source});
+    Serialiser::get(matchJ_, {"matchJ", source});
 
-    // Deserialiser::optionalOn(source, "type", [this](const auto node)
+    // Serialiser::optionalOn(source, "type", [this](const auto node)
     //                          { type_ = pairPotentialOverrideTypes().enumeration(std::string(node.as_string())); });
     //
-    // Deserialiser::optionalOn(
+    // Serialiser::optionalOn(
     //     source, "form", [this](const auto node)
     //     { interactionPotential_.setForm(Functions1D::forms().enumeration(std::string(node.as_string()))); });
     //
-    // Deserialiser::optionalOn(source, "parameters",
+    // Serialiser::optionalOn(source, "parameters",
     //                          [this](const auto node)
     //                          {
     //                              auto &parameters = Functions1D::parameters(interactionPotential_.form());

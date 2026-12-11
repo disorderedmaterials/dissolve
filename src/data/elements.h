@@ -187,9 +187,5 @@ bool isMetallic(Element Z);
 namespace Serialiser
 {
 void put(const Elements::Element &elem, std::string tag, SerialisedValue &target);
-}; // namespace Serialiser
-
-namespace Deserialiser
-{
 void get(Elements::Element &elem, const SerialisedValueRef &source);
-}; // namespace Deserialiser
+}; // namespace Serialiser

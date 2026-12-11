@@ -81,7 +81,7 @@ void SpeciesSites::deserialise(const SerialisedValue &source)
     clear();
 
     // TODO Dissolve2
-    // Deserialiser::get(sites_, source);
+    // Serialiser::get(sites_, source);
 }
 
 // Resolve internal resolvable name references with supplied data

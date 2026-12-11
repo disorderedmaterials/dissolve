@@ -169,14 +169,10 @@ template <class Functions> void put(const InteractionPotential<Functions> &poten
     target[tag] = result;
     std::cout << result << std::endl;
 }
-
-} // namespace Serialiser
-namespace Deserialiser
-{
 template <class Functions> void get(InteractionPotential<Functions> &potential, const SerialisedValueRef &source)
 {
     typename Functions::Form form;
-    Deserialiser::get(form, {"form", source.node()});
+    Serialiser::get(form, {"form", source.node()});
 
     std::string parameters;
     if (source.node().contains("parameters"))
@@ -187,4 +183,4 @@ template <class Functions> void get(InteractionPotential<Functions> &potential, 
     printf("PARAMS = %s\n", parameters.c_str());
     potential.setFormAndParameters(form, parameters);
 }
-} // namespace Deserialiser
+} // namespace Serialiser

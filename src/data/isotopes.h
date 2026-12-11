@@ -472,9 +472,5 @@ double absorptionXS(Isotope tope);
 namespace Serialiser
 {
 void put(const Sears91::Isotope &tope, std::string tag, SerialisedValue &target);
-}; // namespace Serialiser
-
-namespace Deserialiser
-{
 void get(Sears91::Isotope &tope, const SerialisedValueRef &source);
-}; // namespace Deserialiser
+}; // namespace Serialiser

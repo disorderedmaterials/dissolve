@@ -12,10 +12,8 @@ void put(const double &a, std::string tag, SerialisedValue &target) { target[tag
 void put(const bool &a, std::string tag, SerialisedValue &target) { target[tag] = a; }
 void put(const std::string_view &a, std::string tag, SerialisedValue &target) { target[tag] = std::string(a); }
 void put(const std::string &a, std::string tag, SerialisedValue &target) { target[tag] = a; }
-} // namespace Serialiser
 
-namespace Deserialiser
-{
+// PODs and stdlib classes requiring conversion
 void get(bool &a, const SerialisedValueRef &source) { a = source.node().as_boolean(); }
 void get(int &a, const SerialisedValueRef &source) { a = source.node().as_integer(); }
 void get(long &a, const SerialisedValueRef &source) { a = source.node().as_integer(); }
@@ -23,4 +21,4 @@ void get(float &a, const SerialisedValueRef &source) { a = source.node().as_floa
 void get(double &a, const SerialisedValueRef &source) { a = source.node().as_floating(); }
 void get(std::string &a, const SerialisedValueRef &source) { a = source.node().as_string(); }
 void get(std::filesystem::path &a, const SerialisedValueRef &source) { a = source.node().as_string(); }
-} // namespace Deserialiser
+} // namespace Serialiser

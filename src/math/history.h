@@ -55,7 +55,7 @@ template <class T> class History
     void deserialise(const SerialisedValue &source)
     {
         history_.clear();
-        return Deserialiser::get(history_, source);
+        return Serialiser::get(history_, source);
     }
 };
 
@@ -104,5 +104,5 @@ template <class T> class PODHistory
         Serialiser::put(history_, "tag", target);
     }
     // Read values from a serialisable value
-    void deserialise(const SerialisedValue &source) { Deserialiser::get(history_, source); }
+    void deserialise(const SerialisedValue &source) { Serialiser::get(history_, source); }
 };

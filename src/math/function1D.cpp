@@ -591,7 +591,7 @@ void Function1DWrapper::serialise(std::string tag, SerialisedValue &target) cons
 void Function1DWrapper::deserialise(const SerialisedValue &source)
 {
     Functions1D::Form proxy;
-    form_ = getEnumOptions(proxy).enumeration(Deserialiser::extracted<std::string>({"form", source}));
+    form_ = getEnumOptions(proxy).enumeration(Serialiser::extracted<std::string>({"form", source}));
 
-    Deserialiser::get(parameters_, {"parameters", source});
+    Serialiser::get(parameters_, {"parameters", source});
 }

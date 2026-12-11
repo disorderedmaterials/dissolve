@@ -38,12 +38,17 @@ struct wo_comment_config
 // The type we use for the nodes of our serialisation tree
 using SerialisedValue = toml::basic_value<wo_comment_config>;
 
-// Serialisation
 namespace Serialiser
 {
-// We need a way at compile time to detect all the types of smart pointer and classes for things that can be (de)serialised.
-// We'll do that with concepts requiring the presence of (de)serialise() functions in the base class, and subsequent
-// definitions of put() overloads (or type-specific ones defined below).
+/*
+ * Serialisation
+ */
+
+/*
+ * We need a way at compile time to detect all the types of smart pointer and classes for things that can be (de)serialised.
+ * We'll do that with concepts requiring the presence of (de)serialise() functions in the base class, and subsequent
+ * definitions of put() overloads (or type-specific ones defined below).
+ */
 
 // PODs
 void put(const int &a, std::string tag, SerialisedValue &target);
@@ -171,17 +176,18 @@ template <Serialisable T> void put(const std::optional<T> &a, std::string name, 
     if (a)
         put(*a, name, node);
 }
-} // namespace Serialiser
 
-namespace Deserialiser
-{
+/*
+ * Deserialisation
+ */
 
+// Reference to a SerialisedValue, either directly or via a named child node
 class SerialisedValueRef
 {
     public:
     SerialisedValueRef() = delete;
     SerialisedValueRef(const SerialisedValue &source) : node_(source) {}
-    SerialisedValueRef(const std::string &childName, const SerialisedValue &source) : node_(source), childName_(childName) {}
+    SerialisedValueRef(const std::string &childName, const SerialisedValue &source) : childName_(childName), node_(source) {}
 
     private:
     // Named child within root node (if applicable)
@@ -197,7 +203,7 @@ class SerialisedValueRef
 };
 
 /*
- * Exactly as with Serialisable above, objects to be deserialised must provide a deserialise(const SerialisedValue &value)
+ * Exactly as with serialisation above, objects to be deserialised must provide a deserialise(const SerialisedValue &value)
  * function, enforced via the get() concept.
  */
 
@@ -376,4 +382,4 @@ template <typename Lambda> void process(const SerialisedValueRef &source, Lambda
         for (auto &&[nodeName, nodeData] : source.node().as_table())
             processor(nodeName, nodeData);
 }
-} // namespace Deserialiser
+} // namespace Serialiser

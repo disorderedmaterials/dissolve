@@ -179,7 +179,7 @@ void SpeciesAtom::deserialise(const SerialisedValue &source)
     AtomBase::deserialise(source);
 
     if (Z_ != Elements::Unknown && source.contains("type"))
-        atomType_ = parent_->findAtomType(Deserialiser::extracted<std::string>({"type", source}));
+        atomType_ = parent_->findAtomType(Serialiser::extracted<std::string>({"type", source}));
 }
 
 const std::shared_ptr<Molecule> &SpeciesAtom::molecule() const
