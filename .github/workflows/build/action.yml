@@ -38,6 +38,7 @@ runs:
 
   - name: Add mock LigParGen executable to PATH
     if: runner.os == 'Linux'
+    shell: bash
     run: |
       MOCK_LIGPARGEN="MOCK_LIGPARGEN/Debug/bin"
       echo "${{ runner.temp }}/$MOCK_LIGPARGEN" >> "$GITHUB_PATH"
