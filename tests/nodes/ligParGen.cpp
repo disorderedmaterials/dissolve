@@ -66,7 +66,12 @@ class MockLigParGen
     }
 
     public:
-    bool compile() { return std::system(compileCmd_.c_str()) == 0; }
+    bool compile()
+    {
+        std::cout << "Compiling mock ligpargen... build directory: "
+                  << std::filesystem::absolute(static_cast<std::filesystem::path>(mockExeDir_));
+        return std::system(compileCmd_.c_str()) == 0;
+    }
 
     protected:
     TempObject mockExeDir_{"MOCK_LIGPARGEN"};
