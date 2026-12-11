@@ -428,9 +428,9 @@ void Data1D::serialise(std::string tag, SerialisedValue &target) const
 // Read values from a serialisable value
 void Data1D::deserialise(const SerialisedValue &source)
 {
-    Deserialiser::get(tag_, source.at("tag"));
-    Deserialiser::get(x_, source.at("x"));
-    Deserialiser::get(values_, source.at("values"));
-    Deserialiser::maybe(errors_, {source, "errors"});
+    Deserialiser::get(tag_, {"tag", source});
+    Deserialiser::get(x_, {"x", source});
+    Deserialiser::get(values_, {"values", source});
+    Deserialiser::maybe(errors_, {"errors", source});
     hasError_ = !errors_.empty();
 }

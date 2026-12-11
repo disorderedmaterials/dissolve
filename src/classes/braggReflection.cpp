@@ -133,9 +133,9 @@ const Vector3i &BraggReflection::hkl() const { return hkl_; }
 // Read values from a serialisable value
 void BraggReflection::deserialise(const SerialisedValue &source)
 {
-    Deserialiser::get(index_, source.at("index"));
-    Deserialiser::get(q_, source.at("q"));
-    Deserialiser::get(nKVectors_, source.at("nKVectors"));
+    Deserialiser::get(index_, {"index", source});
+    Deserialiser::get(q_, {"q", source});
+    Deserialiser::get(nKVectors_, {"nKVectors", source});
     hkl_.zero();
     hkl_.deserialise(source);
 }

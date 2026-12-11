@@ -227,13 +227,13 @@ void Histogram1D::deserialise(const SerialisedValue &source)
 {
     clear();
 
-    initialise(Deserialiser::extracted<double>(source.at("minimum")), Deserialiser::extracted<double>(source.at("maximum")),
-               Deserialiser::extracted<double>(source.at("binWidth")));
+    initialise(Deserialiser::extracted<double>({"minimum", source}), Deserialiser::extracted<double>({"maximum", source}),
+               Deserialiser::extracted<double>({"binWidth", source}));
 
-    Deserialiser::get(nBinned_, source.at("nBinned"));
-    Deserialiser::get(nMissed_, source.at("nMissed"));
+    Deserialiser::get(nBinned_, {"nBinned", source});
+    Deserialiser::get(nMissed_, {"nMissed", source});
 
-    Deserialiser::get(averages_, source.at("averages"));
+    Deserialiser::get(averages_, {"averages", source});
 
     updateAccumulatedData();
 }

@@ -316,7 +316,7 @@ void Structure::serialise(std::string tag, SerialisedValue &target) const
 // Read values from a serialisable value
 void Structure::deserialise(const SerialisedValue &source)
 {
-    Deserialiser::get(atoms_, source.at("atoms"));
+    Deserialiser::get(atoms_, {"atoms", source});
 
     if (source.contains("bonds"))
     {
@@ -328,5 +328,5 @@ void Structure::deserialise(const SerialisedValue &source)
         }
     }
 
-    Deserialiser::maybe(instances_, {source, "instances"});
+    Deserialiser::maybe(instances_, {"instances", source});
 }

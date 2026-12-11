@@ -484,14 +484,14 @@ void PartialSet::serialise(std::string tag, SerialisedValue &target) const
 void PartialSet::deserialise(const SerialisedValue &source)
 {
     // Real species populations
-    Deserialiser::get(realSpeciesPopulations_, {source, "realSpeciesPopulations"});
+    Deserialiser::get(realSpeciesPopulations_, {"realSpeciesPopulations", source});
 
     partials_.deserialise(source.at("partials"));
     boundPartials_.deserialise(source.at("boundPartials"));
 
-    Deserialiser::get(total_, {source, "total"});
-    Deserialiser::get(boundTotal_, {source, "boundTotal"});
-    Deserialiser::get(unboundTotal_, {source, "unboundTotal"});
+    Deserialiser::get(total_, {"total", source});
+    Deserialiser::get(boundTotal_, {"boundTotal", source});
+    Deserialiser::get(unboundTotal_, {"unboundTotal", source});
 }
 
 // Resolve internal resolvable name references with supplied data

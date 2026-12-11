@@ -72,8 +72,8 @@ void PairPotentialOverride::serialise(std::string tag, SerialisedValue &target) 
 // Read values from a serialisable value
 void PairPotentialOverride::deserialise(const SerialisedValue &source)
 {
-    Deserialiser::get(matchI_, source.at("matchI"));
-    Deserialiser::get(matchJ_, source.at("matchJ"));
+    Deserialiser::get(matchI_, {"matchI", source});
+    Deserialiser::get(matchJ_, {"matchJ", source});
 
     // Deserialiser::optionalOn(source, "type", [this](const auto node)
     //                          { type_ = pairPotentialOverrideTypes().enumeration(std::string(node.as_string())); });

@@ -333,11 +333,11 @@ void Data2D::serialise(std::string tag, SerialisedValue &target) const
 // Read values from a serialisable value
 void Data2D::deserialise(const SerialisedValue &source)
 {
-    Deserialiser::get(tag_, source.at("tag"));
-    Deserialiser::get(x_, source.at("x"));
-    Deserialiser::get(y_, source.at("y"));
-    Deserialiser::get(values_.linearArray(), source.at("values"));
+    Deserialiser::get(tag_, {"tag", source});
+    Deserialiser::get(x_, {"x", source});
+    Deserialiser::get(y_, {"y", source});
+    Deserialiser::get(values_.linearArray(), {"values", source});
 
-    Deserialiser::get(errors_.linearArray(), {source, "errors"});
+    Deserialiser::get(errors_.linearArray(), {"errors", source});
     hasError_ = !errors_.empty();
 }
