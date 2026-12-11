@@ -143,7 +143,9 @@ void SampledDouble::operator/=(double x)
 // Express as a serialisable value
 void SampledDouble::serialise(std::string tag, SerialisedValue &target) const
 {
-    target[tag] = Serialiser::table{{"mean", mean_}, {"count", count_}, {"m2", m2_}};
+    Serialiser::put(mean_, "mean", target[tag]);
+    Serialiser::put(count_, "count", target[tag]);
+    Serialiser::put(m2_, "m2", target[tag]);
 }
 
 // Read values from a serialisable value

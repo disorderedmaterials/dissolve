@@ -59,7 +59,8 @@ bool Range::isDefined() const { return (minimum_ && maximum_); }
 // Express as a serialisable value
 void Range::serialise(std::string tag, SerialisedValue &target) const
 {
-    target[tag] = Serialiser::table{{"min", minimum()}, {"max", maximum()}};
+    Serialiser::put(minimum(), "min", target[tag]);
+    Serialiser::put(maximum(), "max", target[tag]);
 }
 
 // Read values from a serialisable value
