@@ -42,11 +42,7 @@ template <typename DataClass> class SerialisableClass : public SerialisableData
     SerialisableClass(std::string_view key, DataClass &targetData)
         requires(is_optional<DataClass> && is_instance_of_v<typename DataClass::value_type, std::vector> &&
                  Serialiser::Serialisable<typename DataClass::value_type::value_type>)
-        : SerialisableData(key), data_(targetData), dataSerialiser_(
-                                                        [&]()
-                                                        {
-                                                            return Serialiser::extracted(data_.value());
-                                                        }),
+        : SerialisableData(key), data_(targetData), dataSerialiser_([&]() { return Serialiser::extracted(data_.value()); }),
           dataDeserialiser_([&](const SerialisedValue &value) { Deserialiser::get(data_, value); }),
           dataChecker_([&]() { return targetData.has_value() && !targetData.value().empty(); }),
           dataResolver_(
@@ -84,11 +80,7 @@ template <typename DataClass> class SerialisableClass : public SerialisableData
     // Vector of Serialisable
     SerialisableClass(std::string_view key, DataClass &targetData)
         requires(is_instance_of_v<DataClass, std::vector> && Serialiser::Serialisable<typename DataClass::value_type>)
-        : SerialisableData(key), data_(targetData), dataSerialiser_(
-                                                        [&]()
-                                                        {
-                                                            return Serialiser::extracted(data_.value());
-                                                        }),
+        : SerialisableData(key), data_(targetData), dataSerialiser_([&]() { return Serialiser::extracted(data_.value()); }),
           dataDeserialiser_([&](const SerialisedValue &value) { Deserialiser::get(data_, value); }),
           dataChecker_([&]() { return !targetData.empty(); }),
           dataResolver_(

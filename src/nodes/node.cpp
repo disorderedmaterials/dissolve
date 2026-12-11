@@ -410,36 +410,39 @@ void Node::deserialise(const SerialisedValue &source)
 {
     Deserialiser::get(x, source.at("x"));
     Deserialiser::get(y, source.at("y"));
-    Deserialiser::map(source, "inputs",
-                      [this](const auto &k, const auto &v)
-                      {
-                          if (inputs_.contains(k))
-                              try
-                              {
-                                  inputs_[k]->deserialise(v);
-                              }
-                              catch (std::exception &ex)
-                              {
-                                  Messenger::exception("Error reading input {} in node {} ({}).", k, name(), ex.what());
-                              }
-                          else
-                              Messenger::exception("Node {} does not contain a parameter {}", name(), k);
-                      });
-    Deserialiser::map(source, "options",
-                      [this](const auto &k, const auto &v)
-                      {
-                          if (options_.contains(k))
-                              try
-                              {
-                                  options_[k]->deserialise(v);
-                              }
-                              catch (std::exception &ex)
-                              {
-                                  Messenger::exception("Error reading option {} in node {} ({}).", k, name(), ex.what());
-                              }
-                          else
-                              Messenger::exception("Node {} does not contain an option {}", name(), k);
-                      });
+
+    Deserialiser::process({source, "inputs"},
+                          [&](const auto &input, const auto &value)
+                          {
+                              if (inputs_.contains(input))
+                                  try
+                                  {
+                                      inputs_[input]->deserialise(value);
+                                  }
+                                  catch (std::exception &ex)
+                                  {
+                                      Messenger::exception("Error reading input {} in node {} ({}).", input, name(), ex.what());
+                                  }
+                              else
+                                  Messenger::exception("Node {} does not contain an input parameter {}", name(), input);
+                          });
+
+    Deserialiser::process({source, "options"},
+                          [&](const auto &option, const auto &value)
+                          {
+                              if (options_.contains(option))
+                                  try
+                                  {
+                                      options_[option]->deserialise(value);
+                                  }
+                                  catch (std::exception &ex)
+                                  {
+                                      Messenger::exception("Error reading option {} in node {} ({}).", option, name(),
+                                                           ex.what());
+                                  }
+                              else
+                                  Messenger::exception("Node {} does not contain an option {}", name(), option);
+                          });
 }
 
 // Resolve internal resolvable name references with supplied data

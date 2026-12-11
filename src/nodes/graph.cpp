@@ -324,13 +324,14 @@ void Graph::serialise(std::string tag, SerialisedValue &target) const
 void Graph::deserialise(const SerialisedValue &source)
 {
     Node::deserialise(source);
-    Deserialiser::map(source, "nodes",
-                      [this](const auto name, const auto &value)
-                      {
-                          auto child = createNode(Deserialiser::extracted<std::string>(value.at("type")), name);
 
-                          child->deserialise(value);
-                      });
+    Deserialiser::process({source, "nodes"},
+                          [&](const auto &name, const auto &data)
+                          {
+                              auto child = createNode(Deserialiser::extracted<std::string>(data.at("type")), name);
+                              child->deserialise(data);
+                          });
+
     if (source.contains("edges"))
     {
         for (auto &edgeData : source.at("edges").as_array())

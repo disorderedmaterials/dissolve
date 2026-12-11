@@ -5,8 +5,8 @@
 
 #include "templates/algorithms.h"
 #include "templates/keyedVector.h"
-#include "templates/resolvableKeyedVector.h"
 #include "templates/orderedMap.h"
+#include "templates/resolvableKeyedVector.h"
 #include <toml.hpp>
 #include <vector>
 
@@ -158,9 +158,7 @@ void put(
     node[name] = result;
 }
 // ResolvableKeyedVector<K, Serialisable>
-template <typename K, Serialisable V>
-void put(
-    const ResolvableKeyedVector<K, V> &kv, std::string name, SerialisedValue &node)
+template <typename K, Serialisable V> void put(const ResolvableKeyedVector<K, V> &kv, std::string name, SerialisedValue &node)
 {
     if (kv.size() == 0)
         return;
@@ -170,6 +168,12 @@ void put(
         put(value, std::string(key.name()), result);
 
     node[name] = result;
+}
+// std::optional<Serialisable>
+template <Serialisable T> void put(const std::optional<T> &a, std::string name, SerialisedValue &node)
+{
+    if (a)
+        put(*a, name, node);
 }
 } // namespace Serialiser
 
@@ -295,8 +299,7 @@ void get(KeyedVector<K, V> &kv, const SerialisedValueRef &source, Lambda keyExtr
         kv.set(keyExtractor(key), extracted<V>(value));
 }
 // ResolvableKeyedVector<K, Deserialisable>
-template <typename K, Deserialisable V>
-void get(ResolvableKeyedVector<K, V> &kv, const SerialisedValueRef &source)
+template <typename K, Deserialisable V> void get(ResolvableKeyedVector<K, V> &kv, const SerialisedValueRef &source)
 {
     kv.clear();
 
@@ -314,6 +317,18 @@ template <Deserialisable T> void get(std::optional<T> &a, const SerialisedValueR
     }
     else
         a.reset();
+}
+// std::map<K, Serialisable>
+template <typename K, Deserialisable V> void get(std::map<K, V> &map, const SerialisedValueRef &source)
+{
+    map.clear();
+
+    if constexpr (std::is_same_v<K, int>)
+        for (auto &[key, value] : source.node().as_table())
+            map[stoi(key)] = extracted<V>(value);
+    else
+        for (auto &[key, value] : source.node().as_table())
+            map[key] = extracted<V>(value);
 }
 
 /*
@@ -353,5 +368,16 @@ template <typename T> void maybeOr(T &a, const SerialisedValueRef &source, const
         get(a, source);
     else
         a = valueIfMissing;
+}
+
+/*
+ * process()
+ * Process the specified data as a table, if it exists, using the supplied lambda.
+ */
+template <typename Lambda> void process(const SerialisedValueRef &source, Lambda processor)
+{
+    if (source.isValid())
+        for (auto &&[nodeName, nodeData] : source.node().as_table())
+            processor(nodeName, nodeData);
 }
 } // namespace Deserialiser
