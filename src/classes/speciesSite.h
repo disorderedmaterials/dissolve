@@ -193,12 +193,8 @@ class SpeciesSite
 namespace Serialiser
 {
 void put(SpeciesSite::SiteType siteType, std::string tag, SerialisedValue &target);
-}; // namespace Serialiser
-
-namespace Deserialiser
-{
 void get(SpeciesSite::SiteType &siteType, const SerialisedValueRef &source);
-}
+} // namespace Serialiser
 template <> struct Context<const SpeciesSite *>
 {
     using type = Configuration *;

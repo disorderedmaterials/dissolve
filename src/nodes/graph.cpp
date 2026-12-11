@@ -325,17 +325,17 @@ void Graph::deserialise(const SerialisedValue &source)
 {
     Node::deserialise(source);
 
-    Deserialiser::process({"nodes", source},
-                          [&](const auto &name, const auto &data)
-                          {
-                              auto child = createNode(Deserialiser::extracted<std::string>(data.at("type")), name);
-                              child->deserialise(data);
-                          });
+    Serialiser::process({"nodes", source},
+                        [&](const auto &name, const auto &data)
+                        {
+                            auto child = createNode(Serialiser::extracted<std::string>(data.at("type")), name);
+                            child->deserialise(data);
+                        });
 
     if (source.contains("edges"))
     {
         for (auto &edgeData : source.at("edges").as_array())
-            addEdge(Deserialiser::extracted<EdgeDefinition>(edgeData));
+            addEdge(Serialiser::extracted<EdgeDefinition>(edgeData));
     }
 }
 

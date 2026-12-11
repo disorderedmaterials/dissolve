@@ -617,6 +617,6 @@ template <typename DataClass> class SerialisableParameter : public Parameter<Dat
         if constexpr (std::is_pointer_v<DataClass>)
             printf("Can't serialise a pointer-type parameter - should it really exist?\n");
         else
-            Deserialiser::get(Parameter<DataClass>::data_, source);
+            Serialiser::get(Parameter<DataClass>::data_, source);
     }
 };

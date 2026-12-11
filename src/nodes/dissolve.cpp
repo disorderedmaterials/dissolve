@@ -246,16 +246,16 @@ SerialisedValue DissolveGraph::serialisePairPotentials() const
 // Read pair potentials from a serialisable value
 void DissolveGraph::deserialisePairPotentials(const SerialisedValue &node)
 {
-    PairPotential::setRange(Deserialiser::extractedOr<double>({"range", node}, 15.0),
-                            Deserialiser::extractedOr<double>({"delta", node}, 0.005));
+    PairPotential::setRange(Serialiser::extractedOr<double>({"range", node}, 15.0),
+                            Serialiser::extractedOr<double>({"delta", node}, 0.005));
 
     PairPotential::setChargeSource(
-        Deserialiser::extractedOr<PairPotential::ChargeSource>({"chargeSource", node}, PairPotential::ChargeSource::Automatic));
-    PairPotential::setCoulombTruncationScheme(Deserialiser::extractedOr<PairPotential::CoulombTruncationScheme>(
+        Serialiser::extractedOr<PairPotential::ChargeSource>({"chargeSource", node}, PairPotential::ChargeSource::Automatic));
+    PairPotential::setCoulombTruncationScheme(Serialiser::extractedOr<PairPotential::CoulombTruncationScheme>(
         {"coulombTruncation", node}, PairPotential::CoulombTruncationScheme::ShiftedCoulombTruncation));
-    PairPotential::setShortRangeTruncationScheme(Deserialiser::extractedOr<PairPotential::ShortRangeTruncationScheme>(
+    PairPotential::setShortRangeTruncationScheme(Serialiser::extractedOr<PairPotential::ShortRangeTruncationScheme>(
         {"shortRangeTruncation", node}, PairPotential::ShortRangeTruncationScheme::ShiftedShortRangeTruncation));
-    Deserialiser::maybeOr(useCombinationRules_, {"useCombinationRules", node}, true);
+    Serialiser::maybeOr(useCombinationRules_, {"useCombinationRules", node}, true);
     // if (!useCombinationRules_)
     // {
     //     Serialiser::toVector(
@@ -302,9 +302,9 @@ void DissolveGraph::deserialise(const SerialisedValue &source)
     Graph::deserialise(source.at("graph"));
 
     // TODO DIssolve2
-    // Deserialiser::optionalOn(source, "pairPotentials", [this](const auto node) { deserialisePairPotentials(node); });
+    // Serialiser::optionalOn(source, "pairPotentials", [this](const auto node) { deserialisePairPotentials(node); });
 
-    Deserialiser::maybe(pairPotentialOverrides_, {"pairPotentialOverrides", source});
+    Serialiser::maybe(pairPotentialOverrides_, {"pairPotentialOverrides", source});
 
     resolve();
 }

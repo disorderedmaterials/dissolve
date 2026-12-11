@@ -529,13 +529,9 @@ double absorptionXS(Isotope tope) { return sears91Data_[tope].absorptionXS(); }
 namespace Serialiser
 {
 void put(const Sears91::Isotope &isotope, std::string tag, SerialisedValue &target) { target[tag] = static_cast<int>(isotope); }
-}; // namespace Serialiser
-
-namespace Deserialiser
-{
 void get(Sears91::Isotope &isotope, const SerialisedValueRef &source)
 {
     if (source.isValid())
-        isotope = static_cast<Sears91::Isotope>(Elements::element(Deserialiser::extracted<int>(source.node())));
+        isotope = static_cast<Sears91::Isotope>(Elements::element(Serialiser::extracted<int>(source.node())));
 }
-}; // namespace Deserialiser
+}; // namespace Serialiser

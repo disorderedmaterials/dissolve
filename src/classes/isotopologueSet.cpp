@@ -108,11 +108,11 @@ void IsotopologueSet::deserialise(const SerialisedValue &source)
 
     throw(std::runtime_error("Deserialisation of IsotopologueSet does not currently exist.\n"));
 
-    // Deserialiser::map(source, "set",
+    // Serialiser::map(source, "set",
     //                   [&](const std::string &speciesName, const SerialisedValue &topes)
     //                   {
     //                       auto &set = isotopologues_[speciesName];
-    //                       Deserialiser::map(topes, [&](const std::string &isoName, const SerialisedValue &population)
+    //                       Serialiser::map(topes, [&](const std::string &isoName, const SerialisedValue &population)
     //                                         { set[isoName] = population.as_floating(); });
     //                   });
 }

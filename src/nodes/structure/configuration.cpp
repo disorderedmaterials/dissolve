@@ -61,7 +61,7 @@ bool ConfigurationNode::innerLoadRestart(SerialisedValue &data)
     //     return false;
     // if (data.contains("atoms"))
     // {
-    //     auto pos = Deserialiser::vector<Vector3>(data["atoms"]);
+    //     auto pos = Serialiser::vector<Vector3>(data["atoms"]);
     //     auto &atoms = configuration_.atoms();
     //     for (auto i = 0; i < atoms.size(); ++i)
     //         atoms[i].setR(pos[i]);

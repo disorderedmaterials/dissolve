@@ -79,10 +79,10 @@ void AtomType::serialise(std::string tag, SerialisedValue &target) const
 // Read values from a serialisable value
 void AtomType::deserialise(const SerialisedValue &source)
 {
-    Deserialiser::get(name_, {"name", source});
-    Deserialiser::get(Z_, {"z", source});
-    Deserialiser::maybeOr(charge_, {"charge", source}, 0.0);
-    Deserialiser::maybeOr(exchangeable_, {"exchangeable", source}, false);
+    Serialiser::get(name_, {"name", source});
+    Serialiser::get(Z_, {"z", source});
+    Serialiser::maybeOr(charge_, {"charge", source}, 0.0);
+    Serialiser::maybeOr(exchangeable_, {"exchangeable", source}, false);
 
-    Deserialiser::maybe(interactionPotential_, {"potential", source});
+    Serialiser::maybe(interactionPotential_, {"potential", source});
 }

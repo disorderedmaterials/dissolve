@@ -276,12 +276,8 @@ void put(const Elements::Element &elem, std::string tag, SerialisedValue &target
 {
     target[tag] = Elements::symbol(elem).data();
 }
-}; // namespace Serialiser
-
-namespace Deserialiser
-{
 void get(Elements::Element &elem, const SerialisedValueRef &source)
 {
-    elem = Elements::element(Deserialiser::extracted<std::string>(source.node()));
+    elem = Elements::element(Serialiser::extracted<std::string>(source.node()));
 }
-}; // namespace Deserialiser
+}; // namespace Serialiser

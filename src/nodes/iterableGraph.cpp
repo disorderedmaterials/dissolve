@@ -175,7 +175,7 @@ void IterableGraph::deserialise(const SerialisedValue &source)
     if (source.contains("loopEdges"))
         for (auto &loopEdgeNode : source.at("loopEdges").as_array())
         {
-            auto edgeDefinition = Deserialiser::extracted<EdgeDefinition>(loopEdgeNode);
+            auto edgeDefinition = Serialiser::extracted<EdgeDefinition>(loopEdgeNode);
             auto edge = Edge::create(
                 this, {edgeDefinition.sourceNode, edgeDefinition.sourceOutput, "LoopBacks", edgeDefinition.targetInput});
             if (!edge)
