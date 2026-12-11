@@ -181,13 +181,13 @@ class SerialisedValueRef
     public:
     SerialisedValueRef() = delete;
     SerialisedValueRef(const SerialisedValue &source) : node_(source) {}
-    SerialisedValueRef(const SerialisedValue &source, const std::string &childName) : node_(source), childName_(childName) {}
+    SerialisedValueRef(const std::string &childName, const SerialisedValue &source) : node_(source), childName_(childName) {}
 
     private:
-    // Root / source node
-    const SerialisedValue &node_;
     // Named child within root node (if applicable)
     std::string childName_;
+    // Root / source node
+    const SerialisedValue &node_;
 
     public:
     // Return the node referenced

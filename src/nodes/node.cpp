@@ -408,10 +408,10 @@ void Node::serialise(std::string tag, SerialisedValue &target) const
 // Read values from a serialisable value
 void Node::deserialise(const SerialisedValue &source)
 {
-    Deserialiser::get(x, source.at("x"));
-    Deserialiser::get(y, source.at("y"));
+    Deserialiser::get(x, {"x", source});
+    Deserialiser::get(y, {"y", source});
 
-    Deserialiser::process({source, "inputs"},
+    Deserialiser::process({"inputs", source},
                           [&](const auto &input, const auto &value)
                           {
                               if (inputs_.contains(input))
@@ -427,7 +427,7 @@ void Node::deserialise(const SerialisedValue &source)
                                   Messenger::exception("Node {} does not contain an input parameter {}", name(), input);
                           });
 
-    Deserialiser::process({source, "options"},
+    Deserialiser::process({"options", source},
                           [&](const auto &option, const auto &value)
                           {
                               if (options_.contains(option))

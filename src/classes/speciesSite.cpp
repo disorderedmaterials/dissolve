@@ -535,42 +535,42 @@ void SpeciesSite::serialise(std::string tag, SerialisedValue &target) const
 // Read values from a serialisable value
 void SpeciesSite::deserialise(const SerialisedValue &source)
 {
-    Deserialiser::get(name_, {source, "name"});
+    Deserialiser::get(name_, {"name", source});
 
-    Deserialiser::get(type_, {source, "type"});
+    Deserialiser::get(type_, {"type", source});
 
     std::vector<int> indices;
     std::vector<std::string> names;
     switch (type_)
     {
         case SiteType::Static:
-            Deserialiser::maybe(indices, {source, "originAtoms"});
+            Deserialiser::maybe(indices, {"originAtoms", source});
             for (auto index : indices)
                 addStaticOriginAtom(index);
-            Deserialiser::maybe(indices, {source, "xAxisAtoms"});
+            Deserialiser::maybe(indices, {"xAxisAtoms", source});
             for (auto index : indices)
                 addStaticXAxisAtom(index);
-            Deserialiser::maybe(indices, {source, "yAxisAtoms"});
+            Deserialiser::maybe(indices, {"yAxisAtoms", source});
             for (auto index : indices)
                 addStaticYAxisAtom(index);
-            Deserialiser::maybe(names, {source, "elements"});
+            Deserialiser::maybe(names, {"elements", source});
             for (auto name : names)
                 addDynamicElement(Elements::element(name));
-            Deserialiser::maybe(names, {source, "atomTypes"});
+            Deserialiser::maybe(names, {"atomTypes", source});
             for (auto name : names)
                 addDynamicAtomType(parent_->findAtomType(name));
             break;
         case SiteType::Fragment:
-            fragment_.create(Deserialiser::extracted<std::string>(source.at("description")));
+            fragment_.create(Deserialiser::extracted<std::string>({"description", source}));
             break;
         case SiteType::Dynamic:
-            Deserialiser::get(names, {source, "elements"});
+            Deserialiser::get(names, {"elements", source});
             for (auto name : names)
                 addDynamicElement(Elements::element(name));
             break;
     }
 
-    Deserialiser::get(originMassWeighted_, {source, "originMassWeighted"});
+    Deserialiser::get(originMassWeighted_, {"originMassWeighted", source});
 
     generateInstances();
 }

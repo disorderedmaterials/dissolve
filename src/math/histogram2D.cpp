@@ -238,12 +238,12 @@ void Histogram2D::deserialise(const SerialisedValue &source)
 {
     clear();
 
-    initialise(Deserialiser::extracted<double>(source.at("xMinimum")), Deserialiser::extracted<double>(source.at("xMaximum")),
-               Deserialiser::extracted<double>(source.at("yBinWidth")), Deserialiser::extracted<double>(source.at("yMinimum")),
-               Deserialiser::extracted<double>(source.at("yMaximum")), Deserialiser::extracted<double>(source.at("yBinWidth")));
-    Deserialiser::get(nBinned_, source.at("nBinned"));
-    Deserialiser::get(nMissed_, source.at("nMissed"));
-    Deserialiser::get(averages_.linearArray(), source.at("averages"));
+    initialise(Deserialiser::extracted<double>({"xMinimum", source}), Deserialiser::extracted<double>({"xMaximum", source}),
+               Deserialiser::extracted<double>({"yBinWidth", source}), Deserialiser::extracted<double>({"yMinimum", source}),
+               Deserialiser::extracted<double>({"yMaximum", source}), Deserialiser::extracted<double>({"yBinWidth", source}));
+    Deserialiser::get(nBinned_, {"nBinned", source});
+    Deserialiser::get(nMissed_, {"nMissed", source});
+    Deserialiser::get(averages_.linearArray(), {"averages", source});
 
     updateAccumulatedData();
 }

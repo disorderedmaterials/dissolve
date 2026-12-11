@@ -325,7 +325,7 @@ void Graph::deserialise(const SerialisedValue &source)
 {
     Node::deserialise(source);
 
-    Deserialiser::process({source, "nodes"},
+    Deserialiser::process({"nodes", source},
                           [&](const auto &name, const auto &data)
                           {
                               auto child = createNode(Deserialiser::extracted<std::string>(data.at("type")), name);

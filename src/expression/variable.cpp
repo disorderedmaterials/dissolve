@@ -68,6 +68,6 @@ void ExpressionVariable::serialise(std::string tag, SerialisedValue &target) con
 // Read values from a serialisable value
 void ExpressionVariable::deserialise(const SerialisedValue &source)
 {
-    Deserialiser::get(value_, source.at("value"));
-    setBaseName(Deserialiser::extracted<std::string>(source.at("name")));
+    Deserialiser::get(value_, {"value", source});
+    setBaseName(Deserialiser::extracted<std::string>({"name", source}));
 }

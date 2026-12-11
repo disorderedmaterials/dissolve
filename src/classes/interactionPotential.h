@@ -176,7 +176,7 @@ namespace Deserialiser
 template <class Functions> void get(InteractionPotential<Functions> &potential, const SerialisedValueRef &source)
 {
     typename Functions::Form form;
-    Deserialiser::get(form, {source.node(), "form"});
+    Deserialiser::get(form, {"form", source.node()});
 
     std::string parameters;
     if (source.node().contains("parameters"))

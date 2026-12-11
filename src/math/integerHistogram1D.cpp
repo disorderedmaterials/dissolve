@@ -170,13 +170,13 @@ void IntegerHistogram1D::deserialise(const SerialisedValue &source)
 {
     clear();
 
-    Deserialiser::get(minimum_, {source, "minimum"});
-    Deserialiser::get(maximum_, {source, "maximum"});
+    Deserialiser::get(minimum_, {"minimum", source});
+    Deserialiser::get(maximum_, {"maximum", source});
 
-    Deserialiser::get(nBinned_, {source, "nBinned"});
-    Deserialiser::get(nMissed_, {source, "nMissed"});
-    Deserialiser::get(zeroCounter_, {source, "zeroCounter"});
-    Deserialiser::get(averages_, {source, "averages"});
+    Deserialiser::get(nBinned_, {"nBinned", source});
+    Deserialiser::get(nMissed_, {"nMissed", source});
+    Deserialiser::get(zeroCounter_, {"zeroCounter", source});
+    Deserialiser::get(averages_, {"averages", source});
 
     updateAccumulatedData();
 }

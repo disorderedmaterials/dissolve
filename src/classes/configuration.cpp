@@ -63,8 +63,8 @@ void Configuration::serialise(std::string tag, SerialisedValue &target) const
 // Read values from a serialisable value
 void Configuration::deserialise(const SerialisedValue &source)
 {
-    Deserialiser::maybeOr<double>(temperature_, {source, "temperature"}, defaultTemperature_);
-    Deserialiser::maybeOr<double>(*requestedSizeFactor_, {source, "sizeFactor"}, defaultSizeFactor_);
-    Deserialiser::maybeOr<double>(requestedCellDivisionLength_, {source, "cellDivisionLength"}, defaultCellDivisionLength_);
-    Deserialiser::maybe(box_, {source, "box"});
+    Deserialiser::maybeOr(temperature_, {"temperature", source}, defaultTemperature_);
+    Deserialiser::maybeOr(*requestedSizeFactor_, {"sizeFactor", source}, defaultSizeFactor_);
+    Deserialiser::maybeOr(requestedCellDivisionLength_, {"cellDivisionLength", source}, defaultCellDivisionLength_);
+    Deserialiser::maybe(box_, {"box", source});
 }
