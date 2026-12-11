@@ -339,22 +339,36 @@ template <typename K, Deserialisable V> void get(std::map<K, V> &map, const Seri
  */
 
 // Direct deserialisation
-template <typename T> void maybe(T &a, const SerialisedValueRef &source)
+template <typename T> bool maybe(T &a, const SerialisedValueRef &source)
 {
     if (source.isValid())
+    {
         get(a, source);
+        return true;
+    }
+    return false;
 }
 // ... with a lambda of some kind
-template <typename T, typename Lambda> void maybe(T &a, const SerialisedValueRef &source, Lambda lambda)
+template <typename T, typename Lambda> bool maybe(T &a, const SerialisedValueRef &source, Lambda lambda)
 {
     if (source.isValid())
+    {
         get(a, source, lambda);
+        return true;
+    }
+
+    return false;
 }
 // ... with constructor arguments
-template <typename T, class... ConstructorArgs> void maybe(T &a, const SerialisedValueRef &source, ConstructorArgs... args)
+template <typename T, class... ConstructorArgs> bool maybe(T &a, const SerialisedValueRef &source, ConstructorArgs... args)
 {
     if (source.isValid())
+    {
         get(a, source, args...);
+        return true;
+    }
+
+    return false;
 }
 
 /*
@@ -364,12 +378,16 @@ template <typename T, class... ConstructorArgs> void maybe(T &a, const Serialise
  */
 
 // Direct deserialisation
-template <typename T> void maybeOr(T &a, const SerialisedValueRef &source, const T &valueIfMissing)
+template <typename T> bool maybeOr(T &a, const SerialisedValueRef &source, const T &valueIfMissing)
 {
     if (source.isValid())
+    {
         get(a, source);
-    else
-        a = valueIfMissing;
+        return true;
+    }
+
+    a = valueIfMissing;
+    return false;
 }
 
 /*
