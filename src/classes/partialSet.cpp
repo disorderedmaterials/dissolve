@@ -488,6 +488,7 @@ void PartialSet::deserialise(const SerialisedValue &source)
 
     partials_.deserialise(source.at("partials"));
     boundPartials_.deserialise(source.at("boundPartials"));
+    unboundPartials_.deserialise(source.at("unboundPartials"));
 
     Serialiser::get(total_, {"total", source});
     Serialiser::get(boundTotal_, {"boundTotal", source});
