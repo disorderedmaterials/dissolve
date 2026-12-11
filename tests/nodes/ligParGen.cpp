@@ -20,8 +20,9 @@ class MockLigParGen
         writeCMakeLists();
         writeSource();
         auto buildDir = static_cast<std::string>(mockExeDir_);
+        std::filesystem::create_directory(mockExeDir_ / std::filesystem::path("bin"));
         compileCmd_ = "cmake -S \"" + buildDir + "\" -B \"" + buildDir + "\" -DCMAKE_RUNTIME_OUTPUT_DIRECTORY=\"" + buildDir +
-                      "\" && cmake --build \"" + buildDir + "\"";
+                      "/bin\"" + " && cmake --build \"" + buildDir + "\"";
     }
 
     private:
@@ -51,13 +52,14 @@ class MockLigParGen
                   << "#include <filesystem>\n"
                   << "int main(int argc, char *argv[])\n"
                   << "{\n"
+                  << "for (int i = 0; i < argc; ++i)\n"
+                  << "  std::cout << std::string(argv[i]) << std::endl;\n"
+                  << "if (std::string(argv[argc-1]) == \"--version\") { return 0; }\n"
                   << "auto xyzSourcePath = " << xyzSourcePath << ";\n"
                   << "std::cout << \"Copying LigParGen output from \" << xyzSourcePath << \" to location \" << "
                      "std::string(argv[argc - 1]) << std::endl;\n"
                   << "if (!std::filesystem::exists(" << xyzDestPath << "\"))\n"
-                  << "{\n"
-                  << "std::filesystem::copy(xyzSourcePath, " << xyzDestPath << "\");\n"
-                  << "}\n"
+                  << "  std::filesystem::copy(xyzSourcePath, " << xyzDestPath << "\");\n"
                   << "return 0;\n"
                   << "}\n";
         lpgSource.close();
