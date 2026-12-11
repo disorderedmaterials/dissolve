@@ -4,7 +4,6 @@
 #pragma once
 
 #include "base/serialiser.h"
-#include "base/serialiserLibrary.h"
 #include "base/sysFunc.h"
 #include "templates/algorithms.h"
 #include "templates/array2D.h"
@@ -167,18 +166,13 @@ template <typename ValueClass> class DoubleKeyedMap
      */
     public:
     // Express as a serialisable value
-    void serialise(std::string tag, SerialisedValue &target) const
-    {
-        SerialisedValue result;
-        Serialisable::map(data_, "map", result);
-        target[tag] = result;
-    };
+    void serialise(std::string tag, SerialisedValue &target) const { Serialiser::put(data_, tag, target); };
     // Read values from a serialisable value
-    void deserialise(const SerialisedValue &node)
+    void deserialise(const SerialisedValue &source)
     {
         data_.clear();
 
-        for (auto &[mapKey, value] : node.at("map").as_table())
+        for (auto &[mapKey, value] : source.as_table())
         {
             if constexpr (std::is_same_v<ValueClass, double>)
                 data_[mapKey] = value.as_floating();

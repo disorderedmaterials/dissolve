@@ -34,3 +34,5 @@ std::optional<int> BondFunctions::parameterIndex(Form form, std::string_view nam
 {
     return DissolveSys::indexOf(parameters(form), name);
 }
+
+EnumOptions<BondFunctions::Form> getEnumOptions(BondFunctions::Form) { return BondFunctions::forms(); }

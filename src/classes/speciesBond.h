@@ -46,15 +46,15 @@ class SpeciesBond : public Bond<SpeciesAtom>, public SpeciesIntra<SpeciesBond, B
     // Express as a serialisable value
     void serialise(std::string tag, SerialisedValue &target) const;
     // Read values from a serialisable value
-    void deserialise(const SerialisedValue &node);
+    void deserialise(const SerialisedValue &source);
 };
 
 // CommonBond Definition
 class CommonBond : public SpeciesBond
 {
     public:
-    explicit CommonBond(std::string_view name) : SpeciesBond(), name_{name} {};
-    using SpeciesIntra<SpeciesBond, BondFunctions>::deserialise;
+    explicit CommonBond(std::string_view name = "") : name_{name} {};
+
     /*
      * Identifying Name
      */
@@ -67,4 +67,13 @@ class CommonBond : public SpeciesBond
     void setName(std::string_view name) override { name_ = name; }
     // Return identifying name
     std::string_view name() const override { return name_; }
+
+    /*
+     * Serialisation
+     */
+    public:
+    // Express as a serialisable value
+    void serialise(std::string tag, SerialisedValue &target) const;
+    // Read values from a serialisable value
+    void deserialise(const SerialisedValue &source);
 };

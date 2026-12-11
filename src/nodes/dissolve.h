@@ -115,8 +115,8 @@ class DissolveGraph : public Graph
     void deserialisePairPotentials(const SerialisedValue &node);
 
     public:
-    // Express as a serialisable value
-    void serialise(std::string tag, SerialisedValue &target) const override;
+    // Return as a serialisable value
+    SerialisedValue serialise() const;
     // Read values from a serialisable value
-    void deserialise(const SerialisedValue &node) override;
+    void deserialise(const SerialisedValue &source) override;
 };

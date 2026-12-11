@@ -47,7 +47,7 @@ std::string TorsionFunctions::parameter(Form form, int n)
     else if (form == TorsionFunctions::Form::FourierN)
         return n == 0 ? "k" : std::format("C{}", n);
     else
-        return (n < 0 || n >= parameters(form).size()) ? "" : parameters(form)[n];
+        return (n < 0 || n >= parameters(form).size()) ? "???" : parameters(form)[n];
 }
 
 std::optional<std::pair<std::string_view, int>> parseVariableParameter(std::string_view name)
@@ -104,3 +104,5 @@ std::optional<int> TorsionFunctions::parameterIndex(Form form, std::string_view 
         return it - parameters(form).begin();
     }
 }
+
+EnumOptions<TorsionFunctions::Form> getEnumOptions(TorsionFunctions::Form) { return TorsionFunctions::forms(); }

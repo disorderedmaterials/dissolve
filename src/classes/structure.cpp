@@ -2,7 +2,6 @@
 // Copyright (c) 2026 Team Dissolve and contributors
 
 #include "classes/structure.h"
-#include "base/serialiserLibrary.h"
 #include "classes/bond.h"
 #include "nodes/structure/speciesBase.h"
 #include "templates/algorithms.h"
@@ -309,30 +308,25 @@ void Structure::unFold()
 void Structure::serialise(std::string tag, SerialisedValue &target) const
 {
     auto &result = target[tag];
-    Serialisable::vector<>(atoms_, "atoms", result);
-    Serialisable::vector<>(bonds_, "bonds", result);
-    Serialisable::vector<>(instances_, "instances", result, [](const auto &instance)
-                           { return Serialisable::vector(instance, [](const auto &v) { return Serialisable::ser(v); }); });
+    Serialiser::put(atoms_, "atoms", result);
+    Serialiser::put(bonds_, "bonds", result);
+    Serialiser::put(instances_, "instances", result);
 }
 
 // Read values from a serialisable value
-void Structure::deserialise(const SerialisedValue &node)
+void Structure::deserialise(const SerialisedValue &source)
 {
-    Deserialisable::vector(node, "atoms", [this](const SerialisedValue &atom) { atoms_.emplace_back()->deserialise(atom); });
+    Serialiser::get(atoms_, {"atoms", source});
 
-    Deserialisable::vector(node, "bonds",
-                           [this](const SerialisedValue &bond)
-                           {
-                               auto &i = atoms_.at(Deserialisable::deser<int>(bond.at("i")));
-                               auto &j = atoms_.at(Deserialisable::deser<int>(bond.at("j")));
-                               bonds_.emplace_back(std::make_unique<Bond<StructureAtom>>(i.get(), j.get()));
-                           });
+    if (source.contains("bonds"))
+    {
+        for (auto &bondData : source.at("bonds").as_array())
+        {
+            auto &i = atoms_.at(Serialiser::extracted<int>(bondData.at("i")));
+            auto &j = atoms_.at(Serialiser::extracted<int>(bondData.at("j")));
+            bonds_.emplace_back(std::make_unique<Bond<StructureAtom>>())->set(i.get(), j.get());
+        }
+    }
 
-    Deserialisable::vector(node, "instances",
-                           [this](const SerialisedValue &instanceNode)
-                           {
-                               auto &instance = instances_.emplace_back();
-                               Deserialisable::vector(instanceNode, [instance](const auto &vector3Node)
-                                                      { return Deserialisable::deser<Vector3>(vector3Node); });
-                           });
+    Serialiser::maybe(instances_, {"instances", source});
 }

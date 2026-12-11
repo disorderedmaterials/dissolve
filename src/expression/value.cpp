@@ -143,16 +143,16 @@ void ExpressionValue::serialise(std::string tag, SerialisedValue &target) const
 }
 
 // Read values from a serialisable value
-void ExpressionValue::deserialise(const SerialisedValue &node)
+void ExpressionValue::deserialise(const SerialisedValue &source)
 {
-    if (node.is_integer())
+    if (source.is_integer())
     {
         type_ = ValueType::Integer;
-        valueI_ = node.as_integer();
+        valueI_ = source.as_integer();
     }
     else
     {
         type_ = ValueType::Double;
-        valueD_ = node.as_floating();
+        valueD_ = source.as_floating();
     }
 }

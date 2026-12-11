@@ -160,18 +160,43 @@ double SpeciesBond::force(double distance) const
 // Express as a serialisable value
 void SpeciesBond::serialise(std::string tag, SerialisedValue &target) const
 {
-    SpeciesIntra<SpeciesBond, BondFunctions>::serialise(tag, target);
-    auto &bond = target[tag];
+    Serialiser::put(i_->index(), "i", target[tag]);
+    Serialiser::put(j_->index(), "j", target[tag]);
 
-    if (i_ && j_)
-    {
-        bond["i"] = i_->index();
-        bond["j"] = j_->index();
-    }
+    if (commonTerm_)
+        Serialiser::put(commonTerm_->name(), "common", target[tag]);
+    else
+        Serialiser::put(interactionPotential_, "potential", target[tag]);
 }
 
 // Read values from a serialisable value
-void SpeciesBond::deserialise(const SerialisedValue &node)
+void SpeciesBond::deserialise(const SerialisedValue &source)
 {
-    SpeciesIntra<SpeciesBond, BondFunctions>::deserialise(node, [&](auto &form) { return parent_->getCommonBond(form); });
+    i_ = &parent_->atom(Serialiser::extracted<int>({"i", source}));
+    j_ = &parent_->atom(Serialiser::extracted<int>({"j", source}));
+
+    if (source.contains("common"))
+    {
+        auto optCommon = parent_->getCommonBond(Serialiser::extracted<std::string>({"common", source}));
+        if (optCommon)
+            commonTerm_ = &optCommon->get();
+    }
+    else
+        Serialiser::maybe(interactionPotential_, {"potential", source});
+}
+
+// Express as a serialisable value
+void CommonBond::serialise(std::string tag, SerialisedValue &target) const
+{
+    Serialiser::put(name_, "name", target[tag]);
+
+    Serialiser::put(interactionPotential_, "potential", target[tag]);
+}
+
+// Read values from a serialisable value
+void CommonBond::deserialise(const SerialisedValue &source)
+{
+    Serialiser::get(name_, {"name", source});
+
+    Serialiser::maybe(interactionPotential_, {"potential", source});
 }

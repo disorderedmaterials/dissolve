@@ -61,10 +61,10 @@ void Configuration::serialise(std::string tag, SerialisedValue &target) const
 }
 
 // Read values from a serialisable value
-void Configuration::deserialise(const SerialisedValue &node)
+void Configuration::deserialise(const SerialisedValue &source)
 {
-    setTemperature(Deserialisable::deser_or<double>(node, "temperature", defaultTemperature_));
-    requestedSizeFactor_ = Deserialisable::deser_or<double>(node, "sizeFactor", defaultSizeFactor_);
-    requestedCellDivisionLength_ = Deserialisable::deser_or<double>(node, "cellDivisionLength", defaultCellDivisionLength_);
-    setBox(Box(Deserialisable::deser<Vector3>(node.at("lengths")), Deserialisable::deser<Vector3>(node.at("angles"))));
+    Serialiser::maybeOr(temperature_, {"temperature", source}, defaultTemperature_);
+    Serialiser::maybeOr(*requestedSizeFactor_, {"sizeFactor", source}, defaultSizeFactor_);
+    Serialiser::maybeOr(requestedCellDivisionLength_, {"cellDivisionLength", source}, defaultCellDivisionLength_);
+    Serialiser::maybe(box_, {"box", source});
 }

@@ -2,7 +2,6 @@
 // Copyright (c) 2026 Team Dissolve and contributors
 
 #include "classes/pairPotential.h"
-#include "base/serialiserLibrary.h"
 #include "base/sysFunc.h"
 #include "classes/atomType.h"
 #include "math/derivative.h"
@@ -463,40 +462,25 @@ void PairPotential::setAdditionalPotential(Data1D &newUAdditional)
 void PairPotential::serialise(std::string tag, SerialisedValue &target) const
 {
     auto &result = target[tag];
-    result["nameI"] = nameI_;
-    result["nameJ"] = nameJ_;
-    result["form"] = Functions1D::forms().keyword(interactionPotential_.form());
-
-    auto &values = interactionPotential().parameters();
-    if (!values.empty())
-    {
-        SerialisedValue potentialParameters;
-        auto &parameters = Functions1D::parameters(interactionPotential_.form());
-        for (auto &&[parameter, value] : zip(parameters, values))
-            potentialParameters[parameter] = value;
-        result["parameters"] = potentialParameters;
-    }
+    Serialiser::put(nameI_, "nameI", result);
+    Serialiser::put(nameJ_, "nameJ", result);
+    Serialiser::put(interactionPotential_, "potential", result);
 }
 
 // Read values from a serialisable value
-void PairPotential::deserialise(const SerialisedValue &node)
+void PairPotential::deserialise(const SerialisedValue &source)
 {
-    nameI_ = Deserialisable::deser<std::string>(node.at("nameI"));
-    nameJ_ = Deserialisable::deser<std::string>(node.at("nameJ"));
-
-    Functions1D::Form form;
-    Deserialisable::optionalOn(node, "form", [&](const auto node)
-                               { form = Functions1D::forms().enumeration(std::string(node.as_string())); });
-
-    std::vector<double> parameters;
-    Deserialisable::optionalOn(node, "parameters",
-                               [&](const auto node)
-                               {
-                                   auto &parameterNames = Functions1D::parameters(form);
-                                   std::transform(parameterNames.begin(), parameterNames.end(), std::back_inserter(parameters),
-                                                  [&node](const auto parameterName)
-                                                  { return node.at(parameterName).as_floating(); });
-                               });
-
-    setInteractionPotential({form, parameters});
+    Serialiser::get(nameI_, {"nameI", source});
+    Serialiser::get(nameJ_, {"nameJ", source});
+    Serialiser::get(interactionPotential_, {"potential", source});
 }
+
+EnumOptions<PairPotential::CoulombTruncationScheme> getEnumOptions(PairPotential::CoulombTruncationScheme)
+{
+    return PairPotential::coulombTruncationSchemes();
+}
+EnumOptions<PairPotential::ShortRangeTruncationScheme> getEnumOptions(PairPotential::ShortRangeTruncationScheme)
+{
+    return PairPotential::shortRangeTruncationSchemes();
+}
+EnumOptions<PairPotential::ChargeSource> getEnumOptions(PairPotential::ChargeSource) { return PairPotential::chargeSources(); }

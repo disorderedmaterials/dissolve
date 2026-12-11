@@ -3,7 +3,6 @@
 
 #include "math/histogram1D.h"
 #include "base/messenger.h"
-#include "base/serialiserLibrary.h"
 #include "templates/algorithms.h"
 #include <cassert>
 
@@ -215,23 +214,26 @@ Histogram1D Histogram1D::operator+(const Histogram1D &other) const
 // Express as a serialisable value
 void Histogram1D::serialise(std::string tag, SerialisedValue &target) const
 {
-    target[tag] = Serialisable::table{
-        {"minimum", minimum_}, {"maximum", maximum_}, {"binWidth", binWidth_}, {"nBinned", nBinned_}, {"nMissed", nMissed_}};
-    Serialisable::vector(averages_, "averages", target[tag]);
+    Serialiser::put(maximum_, "maximum", target[tag]);
+    Serialiser::put(minimum_, "minimum", target[tag]);
+    Serialiser::put(binWidth_, "binWidth", target[tag]);
+    Serialiser::put(nBinned_, "nBinned", target[tag]);
+    Serialiser::put(nMissed_, "nMissed", target[tag]);
+    Serialiser::put(averages_, "averages", target[tag]);
 }
 
 // Read values from a serialisable value
-void Histogram1D::deserialise(const SerialisedValue &node)
+void Histogram1D::deserialise(const SerialisedValue &source)
 {
     clear();
 
-    initialise(Deserialisable::deser<double>(node.at("minimum")), Deserialisable::deser<double>(node.at("maximum")),
-               Deserialisable::deser<double>(node.at("binWidth")));
+    initialise(Serialiser::extracted<double>({"minimum", source}), Serialiser::extracted<double>({"maximum", source}),
+               Serialiser::extracted<double>({"binWidth", source}));
 
-    nBinned_ = Deserialisable::deser<long>(node.at("nBinned"));
-    nMissed_ = Deserialisable::deser<long>(node.at("nMissed"));
+    Serialiser::get(nBinned_, {"nBinned", source});
+    Serialiser::get(nMissed_, {"nMissed", source});
 
-    averages_ = Deserialisable::vector<SampledDouble>(node.at("averages"));
+    Serialiser::get(averages_, {"averages", source});
 
     updateAccumulatedData();
 }

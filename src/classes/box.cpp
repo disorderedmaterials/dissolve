@@ -2,7 +2,6 @@
 // Copyright (c) 2026 Team Dissolve and contributors
 
 #include "classes/box.h"
-#include "base/serialiserLibrary.h"
 #include "classes/cell.h"
 #include "math/mathFunc.h"
 
@@ -570,7 +569,7 @@ void Box::serialise(std::string tag, SerialisedValue &target) const
 }
 
 // Read values from a serialisable value
-void Box::deserialise(const SerialisedValue &node)
+void Box::deserialise(const SerialisedValue &source)
 {
-    initialise(Deserialisable::deser<Vector3>(node.at("lengths")), Deserialisable::deser<Vector3>(node.at("angles")));
+    initialise(Serialiser::extracted<Vector3>({"lengths", source}), Serialiser::extracted<Vector3>({"angles", source}));
 }

@@ -3,7 +3,6 @@
 
 #include "math/histogram2D.h"
 #include "base/messenger.h"
-#include "base/serialiserLibrary.h"
 #include "math/histogram1D.h"
 
 Histogram2D::Histogram2D()
@@ -223,23 +222,28 @@ void Histogram2D::operator=(const Histogram2D &source)
 // Express as a serialisable value
 void Histogram2D::serialise(std::string tag, SerialisedValue &target) const
 {
-    target[tag] = Serialisable::table{{"xMinimum", xMinimum_}, {"xMaximum", xMaximum_}, {"xBinWidth", xBinWidth_},
-                                      {"yMinimum", yMinimum_}, {"yMaximum", yMaximum_}, {"yBinWidth", yBinWidth_},
-                                      {"nBinned", nBinned_},   {"nMissed", nMissed_}};
-    Serialisable::vector(averages_.linearArray(), "averages", target[tag]);
+    Serialiser::put(xMaximum_, "xMaximum", target[tag]);
+    Serialiser::put(xMinimum_, "xMinimum", target[tag]);
+    Serialiser::put(xBinWidth_, "xBinWidth", target[tag]);
+    Serialiser::put(yMaximum_, "yMaximum", target[tag]);
+    Serialiser::put(yMinimum_, "yMinimum", target[tag]);
+    Serialiser::put(yBinWidth_, "yBinWidth", target[tag]);
+    Serialiser::put(nBinned_, "nBinned", target[tag]);
+    Serialiser::put(nMissed_, "nMissed", target[tag]);
+    Serialiser::put(averages_.linearArray(), "averages", target[tag]);
 }
 
 // Read values from a serialisable value
-void Histogram2D::deserialise(const SerialisedValue &node)
+void Histogram2D::deserialise(const SerialisedValue &source)
 {
     clear();
 
-    initialise(Deserialisable::deser<double>(node.at("xMinimum")), Deserialisable::deser<double>(node.at("xMaximum")),
-               Deserialisable::deser<double>(node.at("yBinWidth")), Deserialisable ::deser<double>(node.at("yMinimum")),
-               Deserialisable::deser<double>(node.at("yMaximum")), Deserialisable::deser<double>(node.at("yBinWidth")));
-    nBinned_ = Deserialisable::deser<long>(node.at("nBinned"));
-    nMissed_ = Deserialisable::deser<long>(node.at("nMissed"));
-    averages_.linearArray() = Deserialisable::vector<SampledDouble>(node.at("averages"));
+    initialise(Serialiser::extracted<double>({"xMinimum", source}), Serialiser::extracted<double>({"xMaximum", source}),
+               Serialiser::extracted<double>({"yBinWidth", source}), Serialiser::extracted<double>({"yMinimum", source}),
+               Serialiser::extracted<double>({"yMaximum", source}), Serialiser::extracted<double>({"yBinWidth", source}));
+    Serialiser::get(nBinned_, {"nBinned", source});
+    Serialiser::get(nMissed_, {"nMissed", source});
+    Serialiser::get(averages_.linearArray(), {"averages", source});
 
     updateAccumulatedData();
 }

@@ -16,7 +16,7 @@ ExportXYZConfigurationNode::ExportXYZConfigurationNode(Graph *parentGraph) : Nod
     addOption("TagWithIteration", "Whether to tag (suffix) the filename with the current iteration index", tagWithIteration_);
 
     // State data
-    addStateData("Iteration", iteration_);
+    //    addStateData("Iteration", iteration_);
 }
 
 /*

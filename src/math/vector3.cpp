@@ -3,7 +3,6 @@
 
 #include "math/vector3.h"
 #include "base/messenger.h"
-#include "base/serialiserLibrary.h"
 #include "math/mathFunc.h"
 #include <cmath>
 #include <format>
@@ -505,9 +504,9 @@ void Vector3::serialise(std::string tag, SerialisedValue &target) const
 }
 
 // Read values from a serialisable value
-void Vector3::deserialise(const SerialisedValue &node)
+void Vector3::deserialise(const SerialisedValue &source)
 {
-    x = Deserialisable::deser<double>(node[0]);
-    y = Deserialisable::deser<double>(node[1]);
-    z = Deserialisable::deser<double>(node[2]);
+    Serialiser::get(x, source[0]);
+    Serialiser::get(y, source[1]);
+    Serialiser::get(z, source[2]);
 }

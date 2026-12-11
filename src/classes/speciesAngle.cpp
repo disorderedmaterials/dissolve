@@ -166,18 +166,45 @@ double SpeciesAngle::force(double theta) const
 // Express as a serialisable value
 void SpeciesAngle::serialise(std::string tag, SerialisedValue &target) const
 {
-    SpeciesIntra<SpeciesAngle, AngleFunctions>::serialise(tag, target);
-    auto &angle = target[tag];
+    Serialiser::put(i_->index(), "i", target[tag]);
+    Serialiser::put(j_->index(), "j", target[tag]);
+    Serialiser::put(k_->index(), "k", target[tag]);
 
-    if (i_ && j_ && k_)
-    {
-        angle["i"] = i_->index();
-        angle["j"] = j_->index();
-        angle["k"] = k_->index();
-    }
+    if (commonTerm_)
+        Serialiser::put(commonTerm_->name(), "common", target[tag]);
+    else
+        Serialiser::put(interactionPotential_, "potential", target[tag]);
 }
+
 // Read values from a serialisable value
-void SpeciesAngle::deserialise(const SerialisedValue &node)
+void SpeciesAngle::deserialise(const SerialisedValue &source)
 {
-    SpeciesIntra<SpeciesAngle, AngleFunctions>::deserialise(node, [&](auto &form) { return parent_->getCommonAngle(form); });
+    i_ = &parent_->atom(Serialiser::extracted<int>({"i", source}));
+    j_ = &parent_->atom(Serialiser::extracted<int>({"j", source}));
+    k_ = &parent_->atom(Serialiser::extracted<int>({"k", source}));
+
+    if (source.contains("common"))
+    {
+        auto optCommon = parent_->getCommonAngle(Serialiser::extracted<std::string>({"common", source}));
+        if (optCommon)
+            commonTerm_ = &optCommon->get();
+    }
+    else
+        Serialiser::maybe(interactionPotential_, {"potential", source});
+}
+
+// Express as a serialisable value
+void CommonAngle::serialise(std::string tag, SerialisedValue &target) const
+{
+    Serialiser::put(name_, "name", target[tag]);
+
+    Serialiser::put(interactionPotential_, "potential", target[tag]);
+}
+
+// Read values from a serialisable value
+void CommonAngle::deserialise(const SerialisedValue &source)
+{
+    Serialiser::get(name_, {"name", source});
+
+    Serialiser::maybe(interactionPotential_, {"potential", source});
 }

@@ -3,7 +3,10 @@
 
 #pragma once
 
+#include "templates/algorithms.h"
+#include "templates/keyedVector.h"
 #include "templates/orderedMap.h"
+#include "templates/resolvableKeyedVector.h"
 #include <toml.hpp>
 #include <vector>
 
@@ -35,25 +38,366 @@ struct wo_comment_config
 // The type we use for the nodes of our serialisation tree
 using SerialisedValue = toml::basic_value<wo_comment_config>;
 
-namespace Serialisable
+namespace Serialiser
 {
+/*
+ * Serialisation
+ */
 
-using array = toml::array;
-using table = toml::table;
+/*
+ * We need a way at compile time to detect all the types of smart pointer and classes for things that can be (de)serialised.
+ * We'll do that with concepts requiring the presence of (de)serialise() functions in the base class, and subsequent
+ * definitions of put() overloads (or type-specific ones defined below).
+ */
 
-void serialiseOnto(int a, std::string tag, SerialisedValue &target);
-void serialiseOnto(double a, std::string tag, SerialisedValue &target);
-void serialiseOnto(std::string_view a, std::string tag, SerialisedValue &target);
-void serialiseOnto(std::string a, std::string tag, SerialisedValue &target);
-} // namespace Serialisable
+// PODs
+void put(const int &a, std::string tag, SerialisedValue &target);
+void put(const long int &a, std::string tag, SerialisedValue &target);
+void put(const double &a, std::string tag, SerialisedValue &target);
+void put(const bool &a, std::string tag, SerialisedValue &target);
+void put(const std::string_view &a, std::string tag, SerialisedValue &target);
+void put(const std::string &a, std::string tag, SerialisedValue &target);
 
-namespace Deserialisable
+// Smart Pointers
+template <typename T>
+concept SerialisablePointer = requires(const T &a, std::string tag, SerialisedValue target) { a->serialise(tag, target); };
+template <SerialisablePointer T> void put(const T &a, std::string tag, SerialisedValue &target) { a->serialise(tag, target); }
+
+// Class Objects
+template <typename T>
+concept SerialisableObject = requires(const T &a, std::string tag, SerialisedValue &target) { a.serialise(tag, target); };
+template <SerialisableObject T> void put(const T &a, std::string tag, SerialisedValue &target) { a.serialise(tag, target); }
+
+template <typename E>
+concept SerialisableEnum = requires(const E a) { getEnumOptions(a); };
+template <SerialisableEnum E> void put(const E &a, std::string tag, SerialisedValue &target)
 {
+    target[tag] = getEnumOptions(a).serialise(a);
+}
 
-void deserialiseOnto(bool &a, const SerialisedValue &target);
-void deserialiseOnto(int &a, const SerialisedValue &target);
-void deserialiseOnto(long &a, const SerialisedValue &target);
-void deserialiseOnto(float &a, const SerialisedValue &target);
-void deserialiseOnto(double &a, const SerialisedValue &target);
-void deserialiseOnto(std::string &a, const SerialisedValue &target);
-} // namespace Deserialisable
+// A Serialisable is anything with a valid put() overload
+template <typename T>
+concept Serialisable = requires(const T &a, std::string tag, SerialisedValue &target) { put(a, tag, target); };
+
+// Serialise object and return top-level serialised data
+template <Serialisable T> SerialisedValue extracted(const T &a)
+{
+    SerialisedValue temp;
+    put(a, "inner", temp);
+    return temp["inner"];
+}
+
+// std::vector<Serialisable>
+template <Serialisable T> void put(const std::vector<T> &v, std::string tag, SerialisedValue &target)
+{
+    if (v.empty())
+        return;
+
+    target[tag] = SerialisedValue::array_type{};
+    for (const auto &item : v)
+        target[tag].push_back(extracted(item));
+}
+// std::vector<T> with data extractor
+template <typename T, typename Lambda>
+void put(const std::vector<T> &v, std::string tag, SerialisedValue &target, Lambda extractor)
+{
+    if (v.empty())
+        return;
+
+    target[tag] = SerialisedValue::array_type{};
+    for (const auto &item : v)
+        target[tag].push_back(extractor(item));
+}
+// std::vector<std::vector<Serialisable>>
+template <Serialisable T> void put(const std::vector<std::vector<T>> &v, std::string tag, SerialisedValue &target)
+{
+    if (v.empty())
+        return;
+
+    target[tag] = SerialisedValue::array_type{};
+    for (const auto &innerVector : v)
+    {
+        auto inner = SerialisedValue::array_type{};
+        for (const auto &innerItem : innerVector)
+            inner.push_back(extracted(innerItem));
+
+        target[tag].push_back(inner);
+    }
+}
+// std::map<K, Serialisable>
+template <typename K, Serialisable V, typename Lambda = std::function<bool(const V &)>>
+void put(
+    const std::map<K, V> &map, std::string name, SerialisedValue &node,
+    Lambda shouldSerialise = [](const V &item) { return true; })
+{
+    auto hasData = false;
+
+    SerialisedValue result;
+    for (auto &[key, value] : map)
+        if (shouldSerialise(value))
+        {
+            put(value, std::format("{}", key), result);
+            hasData = true;
+        }
+
+    if (hasData)
+        node[name] = result;
+}
+// KeyedVector<K, Serialisable>
+template <typename K, Serialisable V, typename Lambda>
+void put(
+    const KeyedVector<K, V> &kv, std::string name, SerialisedValue &node,
+    Lambda keyFormatter = [](const auto &key) { return std::format("{}", key); })
+{
+    if (kv.size() == 0)
+        return;
+
+    SerialisedValue result;
+    for (auto &[key, value] : kv)
+        put(value, keyFormatter(key), result);
+
+    node[name] = result;
+}
+// ResolvableKeyedVector<K, Serialisable>
+template <typename K, Serialisable V> void put(const ResolvableKeyedVector<K, V> &kv, std::string name, SerialisedValue &node)
+{
+    if (kv.size() == 0)
+        return;
+
+    SerialisedValue result;
+    for (auto &[key, value] : kv)
+        put(value, std::string(key.name()), result);
+
+    node[name] = result;
+}
+// std::optional<Serialisable>
+template <Serialisable T> void put(const std::optional<T> &a, std::string name, SerialisedValue &node)
+{
+    if (a)
+        put(*a, name, node);
+}
+
+/*
+ * Deserialisation
+ */
+
+// Reference to a SerialisedValue, either directly or via a named child node
+class SerialisedValueRef
+{
+    public:
+    SerialisedValueRef() = delete;
+    SerialisedValueRef(const SerialisedValue &source) : node_(source) {}
+    SerialisedValueRef(const std::string &childName, const SerialisedValue &source) : childName_(childName), node_(source) {}
+
+    private:
+    // Named child within root node (if applicable)
+    std::string childName_;
+    // Root / source node
+    const SerialisedValue &node_;
+
+    public:
+    // Return the node referenced
+    const SerialisedValue &node() const { return childName_.empty() ? node_ : node_.at(childName_); }
+    // Return whether the node reference is valid
+    bool isValid() const { return childName_.empty() || node_.contains(childName_); }
+};
+
+/*
+ * Exactly as with serialisation above, objects to be deserialised must provide a deserialise(const SerialisedValue &value)
+ * function, enforced via the get() concept.
+ */
+
+// PODs and stdlib classes requiring conversion
+void get(bool &a, const SerialisedValueRef &source);
+void get(int &a, const SerialisedValueRef &source);
+void get(long &a, const SerialisedValueRef &source);
+void get(float &a, const SerialisedValueRef &source);
+void get(double &a, const SerialisedValueRef &source);
+void get(std::string &a, const SerialisedValueRef &source);
+void get(std::filesystem::path &a, const SerialisedValueRef &source);
+
+// Smart Pointers
+template <typename T>
+concept DeserialisablePointer = requires(T &a, std::string tag, const SerialisedValue &source) { a->deserialise(source); };
+template <DeserialisablePointer T> void get(T &a, const SerialisedValueRef &source) { a->deserialise(source.node()); }
+
+// Class Objects
+template <typename T>
+concept DeserialisableObject = requires(T &a, const SerialisedValue &source) { a.deserialise(source); };
+template <DeserialisableObject T> void get(T &a, const SerialisedValueRef &source) { a.deserialise(source.node()); }
+
+// Enums (via EnumOptions)
+template <typename E>
+concept DeserialisableEnum = requires(E &a) { getEnumOptions(a); };
+template <DeserialisableEnum E> void get(E &a, const SerialisedValueRef &source)
+{
+    a = getEnumOptions(a).enumeration(source.node().as_string());
+}
+
+// A Deserialisable is anything with a valid get() overload
+template <typename T>
+concept Deserialisable = requires(T &a, const SerialisedValueRef &source) { get(a, source); };
+
+// Deserialise and return extracted value
+template <Deserialisable T> T extracted(const SerialisedValueRef &source)
+{
+    T a;
+    get(a, source);
+    return a;
+}
+// Deserialise and return extracted value, or the default if it doesn't exist
+template <Deserialisable T> T extractedOr(const SerialisedValueRef &source, T valueIfMissing)
+{
+    if (source.isValid())
+    {
+        T a;
+        get(a, source);
+        return a;
+    }
+
+    return valueIfMissing;
+}
+
+/*
+ * get()
+ * Deserialise data into a variable - the source data _must_ exist
+ */
+
+// std::vector<Deserialisable> with (optional) constructor arguments for the value_type
+template <Deserialisable T, class... ConstructorArgs>
+void get(std::vector<T> &v, const SerialisedValueRef &source, ConstructorArgs... args)
+{
+    v.clear();
+
+    for (auto &item : source.node().as_array())
+    {
+        if constexpr (is_unique_ptr<T>)
+            get(v.emplace_back(std::make_unique<typename T::element_type>(args...)), item);
+        else if constexpr (is_shared_ptr<T>)
+            get(v.emplace_back(std::make_shared<typename T::element_type>(args...)), item);
+        else
+            get(v.emplace_back(args...), item);
+    }
+}
+// std::vector<std::vector<Deserialisable>>
+template <Deserialisable T, class... ConstructorArgs>
+void get(std::vector<std::vector<T>> &v, const SerialisedValueRef &source, ConstructorArgs... args)
+{
+    v.clear();
+
+    for (auto &vectorItem : source.node().as_array())
+    {
+        auto &innerVector = v.emplace_back(args...);
+        get(innerVector, vectorItem);
+    }
+}
+// KeyedVector<K, Deserialisable>
+template <typename K, Deserialisable V, typename Lambda>
+void get(KeyedVector<K, V> &kv, const SerialisedValueRef &source, Lambda keyExtractor)
+{
+    kv.clear();
+
+    for (auto &[key, value] : source.node().as_table())
+        kv.set(keyExtractor(key), extracted<V>(value));
+}
+// ResolvableKeyedVector<K, Deserialisable>
+template <typename K, Deserialisable V> void get(ResolvableKeyedVector<K, V> &kv, const SerialisedValueRef &source)
+{
+    kv.clear();
+
+    for (auto &[key, value] : source.node().as_table())
+        kv[key] = extracted<V>(value);
+}
+// std::optional<Deserialisable>
+template <Deserialisable T> void get(std::optional<T> &a, const SerialisedValueRef &source)
+{
+    // Optionals are the exception to the "node must exist" rule for get() since it may legitimately be absent.
+    if (source.isValid())
+    {
+        a.emplace();
+        get(*a, source);
+    }
+    else
+        a.reset();
+}
+// std::map<K, Serialisable>
+template <typename K, Deserialisable V> void get(std::map<K, V> &map, const SerialisedValueRef &source)
+{
+    map.clear();
+
+    if constexpr (std::is_same_v<K, int>)
+        for (auto &[key, value] : source.node().as_table())
+            map[stoi(key)] = extracted<V>(value);
+    else
+        for (auto &[key, value] : source.node().as_table())
+            map[key] = extracted<V>(value);
+}
+
+/*
+ * maybe()
+ * Deserialise data into a variable - the source data might not exist, but this is not an error.
+ */
+
+// Direct deserialisation
+template <typename T> bool maybe(T &a, const SerialisedValueRef &source)
+{
+    if (source.isValid())
+    {
+        get(a, source);
+        return true;
+    }
+    return false;
+}
+// ... with a lambda of some kind
+template <typename T, typename Lambda> bool maybe(T &a, const SerialisedValueRef &source, Lambda lambda)
+{
+    if (source.isValid())
+    {
+        get(a, source, lambda);
+        return true;
+    }
+
+    return false;
+}
+// ... with constructor arguments
+template <typename T, class... ConstructorArgs> bool maybe(T &a, const SerialisedValueRef &source, ConstructorArgs... args)
+{
+    if (source.isValid())
+    {
+        get(a, source, args...);
+        return true;
+    }
+
+    return false;
+}
+
+/*
+ * maybeOr()
+ * Deserialise data into a variable - the source data might not exist, but this is not an error, and we set the supplied
+ * default value if this is the case.
+ */
+
+// Direct deserialisation
+template <typename T> bool maybeOr(T &a, const SerialisedValueRef &source, const T &valueIfMissing)
+{
+    if (source.isValid())
+    {
+        get(a, source);
+        return true;
+    }
+
+    a = valueIfMissing;
+    return false;
+}
+
+/*
+ * process()
+ * Process the specified data as a table, if it exists, using the supplied lambda.
+ */
+template <typename Lambda> void process(const SerialisedValueRef &source, Lambda processor)
+{
+    if (source.isValid())
+        for (auto &&[nodeName, nodeData] : source.node().as_table())
+            processor(nodeName, nodeData);
+}
+} // namespace Serialiser

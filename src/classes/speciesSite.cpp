@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (c) 2026 Team Dissolve and contributors
 
-#include "classes/speciesSite.h"
-#include "base/serialiserLibrary.h"
+#include "speciesSite.h"
 #include "classes/site.h"
+#include "classes/speciesSite.h"
 #include "data/atomicMasses.h"
 #include "neta/matchedGroup.h"
 #include "neta/neta.h"
@@ -510,58 +510,80 @@ std::vector<std::shared_ptr<Site>> SpeciesSite::createFromParent() const
 void SpeciesSite::serialise(std::string tag, SerialisedValue &target) const
 {
     auto &site = target[tag];
-    if (type_ != SiteType::Static)
-        site["type"] = siteTypes().serialise(type_);
-    if (originMassWeighted_)
-        site["originMassWeighted"] = originMassWeighted_;
+    Serialiser::put(name_, "name", site);
+    Serialiser::put(type_, "type", site);
+    Serialiser::put(originMassWeighted_, "originMassWeighted", site);
+
     switch (type_)
     {
         case SiteType::Dynamic:
-            Serialisable::vector(dynamicElements_, "element", site, [&](const auto Z) { return Elements::symbol(Z); });
+            Serialiser::put(dynamicElements_, "elements", site, [&](const auto Z) { return Elements::symbol(Z); });
             break;
         case SiteType::Fragment:
             site["description"] = fragment_.definitionString();
             break;
         case SiteType::Static:
-            Serialisable::vector(staticOriginAtoms_, "originAtoms", site, [](const auto &item) { return item->index(); });
-            Serialisable::vector(staticXAxisAtoms_, "xAxisAtoms", site, [](const auto &item) { return item->index(); });
-            Serialisable::vector(staticYAxisAtoms_, "yAxisAtoms", site, [](const auto &item) { return item->index(); });
-            Serialisable::vector(dynamicElements_, "elements", site, [](const auto &item) { return Elements::symbol(item); });
-            Serialisable::vector(dynamicAtomTypes_, "atomTypes", site, [](const auto &item) { return item->name(); });
+            Serialiser::put(staticOriginAtoms_, "originAtoms", site, [](const auto &item) { return item->index(); });
+            Serialiser::put(staticXAxisAtoms_, "xAxisAtoms", site, [](const auto &item) { return item->index(); });
+            Serialiser::put(staticYAxisAtoms_, "yAxisAtoms", site, [](const auto &item) { return item->index(); });
+            Serialiser::put(dynamicElements_, "elements", site, [](const auto &item) { return Elements::symbol(item); });
+            Serialiser::put(dynamicAtomTypes_, "atomTypes", site, [](const auto &item) { return item->name(); });
             break;
     }
 }
 
 // Read values from a serialisable value
-void SpeciesSite::deserialise(const SerialisedValue &node)
+void SpeciesSite::deserialise(const SerialisedValue &source)
 {
-    type_ = siteTypes().deserialise(Deserialisable::deser_or(node, "type", std::string("static")));
+    Serialiser::get(name_, {"name", source});
 
+    Serialiser::get(type_, {"type", source});
+
+    std::vector<int> indices;
+    std::vector<std::string> names;
     switch (type_)
     {
         case SiteType::Static:
-            Deserialisable::vector(node, "originAtoms",
-                                   [this](const auto &originAtom) { addStaticOriginAtom(originAtom.as_integer()); });
-            Deserialisable::vector(node, "xAxisAtoms",
-                                   [this](const auto &xAxisAtom) { addStaticXAxisAtom(xAxisAtom.as_integer()); });
-            Deserialisable::vector(node, "yAxisAtoms",
-                                   [this](const auto &yAxisAtom) { addStaticYAxisAtom(yAxisAtom.as_integer()); });
-            Deserialisable::vector(node, "elements", [this](const auto &el)
-                                   { addDynamicElement(Elements::element(std::string(el.as_string()))); });
-            Deserialisable::vector(node, "atomTypes", [&, this](const auto &at)
-                                   { addDynamicAtomType(parent_->findAtomType(std::string(at.as_string()))); });
-
+            Serialiser::maybe(indices, {"originAtoms", source});
+            for (auto index : indices)
+                addStaticOriginAtom(index);
+            Serialiser::maybe(indices, {"xAxisAtoms", source});
+            for (auto index : indices)
+                addStaticXAxisAtom(index);
+            Serialiser::maybe(indices, {"yAxisAtoms", source});
+            for (auto index : indices)
+                addStaticYAxisAtom(index);
+            Serialiser::maybe(names, {"elements", source});
+            for (auto name : names)
+                addDynamicElement(Elements::element(name));
+            Serialiser::maybe(names, {"atomTypes", source});
+            for (auto name : names)
+                addDynamicAtomType(parent_->findAtomType(name));
             break;
         case SiteType::Fragment:
-            fragment_.create(Deserialisable::deser<std::string>(node.at("description")));
+            fragment_.create(Serialiser::extracted<std::string>({"description", source}));
             break;
         case SiteType::Dynamic:
-            Deserialisable::vector(node, "element", [this](const auto &element)
-                                   { addDynamicElement(Elements::element(Deserialisable::deser<std::string>(element))); });
+            Serialiser::get(names, {"elements", source});
+            for (auto name : names)
+                addDynamicElement(Elements::element(name));
             break;
     }
 
-    originMassWeighted_ = Deserialisable::deser_or<bool>(node, "originMassWeighted", false);
+    Serialiser::get(originMassWeighted_, {"originMassWeighted", source});
 
     generateInstances();
 }
+
+// TOML Conversion
+namespace Serialiser
+{
+void put(SpeciesSite::SiteType siteType, std::string tag, SerialisedValue &target)
+{
+    target[tag] = SpeciesSite::siteTypes().keyword(siteType).data();
+}
+void get(SpeciesSite::SiteType &siteType, const SerialisedValueRef &source)
+{
+    siteType = SpeciesSite::siteTypes().enumeration(Serialiser::extracted<std::string>(source.node()));
+}
+} // namespace Serialiser

@@ -3,7 +3,6 @@
 
 #include "math/data2D.h"
 #include "base/messenger.h"
-#include "base/serialiserLibrary.h"
 #include "base/sysFunc.h"
 #include "math/data1D.h"
 #include "math/histogram2D.h"
@@ -323,25 +322,20 @@ void Data2D::operator/=(const double factor)
 // Express as a serialisable value
 void Data2D::serialise(std::string tag, SerialisedValue &target) const
 {
-    target[tag] = Serialisable::table{{"tag", tag_}, {"x", x_}, {"y", y_}, {"values", values_.linearArray()}};
-    if (hasError_)
-        target[tag]["errors"] = errors_.linearArray();
+    Serialiser::put(tag_, "tag", target[tag]);
+    Serialiser::put(x_, "x", target[tag]);
+    Serialiser::put(y_, "y", target[tag]);
+    Serialiser::put(values_.linearArray(), "values", target[tag]);
+    Serialiser::put(errors_.linearArray(), "errors", target[tag]);
 }
 
 // Read values from a serialisable value
-void Data2D::deserialise(const SerialisedValue &node)
+void Data2D::deserialise(const SerialisedValue &source)
 {
-    tag_ = Deserialisable::deser<std::string>(node.at("tag"));
-    x_ = Deserialisable::vector<double>(node.at("x"));
-    y_ = Deserialisable::vector<double>(node.at("y"));
-    values_.initialise(x_.size(), y_.size());
-    values_.linearArray() = Deserialisable::vector<double>(node.at("values"));
+    Serialiser::get(tag_, {"tag", source});
+    Serialiser::get(x_, {"x", source});
+    Serialiser::get(y_, {"y", source});
+    Serialiser::get(values_.linearArray(), {"values", source});
 
-    Deserialisable::optionalOn(node, "errors",
-                               [this](const auto errors)
-                               {
-                                   hasError_ = true;
-                                   errors_.initialise(x_.size(), y_.size());
-                                   errors_.linearArray() = Deserialisable::vector<double>(errors);
-                               });
+    hasError_ = Serialiser::maybe(errors_.linearArray(), {"errors", source});
 }

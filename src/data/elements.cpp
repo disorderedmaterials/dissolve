@@ -3,7 +3,6 @@
 
 #include "data/elements.h"
 #include "base/messenger.h"
-#include "base/serialiserLibrary.h"
 #include "base/sysFunc.h"
 #include <cassert>
 #include <cctype>
@@ -271,18 +270,14 @@ bool isMetallic(Element Z)
 } // namespace Elements
 
 // TOML Conversion
-namespace Serialisable
+namespace Serialiser
 {
-void serialiseOnto(const Elements::Element &elem, std::string tag, SerialisedValue node)
+void put(const Elements::Element &elem, std::string tag, SerialisedValue &target)
 {
-    node[tag] = Elements::symbol(elem).data();
+    target[tag] = Elements::symbol(elem).data();
 }
-}; // namespace Serialisable
-
-namespace Deserialisable
+void get(Elements::Element &elem, const SerialisedValueRef &source)
 {
-void deserialiseOnto(Elements::Element &elem, const SerialisedValue &node)
-{
-    elem = Elements::element(Deserialisable::deser<std::string>(node));
+    elem = Elements::element(Serialiser::extracted<std::string>(source.node()));
 }
-}; // namespace Deserialisable
+}; // namespace Serialiser

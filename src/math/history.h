@@ -4,7 +4,6 @@
 #pragma once
 
 #include "base/serialiser.h"
-#include "base/serialiserLibrary.h"
 #include <functional>
 #include <memory>
 #include <numeric>
@@ -51,20 +50,12 @@ template <class T> class History
      */
     public:
     // Express as a serialisable value
-    void serialise(std::string tag, SerialisedValue &target) const
-    {
-        return Serialisable::vector(history_, tag, target, [&](const auto &itemPtr) { return Serialisable::ser(*itemPtr); });
-    }
+    void serialise(std::string tag, SerialisedValue &target) const { return Serialiser::put(history_, tag, target); }
     // Read values from a serialisable value
-    void deserialise(const SerialisedValue &node)
+    void deserialise(const SerialisedValue &source)
     {
         history_.clear();
-        return Deserialisable::vector(node,
-                                      [&](const auto &value)
-                                      {
-                                          auto &unique = history_.emplace_back(std::make_unique<T>());
-                                          unique->deserialise(value);
-                                      });
+        return Serialiser::get(history_, source);
     }
 };
 
@@ -110,9 +101,8 @@ template <class T> class PODHistory
         if (history_.empty())
             return;
 
-        SerialisedValue data = {{"history", history_}};
-        target[tag] = data;
+        Serialiser::put(history_, "tag", target);
     }
     // Read values from a serialisable value
-    void deserialise(const SerialisedValue &node) { history_ = Deserialisable::vector<T>(node.at("history")); }
+    void deserialise(const SerialisedValue &source) { Serialiser::get(history_, source); }
 };

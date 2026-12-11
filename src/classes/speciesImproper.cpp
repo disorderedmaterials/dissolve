@@ -72,21 +72,47 @@ double SpeciesImproper::force(double phi) const
 // Express as a serialisable value
 void SpeciesImproper::serialise(std::string tag, SerialisedValue &target) const
 {
-    SpeciesIntra<SpeciesImproper, TorsionFunctions>::serialise(tag, target);
-    auto &improper = target.at(tag);
+    Serialiser::put(i_->index(), "i", target[tag]);
+    Serialiser::put(j_->index(), "j", target[tag]);
+    Serialiser::put(k_->index(), "k", target[tag]);
+    Serialiser::put(l_->index(), "l", target[tag]);
 
-    if (i_ && j_ && k_ && l_)
-    {
-        improper["i"] = i_->index();
-        improper["j"] = j_->index();
-        improper["k"] = k_->index();
-        improper["l"] = l_->index();
-    }
+    if (commonTerm_)
+        Serialiser::put(commonTerm_->name(), "common", target[tag]);
+    else
+        Serialiser::put(interactionPotential_, "potential", target[tag]);
 }
 
 // Read values from a serialisable value
-void SpeciesImproper::deserialise(const SerialisedValue &node)
+void SpeciesImproper::deserialise(const SerialisedValue &source)
 {
-    SpeciesIntra<SpeciesImproper, TorsionFunctions>::deserialise(node,
-                                                                 [&](auto &form) { return parent_->getCommonImproper(form); });
+    i_ = &parent_->atom(Serialiser::extracted<int>({"i", source}));
+    j_ = &parent_->atom(Serialiser::extracted<int>({"j", source}));
+    k_ = &parent_->atom(Serialiser::extracted<int>({"k", source}));
+    l_ = &parent_->atom(Serialiser::extracted<int>({"l", source}));
+
+    if (source.contains("common"))
+    {
+        auto optCommon = parent_->getCommonImproper(Serialiser::extracted<std::string>({"common", source}));
+        if (optCommon)
+            commonTerm_ = &optCommon->get();
+    }
+    else
+        Serialiser::maybe(interactionPotential_, {"potential", source});
+}
+
+// Express as a serialisable value
+void CommonImproper::serialise(std::string tag, SerialisedValue &target) const
+{
+    Serialiser::put(name_, "name", target[tag]);
+
+    Serialiser::put(interactionPotential_, "potential", target[tag]);
+}
+
+// Read values from a serialisable value
+void CommonImproper::deserialise(const SerialisedValue &source)
+{
+    Serialiser::get(name_, {"name", source});
+
+    Serialiser::maybe(interactionPotential_, {"potential", source});
 }

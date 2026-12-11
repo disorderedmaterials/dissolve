@@ -117,7 +117,7 @@ class PartialSet : ResolvableContext
     // Express as a serialisable value
     void serialise(std::string tag, SerialisedValue &target) const;
     // Read values from a serialisable value
-    void deserialise(SerialisedValue node);
+    void deserialise(const SerialisedValue &source);
     // Resolve internal resolvable name references with supplied data
     void resolve(const std::map<std::string, const SpeciesBaseNode *> &reachableSpecies) override;
 };

@@ -317,22 +317,26 @@ void Graph::serialise(std::string tag, SerialisedValue &target) const
     }
     if (!nodeData.is_empty())
         result["nodes"] = nodeData;
-    Serialisable::vector(edges_, "edges", result);
+    Serialiser::put(edges_, "edges", result);
 }
 
 // Read values from a serialisable value
-void Graph::deserialise(const SerialisedValue &node)
+void Graph::deserialise(const SerialisedValue &source)
 {
-    Node::deserialise(node);
-    Deserialisable::map(node, "nodes",
-                        [this](const auto name, const auto &value)
-                        {
-                            std::string nodeType = Deserialisable::deser<std::string>(value.at("type"));
-                            auto child = createNode(nodeType, name);
+    Node::deserialise(source);
 
-                            child->deserialise(value);
+    Serialiser::process({"nodes", source},
+                        [&](const auto &name, const auto &data)
+                        {
+                            auto child = createNode(Serialiser::extracted<std::string>(data.at("type")), name);
+                            child->deserialise(data);
                         });
-    Deserialisable::vector(node, "edges", [this](const auto &value) { addEdge(Deserialisable::deser<EdgeDefinition>(value)); });
+
+    if (source.contains("edges"))
+    {
+        for (auto &edgeData : source.at("edges").as_array())
+            addEdge(Serialiser::extracted<EdgeDefinition>(edgeData));
+    }
 }
 
 // Resolve internal resolvable name references with supplied data

@@ -3,7 +3,6 @@
 
 #include "math/integerHistogram1D.h"
 #include "base/messenger.h"
-#include "base/serialiserLibrary.h"
 #include "base/sysFunc.h"
 #include "math/mathFunc.h"
 #include "templates/algorithms.h"
@@ -156,30 +155,28 @@ const Data1D &IntegerHistogram1D::accumulatedData() const { return accumulatedDa
 // Express as a serialisable value
 void IntegerHistogram1D::serialise(std::string tag, SerialisedValue &target) const
 {
-    target[tag] =
-        Serialisable::table{{"zeroCounter", Serialisable::ser(zeroCounter_)}, {"nBinned", nBinned_}, {"nMissed", nMissed_}};
+    Serialiser::put(zeroCounter_, "zeroCounter", target[tag]);
+    Serialiser::put(nBinned_, "nBinned", target[tag]);
+    Serialiser::put(nMissed_, "nMissed", target[tag]);
 
-    if (minimum_)
-        target[tag]["minimum"] = *minimum_;
-    if (maximum_)
-        target[tag]["maximum"] = *maximum_;
+    Serialiser::put(minimum_, "minimum", target);
+    Serialiser::put(maximum_, "maximum", target);
 
-    Serialisable::map(averages_, "averages", target);
+    Serialiser::put(averages_, "averages", target);
 }
 
 // Read values from a serialisable value
-void IntegerHistogram1D::deserialise(const SerialisedValue &node)
+void IntegerHistogram1D::deserialise(const SerialisedValue &source)
 {
     clear();
 
-    Deserialisable::getIfPresent<int>(node, "minimum", minimum_);
-    Deserialisable::getIfPresent<int>(node, "maximum", maximum_);
+    Serialiser::get(minimum_, {"minimum", source});
+    Serialiser::get(maximum_, {"maximum", source});
 
-    nBinned_ = Deserialisable::deser<long>(node.at("nBinned"));
-    nMissed_ = Deserialisable::deser<long>(node.at("nMissed"));
-    zeroCounter_ = Deserialisable::deser<SampledDouble>(node.at("nMissed"));
-    Deserialisable::map(node, "averages",
-                        [&](const auto &key, const auto &value) { averages_[std::stoi(key)].deserialise(value); });
+    Serialiser::get(nBinned_, {"nBinned", source});
+    Serialiser::get(nMissed_, {"nMissed", source});
+    Serialiser::get(zeroCounter_, {"zeroCounter", source});
+    Serialiser::get(averages_, {"averages", source});
 
     updateAccumulatedData();
 }

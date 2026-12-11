@@ -3,7 +3,6 @@
 
 #include "math/sampledVector.h"
 #include "base/messenger.h"
-#include "base/serialiserLibrary.h"
 #include "templates/algorithms.h"
 #include <cmath>
 
@@ -178,14 +177,17 @@ void SampledVector::operator/=(double x)
 // Express as a serialisable value
 void SampledVector::serialise(std::string tag, SerialisedValue &target) const
 {
-    target[tag] = Serialisable::table{{"count", count_}, {"mean", mean_}, {"stDev", stDev_}, {"m2", m2_}};
+    Serialiser::put(count_, "count", target[tag]);
+    Serialiser::put(mean_, "mean", target[tag]);
+    Serialiser::put(stDev_, "stDev", target[tag]);
+    Serialiser::put(m2_, "m2", target[tag]);
 }
 
 // Read values from a serialisable value
-void SampledVector::deserialise(const SerialisedValue &node)
+void SampledVector::deserialise(const SerialisedValue &source)
 {
-    count_ = Deserialisable::deser<int>(node.at("count"));
-    mean_ = Deserialisable::vector<double>(node.at("mean"));
-    stDev_ = Deserialisable::vector<double>(node.at("stDev"));
-    m2_ = Deserialisable::vector<double>(node.at("m2"));
+    Serialiser::get(count_, {"count", source});
+    Serialiser::get(mean_, {"mean", source});
+    Serialiser::get(stDev_, {"stDev", source});
+    Serialiser::get(m2_, source.at("m2"));
 }

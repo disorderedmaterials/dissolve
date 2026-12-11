@@ -467,3 +467,10 @@ double totalXS(Isotope tope);
 // Return absorption cross section for thermal (2200 m/s) neutron (barn) of specified isotope
 double absorptionXS(Isotope tope);
 }; // namespace Sears91
+
+// TOML Conversion
+namespace Serialiser
+{
+void put(const Sears91::Isotope &tope, std::string tag, SerialisedValue &target);
+void get(Sears91::Isotope &tope, const SerialisedValueRef &source);
+}; // namespace Serialiser

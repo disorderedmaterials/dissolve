@@ -3,7 +3,6 @@
 
 #include "expression/variable.h"
 #include "base/messenger.h"
-#include "base/serialiserLibrary.h"
 #include <cstring>
 
 ExpressionVariable::ExpressionVariable(const ExpressionValue &value)
@@ -62,12 +61,13 @@ ExpressionValue *ExpressionVariable::valuePointer() { return &value_; }
 // Express as a serialisable value
 void ExpressionVariable::serialise(std::string tag, SerialisedValue &target) const
 {
-    target[tag] = Serialisable::table{{"name", Serialisable::ser(baseName_)}, {"value", Serialisable::ser(value_)}};
+    Serialiser::put(baseName_, "name", target[tag]);
+    Serialiser::put(value_, "value", target[tag]);
 }
 
 // Read values from a serialisable value
-void ExpressionVariable::deserialise(const SerialisedValue &node)
+void ExpressionVariable::deserialise(const SerialisedValue &source)
 {
-    value_ = Deserialisable::deser<ExpressionValue>(node.at("value"));
-    setBaseName(Deserialisable::deser<std::string>(node.at("name")));
+    Serialiser::get(value_, {"value", source});
+    setBaseName(Serialiser::extracted<std::string>({"name", source}));
 }

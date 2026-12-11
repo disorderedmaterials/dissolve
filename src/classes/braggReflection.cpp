@@ -2,7 +2,6 @@
 // Copyright (c) 2026 Team Dissolve and contributors
 
 #include "classes/braggReflection.h"
-#include "base/serialiserLibrary.h"
 
 BraggReflectionVector::BraggReflectionVector(const BraggReflectionVector &other) : reflections_(other.reflections_) {}
 
@@ -36,20 +35,11 @@ const BraggReflection &BraggReflectionVector::operator[](int i) const { return r
 // Express as a serialisable value
 void BraggReflectionVector::serialise(std::string tag, SerialisedValue &target) const
 {
-    Serialisable::vector(reflections_, tag, target);
+    Serialiser::put(reflections_, tag, target);
 }
 
 // Read values from a serialisable value
-void BraggReflectionVector::deserialise(const SerialisedValue &node)
-{
-    reflections_.clear();
-    return Deserialisable::vector(node,
-                                  [&](const auto &value)
-                                  {
-                                      auto &reflection = reflections_.emplace_back();
-                                      reflection.deserialise(value);
-                                  });
-}
+void BraggReflectionVector::deserialise(const SerialisedValue &source) { return Serialiser::get(reflections_, source); }
 
 BraggReflection::BraggReflection() {}
 
@@ -141,13 +131,13 @@ const Vector3i &BraggReflection::hkl() const { return hkl_; }
  */
 
 // Read values from a serialisable value
-void BraggReflection::deserialise(const SerialisedValue &node)
+void BraggReflection::deserialise(const SerialisedValue &source)
 {
-    index_ = Deserialisable::deser<int>(node.at("index"));
-    q_ = Deserialisable::deser<double>(node.at("q"));
-    nKVectors_ = Deserialisable::deser<int>(node.at("nKVectors"));
+    Serialiser::get(index_, {"index", source});
+    Serialiser::get(q_, {"q", source});
+    Serialiser::get(nKVectors_, {"nKVectors", source});
     hkl_.zero();
-    hkl_.deserialise(node);
+    hkl_.deserialise(source);
 }
 
 // Express as a serialisable value

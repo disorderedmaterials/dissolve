@@ -65,19 +65,15 @@ const KeyedVector<const AtomType *, Sears91::Isotope> &Isotopologue::isotopes() 
 // Express as a serialisable value
 void Isotopologue::serialise(std::string tag, SerialisedValue &target) const
 {
-    auto &result = target[tag];
-    for (auto &&[type, isotope] : isotopes_)
-        result[type->name().data()] = Sears91::A(isotope);
+    Serialiser::put(name_, "name", target[tag]);
+    Serialiser::put(isotopes_, "isotopes", target[tag], [](const auto &atomType) { return std::string(atomType->name()); });
 }
 
 // Read values from a serialisable value
-void Isotopologue::deserialise(const SerialisedValue &node)
+void Isotopologue::deserialise(const SerialisedValue &source)
 {
-    for (auto &[name, value] : node.as_table())
-    {
-        if (value.is_string())
-            continue;
-        auto at = parent_->findAtomType(name);
-        setAtomTypeIsotope(at, Sears91::isotope(at->Z(), value.as_integer()));
-    }
+    Serialiser::get(name_, {"name", source});
+
+    Serialiser::get(isotopes_, {"isotopes", source},
+                    [this](const auto &atomTypeName) { return parent_->findAtomType(atomTypeName); });
 }

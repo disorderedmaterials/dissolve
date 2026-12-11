@@ -34,4 +34,4 @@ bool InputsNode::shouldSerialise() const { return false; }
 void InputsNode::serialise(std::string tag, SerialisedValue &target) const {}
 
 // Read values from a serialisable value
-void InputsNode::deserialise(const SerialisedValue &node) {};
+void InputsNode::deserialise(const SerialisedValue &source) {};

@@ -3,7 +3,6 @@
 
 #include "math/sampledData1D.h"
 #include "base/messenger.h"
-#include "base/serialiserLibrary.h"
 #include "math/histogram1D.h"
 #include "templates/algorithms.h"
 #include <cassert>
@@ -151,13 +150,13 @@ void SampledData1D::operator+=(const std::vector<double> &source)
 // Express as a serialisable value
 void SampledData1D::serialise(std::string tag, SerialisedValue &target) const
 {
-    target[tag] = Serialisable::table{{"x", x_}};
-    values_.serialise("values", target[tag]);
+    Serialiser::put(x_, "x", target[tag]);
+    Serialiser::put(values_, "values", target[tag]);
 }
 
 // Read values from a serialisable value
-void SampledData1D::deserialise(const SerialisedValue &node)
+void SampledData1D::deserialise(const SerialisedValue &source)
 {
-    x_ = Deserialisable::vector<double>(node.at("x"));
-    values_.deserialise(node.at("values"));
+    Serialiser::get(x_, {"x", source});
+    Serialiser::get(values_, {"values", source});
 }

@@ -4,6 +4,7 @@
 #pragma once
 
 #include "base/messenger.h"
+#include "base/serialiser.h"
 #include "base/sysFunc.h"
 #include "templates/algorithms.h"
 #include <string>
@@ -144,3 +145,42 @@ template <class Functions> class InteractionPotential
                            [&](const auto &value) { return std::format("{}={}", Functions::parameter(form(), id++), value); });
     }
 };
+#include <iostream>
+// TOML Conversion
+namespace Serialiser
+{
+template <class Functions> void put(const InteractionPotential<Functions> &potential, std::string tag, SerialisedValue &target)
+{
+    SerialisedValue result;
+    Serialiser::put(potential.form(), "form", result);
+
+    if (!potential.parameters().empty())
+    {
+        SerialisedValue potentialParameters;
+        auto index = 0;
+        for (auto &value : potential.parameters())
+        {
+            std::cout << std::format(" param = {}\n", Functions::parameter(potential.form(), index));
+            potentialParameters[Functions::parameter(potential.form(), index++)] = value;
+        }
+        result["parameters"] = potentialParameters;
+    }
+
+    target[tag] = result;
+    std::cout << result << std::endl;
+}
+template <class Functions> void get(InteractionPotential<Functions> &potential, const SerialisedValueRef &source)
+{
+    typename Functions::Form form;
+    Serialiser::get(form, {"form", source.node()});
+
+    std::string parameters;
+    if (source.node().contains("parameters"))
+    {
+        for (auto &[key, value] : source.node().at("parameters").as_table())
+            parameters += key + "=" + std::to_string(value.as_floating()) + " ";
+    }
+    printf("PARAMS = %s\n", parameters.c_str());
+    potential.setFormAndParameters(form, parameters);
+}
+} // namespace Serialiser

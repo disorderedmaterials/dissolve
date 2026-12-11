@@ -1,226 +1,237 @@
-
 [species]
 name = "Water"
 
-[species.atomTypes]
-
-[species.atomTypes.LP]
-z = "Phantom"
-charge = 0.0
-form = "Undefined"
-
-[species.atomTypes.HW]
-z = "H"
-charge = 0.41
-form = "LJ"
-exchangeable = true
-
-[species.atomTypes.HW.parameters]
-epsilon = 0.0
-sigma = 0.0
-
-
-[species.atomTypes.OW]
+[[species.atomTypes]]
+name = "OW"
 z = "O"
 charge = -0.82
+exchangeable = false
+
+[species.atomTypes.potential]
 form = "LJ"
 
-[species.atomTypes.OW.parameters]
+[species.atomTypes.potential.parameters]
 epsilon = 0.6503
 sigma = 3.165492
 
+[[species.atomTypes]]
+name = "HW"
+z = "H"
+charge = 0.41
+exchangeable = true
+
+[species.atomTypes.potential]
+form = "LJ"
+
+[species.atomTypes.potential.parameters]
+epsilon = 0.0
+sigma = 0.0
+
+[[species.atomTypes]]
+name = "LP"
+z = "Phantom"
+charge = 0.0
+exchangeable = false
+
+[species.atomTypes.potential]
+form = "Undefined"
 
 [[species.atoms]]
 index = 0
 z = "O"
-r = [
-0.0,
-0.0,
-0.0,
-]
+r = [0.0, 0.0, 0.0]
 q = -0.82
 type = "OW"
+
 [[species.atoms]]
 index = 1
 z = "H"
-r = [
-1.0,
-0.0,
-0.0,
-]
+r = [1.0, 0.0, 0.0]
 q = 0.41
 type = "HW"
+
 [[species.atoms]]
 index = 2
 z = "H"
-r = [
--0.394583,
-0.91886,
-0.0,
-]
+r = [-0.394583, 0.91886, 0.0]
 q = 0.41
 type = "HW"
+
 [[species.atoms]]
 index = 3
 z = "Phantom"
-r = [
-0.07352,
-0.876068,
--1.00651,
-]
+r = [0.07352, 0.876068, -1.00651]
 q = 0.0
 type = "LP"
+
 [[species.atoms]]
 index = 4
 z = "Phantom"
-r = [
-0.090574,
--0.923786,
--0.96084,
-]
+r = [0.090574, -0.923786, -0.96084]
 q = 0.0
 type = "LP"
 
-[species.commonBonds]
+[[species.commonBonds]]
+name = "HW-OW"
 
-[species.commonBonds.LP-OW]
+[species.commonBonds.potential]
 form = "Harmonic"
 
-[species.commonBonds.LP-OW.parameters]
-k = 300.0
-eq = 0.995
-
-[species.commonBonds.HW-OW]
-form = "Harmonic"
-
-[species.commonBonds.HW-OW.parameters]
+[species.commonBonds.potential.parameters]
 k = 4431.53
 eq = 1.0
 
+[[species.commonBonds]]
+name = "LP-OW"
 
+[species.commonBonds.potential]
+form = "Harmonic"
+
+[species.commonBonds.potential.parameters]
+k = 300.0
+eq = 0.995
 
 [[species.bonds]]
-common = "HW-OW"
 i = 0
 j = 1
-[[species.bonds]]
 common = "HW-OW"
+
+[[species.bonds]]
 i = 0
 j = 2
+common = "HW-OW"
+
 [[species.bonds]]
-common = "LP-OW"
 i = 0
 j = 3
-[[species.bonds]]
 common = "LP-OW"
+
+[[species.bonds]]
 i = 0
 j = 4
+common = "LP-OW"
 
-[species.commonAngles]
+[[species.commonAngles]]
+name = "HW-OW-HW"
 
-[species.commonAngles.LP-OW-LP]
+[species.commonAngles.potential]
 form = "Harmonic"
 
-[species.commonAngles.LP-OW-LP.parameters]
-k = 40.0
-eq = 109.5
-
-[species.commonAngles.HW-OW-LP]
-form = "Harmonic"
-
-[species.commonAngles.HW-OW-LP.parameters]
-k = 40.0
-eq = 109.5
-
-
-[species.commonAngles.HW-OW-HW]
-form = "Harmonic"
-
-[species.commonAngles.HW-OW-HW.parameters]
+[species.commonAngles.potential.parameters]
 k = 317.5656
 eq = 113.24
 
+[[species.commonAngles]]
+name = "HW-OW-LP"
 
+[species.commonAngles.potential]
+form = "Harmonic"
+
+[species.commonAngles.potential.parameters]
+k = 40.0
+eq = 109.5
+
+[[species.commonAngles]]
+name = "LP-OW-LP"
+
+[species.commonAngles.potential]
+form = "Harmonic"
+
+[species.commonAngles.potential.parameters]
+k = 40.0
+eq = 109.5
 
 [[species.angles]]
-common = "HW-OW-HW"
 i = 1
 j = 0
 k = 2
+common = "HW-OW-HW"
+
 [[species.angles]]
-common = "HW-OW-LP"
 i = 1
 j = 0
 k = 3
-[[species.angles]]
 common = "HW-OW-LP"
+
+[[species.angles]]
 i = 1
 j = 0
 k = 4
-[[species.angles]]
 common = "HW-OW-LP"
+
+[[species.angles]]
 i = 2
 j = 0
 k = 3
-[[species.angles]]
 common = "HW-OW-LP"
+
+[[species.angles]]
 i = 2
 j = 0
 k = 4
+common = "HW-OW-LP"
+
 [[species.angles]]
-common = "LP-OW-LP"
 i = 3
 j = 0
 k = 4
+common = "LP-OW-LP"
 
-[species.isotopologues]
+[[species.isotopologues]]
+name = "D2O"
 
-[species.isotopologues.D2O]
-HW = 2
-OW = 0
+[species.isotopologues.isotopes]
+OW = 21
+HW = 3
 
-
-[species.sites]
-
-[species.sites.Origin]
-originAtoms = [
-1,
-]
-xAxisAtoms = [
-0,
-2,
-]
-yAxisAtoms = [
-2,
-]
-
-[species.sites.O]
-originAtoms = [
-1,
-]
-
-[species.sites.H]
-type = "Dynamic"
-element = [
-"H",
-]
-
-[species.sites.H1]
-originAtoms = [
-0,
-]
-
-[species.sites.H2]
-originAtoms = [
-2,
-]
-
-[species.sites.COM]
+[[species.sites]]
+name = "COM"
+type = "Static"
 originMassWeighted = true
-originAtoms = [
-0,
-1,
-2,
-]
+originAtoms = [0, 1, 2]
+xAxisAtoms = [0, 1, 2]
+yAxisAtoms = [0, 1, 2]
+
+[[species.sites]]
+name = "H2"
+type = "Static"
+originMassWeighted = false
+originAtoms = [2]
+xAxisAtoms = [2]
+yAxisAtoms = [2]
+
+[[species.sites]]
+name = "H1"
+type = "Static"
+originMassWeighted = false
+originAtoms = [0]
+xAxisAtoms = [0]
+yAxisAtoms = [0]
+
+[[species.sites]]
+name = "H"
+type = "Dynamic"
+originMassWeighted = false
+elements = ["H"]
+
+[[species.sites]]
+name = "O"
+type = "Static"
+originMassWeighted = false
+originAtoms = [1]
+xAxisAtoms = [1]
+yAxisAtoms = [1]
+
+[[species.sites]]
+name = "Origin"
+type = "Static"
+originMassWeighted = false
+originAtoms = [1]
+xAxisAtoms = [0, 2]
+yAxisAtoms = [2]
+
+[species.box]
+lengths = [6.91441e-310, 1.05038e-320, 6.91441e-310]
+angles = [0.0, 6.91441e-310, 2.09209e-317]
 
 

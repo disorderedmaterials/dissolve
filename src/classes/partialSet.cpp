@@ -469,31 +469,30 @@ void PartialSet::serialise(std::string tag, SerialisedValue &target) const
 {
     auto &result = target[tag];
 
-    result["realSpeciesPopulations"] = Serialisable::vector(realSpeciesPopulations_);
+    Serialiser::put(realSpeciesPopulations_, "realSpeciesPopulations", result);
 
     partials_.serialise("partials", result);
     boundPartials_.serialise("boundPartials", result);
     unboundPartials_.serialise("unboundPartials", result);
 
-    result["total"] = Serialisable::ser(total_);
-    result["boundTotal"] = Serialisable::ser(boundTotal_);
-    result["unboundTotal"] = Serialisable::ser(unboundTotal_);
+    Serialiser::put(total_, "total", result);
+    Serialiser::put(boundTotal_, "boundTotal", result);
+    Serialiser::put(unboundTotal_, "unboundTotal", result);
 }
 
 // Read values from a serialisable value
-void PartialSet::deserialise(SerialisedValue node)
+void PartialSet::deserialise(const SerialisedValue &source)
 {
     // Real species populations
-    Deserialisable::map(node, "realSpeciesPopulations", [&](const std::string &name, const SerialisedValue &population)
-                        { realSpeciesPopulations_[name] = population.as_floating(); });
+    Serialiser::get(realSpeciesPopulations_, {"realSpeciesPopulations", source});
 
-    partials_.deserialise(node["partials"]);
-    boundPartials_.deserialise(node["boundPartials"]);
-    unboundPartials_.deserialise(node["unboundPartials"]);
+    partials_.deserialise(source.at("partials"));
+    boundPartials_.deserialise(source.at("boundPartials"));
+    unboundPartials_.deserialise(source.at("unboundPartials"));
 
-    total_.deserialise(node["total"]);
-    boundTotal_.deserialise(node["boundTotal"]);
-    unboundTotal_.deserialise(node["unboundTotal"]);
+    Serialiser::get(total_, {"total", source});
+    Serialiser::get(boundTotal_, {"boundTotal", source});
+    Serialiser::get(unboundTotal_, {"unboundTotal", source});
 }
 
 // Resolve internal resolvable name references with supplied data

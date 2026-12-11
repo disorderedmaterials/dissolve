@@ -3,7 +3,6 @@
 
 #include "math/data1D.h"
 #include "base/messenger.h"
-#include "base/serialiserLibrary.h"
 #include "base/sysFunc.h"
 #include "templates/algorithms.h"
 #include <cassert>
@@ -419,23 +418,17 @@ void Data1D::operator/=(const double factor)
 // Express as a serialisable value
 void Data1D::serialise(std::string tag, SerialisedValue &target) const
 {
-    SerialisedValue result = Serialisable::table{{"tag", tag_}, {"x", x_}, {"y", values_}};
-    if (hasError_)
-        result["errors"] = errors_;
-    target[tag] = result;
+    Serialiser::put(tag_, "tag", target[tag]);
+    Serialiser::put(x_, "x", target[tag]);
+    Serialiser::put(values_, "values", target[tag]);
+    Serialiser::put(errors_, "errors", target[tag]);
 }
 
 // Read values from a serialisable value
-void Data1D::deserialise(const SerialisedValue &node)
+void Data1D::deserialise(const SerialisedValue &source)
 {
-    tag_ = Deserialisable::deser<std::string>(node.at("tag"));
-    x_ = Deserialisable::vector<double>(node.at("x"));
-    values_ = Deserialisable::vector<double>(node.at("y"));
-
-    Deserialisable::optionalOn(node, "errors",
-                               [this](const auto errors)
-                               {
-                                   hasError_ = true;
-                                   errors_ = Deserialisable::vector<double>(errors);
-                               });
+    Serialiser::get(tag_, {"tag", source});
+    Serialiser::get(x_, {"x", source});
+    Serialiser::get(values_, {"values", source});
+    hasError_ = Serialiser::maybe(errors_, {"errors", source});
 }

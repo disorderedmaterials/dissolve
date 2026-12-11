@@ -2,7 +2,6 @@
 // Copyright (c) 2026 Team Dissolve and contributors
 
 #include "classes/pairPotentialOverride.h"
-#include "base/serialiserLibrary.h"
 #include "classes/atomType.h"
 
 PairPotentialOverride::PairPotentialOverride() : interactionPotential_(Functions1D::Form::None) {}
@@ -71,25 +70,25 @@ void PairPotentialOverride::serialise(std::string tag, SerialisedValue &target) 
 }
 
 // Read values from a serialisable value
-void PairPotentialOverride::deserialise(const SerialisedValue &node)
+void PairPotentialOverride::deserialise(const SerialisedValue &source)
 {
-    matchI_ = Deserialisable::deser<std::string>(node.at("matchI"));
-    matchJ_ = Deserialisable::deser<std::string>(node.at("matchJ"));
+    Serialiser::get(matchI_, {"matchI", source});
+    Serialiser::get(matchJ_, {"matchJ", source});
 
-    Deserialisable::optionalOn(node, "type", [this](const auto node)
-                               { type_ = pairPotentialOverrideTypes().enumeration(std::string(node.as_string())); });
-
-    Deserialisable::optionalOn(
-        node, "form", [this](const auto node)
-        { interactionPotential_.setForm(Functions1D::forms().enumeration(std::string(node.as_string()))); });
-
-    Deserialisable::optionalOn(node, "parameters",
-                               [this](const auto node)
-                               {
-                                   auto &parameters = Functions1D::parameters(interactionPotential_.form());
-                                   std::vector<double> values;
-                                   std::transform(parameters.begin(), parameters.end(), std::back_inserter(values),
-                                                  [&node](const auto parameter) { return node.at(parameter).as_floating(); });
-                                   interactionPotential_.setFormAndParameters(interactionPotential_.form(), values);
-                               });
+    // Serialiser::optionalOn(source, "type", [this](const auto node)
+    //                          { type_ = pairPotentialOverrideTypes().enumeration(std::string(node.as_string())); });
+    //
+    // Serialiser::optionalOn(
+    //     source, "form", [this](const auto node)
+    //     { interactionPotential_.setForm(Functions1D::forms().enumeration(std::string(node.as_string()))); });
+    //
+    // Serialiser::optionalOn(source, "parameters",
+    //                          [this](const auto node)
+    //                          {
+    //                              auto &parameters = Functions1D::parameters(interactionPotential_.form());
+    //                              std::vector<double> values;
+    //                              std::transform(parameters.begin(), parameters.end(), std::back_inserter(values),
+    //                                             [&node](const auto parameter) { return node.at(parameter).as_floating(); });
+    //                              interactionPotential_.setFormAndParameters(interactionPotential_.form(), values);
+    //                          });
 }

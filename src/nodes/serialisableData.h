@@ -4,7 +4,6 @@
 #pragma once
 
 #include "base/serialiser.h"
-#include "base/serialiserLibrary.h"
 #include "templates/algorithms.h"
 
 // Base type for serialisable data
@@ -30,7 +29,7 @@ class SerialisableData
     // Express as a serialised value
     virtual SerialisedValue serialise() const { return {}; }
     // Read from a serialised value
-    virtual void deserialise(const SerialisedValue &node) {}
+    virtual void deserialise(const SerialisedValue &source) {}
     // Resolve named data
     virtual void resolve(const std::map<std::string, const SpeciesBaseNode *> &reachableSpecies) {}
 };
@@ -42,24 +41,9 @@ template <typename DataClass> class SerialisableClass : public SerialisableData
     // Optional Vector of Serialisable
     SerialisableClass(std::string_view key, DataClass &targetData)
         requires(is_optional<DataClass> && is_instance_of_v<typename DataClass::value_type, std::vector> &&
-                 Serialisable::Serialisable<typename DataClass::value_type::value_type>)
-        : SerialisableData(key), data_(targetData), dataSerialiser_(
-                                                        [&]()
-                                                        {
-                                                            return Serialisable::vector(data_.value(),
-                                                                                        [&](const auto &item)
-                                                                                        {
-                                                                                            SerialisedValue outer;
-                                                                                            item.serialise("inner", outer);
-                                                                                            return outer["inner"];
-                                                                                        });
-                                                        }),
-          dataDeserialiser_(
-              [&](const SerialisedValue &value)
-              {
-                  targetData.emplace();
-                  Deserialisable::vector(value, [&](const auto &node) { data_->emplace_back().deserialise(node); });
-              }),
+                 Serialiser::Serialisable<typename DataClass::value_type::value_type>)
+        : SerialisableData(key), data_(targetData), dataSerialiser_([&]() { return Serialiser::extracted(data_.value()); }),
+          dataDeserialiser_([&](const SerialisedValue &value) { Serialiser::get(data_, value); }),
           dataChecker_([&]() { return targetData.has_value() && !targetData.value().empty(); }),
           dataResolver_(
               [&](const std::map<std::string, const SpeciesBaseNode *> &reachableSpecies)
@@ -72,8 +56,12 @@ template <typename DataClass> class SerialisableClass : public SerialisableData
     }
     // Optional Serialisable
     SerialisableClass(std::string_view key, DataClass &targetData)
-        requires(is_optional<DataClass> && Serialisable::Serialisable<typename DataClass::value_type>)
-        : SerialisableData(key), data_(targetData), dataSerialiser_([&]() { return Serialisable::ser(data_.value()); }),
+        requires(is_optional<DataClass> && Serialiser::Serialisable<typename DataClass::value_type>)
+        : SerialisableData(key), data_(targetData), dataSerialiser_(
+                                                        [&]()
+                                                        {
+                                                            return SerialisedValue(); /* Serialiser::ser(data_.value()); */
+                                                        }),
           dataDeserialiser_(
               [&](const SerialisedValue &value)
               {
@@ -91,24 +79,9 @@ template <typename DataClass> class SerialisableClass : public SerialisableData
     }
     // Vector of Serialisable
     SerialisableClass(std::string_view key, DataClass &targetData)
-        requires(is_instance_of_v<DataClass, std::vector> && Serialisable::Serialisable<typename DataClass::value_type>)
-        : SerialisableData(key), data_(targetData), dataSerialiser_(
-                                                        [&]()
-                                                        {
-                                                            return Serialisable::vector(data_,
-                                                                                        [&](const auto &item)
-                                                                                        {
-                                                                                            SerialisedValue outer;
-                                                                                            item.serialise("inner", outer);
-                                                                                            return outer["inner"];
-                                                                                        });
-                                                        }),
-          dataDeserialiser_(
-              [&](const SerialisedValue &value)
-              {
-                  data_.clear();
-                  Deserialisable::vector(value, [&](const auto &node) { data_.emplace_back().deserialise(node); });
-              }),
+        requires(is_instance_of_v<DataClass, std::vector> && Serialiser::Serialisable<typename DataClass::value_type>)
+        : SerialisableData(key), data_(targetData), dataSerialiser_([&]() { return Serialiser::extracted(data_.value()); }),
+          dataDeserialiser_([&](const SerialisedValue &value) { Serialiser::get(data_, value); }),
           dataChecker_([&]() { return !targetData.empty(); }),
           dataResolver_(
               [&](const std::map<std::string, const SpeciesBaseNode *> &reachableSpecies)
@@ -121,7 +94,7 @@ template <typename DataClass> class SerialisableClass : public SerialisableData
     }
     // Serialisable
     SerialisableClass(std::string_view key, DataClass &value)
-        requires(!is_optional<DataClass> && Serialisable::Serialisable<DataClass>)
+        requires(!is_optional<DataClass> && Serialiser::Serialisable<DataClass>)
         : SerialisableData(key), data_(value), dataResolver_(
                                                    [&](const std::map<std::string, const SpeciesBaseNode *> &reachableSpecies)
                                                    {
@@ -140,10 +113,13 @@ template <typename DataClass> class SerialisableClass : public SerialisableData
     DataClass &data_;
     // Serialiser for target data
     using DataSerialiser = std::function<SerialisedValue()>;
-    DataSerialiser dataSerialiser_{[&]() { return Serialisable::ser(data_); }};
+    DataSerialiser dataSerialiser_{[&]()
+                                   {
+                                       return SerialisedValue(); /*Serialiser::ser(data_); */
+                                   }};
     // Deserialiser for target data
     using DataDeserialiser = std::function<void(const SerialisedValue &value)>;
-    DataDeserialiser dataDeserialiser_{[&](const SerialisedValue &value) { Deserialisable::deserialiseOnto(data_, value); }};
+    DataDeserialiser dataDeserialiser_{[&](const SerialisedValue &value) { Serialiser::get(data_, value); }};
     // Value checker for data, returning whether there is actually data to write
     using ValueChecker = std::function<bool()>;
     ValueChecker dataChecker_{[&]() { return true; }};
@@ -160,7 +136,7 @@ template <typename DataClass> class SerialisableClass : public SerialisableData
     // Express as a serialised value
     SerialisedValue serialise() const { return dataSerialiser_(); }
     // Read from a serialised value
-    void deserialise(const SerialisedValue &node) { dataDeserialiser_(node); }
+    void deserialise(const SerialisedValue &source) { dataDeserialiser_(source); }
     // Resolve named data
     void resolve(const std::map<std::string, const SpeciesBaseNode *> &reachableSpecies) override
     {

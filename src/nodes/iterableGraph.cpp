@@ -84,7 +84,7 @@ LoopEdge *IterableGraph::findLoopEdge(const EdgeDefinition &definition) const
 }
 
 // Add edge between nodes
-bool IterableGraph::addLoopEdge(std::unique_ptr<Edge> edge, std::string_view source)
+bool IterableGraph::addLoopEdge(std::unique_ptr<Edge> edge)
 {
     return loopEdges_.emplace_back(LoopEdge::makeLoopEdge(edge.release(), proxyInputs())).get() != nullptr;
 }
@@ -115,7 +115,7 @@ bool IterableGraph::addEdge(const EdgeDefinition &definition)
     if (!edge)
         return false;
 
-    return addLoopEdge(std::move(edge), definition.sourceOutput);
+    return addLoopEdge(std::move(edge));
 }
 
 // Remove edge between nodes
@@ -163,22 +163,24 @@ void IterableGraph::serialise(std::string tag, SerialisedValue &target) const
 {
     Graph::serialise(tag, target);
     auto &result = target[tag];
-    Serialisable::vector(loopEdges_, "loopEdges", result);
+    Serialiser::put(loopEdges_, "loopEdges", result);
 }
 
 // Read values from a serialisable value
-void IterableGraph::deserialise(const SerialisedValue &node)
+void IterableGraph::deserialise(const SerialisedValue &source)
 {
-    Graph::deserialise(node);
-    Deserialisable::vector(node, "loopEdges",
-                           [this](const auto &value)
-                           {
-                               auto edgeDefinition = Deserialisable::deser<EdgeDefinition>(value);
-                               auto edge = Edge::create(this, {edgeDefinition.sourceNode, edgeDefinition.sourceOutput,
-                                                               "LoopBacks", edgeDefinition.targetInput});
-                               if (!edge)
-                                   return false;
+    Graph::deserialise(source);
 
-                               return addLoopEdge(std::move(edge), value.at("sourceOutput").as_string());
-                           });
+    // TODO Needs refactor of LoopEdge if we want to use Deserialiser functions
+    if (source.contains("loopEdges"))
+        for (auto &loopEdgeNode : source.at("loopEdges").as_array())
+        {
+            auto edgeDefinition = Serialiser::extracted<EdgeDefinition>(loopEdgeNode);
+            auto edge = Edge::create(
+                this, {edgeDefinition.sourceNode, edgeDefinition.sourceOutput, "LoopBacks", edgeDefinition.targetInput});
+            if (!edge)
+                continue;
+
+            addLoopEdge(std::move(edge));
+        }
 }

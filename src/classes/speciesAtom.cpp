@@ -2,7 +2,6 @@
 // Copyright (c) 2026 Team Dissolve and contributors
 
 #include "classes/speciesAtom.h"
-#include "base/serialiserLibrary.h"
 #include "classes/atomType.h"
 #include "classes/box.h"
 #include "classes/speciesBond.h"
@@ -168,30 +167,19 @@ AtomBase::ScaledInteractionDefinition SpeciesAtom::scaling(const AtomBase *j) co
 // Express as a serialisable value
 void SpeciesAtom::serialise(std::string tag, SerialisedValue &target) const
 {
-    target[tag] = Serialisable::table{
-        {"index", index_}, {"z", Serialisable::ser(Elements::symbol(Z_))}, {"r", Serialisable::ser(r_)}, {"q", q_}};
+    AtomBase::serialise(tag, target);
+
     if (atomType_)
         target[tag]["type"] = atomType_->name().data();
 }
 
 // Read values from a serialisable value
-void SpeciesAtom::deserialise(const SerialisedValue &node)
+void SpeciesAtom::deserialise(const SerialisedValue &source)
 {
-    index_ = Deserialisable::deser<int>(node.at("index"));
+    AtomBase::deserialise(source);
 
-    set(Elements::element(Deserialisable::deser<std::string>(node.at("z"))), Deserialisable::deser<Vector3>(node.at("r")),
-        Deserialisable::deser_or<double>(node, "q", 0));
-
-    Deserialisable::optionalOn(node, "type",
-                               [&](const auto innerNode)
-                               {
-                                   if (Z_ == Elements::Unknown)
-                                       return;
-                                   std::string name = Deserialisable::deser<std::string>(innerNode);
-                                   atomType_ = parent_->findAtomType(name);
-                                   if (atomType_ == nullptr)
-                                       atomType_ = parent_->addAtomType(Z_, name);
-                               });
+    if (Z_ != Elements::Unknown && source.contains("type"))
+        atomType_ = parent_->findAtomType(Serialiser::extracted<std::string>({"type", source}));
 }
 
 const std::shared_ptr<Molecule> &SpeciesAtom::molecule() const

@@ -2,7 +2,6 @@
 // Copyright (c) 2026 Team Dissolve and contributors
 
 #include "classes/isotopologueSet.h"
-#include "base/serialiserLibrary.h"
 #include "nodes/structure/speciesBase.h"
 
 IsotopologueSet::IsotopologueSet(const std::vector<std::pair<const Isotopologue *, double>> &topes)
@@ -94,25 +93,28 @@ void IsotopologueSet::serialise(std::string tag, SerialisedValue &target) const
     if (isotopologues_.size() == 0)
         return;
 
-    SerialisedValue value;
-    value["set"] =
-        Serialisable::vector(isotopologues_, [](const auto &topes)
-                             { return Serialisable::vector(topes, [](const auto isoWeight) { return isoWeight; }); });
-    target[tag] = value;
+    throw(std::runtime_error("Serialisation of IsotopologueSet does not currently exist.\n"));
+
+    // SerialisedValue value;
+    // value["set"] = Serialiser::vector(isotopologues_, [](const auto &topes)
+    // { return Serialiser::vector(topes, [](const auto isoWeight) { return isoWeight; }); });
+    // target[tag] = value;
 }
 
 // Read values from a serialisable value
-void IsotopologueSet::deserialise(const SerialisedValue &node)
+void IsotopologueSet::deserialise(const SerialisedValue &source)
 {
     clear();
 
-    Deserialisable::map(node, "set",
-                        [&](const std::string &speciesName, const SerialisedValue &topes)
-                        {
-                            auto &set = isotopologues_[speciesName];
-                            Deserialisable::map(topes, [&](const std::string &isoName, const SerialisedValue &population)
-                                                { set[isoName] = population.as_floating(); });
-                        });
+    throw(std::runtime_error("Deserialisation of IsotopologueSet does not currently exist.\n"));
+
+    // Serialiser::map(source, "set",
+    //                   [&](const std::string &speciesName, const SerialisedValue &topes)
+    //                   {
+    //                       auto &set = isotopologues_[speciesName];
+    //                       Serialiser::map(topes, [&](const std::string &isoName, const SerialisedValue &population)
+    //                                         { set[isoName] = population.as_floating(); });
+    //                   });
 }
 
 // Resolve internal resolvable name references with supplied data

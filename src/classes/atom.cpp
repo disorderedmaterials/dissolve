@@ -2,7 +2,6 @@
 // Copyright (c) 2026 Team Dissolve and contributors
 
 #include "classes/atom.h"
-#include "base/serialiserLibrary.h"
 #include "classes/box.h"
 
 /*
@@ -137,16 +136,19 @@ bool AtomBase::isGeometry(AtomGeometry geom) const { return geometry() == geom; 
 // Express as a serialisable value
 void AtomBase::serialise(std::string tag, SerialisedValue &target) const
 {
-    target[tag] = Serialisable::table{
-        {"index", index_}, {"z", Serialisable::ser(Elements::symbol(Z_))}, {"r", Serialisable::ser(r_)}, {"q", q_}};
+    Serialiser::put(index_, "index", target[tag]);
+    Serialiser::put(Z_, "z", target[tag]);
+    Serialiser::put(r_, "r", target[tag]);
+    Serialiser::put(q_, "q", target[tag]);
 }
 // Read values from a serialisable value
-void AtomBase::deserialise(const SerialisedValue &node)
+void AtomBase::deserialise(const SerialisedValue &source)
 {
-    index_ = Deserialisable::deser<int>(node.at("index"));
+    Serialiser::get(index_, {"index", source});
 
-    set(Elements::element(Deserialisable::deser<std::string>(node.at("z"))), Deserialisable::deser<Vector3>(node.at("r")),
-        Deserialisable::deser_or<double>(node, "q", 0));
+    Serialiser::get(Z_, {"z", source});
+    Serialiser::get(r_, {"r", source});
+    Serialiser::maybeOr(q_, {"q", source}, 0.0);
 }
 
 void AtomBase::setCell(Cell<AtomBase> *cell) { cell_ = cell; }

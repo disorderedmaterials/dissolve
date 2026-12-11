@@ -1,172 +1,180 @@
-
 [species]
 name = "Water"
 
-[species.atomTypes]
-
-[species.atomTypes.OW]
-z = "O"
-charge = -0.82
-form = "LJ"
-
-[species.atomTypes.OW.parameters]
-epsilon = 0.6503
-sigma = 3.165492
-
-[species.atomTypes.HW]
+[[species.atomTypes]]
+name = "HW"
 z = "H"
 charge = 0.41
-form = "LJ"
 exchangeable = true
 
-[species.atomTypes.HW.parameters]
+[species.atomTypes.potential]
+form = "LJ"
+
+[species.atomTypes.potential.parameters]
 epsilon = 0.0
 sigma = 0.0
 
+[[species.atomTypes]]
+name = "OW"
+z = "O"
+charge = -0.82
+exchangeable = false
+
+[species.atomTypes.potential]
+form = "LJ"
+
+[species.atomTypes.potential.parameters]
+epsilon = 0.6503
+sigma = 3.165492
 
 [[species.atoms]]
 index = 0
 z = "O"
-r = [
-0.0,
-0.0,
-0.0,
-]
+r = [0.0, 0.0, 0.0]
 q = 0.0
 type = "OW"
+
 [[species.atoms]]
 index = 1
 z = "H"
-r = [
-1.0,
-0.0,
-0.0,
-]
+r = [1.0, 0.0, 0.0]
 q = 0.0
 type = "HW"
+
 [[species.atoms]]
 index = 2
 z = "H"
-r = [
--0.394583,
-0.91886,
-0.0,
-]
+r = [-0.394583, 0.91886, 0.0]
 q = 0.0
 type = "HW"
 
-[species.commonBonds]
+[[species.commonBonds]]
+name = "HW-OW"
 
-[species.commonBonds.HW-OW]
+[species.commonBonds.potential]
 form = "Harmonic"
 
-[species.commonBonds.HW-OW.parameters]
+[species.commonBonds.potential.parameters]
 k = 4431.53
 eq = 1.0
 
-
 [[species.bonds]]
-common = "HW-OW"
 i = 0
 j = 1
-[[species.bonds]]
 common = "HW-OW"
+
+[[species.bonds]]
 i = 0
 j = 2
+common = "HW-OW"
 
-[species.commonAngles]
+[[species.commonAngles]]
+name = "HW-OW-HW"
 
-[species.commonAngles.HW-OW-HW]
+[species.commonAngles.potential]
 form = "Harmonic"
 
-[species.commonAngles.HW-OW-HW.parameters]
+[species.commonAngles.potential.parameters]
 k = 317.5656
 eq = 113.24
 
-
 [[species.angles]]
-common = "HW-OW-HW"
 i = 1
 j = 0
 k = 2
+common = "HW-OW-HW"
 
-[species.isotopologues]
+[[species.isotopologues]]
+name = "D2O"
 
-[species.isotopologues.D2O]
-OW = 0
-HW = 2
+[species.isotopologues.isotopes]
+HW = 3
+OW = 21
 
+[[species.sites]]
+name = "COM"
+type = "Static"
+originMassWeighted = true
+originAtoms = [0, 1, 2]
+xAxisAtoms = [0, 1, 2]
+yAxisAtoms = [0, 1, 2]
 
-[species.sites]
+[[species.sites]]
+name = "H2"
+type = "Static"
+originMassWeighted = false
+originAtoms = [2]
+xAxisAtoms = [2]
+yAxisAtoms = [2]
 
-[species.sites.H-frag]
+[[species.sites]]
+name = "H-dyn"
+type = "Dynamic"
+originMassWeighted = false
+elements = ["H"]
+
+[[species.sites]]
+name = "H1"
+type = "Static"
+originMassWeighted = false
+originAtoms = [1]
+xAxisAtoms = [1]
+yAxisAtoms = [1]
+
+[[species.sites]]
+name = "O-dyn"
+type = "Dynamic"
+originMassWeighted = false
+elements = ["O"]
+
+[[species.sites]]
+name = "O-frag"
 type = "Fragment"
-description = "?H, #origin"
+originMassWeighted = false
+description = "?O, #origin"
 
-[species.sites.Origin]
-originAtoms = [
-0,
-]
-xAxisAtoms = [
-1,
-2,
-]
-yAxisAtoms = [
-2,
-]
+[[species.sites]]
+name = "H"
+type = "Dynamic"
+originMassWeighted = false
+elements = ["H"]
 
-[species.sites.COM-frag]
+[[species.sites]]
+name = "O"
+type = "Static"
+originMassWeighted = false
+originAtoms = [0]
+xAxisAtoms = [0]
+yAxisAtoms = [0]
+
+[[species.sites]]
+name = "Origin-frag"
+type = "Fragment"
+originMassWeighted = false
+description = "?O, #origin, -H(#x), -H(#x, #y)"
+
+[[species.sites]]
+name = "COM-frag"
 type = "Fragment"
 originMassWeighted = true
 description = "?O, #origin, -H(#origin), -H(#origin)"
 
-[species.sites.Origin-frag]
+[[species.sites]]
+name = "Origin"
+type = "Static"
+originMassWeighted = false
+originAtoms = [0]
+xAxisAtoms = [1, 2]
+yAxisAtoms = [2]
+
+[[species.sites]]
+name = "H-frag"
 type = "Fragment"
-description = "?O, #origin, -H(#x), -H(#x, #y)"
+originMassWeighted = false
+description = "?H, #origin"
 
-[species.sites.O]
-originAtoms = [
-0,
-]
-
-[species.sites.H]
-type = "Dynamic"
-element = [
-"H",
-]
-
-[species.sites.O-frag]
-type = "Fragment"
-description = "?O, #origin"
-
-[species.sites.O-dyn]
-type = "Dynamic"
-element = [
-"O",
-]
-
-[species.sites.H1]
-originAtoms = [
-1,
-]
-
-[species.sites.H-dyn]
-type = "Dynamic"
-element = [
-"H",
-]
-
-[species.sites.H2]
-originAtoms = [
-2,
-]
-
-[species.sites.COM]
-originMassWeighted = true
-originAtoms = [
-0,
-1,
-2,
-]
+[species.box]
+lengths = [6.91441e-310, 1.05038e-320, 6.91441e-310]
+angles = [0.0, 6.91441e-310, 2.09209e-317]
 
 

@@ -61,7 +61,7 @@ bool DissolveGraph::saveTOML(std::string_view filename) const
 {
     std::ofstream outfile;
     outfile.open(std::string(filename));
-    outfile << Serialisable::ser(*this) << std::endl;
+    outfile << serialise() << std::endl;
     outfile.close();
     return true;
 }
@@ -217,18 +217,18 @@ std::unique_ptr<ForceKernel> DissolveGraph::createForceKernel(Configuration *cfg
 // Serialise pair potential
 SerialisedValue DissolveGraph::serialisePairPotentials() const
 {
-    SerialisedValue pairPotentials = Serialisable::table{
-        {"range", PairPotential::range()},
-        {"delta", PairPotential::delta()},
-        {"chargeSource", PairPotential::chargeSources().serialise(PairPotential::chargeSource())},
-        {"coulombTruncation", PairPotential::coulombTruncationSchemes().serialise(PairPotential::coulombTruncationScheme())},
-        {"shortRangeTruncation",
-         PairPotential::shortRangeTruncationSchemes().serialise(PairPotential::shortRangeTruncationScheme())}};
+    SerialisedValue pairPotentials;
+    Serialiser::put(PairPotential::range(), "range", pairPotentials);
+    Serialiser::put(PairPotential::delta(), "delta", pairPotentials);
+    Serialiser::put(PairPotential::chargeSource(), "chargeSource", pairPotentials);
+    Serialiser::put(PairPotential::coulombTruncationScheme(), "coulombTruncation", pairPotentials);
+    Serialiser::put(PairPotential::shortRangeTruncationScheme(), "shortRangeTruncation", pairPotentials);
+
     if (!useCombinationRules_)
     {
         // TODO DISSOLVE2 - Need a serialiser for DoubleKeyedMap
         // pairPotentials["useCombinationRules"] = false;
-        // Serialisable::vector(pairPotentials_, "potentials", pairPotentials,
+        // Serialiser::vector(pairPotentials_, "potentials", pairPotentials,
         //                      [](const auto &term)
         //                      {
         //                          const auto &[at1, at2, pot] = term;
@@ -246,18 +246,19 @@ SerialisedValue DissolveGraph::serialisePairPotentials() const
 // Read pair potentials from a serialisable value
 void DissolveGraph::deserialisePairPotentials(const SerialisedValue &node)
 {
-    PairPotential::setRange(toml::find_or<double>(node, "range", 15.0), toml::find_or<double>(node, "delta", 0.005));
-    PairPotential::setChargeSource(
-        PairPotential::chargeSources().deserialise(toml::find_or<std::string>(node, "chargeSource", "Automatic")));
-    PairPotential::setCoulombTruncationScheme(PairPotential::coulombTruncationSchemes().deserialise(
-        toml::find_or<std::string>(node, "coulombTruncation", "Shifted")));
-    PairPotential::setShortRangeTruncationScheme(PairPotential::shortRangeTruncationSchemes().deserialise(
-        toml::find_or<std::string>(node, "shortRangeTruncation", "Shifted")));
+    PairPotential::setRange(Serialiser::extractedOr<double>({"range", node}, 15.0),
+                            Serialiser::extractedOr<double>({"delta", node}, 0.005));
 
-    useCombinationRules_ = toml::find_or<bool>(node, "useCombinationRules", true);
+    PairPotential::setChargeSource(
+        Serialiser::extractedOr<PairPotential::ChargeSource>({"chargeSource", node}, PairPotential::ChargeSource::Automatic));
+    PairPotential::setCoulombTruncationScheme(Serialiser::extractedOr<PairPotential::CoulombTruncationScheme>(
+        {"coulombTruncation", node}, PairPotential::CoulombTruncationScheme::ShiftedCoulombTruncation));
+    PairPotential::setShortRangeTruncationScheme(Serialiser::extractedOr<PairPotential::ShortRangeTruncationScheme>(
+        {"shortRangeTruncation", node}, PairPotential::ShortRangeTruncationScheme::ShiftedShortRangeTruncation));
+    Serialiser::maybeOr(useCombinationRules_, {"useCombinationRules", node}, true);
     // if (!useCombinationRules_)
     // {
-    //     Serialisable::toVector(
+    //     Serialiser::toVector(
     //         node, "potentials",
     //         [&](const SerialisedValue &potData)
     //         {
@@ -273,10 +274,10 @@ void DissolveGraph::deserialisePairPotentials(const SerialisedValue &node)
     // TODO DISSOLVE2
 }
 
-// Express as a serialisable value
-void DissolveGraph::serialise(std::string tag, SerialisedValue &target) const
+// Return as a serialisable value
+SerialisedValue DissolveGraph::serialise() const
 {
-    auto &node = target[tag];
+    SerialisedValue node;
 
     node["version"] = Version::semantic();
 
@@ -284,24 +285,26 @@ void DissolveGraph::serialise(std::string tag, SerialisedValue &target) const
 
     Graph::serialise("graph", node);
 
-    Serialisable::vector<>(pairPotentialOverrides_, "pairPotentialOverrides", node);
+    Serialiser::put(pairPotentialOverrides_, "pairPotentialOverrides", node);
+
+    return node;
 }
 
 // Read values from a serialisable value
-void DissolveGraph::deserialise(const SerialisedValue &node)
+void DissolveGraph::deserialise(const SerialisedValue &source)
 {
     // Default to current version if no version info is given.
-    auto hasVersion = node.contains("version");
+    auto hasVersion = source.contains("version");
     if (!hasVersion)
         Messenger::warn("File does not contain version information.  Assuming the current version: {}", Version::semantic());
-    const SerialisedValue versionNode = hasVersion ? dissolve::backwardsUpgrade(node) : node;
+    const SerialisedValue versionNode = hasVersion ? dissolve::backwardsUpgrade(source) : source;
 
-    Deserialisable::optionalOn(node, "graph", [this](const auto node) { Graph::deserialise(node); });
+    Graph::deserialise(source.at("graph"));
 
-    Deserialisable::optionalOn(node, "pairPotentials", [this](const auto node) { deserialisePairPotentials(node); });
+    // TODO DIssolve2
+    // Serialiser::optionalOn(source, "pairPotentials", [this](const auto node) { deserialisePairPotentials(node); });
 
-    Deserialisable::vector(node, "pairPotentialOverrides",
-                           [this](const auto ppOverrideNode) { addPairPotentialOverride()->deserialise(ppOverrideNode); });
+    Serialiser::maybe(pairPotentialOverrides_, {"pairPotentialOverrides", source});
 
     resolve();
 }

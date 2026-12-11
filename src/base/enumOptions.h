@@ -3,15 +3,12 @@
 
 #pragma once
 
-#include <utility>
-
 #include "base/enumOption.h"
 #include "base/enumOptionsBase.h"
 #include "base/messenger.h"
 #include "base/serialiser.h"
 #include "base/sysFunc.h"
 #include "templates/algorithms.h"
-#include <cassert>
 
 // Enum Options
 template <class E> class EnumOptions : public EnumOptionsBase
@@ -216,8 +213,5 @@ template <class E> class EnumOptions : public EnumOptionsBase
 
     SerialisedValue serialise(E value) const { return keyword(value); }
 
-    E deserialise(const SerialisedValue &node) { return enumeration(std::string(node.as_string())); }
+    E deserialise(const SerialisedValue &source) { return enumeration(std::string(source.as_string())); }
 };
-
-template <typename T>
-concept HasEnumOptions = requires(T a) { getEnumOptions(a); };

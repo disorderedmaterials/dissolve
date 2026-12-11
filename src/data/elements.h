@@ -135,9 +135,6 @@ enum Element
     Phantom,
     nElements
 };
-// Return EnumOptions for Element
-static EnumOptions<Element> element();
-EnumOptions<Element> getEnumOptions(Element);
 
 // Basic Element Definition (Z, name, symbol)
 class ElementData
@@ -181,15 +178,13 @@ int group(Element Z);
 // Return whether the supplied element is metallic
 bool isMetallic(Element Z);
 
+// Return EnumOptions for Elements
+EnumOptions<Element> getEnumOptions(Element);
 }; // namespace Elements
 
 // TOML Conversion
-namespace Serialisable
+namespace Serialiser
 {
-void serialiseOnto(const Elements::Element &elem, std::string tag, SerialisedValue node);
-}; // namespace Serialisable
-
-namespace Deserialisable
-{
-void deserialiseOnto(Elements::Element &elem, const SerialisedValue &node);
-}; // namespace Deserialisable
+void put(const Elements::Element &elem, std::string tag, SerialisedValue &target);
+void get(Elements::Element &elem, const SerialisedValueRef &source);
+}; // namespace Serialiser

@@ -1,237 +1,256 @@
-
 [species]
 name = "Methanol"
 
-[species.atomTypes]
-
-[species.atomTypes.HO]
-z = "H"
-charge = 0.68
-form = "LJGeometric"
-exchangeable = true
-
-[species.atomTypes.HO.parameters]
-epsilon = 0.126
-sigma = 2.4
-
-[species.atomTypes.OH]
-z = "O"
-charge = -0.68
-form = "LJGeometric"
-
-[species.atomTypes.OH.parameters]
-epsilon = 0.711
-sigma = 3.12
-
-
-[species.atomTypes.HC]
-z = "H"
-charge = 0.06
-form = "LJGeometric"
-
-[species.atomTypes.HC.parameters]
-epsilon = 0.126
-sigma = 2.5
-
-
-[species.atomTypes.CT]
+[[species.atomTypes]]
+name = "CT"
 z = "C"
 charge = -0.18
+exchangeable = false
+
+[species.atomTypes.potential]
 form = "LJGeometric"
 
-[species.atomTypes.CT.parameters]
+[species.atomTypes.potential.parameters]
 epsilon = 0.276
 sigma = 3.55
 
+[[species.atomTypes]]
+name = "HC"
+z = "H"
+charge = 0.06
+exchangeable = false
+
+[species.atomTypes.potential]
+form = "LJGeometric"
+
+[species.atomTypes.potential.parameters]
+epsilon = 0.126
+sigma = 2.5
+
+[[species.atomTypes]]
+name = "OH"
+z = "O"
+charge = -0.68
+exchangeable = false
+
+[species.atomTypes.potential]
+form = "LJGeometric"
+
+[species.atomTypes.potential.parameters]
+epsilon = 0.711
+sigma = 3.12
+
+[[species.atomTypes]]
+name = "HO"
+z = "H"
+charge = 0.68
+exchangeable = true
+
+[species.atomTypes.potential]
+form = "LJGeometric"
+
+[species.atomTypes.potential.parameters]
+epsilon = 0.126
+sigma = 2.4
 
 [[species.atoms]]
 index = 0
 z = "C"
-r = [
-0.0,
-0.0,
-0.0,
-]
+r = [0.0, 0.0, 0.0]
 q = -0.18
 type = "CT"
+
 [[species.atoms]]
 index = 1
 z = "H"
-r = [
-1.1187,
-0.0,
-0.0,
-]
+r = [1.1187, 0.0, 0.0]
 q = 0.06
 type = "HC"
+
 [[species.atoms]]
 index = 2
 z = "O"
-r = [
--0.3683,
-1.3617,
-0.0,
-]
+r = [-0.3683, 1.3617, 0.0]
 q = -0.68
 type = "OH"
+
 [[species.atoms]]
 index = 3
 z = "H"
-r = [
--0.3834,
--0.5181,
--0.9144,
-]
+r = [-0.3834, -0.5181, -0.9144]
 q = 0.06
 type = "HC"
+
 [[species.atoms]]
 index = 4
 z = "H"
-r = [
--0.3834,
--0.5177,
-0.9146,
-]
+r = [-0.3834, -0.5177, 0.9146]
 q = 0.06
 type = "HC"
+
 [[species.atoms]]
 index = 5
 z = "H"
-r = [
--1.3318,
-1.3955,
--0.17,
-]
+r = [-1.3318, 1.3955, -0.17]
 q = 0.68
 type = "HO"
 
-[species.commonBonds]
+[[species.commonBonds]]
+name = "CT-HC"
 
-[species.commonBonds.HO-OH]
+[species.commonBonds.potential]
 form = "Harmonic"
 
-[species.commonBonds.HO-OH.parameters]
-k = 3000.0
-eq = 0.964
-
-[species.commonBonds.CT-OH]
-form = "Harmonic"
-
-[species.commonBonds.CT-OH.parameters]
-k = 3000.0
-eq = 1.41
-
-
-[species.commonBonds.CT-HC]
-form = "Harmonic"
-
-[species.commonBonds.CT-HC.parameters]
+[species.commonBonds.potential.parameters]
 k = 3000.0
 eq = 1.12
 
+[[species.commonBonds]]
+name = "CT-OH"
 
+[species.commonBonds.potential]
+form = "Harmonic"
+
+[species.commonBonds.potential.parameters]
+k = 3000.0
+eq = 1.41
+
+[[species.commonBonds]]
+name = "HO-OH"
+
+[species.commonBonds.potential]
+form = "Harmonic"
+
+[species.commonBonds.potential.parameters]
+k = 3000.0
+eq = 0.964
 
 [[species.bonds]]
-common = "CT-HC"
 i = 0
 j = 1
+common = "CT-HC"
+
 [[species.bonds]]
-common = "CT-OH"
 i = 0
 j = 2
+common = "CT-OH"
+
 [[species.bonds]]
-common = "CT-HC"
 i = 0
 j = 3
-[[species.bonds]]
 common = "CT-HC"
+
+[[species.bonds]]
 i = 0
 j = 4
+common = "CT-HC"
+
 [[species.bonds]]
-common = "HO-OH"
 i = 2
 j = 5
+common = "HO-OH"
 
-[species.commonAngles]
+[[species.commonAngles]]
+name = "HC-CT-OH"
 
-[species.commonAngles.CT-OH-HO]
+[species.commonAngles.potential]
 form = "Harmonic"
 
-[species.commonAngles.CT-OH-HO.parameters]
+[species.commonAngles.potential.parameters]
 k = 300.0
 eq = 109.5
 
-[species.commonAngles.HC-CT-HC]
+[[species.commonAngles]]
+name = "HC-CT-HC"
+
+[species.commonAngles.potential]
 form = "Harmonic"
 
-[species.commonAngles.HC-CT-HC.parameters]
+[species.commonAngles.potential.parameters]
 k = 300.0
 eq = 109.5
 
+[[species.commonAngles]]
+name = "CT-OH-HO"
 
-[species.commonAngles.HC-CT-OH]
+[species.commonAngles.potential]
 form = "Harmonic"
 
-[species.commonAngles.HC-CT-OH.parameters]
+[species.commonAngles.potential.parameters]
 k = 300.0
 eq = 109.5
-
-
 
 [[species.angles]]
-common = "HC-CT-OH"
 i = 1
 j = 0
 k = 2
+common = "HC-CT-OH"
+
 [[species.angles]]
-common = "HC-CT-HC"
 i = 1
 j = 0
 k = 3
-[[species.angles]]
 common = "HC-CT-HC"
+
+[[species.angles]]
 i = 1
 j = 0
 k = 4
+common = "HC-CT-HC"
+
 [[species.angles]]
-common = "HC-CT-OH"
 i = 2
 j = 0
 k = 3
-[[species.angles]]
 common = "HC-CT-OH"
+
+[[species.angles]]
 i = 2
 j = 0
 k = 4
+common = "HC-CT-OH"
+
 [[species.angles]]
-common = "HC-CT-HC"
 i = 3
 j = 0
 k = 4
+common = "HC-CT-HC"
+
 [[species.angles]]
-common = "CT-OH-HO"
 i = 5
 j = 2
 k = 0
+common = "CT-OH-HO"
 
-[species.isotopologues]
+[[species.isotopologues]]
+name = "Deuteriated"
 
-[species.isotopologues.OD-MethylH]
-HO = 2
-OH = 0
-HC = 0
-CT = 0
+[species.isotopologues.isotopes]
+CT = 15
+HC = 3
+OH = 21
+HO = 3
 
-[species.isotopologues.MethylD-OH]
-HO = 0
-OH = 0
-HC = 2
-CT = 0
+[[species.isotopologues]]
+name = "MethylD-OH"
 
-[species.isotopologues.Deuteriated]
-HO = 2
-OH = 0
-HC = 2
-CT = 0
+[species.isotopologues.isotopes]
+CT = 15
+HC = 3
+OH = 21
+HO = 1
+
+[[species.isotopologues]]
+name = "OD-MethylH"
+
+[species.isotopologues.isotopes]
+CT = 15
+HC = 1
+OH = 21
+HO = 3
+
+[species.box]
+lengths = [6.91441e-310, 1.05038e-320, 6.91441e-310]
+angles = [0.0, 6.91441e-310, 2.09209e-317]
 
 

@@ -2,7 +2,6 @@
 // Copyright (c) 2026 Team Dissolve and contributors
 
 #include "math/sampledDouble.h"
-#include "base/serialiserLibrary.h"
 #include <cmath>
 
 SampledDouble::SampledDouble() { clear(); }
@@ -144,13 +143,15 @@ void SampledDouble::operator/=(double x)
 // Express as a serialisable value
 void SampledDouble::serialise(std::string tag, SerialisedValue &target) const
 {
-    target[tag] = Serialisable::table{{"mean", mean_}, {"count", count_}, {"m2", m2_}};
+    Serialiser::put(mean_, "mean", target[tag]);
+    Serialiser::put(count_, "count", target[tag]);
+    Serialiser::put(m2_, "m2", target[tag]);
 }
 
 // Read values from a serialisable value
 void SampledDouble::deserialise(const SerialisedValue &value)
 {
-    mean_ = Deserialisable::deser<double>(value.at("mean"));
-    count_ = Deserialisable::deser<int>(value.at("count"));
-    m2_ = Deserialisable::deser<double>(value.at("m2"));
+    Serialiser::get(mean_, value.at("mean"));
+    Serialiser::get(count_, value.at("count"));
+    Serialiser::get(m2_, value.at("m2"));
 };
