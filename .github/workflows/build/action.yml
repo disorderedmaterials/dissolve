@@ -36,6 +36,15 @@ runs:
   using: "composite"
   steps:
 
+  - name: Add mock LigParGen executable to PATH
+    if: runner.os == 'Linux'
+    run: |
+      MOCK_LIGPARGEN="MOCK_LIGPARGEN/Debug/bin"
+      echo "${{ runner.temp }}/$MOCK_LIGPARGEN" >> "$GITHUB_PATH"
+      export PATH="${{ runner.temp }}/bin:$PATH"
+      echo "Added mock LigParGen executable to PATH"
+      echo "$PATH"
+
   - name: Build ${{ inputs.target }} (Linux)
     if: runner.os == 'Linux'
     uses: "./.github/workflows/build/linux"
