@@ -421,8 +421,7 @@ void Data1D::serialise(std::string tag, SerialisedValue &target) const
     Serialiser::put(tag_, "tag", target[tag]);
     Serialiser::put(x_, "x", target[tag]);
     Serialiser::put(values_, "values", target[tag]);
-    if (hasError_)
-        Serialiser::put(errors_, "errors", target[tag]);
+    Serialiser::put(errors_, "errors", target[tag]);
 }
 
 // Read values from a serialisable value
@@ -431,6 +430,5 @@ void Data1D::deserialise(const SerialisedValue &source)
     Serialiser::get(tag_, {"tag", source});
     Serialiser::get(x_, {"x", source});
     Serialiser::get(values_, {"values", source});
-    Serialiser::maybe(errors_, {"errors", source});
-    hasError_ = !errors_.empty();
+    hasError_ = Serialiser::maybe(errors_, {"errors", source});
 }
