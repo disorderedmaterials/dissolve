@@ -85,18 +85,4 @@ void AtomType::deserialise(const SerialisedValue &source)
     Deserialiser::maybeOr(exchangeable_, {source, "exchangeable"}, false);
 
     Deserialiser::maybe(interactionPotential_, {source, "potential"});
-    //
-    // Deserialiser::optionalOn(
-    //     source, "form", [this](const auto node)
-    //     { interactionPotential_.setForm(ShortRangeFunctions::forms().enumeration(std::string(node.as_string()))); });
-    //
-    // Deserialiser::optionalOn(source, "parameters",
-    //                          [this](const auto node)
-    //                          {
-    //                              auto &parameters = ShortRangeFunctions::parameters(interactionPotential_.form());
-    //                              std::vector<double> values;
-    //                              std::transform(parameters.begin(), parameters.end(), std::back_inserter(values),
-    //                                             [&node](const auto parameter) { return node.at(parameter).as_floating(); });
-    //                              interactionPotential_.setFormAndParameters(interactionPotential_.form(), values);
-    //                          });
 }
