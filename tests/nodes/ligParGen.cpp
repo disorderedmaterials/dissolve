@@ -70,7 +70,7 @@ class MockLigParGen
     {
         auto absPath = std::filesystem::absolute(static_cast<std::filesystem::path>(mockExeDir_));
         std::cout << "Compiling mock ligpargen... build directory: " << absPath << std::endl;
-        return std::system(compileCmd_.c_str());
+        return std::system(compileCmd_.c_str()) == 0;
     }
 
     protected:
