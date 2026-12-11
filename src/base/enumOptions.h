@@ -215,6 +215,3 @@ template <class E> class EnumOptions : public EnumOptionsBase
 
     E deserialise(const SerialisedValue &source) { return enumeration(std::string(source.as_string())); }
 };
-
-template <typename T>
-concept HasEnumOptions = requires(T a) { getEnumOptions(a); };
