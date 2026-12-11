@@ -150,7 +150,7 @@ void SampledData1D::operator+=(const std::vector<double> &source)
 // Express as a serialisable value
 void SampledData1D::serialise(std::string tag, SerialisedValue &target) const
 {
-    target[tag] = Serialiser::table{{"x", x_}};
+    Serialiser::put(x_, "x", target[tag]);
     Serialiser::put(values_, "values", target[tag]);
 }
 

@@ -177,7 +177,10 @@ void SampledVector::operator/=(double x)
 // Express as a serialisable value
 void SampledVector::serialise(std::string tag, SerialisedValue &target) const
 {
-    target[tag] = Serialiser::table{{"count", count_}, {"mean", mean_}, {"stDev", stDev_}, {"m2", m2_}};
+    Serialiser::put(count_, "count", target[tag]);
+    Serialiser::put(mean_, "mean", target[tag]);
+    Serialiser::put(stDev_, "stDev", target[tag]);
+    Serialiser::put(m2_, "m2", target[tag]);
 }
 
 // Read values from a serialisable value

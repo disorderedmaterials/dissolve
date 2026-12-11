@@ -41,10 +41,6 @@ using SerialisedValue = toml::basic_value<wo_comment_config>;
 // Serialisation
 namespace Serialiser
 {
-// TODO Do we need these definitions?
-using array = toml::array;
-using table = toml::table;
-
 // We need a way at compile time to detect all the types of smart pointer and classes for things that can be (de)serialised.
 // We'll do that with concepts requiring the presence of (de)serialise() functions in the base class, and subsequent
 // definitions of put() overloads (or type-specific ones defined below).

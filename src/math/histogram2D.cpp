@@ -222,9 +222,14 @@ void Histogram2D::operator=(const Histogram2D &source)
 // Express as a serialisable value
 void Histogram2D::serialise(std::string tag, SerialisedValue &target) const
 {
-    target[tag] = Serialiser::table{{"xMinimum", xMinimum_}, {"xMaximum", xMaximum_}, {"xBinWidth", xBinWidth_},
-                                    {"yMinimum", yMinimum_}, {"yMaximum", yMaximum_}, {"yBinWidth", yBinWidth_},
-                                    {"nBinned", nBinned_},   {"nMissed", nMissed_}};
+    Serialiser::put(xMaximum_, "xMaximum", target[tag]);
+    Serialiser::put(xMinimum_, "xMinimum", target[tag]);
+    Serialiser::put(xBinWidth_, "xBinWidth", target[tag]);
+    Serialiser::put(yMaximum_, "yMaximum", target[tag]);
+    Serialiser::put(yMinimum_, "yMinimum", target[tag]);
+    Serialiser::put(yBinWidth_, "yBinWidth", target[tag]);
+    Serialiser::put(nBinned_, "nBinned", target[tag]);
+    Serialiser::put(nMissed_, "nMissed", target[tag]);
     Serialiser::put(averages_.linearArray(), "averages", target[tag]);
 }
 

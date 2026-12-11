@@ -331,9 +331,13 @@ void Data3D::operator/=(const double factor)
 // Express as a serialisable value
 void Data3D::serialise(std::string tag, SerialisedValue &target) const
 {
-    target[tag] = Serialiser::table{{"tag", tag_}, {"x", x_}, {"y", y_}, {"z", z_}, {"values", values_.linearArray()}};
+    Serialiser::put(tag_, "tag", target[tag]);
+    Serialiser::put(x_, "x", target[tag]);
+    Serialiser::put(y_, "y", target[tag]);
+    Serialiser::put(z_, "z", target[tag]);
+    Serialiser::put(values_.linearArray(), "values", target[tag]);
     if (hasError_)
-        target[tag]["errors"] = errors_.linearArray();
+        Serialiser::put(errors_.linearArray(), "errors", target[tag]);
 }
 
 // Read values from a serialisable value

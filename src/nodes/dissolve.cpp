@@ -217,7 +217,9 @@ std::unique_ptr<ForceKernel> DissolveGraph::createForceKernel(Configuration *cfg
 // Serialise pair potential
 SerialisedValue DissolveGraph::serialisePairPotentials() const
 {
-    SerialisedValue pairPotentials = Serialiser::table{{"range", PairPotential::range()}, {"delta", PairPotential::delta()}};
+    SerialisedValue pairPotentials;
+    Serialiser::put(PairPotential::range(), "range", pairPotentials);
+    Serialiser::put(PairPotential::delta(), "delta", pairPotentials);
     Serialiser::put(PairPotential::chargeSource(), "chargeSource", pairPotentials);
     Serialiser::put(PairPotential::coulombTruncationScheme(), "coulombTruncation", pairPotentials);
     Serialiser::put(PairPotential::shortRangeTruncationScheme(), "shortRangeTruncation", pairPotentials);
