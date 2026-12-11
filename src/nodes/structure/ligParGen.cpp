@@ -119,6 +119,15 @@ NodeConstants::ProcessResult LigParGenNode::process()
 {
     initialiseOutputDirectory();
 
+    // DEBUG
+    const char *path = std::getenv("PATH");
+
+    if (path != nullptr)
+    {
+        std::cout << "PATH: " << path << '\n';
+    }
+    // DEBUG
+
     // Check LigParGen can actually be called
     if (std::system("ligpargen --version") != 0)
         return error("Attempted to call executable 'ligpargen', but none was found.\n");
