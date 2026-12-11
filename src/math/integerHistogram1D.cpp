@@ -159,10 +159,8 @@ void IntegerHistogram1D::serialise(std::string tag, SerialisedValue &target) con
     Serialiser::put(nBinned_, "nBinned", target[tag]);
     Serialiser::put(nMissed_, "nMissed", target[tag]);
 
-    if (minimum_)
-        target[tag]["minimum"] = *minimum_;
-    if (maximum_)
-        target[tag]["maximum"] = *maximum_;
+    Serialiser::put(minimum_, "minimum", target);
+    Serialiser::put(maximum_, "maximum", target);
 
     Serialiser::put(averages_, "averages", target);
 }
@@ -175,11 +173,10 @@ void IntegerHistogram1D::deserialise(const SerialisedValue &source)
     Deserialiser::get(minimum_, {source, "minimum"});
     Deserialiser::get(maximum_, {source, "maximum"});
 
-    Deserialiser::get(nBinned_, source.at("nBinned"));
-    Deserialiser::get(nMissed_, source.at("nMissed"));
-    Deserialiser::get(zeroCounter_, source.at("zeroCounter"));
-    Deserialiser::map(source, "averages",
-                      [&](const auto &key, const auto &value) { averages_[std::stoi(key)].deserialise(value); });
+    Deserialiser::get(nBinned_, {source, "nBinned"});
+    Deserialiser::get(nMissed_, {source, "nMissed"});
+    Deserialiser::get(zeroCounter_, {source, "zeroCounter"});
+    Deserialiser::get(averages_, {source, "averages"});
 
     updateAccumulatedData();
 }
