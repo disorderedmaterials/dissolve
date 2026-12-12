@@ -471,9 +471,9 @@ void PartialSet::serialise(std::string tag, SerialisedValue &target) const
 
     Serialiser::put(realSpeciesPopulations_, "realSpeciesPopulations", result);
 
-    partials_.serialise("partials", result);
-    boundPartials_.serialise("boundPartials", result);
-    unboundPartials_.serialise("unboundPartials", result);
+    Serialiser::put(partials_, "partials", result);
+    Serialiser::put(boundPartials_, "boundPartials", result);
+    Serialiser::put(unboundPartials_, "unboundPartials", result);
 
     Serialiser::put(total_, "total", result);
     Serialiser::put(boundTotal_, "boundTotal", result);
@@ -486,9 +486,9 @@ void PartialSet::deserialise(const SerialisedValue &source)
     // Real species populations
     Serialiser::get(realSpeciesPopulations_, {"realSpeciesPopulations", source});
 
-    partials_.deserialise(source.at("partials"));
-    boundPartials_.deserialise(source.at("boundPartials"));
-    unboundPartials_.deserialise(source.at("unboundPartials"));
+    Serialiser::get(partials_, {"partials", source});
+    Serialiser::get(boundPartials_, {"boundPartials", source});
+    Serialiser::get(unboundPartials_, {"unboundPartials", source});
 
     Serialiser::get(total_, {"total", source});
     Serialiser::get(boundTotal_, {"boundTotal", source});
