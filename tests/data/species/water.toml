@@ -4,7 +4,7 @@ name = "Water"
 [[species.atomTypes]]
 name = "HW"
 z = "H"
-charge = 0.41
+q = 0.41
 exchangeable = true
 
 [species.atomTypes.potential]
@@ -17,7 +17,7 @@ sigma = 0.0
 [[species.atomTypes]]
 name = "OW"
 z = "O"
-charge = -0.82
+q = -0.82
 exchangeable = false
 
 [species.atomTypes.potential]
