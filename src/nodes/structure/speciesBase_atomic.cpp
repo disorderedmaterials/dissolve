@@ -133,7 +133,7 @@ double SpeciesBaseNode::totalCharge(bool useAtomTypes) const
 {
     if (useAtomTypes)
         return std::accumulate(atoms_.begin(), atoms_.end(), 0.0, [](const auto acc, const auto &i)
-                               { return acc + (i.atomType() ? i.atomType()->charge() : 0.0); });
+                               { return acc + (i.atomType() ? i.atomType()->q() : 0.0); });
     else
         return std::accumulate(atoms_.begin(), atoms_.end(), 0.0, [](const auto acc, const auto &i) { return acc + i.q(); });
 }

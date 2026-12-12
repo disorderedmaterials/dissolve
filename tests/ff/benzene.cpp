@@ -108,8 +108,8 @@ TEST_F(BenzeneForcefieldTest, ForcesVDW)
     setUp("dlpoly/benzene181/benzene181-vdw.REVCON");
 
     // Remove charges from atom types
-    CA_->setCharge(0.0);
-    HA_->setCharge(0.0);
+    CA_->setQ(0.0);
+    HA_->setQ(0.0);
 
     // Create a force kernel
     auto kernel = testGraph_.createForceKernel(configuration_);
