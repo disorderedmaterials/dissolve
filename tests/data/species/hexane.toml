@@ -4,7 +4,7 @@ name = "Hexane"
 [[species.atomTypes]]
 name = "CT"
 z = "C"
-charge = 0.0
+q = 0.0
 exchangeable = false
 
 [species.atomTypes.potential]
@@ -17,7 +17,7 @@ sigma = 3.5
 [[species.atomTypes]]
 name = "HC"
 z = "H"
-charge = 0.0
+q = 0.0
 exchangeable = false
 
 [species.atomTypes.potential]
