@@ -4,7 +4,7 @@ name = "Py5"
 [[species.atomTypes]]
 name = "cm"
 z = "C"
-charge = 0.0
+q = 0.0
 exchangeable = false
 
 [species.atomTypes.potential]
@@ -13,7 +13,7 @@ form = "Undefined"
 [[species.atomTypes]]
 name = "hc_4"
 z = "H"
-charge = 0.0
+q = 0.0
 exchangeable = false
 
 [species.atomTypes.potential]
@@ -22,7 +22,7 @@ form = "Undefined"
 [[species.atomTypes]]
 name = "hc_3"
 z = "H"
-charge = 0.0
+q = 0.0
 exchangeable = false
 
 [species.atomTypes.potential]
@@ -31,7 +31,7 @@ form = "Undefined"
 [[species.atomTypes]]
 name = "nc"
 z = "N"
-charge = 0.0
+q = 0.0
 exchangeable = false
 
 [species.atomTypes.potential]
@@ -40,7 +40,7 @@ form = "Undefined"
 [[species.atomTypes]]
 name = "ca_o"
 z = "C"
-charge = 0.0
+q = 0.0
 exchangeable = false
 
 [species.atomTypes.potential]
@@ -49,7 +49,7 @@ form = "Undefined"
 [[species.atomTypes]]
 name = "ca_m"
 z = "C"
-charge = 0.0
+q = 0.0
 exchangeable = false
 
 [species.atomTypes.potential]
@@ -58,7 +58,7 @@ form = "Undefined"
 [[species.atomTypes]]
 name = "ca_p"
 z = "C"
-charge = 0.0
+q = 0.0
 exchangeable = false
 
 [species.atomTypes.potential]
@@ -67,7 +67,7 @@ form = "Undefined"
 [[species.atomTypes]]
 name = "ha_o"
 z = "H"
-charge = 0.0
+q = 0.0
 exchangeable = false
 
 [species.atomTypes.potential]
@@ -76,7 +76,7 @@ form = "Undefined"
 [[species.atomTypes]]
 name = "ct_1"
 z = "C"
-charge = 0.0
+q = 0.0
 exchangeable = false
 
 [species.atomTypes.potential]
@@ -85,7 +85,7 @@ form = "Undefined"
 [[species.atomTypes]]
 name = "ha_m"
 z = "H"
-charge = 0.0
+q = 0.0
 exchangeable = false
 
 [species.atomTypes.potential]
@@ -94,7 +94,7 @@ form = "Undefined"
 [[species.atomTypes]]
 name = "hc_2"
 z = "H"
-charge = 0.0
+q = 0.0
 exchangeable = false
 
 [species.atomTypes.potential]
@@ -103,7 +103,7 @@ form = "Undefined"
 [[species.atomTypes]]
 name = "ha_p"
 z = "H"
-charge = 0.0
+q = 0.0
 exchangeable = false
 
 [species.atomTypes.potential]
@@ -112,7 +112,7 @@ form = "Undefined"
 [[species.atomTypes]]
 name = "hm"
 z = "H"
-charge = 0.0
+q = 0.0
 exchangeable = false
 
 [species.atomTypes.potential]
@@ -121,7 +121,7 @@ form = "Undefined"
 [[species.atomTypes]]
 name = "ct_2"
 z = "C"
-charge = 0.0
+q = 0.0
 exchangeable = false
 
 [species.atomTypes.potential]
@@ -130,7 +130,7 @@ form = "Undefined"
 [[species.atomTypes]]
 name = "hc_1"
 z = "H"
-charge = 0.0
+q = 0.0
 exchangeable = false
 
 [species.atomTypes.potential]
@@ -139,7 +139,7 @@ form = "Undefined"
 [[species.atomTypes]]
 name = "ct_3"
 z = "C"
-charge = 0.0
+q = 0.0
 exchangeable = false
 
 [species.atomTypes.potential]
@@ -148,7 +148,7 @@ form = "Undefined"
 [[species.atomTypes]]
 name = "ct_4"
 z = "C"
-charge = 0.0
+q = 0.0
 exchangeable = false
 
 [species.atomTypes.potential]

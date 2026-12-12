@@ -4,7 +4,7 @@ name = "Unnamed"
 [[species.atomTypes]]
 name = "C1"
 z = "C"
-charge = -0.1
+q = -0.1
 exchangeable = false
 
 [species.atomTypes.potential]
@@ -17,7 +17,7 @@ sigma = 3.0
 [[species.atomTypes]]
 name = "C2"
 z = "C"
-charge = 0.1
+q = 0.1
 exchangeable = false
 
 [species.atomTypes.potential]

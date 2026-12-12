@@ -42,13 +42,13 @@ class PairPotentialsScaleFactorsTest : public ::testing::Test
 
         // Set up pair potentials
         pairPotentials_.set(atC1_->name(), atC1_->name(), {atC1_->name(), atC1_->name(), interactionPotential_});
-        pairPotentials_.get(atC1_->name(), atC1_->name()).setLocalChargeProduct(atC1_->charge() * atC1_->charge());
+        pairPotentials_.get(atC1_->name(), atC1_->name()).setLocalChargeProduct(atC1_->q() * atC1_->q());
 
         pairPotentials_.set(atC1_->name(), atC2_->name(), {atC1_->name(), atC2_->name(), interactionPotential_});
-        pairPotentials_.get(atC1_->name(), atC2_->name()).setLocalChargeProduct(atC1_->charge() * atC2_->charge());
+        pairPotentials_.get(atC1_->name(), atC2_->name()).setLocalChargeProduct(atC1_->q() * atC2_->q());
 
         pairPotentials_.set(atC2_->name(), atC2_->name(), {atC2_->name(), atC2_->name(), interactionPotential_});
-        pairPotentials_.get(atC2_->name(), atC2_->name()).setLocalChargeProduct(atC2_->charge() * atC2_->charge());
+        pairPotentials_.get(atC2_->name(), atC2_->name()).setLocalChargeProduct(atC2_->q() * atC2_->q());
 
         for (auto &potential : std::views::values(pairPotentials_))
             potential.tabulate();
@@ -136,7 +136,7 @@ TEST_F(PairPotentialsScaleFactorsTest, SpeciesEnergyWithAtomTypeCharges)
     auto &i = species_.atom(0);
     auto &j = species_.atom(3);
 
-    testScalings(&i, &j, (j.r() - i.r()).magnitude(), atC1_->charge() * atC1_->charge());
+    testScalings(&i, &j, (j.r() - i.r()).magnitude(), atC1_->q() * atC1_->q());
 }
 
 TEST_F(PairPotentialsScaleFactorsTest, SpeciesEnergyWithSpeciesCharges)
@@ -156,8 +156,8 @@ TEST_F(PairPotentialsScaleFactorsTest, MoleculeEnergyWithAtomTypeCharges)
     auto &i = molecule_.localAtoms()[0];
     auto &j = molecule_.localAtoms()[3];
 
-    testScalings(i, j, (j.r() - i.r()).magnitude(), atC1_->charge() * atC1_->charge());
-    testAnalyticScalings(i, j, (j.r() - i.r()).magnitude(), atC1_->charge() * atC1_->charge());
+    testScalings(i, j, (j.r() - i.r()).magnitude(), atC1_->q() * atC1_->q());
+    testAnalyticScalings(i, j, (j.r() - i.r()).magnitude(), atC1_->q() * atC1_->q());
 }
 
 TEST_F(PairPotentialsScaleFactorsTest, MoleculeEnergyWithSpeciesCharges)

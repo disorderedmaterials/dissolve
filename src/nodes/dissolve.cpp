@@ -122,7 +122,7 @@ void DissolveGraph::updatePairPotential(const AtomType &i, const AtomType &j)
         }
 
         auto &pot = pairPotentials_.get({nameI, nameJ});
-        pot.setLocalChargeProduct(i.charge() * j.charge());
+        pot.setLocalChargeProduct(i.q() * j.q());
     }
 
     // Update the tabulated potential

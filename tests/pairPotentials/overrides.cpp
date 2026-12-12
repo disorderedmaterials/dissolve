@@ -24,7 +24,7 @@ TEST(PairPotentialOverridesTest, Water)
     // Set all atomtype charges zero
     auto *species = testGraph.findSpecies("Water");
     for (auto &at : species->atomTypes())
-        at->setCharge(0.0);
+        at->setQ(0.0);
 
     // Run the graph from the Import node to set up the configuration
     ASSERT_EQ(testGraph.fetchHead()->run(), NodeConstants::ProcessResult::Success);

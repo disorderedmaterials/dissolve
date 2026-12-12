@@ -43,11 +43,11 @@ bool AtomType::isExchangeable() const { return exchangeable_; }
 InteractionPotential<ShortRangeFunctions> &AtomType::interactionPotential() { return interactionPotential_; }
 const InteractionPotential<ShortRangeFunctions> &AtomType::interactionPotential() const { return interactionPotential_; }
 
-// Set atomic charge
-void AtomType::setCharge(double q) { charge_ = q; }
+// Set charge
+void AtomType::setQ(double q) { q_ = q; }
 
-// Return atomic charge
-double AtomType::charge() const { return charge_; }
+// Return charge
+double AtomType::q() const { return q_; }
 
 // Return whether our parameters are the same as those provided
 bool AtomType::sameParametersAs(const AtomType *other, bool checkCharge) const
@@ -55,7 +55,7 @@ bool AtomType::sameParametersAs(const AtomType *other, bool checkCharge) const
     if (Z_ != other->Z_ || interactionPotential_.form() != other->interactionPotential_.form() ||
         interactionPotential_.nParameters() != other->interactionPotential_.nParameters())
         return false;
-    if (checkCharge && fabs(charge_ - other->charge_) > 1.0e-8)
+    if (checkCharge && fabs(q_ - other->q_) > 1.0e-8)
         return false;
     for (auto &&[p1, p2] : zip(interactionPotential_.parameters(), other->interactionPotential_.parameters()))
         if (fabs(p1 - p2) > 1.0e-8)
@@ -70,7 +70,7 @@ void AtomType::serialise(std::string tag, SerialisedValue &target) const
 
     Serialiser::put(name_, "name", node);
     Serialiser::put(Z_, "z", node);
-    Serialiser::put(charge_, "charge", node);
+    Serialiser::put(q_, "q", node);
     Serialiser::put(exchangeable_, "exchangeable", node);
 
     Serialiser::put(interactionPotential_, "potential", node);
@@ -81,7 +81,7 @@ void AtomType::deserialise(const SerialisedValue &source)
 {
     Serialiser::get(name_, {"name", source});
     Serialiser::get(Z_, {"z", source});
-    Serialiser::maybeOr(charge_, {"charge", source}, 0.0);
+    Serialiser::maybeOr(q_, {"q", source}, 0.0);
     Serialiser::maybeOr(exchangeable_, {"exchangeable", source}, false);
 
     Serialiser::maybe(interactionPotential_, {"potential", source});
