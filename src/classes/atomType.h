@@ -53,17 +53,17 @@ class AtomType : public std::enable_shared_from_this<AtomType>
     private:
     // Short-range interaction potential
     InteractionPotential<ShortRangeFunctions> interactionPotential_;
-    // Atomic charge
-    double charge_{0.0};
+    // Charge
+    double q_{0.0};
 
     public:
     // Return short-range interaction potential
     InteractionPotential<ShortRangeFunctions> &interactionPotential();
     const InteractionPotential<ShortRangeFunctions> &interactionPotential() const;
-    // Set atomic charge
-    void setCharge(double q);
-    // Return atomic charge
-    double charge() const;
+    // Set charge
+    void setQ(double q);
+    // Return charge
+    double q() const;
     // Return whether our parameters are the same as those provided
     bool sameParametersAs(const AtomType *other, bool checkCharge = false) const;
 

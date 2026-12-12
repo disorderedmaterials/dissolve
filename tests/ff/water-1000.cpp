@@ -118,8 +118,8 @@ TEST(Water1000EnergyTest, ShortRangeOnly)
     auto hw = species->findAtomType("HW");
     auto ow = species->findAtomType("OW");
     ASSERT_TRUE(hw && ow);
-    hw->setCharge(0.0);
-    ow->setCharge(0.0);
+    hw->setQ(0.0);
+    ow->setQ(0.0);
 
     // Run the graph from the head node to set up the configuration
     ASSERT_EQ(testGraph.fetchHead()->run(), NodeConstants::ProcessResult::Success);
@@ -156,8 +156,8 @@ TEST(Water1000ForceTest, ShortRangeOnly)
     auto hw = species->findAtomType("HW");
     auto ow = species->findAtomType("OW");
     ASSERT_TRUE(hw && ow);
-    hw->setCharge(0.0);
-    ow->setCharge(0.0);
+    hw->setQ(0.0);
+    ow->setQ(0.0);
 
     // Run the graph from the head node to set up the configuration
     ASSERT_EQ(testGraph.fetchHead()->run(), NodeConstants::ProcessResult::Success);
@@ -299,7 +299,7 @@ TEST(Water1000EnergyTest, Override)
     for (auto &at : species->atomTypes())
     {
         at->interactionPotential().setFormAndParameters(ShortRangeFunctions::Form::Undefined, "");
-        at->setCharge(0.0);
+        at->setQ(0.0);
     }
 
     // Create an override potential to describe the OW-OW interaction
@@ -339,7 +339,7 @@ TEST(Water1000ForceTest, Overrides)
     for (auto &at : species->atomTypes())
     {
         at->interactionPotential().setFormAndParameters(ShortRangeFunctions::Form::Undefined, "");
-        at->setCharge(0.0);
+        at->setQ(0.0);
     }
 
     // Create an override potential to describe the OW-OW interaction

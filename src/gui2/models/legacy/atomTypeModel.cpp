@@ -81,7 +81,7 @@ QVariant AtomTypeModel::data(const QModelIndex &index, int role) const
                         return {};
                     return QString::fromStdString(std::string(Elements::symbol(rawData(index)->Z())));
                 case (AtomTypeModelData::Charge):
-                    return QString::number(rawData(index)->charge());
+                    return QString::number(rawData(index)->q());
                 case (AtomTypeModelData::ShortRangeForm):
                     return QString::fromStdString(
                         ShortRangeFunctions::forms().keyword(rawData(index)->interactionPotential().form()));
@@ -145,7 +145,7 @@ bool AtomTypeModel::setData(const QModelIndex &index, const QVariant &value, int
             case (AtomTypeModelData::Element):
                 return false;
             case (AtomTypeModelData::Charge):
-                atomType->setCharge(value.toDouble());
+                atomType->setQ(value.toDouble());
                 break;
             case (AtomTypeModelData::ShortRangeForm):
                 atomType->interactionPotential().setForm(

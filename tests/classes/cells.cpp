@@ -25,14 +25,14 @@ TEST(CellsTest, Basic)
     for (auto &at : arSpecies->atomTypes())
     {
         at->interactionPotential().setFormAndParameters(ShortRangeFunctions::Form::Undefined, "");
-        at->setCharge(0.0);
+        at->setQ(0.0);
     }
     auto waterSpecies = testGraph.findSpecies("Water");
     ASSERT_TRUE(waterSpecies);
     for (auto &at : waterSpecies->atomTypes())
     {
         at->interactionPotential().setFormAndParameters(ShortRangeFunctions::Form::Undefined, "");
-        at->setCharge(0.0);
+        at->setQ(0.0);
     }
 
     PairPotential::setRange(9.0);
