@@ -10,7 +10,7 @@ void AtomMesh::updatePositions(bool emits)
     auto center = config_->box().axisLengths();
 
     const double offset = 0.1;
-    int pos = 0;
+    auto pos = 0;
     for (auto atom : config_->atoms())
     {
         auto trans = atom.r() - center / 2;
