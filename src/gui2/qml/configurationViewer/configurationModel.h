@@ -18,7 +18,7 @@ class SpeciesPickerModel : public QAbstractListModel
 {
     Q_OBJECT
     Q_PROPERTY(QString name READ name WRITE setName NOTIFY newConfig);
-    Q_PROPERTY(SpeciesBaseNode *species READ species NOTIFY newSpecies);
+    Q_PROPERTY(const SpeciesBaseNode *species READ species NOTIFY newSpecies);
 
     private:
     // Name of species we are viewing
@@ -36,7 +36,7 @@ class SpeciesPickerModel : public QAbstractListModel
 
     QString name() const;
     void setName(QString name);
-    SpeciesBaseNode *species() const;
+    const SpeciesBaseNode *species() const;
 
     Q_SIGNALS:
     void newConfig();
@@ -50,7 +50,7 @@ class ConfigurationModel : public QObject
 
     Q_PROPERTY(const Configuration *configuration READ configuration NOTIFY newConfig);
     Q_PROPERTY(const QVector3D centre READ centre NOTIFY newConfig);
-    Q_PROPERTY(const SpeciesPickerModel *species READ species NOTIFY newConfig);
+    Q_PROPERTY(SpeciesPickerModel *species READ species NOTIFY newConfig);
 
     private:
     std::unique_ptr<SpeciesPickerModel> species_ = nullptr;

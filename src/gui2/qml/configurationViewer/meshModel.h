@@ -13,6 +13,7 @@ class MeshModel : public QObject
 {
     Q_OBJECT
     Q_PROPERTY(const Configuration *configuration READ configuration WRITE setConfiguration);
+    Q_PROPERTY(const SpeciesBaseNode *species READ species WRITE setSpecies);
     Q_PROPERTY(QList<QVector3D> positions READ positions NOTIFY newGeometry)
     Q_PROPERTY(QList<QVector4D> colours READ colours NOTIFY newConfig)
     Q_PROPERTY(QList<uint> indexes READ indexes NOTIFY newConfig)
@@ -25,6 +26,8 @@ class MeshModel : public QObject
     QColor defaultAtom_ = QColor(Qt::GlobalColor::white);
     // The configuration which holds our bonds
     const Configuration *config_;
+    // The species on which to focus (use nullptr to view all species)
+    const SpeciesBaseNode *species_;
     // Mapping between elements and colours
     ElementColourHash mapping_;
     // Mesh vertices as list of x, y, z
@@ -45,6 +48,8 @@ class MeshModel : public QObject
     public:
     const Configuration *configuration() const;
     void setConfiguration(const Configuration *config);
+    const SpeciesBaseNode *species() const;
+    void setSpecies(const SpeciesBaseNode *config);
 
     double scale() const;
     void setScale(const double scl);

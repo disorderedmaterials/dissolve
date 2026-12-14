@@ -2,6 +2,8 @@
 // Copyright (c) 2026 Team Dissolve and contributors
 
 #include "meshModel.h"
+#include "base/messenger.h"
+#include "nodes/structure/speciesBase.h"
 
 double MeshModel::scale() const { return scale_; }
 
@@ -21,6 +23,17 @@ void MeshModel::setConfiguration(const Configuration *config)
     else
     {
         config_ = config;
+        buildMesh();
+    }
+}
+
+const SpeciesBaseNode *MeshModel::species() const { return species_; }
+
+void MeshModel::setSpecies(const SpeciesBaseNode *species)
+{
+    if (species_ != species)
+    {
+        species_ = species;
         buildMesh();
     }
 }

@@ -94,11 +94,14 @@ QVector3D ConfigurationModel::centre() const
     return QVector3D(c.x, c.y, c.z);
 }
 
-int SpeciesPickerModel::rowCount(const QModelIndex &parent) const { return configuration->speciesPopulations().size(); }
+int SpeciesPickerModel::rowCount(const QModelIndex &parent) const { return configuration->speciesPopulations().size() + 1; }
 
 QVariant SpeciesPickerModel::data(const QModelIndex &index, int role) const
 {
-    std::string key = std::string(configuration->speciesPopulations().key(index.row())->name());
+    if (index.row() == 0)
+        return "All";
+
+    std::string key = std::string(configuration->speciesPopulations().key(index.row() - 1)->name());
     return QString::fromStdString(key);
 }
 
@@ -112,13 +115,19 @@ void SpeciesPickerModel::reset()
 
 QString SpeciesPickerModel::name() const { return QString::fromStdString(name_); }
 
-SpeciesBaseNode *SpeciesPickerModel::species() const { return species_; }
+const SpeciesBaseNode *SpeciesPickerModel::species() const { return species_; }
 
 void SpeciesPickerModel::setName(QString name)
 {
     name_ = name.toStdString();
     if (configuration == nullptr)
         return;
+    if (name_ == "All")
+    {
+        species_ = nullptr;
+        Q_EMIT(newSpecies());
+        return;
+    }
 
     auto &pop = configuration->speciesPopulations();
 
