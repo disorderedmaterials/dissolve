@@ -94,11 +94,6 @@ void IsotopologueSet::serialise(std::string tag, SerialisedValue &target) const
         return;
 
     throw(std::runtime_error("Serialisation of IsotopologueSet does not currently exist.\n"));
-
-    // SerialisedValue value;
-    // value["set"] = Serialiser::vector(isotopologues_, [](const auto &topes)
-    // { return Serialiser::vector(topes, [](const auto isoWeight) { return isoWeight; }); });
-    // target[tag] = value;
 }
 
 // Read values from a serialisable value

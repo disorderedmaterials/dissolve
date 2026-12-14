@@ -400,8 +400,6 @@ void SpeciesTorsion::deserialise(const SerialisedValue &source)
     k_ = &parent_->atom(Serialiser::extracted<int>({"k", source}));
     l_ = &parent_->atom(Serialiser::extracted<int>({"l", source}));
 
-    // SpeciesIntra<SpeciesTorsion, TorsionFunctions>::deserialise(source,
-    // [&](auto &form) { return parent_->getCommonTorsion(form); });
     if (source.contains("common"))
     {
         auto optCommon = parent_->getCommonTorsion(Serialiser::extracted<std::string>({"common", source}));
