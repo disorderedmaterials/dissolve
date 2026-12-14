@@ -20,6 +20,7 @@ LigParGenNode::LigParGenNode(Graph *parentGraph)
     addOutput("Structure", "Output structure", structure_);
 
     // Options
+    addOption("LigParGenPath", "Path to LibParGen executable", ligParGenPath_);
     addOption("MoleculeName", "Name of the molecule", molName_);
     addOption("ResidueName", "Name of the chemical species residue", residueName_);
     addOption("ChargeModel", "1.14 * CM1A-LBCC for neutral molecules (default), otherwise 1.14 * CM1A for charged molecules",
@@ -120,14 +121,14 @@ NodeConstants::ProcessResult LigParGenNode::process()
     initialiseOutputDirectory();
 
     // Check LigParGen can actually be called
-    if (std::system("ligpargen --version") != 0)
-        return error("Attempted to call executable 'ligpargen', but none was found.\n");
+    if (std::system((ligParGenPath_ + std::string(" --version")).data()) != 0)
+        return error("Attempted to call executable '{}', but none was found.\n", ligParGenPath_);
     else if (!dir_)
         return error("No temporary directory for LigPargGen output was found.\n");
     else
         message("Found ligpargen executable, output will be temporarily stored at {}\n", dir_->operator std::string());
 
-    auto lpgCmd = "ligpargen -s " + smiles_ + " -n " + molName_ + " -r " +
+    auto lpgCmd = ligParGenPath_ + " -s \"" + smiles_ + "\" -n " + molName_ + " -r " +
                   std::string(residueName_.empty() ? molName_ : residueName_) + " -c 0 -cgen " +
                   lpgChargeModels().keywordFromInt(chargeModel_) + " -p " + dir_->operator std::string();
 

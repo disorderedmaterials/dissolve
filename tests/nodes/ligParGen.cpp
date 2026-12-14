@@ -23,6 +23,7 @@ class MockLigParGen
         std::filesystem::create_directory(mockExeDir_ / std::filesystem::path("bin"));
         compileCmd_ = "cmake -S \"" + buildDir + "\" -B \"" + buildDir + "\" -DCMAKE_RUNTIME_OUTPUT_DIRECTORY=\"" + buildDir +
                       "/bin\"" + " && cmake --build \"" + buildDir + "\"";
+        ligParGenPath = buildDir + "/bin/ligpargen";
     }
 
     private:
@@ -70,8 +71,10 @@ class MockLigParGen
     {
         auto absPath = std::filesystem::absolute(static_cast<std::filesystem::path>(mockExeDir_));
         std::cout << "Compiling mock ligpargen... build directory: " << absPath << std::endl;
+        std::cout << "Compiled with commands: " << compileCmd_ << std::endl;
         return std::system(compileCmd_.c_str()) == 0;
     }
+    std::string ligParGenPath;
 
     protected:
     TempObject mockExeDir_{"MOCK_LIGPARGEN"};
@@ -91,6 +94,8 @@ TEST(LigParGenNodeTest, BasicOutput)
     // Compile the mock ligpargen executable
     MockLigParGen mockLigParGen(lpgNode->findOption("MoleculeName")->get<std::string>());
     ASSERT_TRUE(mockLigParGen.compile());
+
+    lpgNode->setOption("LigParGenPath", mockLigParGen.ligParGenPath);
 
     ASSERT_FALSE(lpgNode->run() == NodeConstants::ProcessResult::Failed);
     const auto parsedStructure = lpgNode->structure();

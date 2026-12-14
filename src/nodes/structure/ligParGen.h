@@ -52,6 +52,8 @@ class LigParGenNode : public Node
     std::string residueName_;
     // Charge model to be used by LigParGen
     LigParGenNode::ChargeModel chargeModel_{CM1A_LBCC};
+    // Path to LibParGen executable
+    std::string ligParGenPath_ = "ligpargen";
 
     private:
     // Set of existing lpg output directory names
