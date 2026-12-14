@@ -24,7 +24,7 @@ SpeciesBaseNode::SpeciesBaseNode(Graph *parentGraph)
     addStateData("torsions", torsions_, this);
     addStateData("impropers", impropers_, this);
     addStateData("box", box_);
-    // addStateData("instances", instances_);
+    addStateData("instances", instances_);
 }
 
 /*
