@@ -11,7 +11,7 @@ void AtomMesh::updatePositions(bool emits)
 
     const double offset = 0.1;
     auto pos = 0;
-    for (auto atom : config_->atoms())
+    for (const auto &atom : config_->atoms())
     {
         auto trans = atom.r() - center / 2;
 
