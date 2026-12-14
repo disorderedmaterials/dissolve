@@ -159,15 +159,11 @@ template <class Functions> void put(const InteractionPotential<Functions> &poten
         SerialisedValue potentialParameters;
         auto index = 0;
         for (auto &value : potential.parameters())
-        {
-            std::cout << std::format(" param = {}\n", Functions::parameter(potential.form(), index));
             potentialParameters[Functions::parameter(potential.form(), index++)] = value;
-        }
         result["parameters"] = potentialParameters;
     }
 
     target[tag] = result;
-    std::cout << result << std::endl;
 }
 template <class Functions> void get(InteractionPotential<Functions> &potential, const SerialisedValueRef &source)
 {
@@ -180,7 +176,6 @@ template <class Functions> void get(InteractionPotential<Functions> &potential, 
         for (auto &[key, value] : source.node().at("parameters").as_table())
             parameters += key + "=" + std::to_string(value.as_floating()) + " ";
     }
-    printf("PARAMS = %s\n", parameters.c_str());
     potential.setFormAndParameters(form, parameters);
 }
 } // namespace Serialiser
