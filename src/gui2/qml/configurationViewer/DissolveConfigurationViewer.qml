@@ -89,10 +89,10 @@ Rectangle {
                 id: atomMesh
 
                 configuration: configPanel.configuration
-                species: configPanel.species
                 defaultAtom: configPanel.defaultAtom
                 palette: colours.colours
                 scale: configPanel.scale
+                species: configPanel.species
             }
         }
         Model {
@@ -112,10 +112,10 @@ Rectangle {
                 id: bondMesh
 
                 configuration: configPanel.configuration
-                species: configPanel.species
                 defaultAtom: configPanel.defaultAtom
                 palette: colours.colours
                 scale: configPanel.scale
+                species: configPanel.species
             }
         }
     }

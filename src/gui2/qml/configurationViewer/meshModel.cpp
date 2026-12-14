@@ -61,3 +61,11 @@ void MeshModel::setDefaultAtom(const QColor color)
     buildMesh();
     Q_EMIT(newConfig());
 }
+
+int MeshModel::filteredAtomCount() const
+{
+    auto count = 0;
+    for (auto _ : filteredAtoms())
+        ++count;
+    return count;
+}

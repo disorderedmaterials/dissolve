@@ -9,11 +9,11 @@ Rectangle {
 
     property color background: "black"
     property var configuration: configPickerModel.configuration.configuration
-    property var species: configPickerModel.configuration.species.species
     property color defaultAtom: "white"
     required property var elementColours
     required property var graph
     property real scale: configurationScale.value
+    property var species: configPickerModel.configuration.species.species
 
     function reset() {
         configPickerModel.reset();
@@ -52,6 +52,7 @@ Rectangle {
             editable: true
             model: configPickerModel.configuration.species
             textRole: "display"
+
             onCurrentTextChanged: configPickerModel.configuration.species.name = currentText
         }
         Label {

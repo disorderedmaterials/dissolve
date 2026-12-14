@@ -47,10 +47,7 @@ void AtomMesh::buildMesh()
         {3, 1, 5}, {3, 5, 7}, // +z face
     };
 
-    auto count = 0;
-    for (auto _ : filteredAtoms())
-        ++count;
-    positions_.resize(count * 8);
+    positions_.resize(filteredAtomCount() * 8);
     updatePositions(false);
 
     auto at = 0; // atom count

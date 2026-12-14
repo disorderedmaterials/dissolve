@@ -24,17 +24,26 @@ class MeshModel : public QObject
     Q_PROPERTY(QColor defaultAtom READ defaultAtom WRITE setDefaultAtom NOTIFY newColours);
 
     protected:
-    auto filteredAtoms()
+    /* Iterate through the atoms that pass the active filters.
+
+       Currently, the only available filter is matching against a
+       specific species, but more may be added in the future
+       (e.g. looking for a specific atom type).  This exists in the
+       header file entirely because the return type is too unwieldy to
+       declare by hand, so I used an auto declaration.*/
+    auto filteredAtoms() const
     {
         return config_->atoms() | std::views::filter([this](const auto &atom)
                                                      { return species_ == nullptr || atom.molecule()->species() == species_; });
     }
+    // The number of filtered atoms
+    int filteredAtomCount() const;
     // The default atom colour
     QColor defaultAtom_ = QColor(Qt::GlobalColor::white);
     // The configuration which holds our bonds
     const Configuration *config_;
     // The species on which to focus (use nullptr to view all species)
-    const SpeciesBaseNode *species_;
+    const SpeciesBaseNode *species_ = nullptr;
     // Mapping between elements and colours
     ElementColourHash mapping_;
     // Mesh vertices as list of x, y, z
