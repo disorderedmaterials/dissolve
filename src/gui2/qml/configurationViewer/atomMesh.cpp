@@ -49,8 +49,8 @@ void AtomMesh::buildMesh()
     positions_.resize(config_->atoms().size() * 8);
     updatePositions(false);
 
-    int at = 0; // atom count
-    for (auto &atom : config_->atoms())
+    auto at = 0; // atom count
+    for (const auto &atom : config_->atoms())
     {
         for (auto &[i, j, k] : faces)
         {
