@@ -76,7 +76,7 @@ void SpeciesSites::serialise(std::string tag, SerialisedValue &destination) cons
 }
 
 // Read values from a serialisable value
-void SpeciesSites::deserialise(const SerialisedValue &source)
+void SpeciesSites::deserialise(const SerialisedValue &origin)
 {
     clear();
 

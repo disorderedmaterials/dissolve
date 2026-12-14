@@ -177,20 +177,20 @@ void SpeciesAngle::serialise(std::string tag, SerialisedValue &destination) cons
 }
 
 // Read values from a serialisable value
-void SpeciesAngle::deserialise(const SerialisedValue &source)
+void SpeciesAngle::deserialise(const SerialisedValue &origin)
 {
-    i_ = &parent_->atom(Serialiser::extracted<int>({"i", source}));
-    j_ = &parent_->atom(Serialiser::extracted<int>({"j", source}));
-    k_ = &parent_->atom(Serialiser::extracted<int>({"k", source}));
+    i_ = &parent_->atom(Serialiser::extracted<int>({"i", origin}));
+    j_ = &parent_->atom(Serialiser::extracted<int>({"j", origin}));
+    k_ = &parent_->atom(Serialiser::extracted<int>({"k", origin}));
 
-    if (source.contains("common"))
+    if (origin.contains("common"))
     {
-        auto optCommon = parent_->getCommonAngle(Serialiser::extracted<std::string>({"common", source}));
+        auto optCommon = parent_->getCommonAngle(Serialiser::extracted<std::string>({"common", origin}));
         if (optCommon)
             commonTerm_ = &optCommon->get();
     }
     else
-        Serialiser::maybe(interactionPotential_, {"potential", source});
+        Serialiser::maybe(interactionPotential_, {"potential", origin});
 }
 
 // Express as a serialisable value
@@ -202,9 +202,9 @@ void CommonAngle::serialise(std::string tag, SerialisedValue &destination) const
 }
 
 // Read values from a serialisable value
-void CommonAngle::deserialise(const SerialisedValue &source)
+void CommonAngle::deserialise(const SerialisedValue &origin)
 {
-    Serialiser::get(name_, {"name", source});
+    Serialiser::get(name_, {"name", origin});
 
-    Serialiser::maybe(interactionPotential_, {"potential", source});
+    Serialiser::maybe(interactionPotential_, {"potential", origin});
 }

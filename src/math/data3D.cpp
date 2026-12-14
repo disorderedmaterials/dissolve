@@ -340,12 +340,12 @@ void Data3D::serialise(std::string tag, SerialisedValue &destination) const
 }
 
 // Read values from a serialisable value
-void Data3D::deserialise(const SerialisedValue &source)
+void Data3D::deserialise(const SerialisedValue &origin)
 {
-    Serialiser::get(tag_, {"tag", source});
-    Serialiser::get(x_, {"x", source});
-    Serialiser::get(y_, {"y", source});
-    Serialiser::get(z_, {"z", source});
-    Serialiser::get(values_.linearArray(), {"values", source});
-    hasError_ = Serialiser::maybe(errors_.linearArray(), {"errors", source});
+    Serialiser::get(tag_, {"tag", origin});
+    Serialiser::get(x_, {"x", origin});
+    Serialiser::get(y_, {"y", origin});
+    Serialiser::get(z_, {"z", origin});
+    Serialiser::get(values_.linearArray(), {"values", origin});
+    hasError_ = Serialiser::maybe(errors_.linearArray(), {"errors", origin});
 }

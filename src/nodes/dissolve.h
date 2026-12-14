@@ -118,5 +118,5 @@ class DissolveGraph : public Graph
     // Return as a serialisable value
     SerialisedValue serialise() const;
     // Read values from a serialisable value
-    void deserialise(const SerialisedValue &source) override;
+    void deserialise(const SerialisedValue &origin) override;
 };

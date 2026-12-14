@@ -85,5 +85,5 @@ class IterableGraph : public Graph
     // Express as a serialisable value
     void serialise(std::string tag, SerialisedValue &destination) const override;
     // Read values from a serialisable value
-    void deserialise(const SerialisedValue &source) override;
+    void deserialise(const SerialisedValue &origin) override;
 };

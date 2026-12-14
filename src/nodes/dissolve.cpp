@@ -291,20 +291,20 @@ SerialisedValue DissolveGraph::serialise() const
 }
 
 // Read values from a serialisable value
-void DissolveGraph::deserialise(const SerialisedValue &source)
+void DissolveGraph::deserialise(const SerialisedValue &origin)
 {
     // Default to current version if no version info is given.
-    auto hasVersion = source.contains("version");
+    auto hasVersion = origin.contains("version");
     if (!hasVersion)
         Messenger::warn("File does not contain version information.  Assuming the current version: {}", Version::semantic());
-    const SerialisedValue versionNode = hasVersion ? dissolve::backwardsUpgrade(source) : source;
+    const SerialisedValue versionNode = hasVersion ? dissolve::backwardsUpgrade(origin) : origin;
 
-    Graph::deserialise(source.at("graph"));
+    Graph::deserialise(origin.at("graph"));
 
-    // TODO DIssolve2
+    // TODO Dissolve2
     // Serialiser::optionalOn(source, "pairPotentials", [this](const auto node) { deserialisePairPotentials(node); });
 
-    Serialiser::maybe(pairPotentialOverrides_, {"pairPotentialOverrides", source});
+    Serialiser::maybe(pairPotentialOverrides_, {"pairPotentialOverrides", origin});
 
     resolve();
 }

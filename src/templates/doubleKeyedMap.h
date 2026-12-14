@@ -168,11 +168,11 @@ template <typename ValueClass> class DoubleKeyedMap
     // Express as a serialisable value
     void serialise(std::string tag, SerialisedValue &destination) const { Serialiser::put(data_, tag, destination); };
     // Read values from a serialisable value
-    void deserialise(const SerialisedValue &source)
+    void deserialise(const SerialisedValue &origin)
     {
         data_.clear();
 
-        for (auto &[mapKey, value] : source.as_table())
+        for (auto &[mapKey, value] : origin.as_table())
         {
             if constexpr (std::is_same_v<ValueClass, double>)
                 data_[mapKey] = value.as_floating();

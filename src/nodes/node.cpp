@@ -361,21 +361,21 @@ SerialisedValue Node::serialiseState() const
 }
 
 // Read state data from a serialisable value
-void Node::deserialiseState(const SerialisedValue &source)
+void Node::deserialiseState(const SerialisedValue &origin)
 {
     // Obtain resolvable data
     std::map<std::string, const SpeciesBaseNode *> reachableSpecies;
     for (auto &speciesBase : ancestors<SpeciesBaseNode>())
         reachableSpecies[std::string(speciesBase->name())] = speciesBase;
 
-    timing_.deserialise(source.at("timing"));
+    Serialiser::get(timing_, {"timing", origin});
 
     // Read in defined serialisables if they exist
     for (auto &[key, serialisable] : state_)
-        if (source.contains(key))
+        if (origin.contains(key))
         {
             // Deserialise the data
-            serialisable->deserialise(source.at(key));
+            serialisable->deserialise(origin.at(key));
 
             // Resolve any named data
             serialisable->resolve(reachableSpecies);
@@ -406,12 +406,12 @@ void Node::serialise(std::string tag, SerialisedValue &destination) const
 }
 
 // Read values from a serialisable value
-void Node::deserialise(const SerialisedValue &source)
+void Node::deserialise(const SerialisedValue &origin)
 {
-    Serialiser::get(x, {"x", source});
-    Serialiser::get(y, {"y", source});
+    Serialiser::get(x, {"x", origin});
+    Serialiser::get(y, {"y", origin});
 
-    Serialiser::process({"inputs", source},
+    Serialiser::process({"inputs", origin},
                         [&](const auto &input, const auto &value)
                         {
                             if (inputs_.contains(input))
@@ -427,7 +427,7 @@ void Node::deserialise(const SerialisedValue &source)
                                 Messenger::exception("Node {} does not contain an input parameter {}", name(), input);
                         });
 
-    Serialiser::process({"options", source},
+    Serialiser::process({"options", origin},
                         [&](const auto &option, const auto &value)
                         {
                             if (options_.contains(option))

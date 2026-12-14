@@ -166,15 +166,15 @@ void put(const InteractionPotential<Functions> &potential, std::string tag, Seri
 
     destination[tag] = result;
 }
-template <class Functions> void get(InteractionPotential<Functions> &potential, const SerialisedValueRef &source)
+template <class Functions> void get(InteractionPotential<Functions> &potential, const SerialisedValueRef &origin)
 {
     typename Functions::Form form;
-    Serialiser::get(form, {"form", source.node()});
+    Serialiser::get(form, {"form", origin.node()});
 
     std::string parameters;
-    if (source.node().contains("parameters"))
+    if (origin.node().contains("parameters"))
     {
-        for (auto &[key, value] : source.node().at("parameters").as_table())
+        for (auto &[key, value] : origin.node().at("parameters").as_table())
             parameters += key + "=" + std::to_string(value.as_floating()) + " ";
     }
     potential.setFormAndParameters(form, parameters);

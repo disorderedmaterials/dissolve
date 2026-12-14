@@ -200,34 +200,34 @@ void SpeciesBaseNode::serialise(std::string tag, SerialisedValue &destination) c
 }
 
 // Read values from a serialisable value
-void SpeciesBaseNode::deserialise(const SerialisedValue &source)
+void SpeciesBaseNode::deserialise(const SerialisedValue &origin)
 {
-    Serialiser::get(name_, {"name", source});
+    Serialiser::get(name_, {"name", origin});
 
-    Serialiser::maybe(atomTypes_, {"atomTypes", source});
+    Serialiser::maybe(atomTypes_, {"atomTypes", origin});
 
-    Serialiser::maybe(commonBonds_, {"commonBonds", source});
-    Serialiser::maybe(commonAngles_, {"commonAngles", source});
-    Serialiser::maybe(commonTorsions_, {"commonTorsions", source});
-    Serialiser::maybe(commonImpropers_, {"commonImpropers", source});
+    Serialiser::maybe(commonBonds_, {"commonBonds", origin});
+    Serialiser::maybe(commonAngles_, {"commonAngles", origin});
+    Serialiser::maybe(commonTorsions_, {"commonTorsions", origin});
+    Serialiser::maybe(commonImpropers_, {"commonImpropers", origin});
 
-    Serialiser::get(atoms_, {"atoms", source}, this);
+    Serialiser::get(atoms_, {"atoms", origin}, this);
 
-    Serialiser::maybe(bonds_, {"bonds", source}, this, nullptr, nullptr);
-    Serialiser::maybe(angles_, {"angles", source}, this, nullptr, nullptr, nullptr);
-    Serialiser::maybe(torsions_, {"torsions", source}, this, nullptr, nullptr, nullptr, nullptr);
-    Serialiser::maybe(impropers_, {"impropers", source}, this, nullptr, nullptr, nullptr, nullptr);
+    Serialiser::maybe(bonds_, {"bonds", origin}, this, nullptr, nullptr);
+    Serialiser::maybe(angles_, {"angles", origin}, this, nullptr, nullptr, nullptr);
+    Serialiser::maybe(torsions_, {"torsions", origin}, this, nullptr, nullptr, nullptr, nullptr);
+    Serialiser::maybe(impropers_, {"impropers", origin}, this, nullptr, nullptr, nullptr, nullptr);
 
     // We must finalise the intramolecular data before we attempt to add sites as Fragment sites need the bond connectivity
     finaliseIntramolecularData(false);
 
-    Serialiser::maybe(isotopologues_, {"isotopologues", source}, this);
+    Serialiser::maybe(isotopologues_, {"isotopologues", origin}, this);
 
-    Serialiser::maybe(sites_, {"sites", source}, this);
+    Serialiser::maybe(sites_, {"sites", origin}, this);
 
-    Serialiser::maybe(box_, {"box", source});
+    Serialiser::maybe(box_, {"box", origin});
 
-    Serialiser::maybe(instances_, {"instances", source});
+    Serialiser::maybe(instances_, {"instances", origin});
 
     // Always update type indexing after deserialisation
     updateTypeIndexing();

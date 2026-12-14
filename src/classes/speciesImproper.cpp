@@ -84,21 +84,21 @@ void SpeciesImproper::serialise(std::string tag, SerialisedValue &destination) c
 }
 
 // Read values from a serialisable value
-void SpeciesImproper::deserialise(const SerialisedValue &source)
+void SpeciesImproper::deserialise(const SerialisedValue &origin)
 {
-    i_ = &parent_->atom(Serialiser::extracted<int>({"i", source}));
-    j_ = &parent_->atom(Serialiser::extracted<int>({"j", source}));
-    k_ = &parent_->atom(Serialiser::extracted<int>({"k", source}));
-    l_ = &parent_->atom(Serialiser::extracted<int>({"l", source}));
+    i_ = &parent_->atom(Serialiser::extracted<int>({"i", origin}));
+    j_ = &parent_->atom(Serialiser::extracted<int>({"j", origin}));
+    k_ = &parent_->atom(Serialiser::extracted<int>({"k", origin}));
+    l_ = &parent_->atom(Serialiser::extracted<int>({"l", origin}));
 
-    if (source.contains("common"))
+    if (origin.contains("common"))
     {
-        auto optCommon = parent_->getCommonImproper(Serialiser::extracted<std::string>({"common", source}));
+        auto optCommon = parent_->getCommonImproper(Serialiser::extracted<std::string>({"common", origin}));
         if (optCommon)
             commonTerm_ = &optCommon->get();
     }
     else
-        Serialiser::maybe(interactionPotential_, {"potential", source});
+        Serialiser::maybe(interactionPotential_, {"potential", origin});
 }
 
 // Express as a serialisable value
@@ -110,9 +110,9 @@ void CommonImproper::serialise(std::string tag, SerialisedValue &destination) co
 }
 
 // Read values from a serialisable value
-void CommonImproper::deserialise(const SerialisedValue &source)
+void CommonImproper::deserialise(const SerialisedValue &origin)
 {
-    Serialiser::get(name_, {"name", source});
+    Serialiser::get(name_, {"name", origin});
 
-    Serialiser::maybe(interactionPotential_, {"potential", source});
+    Serialiser::maybe(interactionPotential_, {"potential", origin});
 }

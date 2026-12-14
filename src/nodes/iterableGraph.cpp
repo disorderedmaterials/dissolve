@@ -167,15 +167,15 @@ void IterableGraph::serialise(std::string tag, SerialisedValue &destination) con
 }
 
 // Read values from a serialisable value
-void IterableGraph::deserialise(const SerialisedValue &source)
+void IterableGraph::deserialise(const SerialisedValue &origin)
 {
-    Graph::deserialise(source);
+    Graph::deserialise(origin);
 
     // TODO Needs refactor of LoopEdge if we want to use Deserialiser functions
-    if (source.contains("loopEdges"))
-        for (auto &loopEdgeNode : source.at("loopEdges").as_array())
+    if (origin.contains("loopEdges"))
+        for (auto &loopEdgeData : origin.at("loopEdges").as_array())
         {
-            auto edgeDefinition = Serialiser::extracted<EdgeDefinition>(loopEdgeNode);
+            auto edgeDefinition = Serialiser::extracted<EdgeDefinition>(loopEdgeData);
             auto edge = Edge::create(
                 this, {edgeDefinition.sourceNode, edgeDefinition.sourceOutput, "LoopBacks", edgeDefinition.targetInput});
             if (!edge)

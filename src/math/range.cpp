@@ -64,8 +64,8 @@ void Range::serialise(std::string tag, SerialisedValue &destination) const
 }
 
 // Read values from a serialisable value
-void Range::deserialise(const SerialisedValue &source)
+void Range::deserialise(const SerialisedValue &origin)
 {
-    Serialiser::get(minimum_, {"min", source});
-    Serialiser::get(maximum_, {"max", source});
+    Serialiser::get(minimum_, {"min", origin});
+    Serialiser::get(maximum_, {"max", origin});
 }

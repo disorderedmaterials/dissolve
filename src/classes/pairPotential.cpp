@@ -468,11 +468,11 @@ void PairPotential::serialise(std::string tag, SerialisedValue &destination) con
 }
 
 // Read values from a serialisable value
-void PairPotential::deserialise(const SerialisedValue &source)
+void PairPotential::deserialise(const SerialisedValue &origin)
 {
-    Serialiser::get(nameI_, {"nameI", source});
-    Serialiser::get(nameJ_, {"nameJ", source});
-    Serialiser::get(interactionPotential_, {"potential", source});
+    Serialiser::get(nameI_, {"nameI", origin});
+    Serialiser::get(nameJ_, {"nameJ", origin});
+    Serialiser::get(interactionPotential_, {"potential", origin});
 }
 
 EnumOptions<PairPotential::CoulombTruncationScheme> getEnumOptions(PairPotential::CoulombTruncationScheme)

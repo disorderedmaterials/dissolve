@@ -213,5 +213,5 @@ template <class E> class EnumOptions : public EnumOptionsBase
 
     SerialisedValue serialise(E value) const { return keyword(value); }
 
-    E deserialise(const SerialisedValue &source) { return enumeration(std::string(source.as_string())); }
+    E deserialise(const SerialisedValue &origin) { return enumeration(std::string(origin.as_string())); }
 };

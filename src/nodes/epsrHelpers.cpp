@@ -358,11 +358,11 @@ void EPSRNamedTargetWeights::serialise(std::string tag, SerialisedValue &destina
 }
 
 // Read values from a serialisable value
-void EPSRNamedTargetWeights::deserialise(const SerialisedValue &source)
+void EPSRNamedTargetWeights::deserialise(const SerialisedValue &origin)
 {
     weights_.clear();
 
-    Serialiser::process(source,
+    Serialiser::process(origin,
                         [&](const auto &key, const auto &value)
                         {
                             std::pair<std::string, double> mapping(std::string(key), 1.0);

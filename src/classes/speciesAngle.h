@@ -59,7 +59,7 @@ class SpeciesAngle : public SpeciesIntra<SpeciesAngle, AngleFunctions>
     // Express as a serialisable value
     void serialise(std::string tag, SerialisedValue &destination) const;
     // Read values from a serialisable value
-    void deserialise(const SerialisedValue &source);
+    void deserialise(const SerialisedValue &origin);
 };
 
 // CommonAngle Definition
@@ -88,5 +88,5 @@ class CommonAngle : public SpeciesAngle
     // Express as a serialisable value
     void serialise(std::string tag, SerialisedValue &destination) const;
     // Read values from a serialisable value
-    void deserialise(const SerialisedValue &source);
+    void deserialise(const SerialisedValue &origin);
 };

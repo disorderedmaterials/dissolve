@@ -533,44 +533,44 @@ void SpeciesSite::serialise(std::string tag, SerialisedValue &destination) const
 }
 
 // Read values from a serialisable value
-void SpeciesSite::deserialise(const SerialisedValue &source)
+void SpeciesSite::deserialise(const SerialisedValue &origin)
 {
-    Serialiser::get(name_, {"name", source});
+    Serialiser::get(name_, {"name", origin});
 
-    Serialiser::get(type_, {"type", source});
+    Serialiser::get(type_, {"type", origin});
 
     std::vector<int> indices;
     std::vector<std::string> names;
     switch (type_)
     {
         case SiteType::Static:
-            Serialiser::maybe(indices, {"originAtoms", source});
+            Serialiser::maybe(indices, {"originAtoms", origin});
             for (auto index : indices)
                 addStaticOriginAtom(index);
-            Serialiser::maybe(indices, {"xAxisAtoms", source});
+            Serialiser::maybe(indices, {"xAxisAtoms", origin});
             for (auto index : indices)
                 addStaticXAxisAtom(index);
-            Serialiser::maybe(indices, {"yAxisAtoms", source});
+            Serialiser::maybe(indices, {"yAxisAtoms", origin});
             for (auto index : indices)
                 addStaticYAxisAtom(index);
-            Serialiser::maybe(names, {"elements", source});
+            Serialiser::maybe(names, {"elements", origin});
             for (auto name : names)
                 addDynamicElement(Elements::element(name));
-            Serialiser::maybe(names, {"atomTypes", source});
+            Serialiser::maybe(names, {"atomTypes", origin});
             for (auto name : names)
                 addDynamicAtomType(parent_->findAtomType(name));
             break;
         case SiteType::Fragment:
-            fragment_.create(Serialiser::extracted<std::string>({"description", source}));
+            fragment_.create(Serialiser::extracted<std::string>({"description", origin}));
             break;
         case SiteType::Dynamic:
-            Serialiser::get(names, {"elements", source});
+            Serialiser::get(names, {"elements", origin});
             for (auto name : names)
                 addDynamicElement(Elements::element(name));
             break;
     }
 
-    Serialiser::get(originMassWeighted_, {"originMassWeighted", source});
+    Serialiser::get(originMassWeighted_, {"originMassWeighted", origin});
 
     generateInstances();
 }
@@ -582,8 +582,8 @@ void put(SpeciesSite::SiteType siteType, std::string tag, SerialisedValue &desti
 {
     destination[tag] = SpeciesSite::siteTypes().keyword(siteType).data();
 }
-void get(SpeciesSite::SiteType &siteType, const SerialisedValueRef &source)
+void get(SpeciesSite::SiteType &siteType, const SerialisedValueRef &origin)
 {
-    siteType = SpeciesSite::siteTypes().enumeration(Serialiser::extracted<std::string>(source.node()));
+    siteType = SpeciesSite::siteTypes().enumeration(Serialiser::extracted<std::string>(origin.node()));
 }
 } // namespace Serialiser

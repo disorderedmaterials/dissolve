@@ -58,5 +58,5 @@ class PairPotentialOverride
     // Express as a serialisable value
     void serialise(std::string tag, SerialisedValue &destination) const;
     // Read values from a serialisable value
-    void deserialise(const SerialisedValue &source);
+    void deserialise(const SerialisedValue &origin);
 };

@@ -195,13 +195,13 @@ class SerialisedValueRef
 {
     public:
     SerialisedValueRef() = delete;
-    SerialisedValueRef(const SerialisedValue &source) : node_(source) {}
-    SerialisedValueRef(const std::string &childName, const SerialisedValue &source) : childName_(childName), node_(source) {}
+    SerialisedValueRef(const SerialisedValue &origin) : node_(origin) {}
+    SerialisedValueRef(const std::string &childName, const SerialisedValue &origin) : childName_(childName), node_(origin) {}
 
     private:
     // Named child within root node (if applicable)
     std::string childName_;
-    // Root / source node
+    // Root / origin node
     const SerialisedValue &node_;
 
     public:
@@ -217,50 +217,50 @@ class SerialisedValueRef
  */
 
 // PODs and stdlib classes requiring conversion
-void get(bool &a, const SerialisedValueRef &source);
-void get(int &a, const SerialisedValueRef &source);
-void get(long &a, const SerialisedValueRef &source);
-void get(float &a, const SerialisedValueRef &source);
-void get(double &a, const SerialisedValueRef &source);
-void get(std::string &a, const SerialisedValueRef &source);
-void get(std::filesystem::path &a, const SerialisedValueRef &source);
+void get(bool &a, const SerialisedValueRef &origin);
+void get(int &a, const SerialisedValueRef &origin);
+void get(long &a, const SerialisedValueRef &origin);
+void get(float &a, const SerialisedValueRef &origin);
+void get(double &a, const SerialisedValueRef &origin);
+void get(std::string &a, const SerialisedValueRef &origin);
+void get(std::filesystem::path &a, const SerialisedValueRef &origin);
 
 // Smart Pointers
 template <typename T>
-concept DeserialisablePointer = requires(T &a, std::string tag, const SerialisedValue &source) { a->deserialise(source); };
-template <DeserialisablePointer T> void get(T &a, const SerialisedValueRef &source) { a->deserialise(source.node()); }
+concept DeserialisablePointer = requires(T &a, std::string tag, const SerialisedValue &origin) { a->deserialise(origin); };
+template <DeserialisablePointer T> void get(T &a, const SerialisedValueRef &origin) { a->deserialise(origin.node()); }
 
 // Class Objects
 template <typename T>
-concept DeserialisableObject = requires(T &a, const SerialisedValue &source) { a.deserialise(source); };
-template <DeserialisableObject T> void get(T &a, const SerialisedValueRef &source) { a.deserialise(source.node()); }
+concept DeserialisableObject = requires(T &a, const SerialisedValue &origin) { a.deserialise(origin); };
+template <DeserialisableObject T> void get(T &a, const SerialisedValueRef &origin) { a.deserialise(origin.node()); }
 
 // Enums (via EnumOptions)
 template <typename E>
 concept DeserialisableEnum = requires(E &a) { getEnumOptions(a); };
-template <DeserialisableEnum E> void get(E &a, const SerialisedValueRef &source)
+template <DeserialisableEnum E> void get(E &a, const SerialisedValueRef &origin)
 {
-    a = getEnumOptions(a).enumeration(source.node().as_string());
+    a = getEnumOptions(a).enumeration(origin.node().as_string());
 }
 
 // A Deserialisable is anything with a valid get() overload
 template <typename T>
-concept Deserialisable = requires(T &a, const SerialisedValueRef &source) { get(a, source); };
+concept Deserialisable = requires(T &a, const SerialisedValueRef &origin) { get(a, origin); };
 
 // Deserialise and return extracted value
-template <Deserialisable T> T extracted(const SerialisedValueRef &source)
+template <Deserialisable T> T extracted(const SerialisedValueRef &origin)
 {
     T a;
-    get(a, source);
+    get(a, origin);
     return a;
 }
 // Deserialise and return extracted value, or the default if it doesn't exist
-template <Deserialisable T> T extractedOr(const SerialisedValueRef &source, T valueIfMissing)
+template <Deserialisable T> T extractedOr(const SerialisedValueRef &origin, T valueIfMissing)
 {
-    if (source.isValid())
+    if (origin.isValid())
     {
         T a;
-        get(a, source);
+        get(a, origin);
         return a;
     }
 
@@ -274,11 +274,11 @@ template <Deserialisable T> T extractedOr(const SerialisedValueRef &source, T va
 
 // std::vector<Deserialisable> with (optional) constructor arguments for the value_type
 template <Deserialisable T, class... ConstructorArgs>
-void get(std::vector<T> &v, const SerialisedValueRef &source, ConstructorArgs... args)
+void get(std::vector<T> &v, const SerialisedValueRef &origin, ConstructorArgs... args)
 {
     v.clear();
 
-    for (auto &item : source.node().as_array())
+    for (auto &item : origin.node().as_array())
     {
         if constexpr (is_unique_ptr<T>)
             get(v.emplace_back(std::make_unique<typename T::element_type>(args...)), item);
@@ -290,11 +290,11 @@ void get(std::vector<T> &v, const SerialisedValueRef &source, ConstructorArgs...
 }
 // std::vector<std::vector<Deserialisable>>
 template <Deserialisable T, class... ConstructorArgs>
-void get(std::vector<std::vector<T>> &v, const SerialisedValueRef &source, ConstructorArgs... args)
+void get(std::vector<std::vector<T>> &v, const SerialisedValueRef &origin, ConstructorArgs... args)
 {
     v.clear();
 
-    for (auto &vectorItem : source.node().as_array())
+    for (auto &vectorItem : origin.node().as_array())
     {
         auto &innerVector = v.emplace_back(args...);
         get(innerVector, vectorItem);
@@ -302,78 +302,78 @@ void get(std::vector<std::vector<T>> &v, const SerialisedValueRef &source, Const
 }
 // KeyedVector<K, Deserialisable>
 template <typename K, Deserialisable V, typename Lambda>
-void get(KeyedVector<K, V> &kv, const SerialisedValueRef &source, Lambda keyExtractor)
+void get(KeyedVector<K, V> &kv, const SerialisedValueRef &origin, Lambda keyExtractor)
 {
     kv.clear();
 
-    for (auto &[key, value] : source.node().as_table())
+    for (auto &[key, value] : origin.node().as_table())
         kv.set(keyExtractor(key), extracted<V>(value));
 }
 // ResolvableKeyedVector<K, Deserialisable>
-template <typename K, Deserialisable V> void get(ResolvableKeyedVector<K, V> &kv, const SerialisedValueRef &source)
+template <typename K, Deserialisable V> void get(ResolvableKeyedVector<K, V> &kv, const SerialisedValueRef &origin)
 {
     kv.clear();
 
-    for (auto &[key, value] : source.node().as_table())
+    for (auto &[key, value] : origin.node().as_table())
         kv[key] = extracted<V>(value);
 }
 // std::optional<Deserialisable>
-template <Deserialisable T> void get(std::optional<T> &a, const SerialisedValueRef &source)
+template <Deserialisable T> void get(std::optional<T> &a, const SerialisedValueRef &origin)
 {
     // Optionals are the exception to the "node must exist" rule for get() since it may legitimately be absent.
-    if (source.isValid())
+    if (origin.isValid())
     {
         a.emplace();
-        get(*a, source);
+        get(*a, origin);
     }
     else
         a.reset();
 }
 // std::map<K, Serialisable>
-template <typename K, Deserialisable V> void get(std::map<K, V> &map, const SerialisedValueRef &source)
+template <typename K, Deserialisable V> void get(std::map<K, V> &map, const SerialisedValueRef &origin)
 {
     map.clear();
 
     if constexpr (std::is_same_v<K, int>)
-        for (auto &[key, value] : source.node().as_table())
+        for (auto &[key, value] : origin.node().as_table())
             map[stoi(key)] = extracted<V>(value);
     else
-        for (auto &[key, value] : source.node().as_table())
+        for (auto &[key, value] : origin.node().as_table())
             map[key] = extracted<V>(value);
 }
 
 /*
  * maybe()
- * Deserialise data into a variable - the source data might not exist, but this is not an error.
+ * Deserialise data into a variable - the origin data might not exist, but this is not an error.
  */
 
 // Direct deserialisation
-template <typename T> bool maybe(T &a, const SerialisedValueRef &source)
+template <typename T> bool maybe(T &a, const SerialisedValueRef &origin)
 {
-    if (source.isValid())
+    if (origin.isValid())
     {
-        get(a, source);
+        get(a, origin);
         return true;
     }
     return false;
 }
 // ... with a lambda of some kind
-template <typename T, typename Lambda> bool maybe(T &a, const SerialisedValueRef &source, Lambda lambda)
+template <typename T, typename Lambda> bool maybe(T &a, const SerialisedValueRef &origin, Lambda lambda)
 {
-    if (source.isValid())
+    if (origin.isValid())
     {
-        get(a, source, lambda);
+        get(a, origin, lambda);
         return true;
     }
 
     return false;
 }
 // ... with constructor arguments
-template <typename T, class... ConstructorArgs> bool maybe(T &a, const SerialisedValueRef &source, ConstructorArgs... args)
+template <typename T, class... ConstructorArgs> bool maybe(T &a, const SerialisedValueRef &origin, ConstructorArgs... args)
 {
-    if (source.isValid())
+    if (origin.isValid())
     {
-        get(a, source, args...);
+        get(a, origin, args...);
         return true;
     }
 
@@ -387,11 +387,11 @@ template <typename T, class... ConstructorArgs> bool maybe(T &a, const Serialise
  */
 
 // Direct deserialisation
-template <typename T> bool maybeOr(T &a, const SerialisedValueRef &source, const T &valueIfMissing)
+template <typename T> bool maybeOr(T &a, const SerialisedValueRef &origin, const T &valueIfMissing)
 {
-    if (source.isValid())
+    if (origin.isValid())
     {
-        get(a, source);
+        get(a, origin);
         return true;
     }
 
@@ -403,10 +403,10 @@ template <typename T> bool maybeOr(T &a, const SerialisedValueRef &source, const
  * process()
  * Process the specified data as a table, if it exists, using the supplied lambda.
  */
-template <typename Lambda> void process(const SerialisedValueRef &source, Lambda processor)
+template <typename Lambda> void process(const SerialisedValueRef &origin, Lambda processor)
 {
-    if (source.isValid())
-        for (auto &&[nodeName, nodeData] : source.node().as_table())
+    if (origin.isValid())
+        for (auto &&[nodeName, nodeData] : origin.node().as_table())
             processor(nodeName, nodeData);
 }
 } // namespace Serialiser

@@ -70,8 +70,8 @@ void PairPotentialOverride::serialise(std::string tag, SerialisedValue &destinat
 }
 
 // Read values from a serialisable value
-void PairPotentialOverride::deserialise(const SerialisedValue &source)
+void PairPotentialOverride::deserialise(const SerialisedValue &origin)
 {
-    Serialiser::get(matchI_, {"matchI", source});
-    Serialiser::get(matchJ_, {"matchJ", source});
+    Serialiser::get(matchI_, {"matchI", origin});
+    Serialiser::get(matchJ_, {"matchJ", origin});
 }

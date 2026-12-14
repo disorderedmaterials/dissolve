@@ -97,7 +97,7 @@ void IsotopologueSet::serialise(std::string tag, SerialisedValue &destination) c
 }
 
 // Read values from a serialisable value
-void IsotopologueSet::deserialise(const SerialisedValue &source)
+void IsotopologueSet::deserialise(const SerialisedValue &origin)
 {
     clear();
 

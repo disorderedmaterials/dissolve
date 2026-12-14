@@ -425,10 +425,10 @@ void Data1D::serialise(std::string tag, SerialisedValue &destination) const
 }
 
 // Read values from a serialisable value
-void Data1D::deserialise(const SerialisedValue &source)
+void Data1D::deserialise(const SerialisedValue &origin)
 {
-    Serialiser::get(tag_, {"tag", source});
-    Serialiser::get(x_, {"x", source});
-    Serialiser::get(values_, {"values", source});
-    hasError_ = Serialiser::maybe(errors_, {"errors", source});
+    Serialiser::get(tag_, {"tag", origin});
+    Serialiser::get(x_, {"x", origin});
+    Serialiser::get(values_, {"values", origin});
+    hasError_ = Serialiser::maybe(errors_, {"errors", origin});
 }

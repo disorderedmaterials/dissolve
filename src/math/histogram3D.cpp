@@ -259,18 +259,18 @@ void Histogram3D::serialise(std::string tag, SerialisedValue &destination) const
 }
 
 // Read values from a serialisable value
-void Histogram3D::deserialise(const SerialisedValue &source)
+void Histogram3D::deserialise(const SerialisedValue &origin)
 {
     clear();
 
-    initialise(Serialiser::extracted<double>({"xMinimum", source}), Serialiser::extracted<double>({"xMaximum", source}),
-               Serialiser::extracted<double>({"yBinWidth", source}), Serialiser::extracted<double>({"yMinimum", source}),
-               Serialiser::extracted<double>({"yMaximum", source}), Serialiser::extracted<double>({"yBinWidth", source}),
-               Serialiser::extracted<double>({"zMinimum", source}), Serialiser::extracted<double>({"zMaximum", source}),
-               Serialiser::extracted<double>({"zBinWidth", source}));
-    Serialiser::get(nBinned_, {"nBinned", source});
-    Serialiser::get(nMissed_, {"nMissed", source});
-    Serialiser::get(averages_.linearArray(), {"averages", source});
+    initialise(Serialiser::extracted<double>({"xMinimum", origin}), Serialiser::extracted<double>({"xMaximum", origin}),
+               Serialiser::extracted<double>({"yBinWidth", origin}), Serialiser::extracted<double>({"yMinimum", origin}),
+               Serialiser::extracted<double>({"yMaximum", origin}), Serialiser::extracted<double>({"yBinWidth", origin}),
+               Serialiser::extracted<double>({"zMinimum", origin}), Serialiser::extracted<double>({"zMaximum", origin}),
+               Serialiser::extracted<double>({"zBinWidth", origin}));
+    Serialiser::get(nBinned_, {"nBinned", origin});
+    Serialiser::get(nMissed_, {"nMissed", origin});
+    Serialiser::get(averages_.linearArray(), {"averages", origin});
 
     updateAccumulatedData();
 }

@@ -532,9 +532,8 @@ void put(const Sears91::Isotope &isotope, std::string tag, SerialisedValue &dest
 {
     destination[tag] = static_cast<int>(isotope);
 }
-void get(Sears91::Isotope &isotope, const SerialisedValueRef &source)
+void get(Sears91::Isotope &isotope, const SerialisedValueRef &origin)
 {
-    if (source.isValid())
-        isotope = static_cast<Sears91::Isotope>(Elements::element(Serialiser::extracted<int>(source.node())));
+    isotope = static_cast<Sears91::Isotope>(Elements::element(Serialiser::extracted<int>(origin.node())));
 }
 }; // namespace Serialiser

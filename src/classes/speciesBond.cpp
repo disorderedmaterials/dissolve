@@ -170,19 +170,19 @@ void SpeciesBond::serialise(std::string tag, SerialisedValue &destination) const
 }
 
 // Read values from a serialisable value
-void SpeciesBond::deserialise(const SerialisedValue &source)
+void SpeciesBond::deserialise(const SerialisedValue &origin)
 {
-    i_ = &parent_->atom(Serialiser::extracted<int>({"i", source}));
-    j_ = &parent_->atom(Serialiser::extracted<int>({"j", source}));
+    i_ = &parent_->atom(Serialiser::extracted<int>({"i", origin}));
+    j_ = &parent_->atom(Serialiser::extracted<int>({"j", origin}));
 
-    if (source.contains("common"))
+    if (origin.contains("common"))
     {
-        auto optCommon = parent_->getCommonBond(Serialiser::extracted<std::string>({"common", source}));
+        auto optCommon = parent_->getCommonBond(Serialiser::extracted<std::string>({"common", origin}));
         if (optCommon)
             commonTerm_ = &optCommon->get();
     }
     else
-        Serialiser::maybe(interactionPotential_, {"potential", source});
+        Serialiser::maybe(interactionPotential_, {"potential", origin});
 }
 
 // Express as a serialisable value
@@ -194,9 +194,9 @@ void CommonBond::serialise(std::string tag, SerialisedValue &destination) const
 }
 
 // Read values from a serialisable value
-void CommonBond::deserialise(const SerialisedValue &source)
+void CommonBond::deserialise(const SerialisedValue &origin)
 {
-    Serialiser::get(name_, {"name", source});
+    Serialiser::get(name_, {"name", origin});
 
-    Serialiser::maybe(interactionPotential_, {"potential", source});
+    Serialiser::maybe(interactionPotential_, {"potential", origin});
 }

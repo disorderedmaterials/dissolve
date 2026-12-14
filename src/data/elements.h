@@ -186,5 +186,5 @@ EnumOptions<Element> getEnumOptions(Element);
 namespace Serialiser
 {
 void put(const Elements::Element &elem, std::string tag, SerialisedValue &destination);
-void get(Elements::Element &elem, const SerialisedValueRef &source);
+void get(Elements::Element &elem, const SerialisedValueRef &origin);
 }; // namespace Serialiser

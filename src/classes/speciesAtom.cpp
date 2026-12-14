@@ -174,12 +174,12 @@ void SpeciesAtom::serialise(std::string tag, SerialisedValue &destination) const
 }
 
 // Read values from a serialisable value
-void SpeciesAtom::deserialise(const SerialisedValue &source)
+void SpeciesAtom::deserialise(const SerialisedValue &origin)
 {
-    AtomBase::deserialise(source);
+    AtomBase::deserialise(origin);
 
-    if (Z_ != Elements::Unknown && source.contains("type"))
-        atomType_ = parent_->findAtomType(Serialiser::extracted<std::string>({"type", source}));
+    if (Z_ != Elements::Unknown && origin.contains("type"))
+        atomType_ = parent_->findAtomType(Serialiser::extracted<std::string>({"type", origin}));
 }
 
 const std::shared_ptr<Molecule> &SpeciesAtom::molecule() const

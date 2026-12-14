@@ -314,13 +314,13 @@ void Structure::serialise(std::string tag, SerialisedValue &destination) const
 }
 
 // Read values from a serialisable value
-void Structure::deserialise(const SerialisedValue &source)
+void Structure::deserialise(const SerialisedValue &origin)
 {
-    Serialiser::get(atoms_, {"atoms", source});
+    Serialiser::get(atoms_, {"atoms", origin});
 
-    if (source.contains("bonds"))
+    if (origin.contains("bonds"))
     {
-        for (auto &bondData : source.at("bonds").as_array())
+        for (auto &bondData : origin.at("bonds").as_array())
         {
             auto &i = atoms_.at(Serialiser::extracted<int>(bondData.at("i")));
             auto &j = atoms_.at(Serialiser::extracted<int>(bondData.at("j")));
@@ -328,5 +328,5 @@ void Structure::deserialise(const SerialisedValue &source)
         }
     }
 
-    Serialiser::maybe(instances_, {"instances", source});
+    Serialiser::maybe(instances_, {"instances", origin});
 }

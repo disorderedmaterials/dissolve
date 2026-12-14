@@ -223,17 +223,17 @@ void Histogram1D::serialise(std::string tag, SerialisedValue &destination) const
 }
 
 // Read values from a serialisable value
-void Histogram1D::deserialise(const SerialisedValue &source)
+void Histogram1D::deserialise(const SerialisedValue &origin)
 {
     clear();
 
-    initialise(Serialiser::extracted<double>({"minimum", source}), Serialiser::extracted<double>({"maximum", source}),
-               Serialiser::extracted<double>({"binWidth", source}));
+    initialise(Serialiser::extracted<double>({"minimum", origin}), Serialiser::extracted<double>({"maximum", origin}),
+               Serialiser::extracted<double>({"binWidth", origin}));
 
-    Serialiser::get(nBinned_, {"nBinned", source});
-    Serialiser::get(nMissed_, {"nMissed", source});
+    Serialiser::get(nBinned_, {"nBinned", origin});
+    Serialiser::get(nMissed_, {"nMissed", origin});
 
-    Serialiser::get(averages_, {"averages", source});
+    Serialiser::get(averages_, {"averages", origin});
 
     updateAccumulatedData();
 }

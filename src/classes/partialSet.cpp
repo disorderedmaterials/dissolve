@@ -481,18 +481,18 @@ void PartialSet::serialise(std::string tag, SerialisedValue &destination) const
 }
 
 // Read values from a serialisable value
-void PartialSet::deserialise(const SerialisedValue &source)
+void PartialSet::deserialise(const SerialisedValue &origin)
 {
     // Real species populations
-    Serialiser::get(realSpeciesPopulations_, {"realSpeciesPopulations", source});
+    Serialiser::get(realSpeciesPopulations_, {"realSpeciesPopulations", origin});
 
-    Serialiser::get(partials_, {"partials", source});
-    Serialiser::get(boundPartials_, {"boundPartials", source});
-    Serialiser::get(unboundPartials_, {"unboundPartials", source});
+    Serialiser::get(partials_, {"partials", origin});
+    Serialiser::get(boundPartials_, {"boundPartials", origin});
+    Serialiser::get(unboundPartials_, {"unboundPartials", origin});
 
-    Serialiser::get(total_, {"total", source});
-    Serialiser::get(boundTotal_, {"boundTotal", source});
-    Serialiser::get(unboundTotal_, {"unboundTotal", source});
+    Serialiser::get(total_, {"total", origin});
+    Serialiser::get(boundTotal_, {"boundTotal", origin});
+    Serialiser::get(unboundTotal_, {"unboundTotal", origin});
 }
 
 // Resolve internal resolvable name references with supplied data

@@ -29,7 +29,7 @@ class SerialisableData
     // Express as a serialised value
     virtual SerialisedValue serialise() const { return {}; }
     // Read from a serialised value
-    virtual void deserialise(const SerialisedValue &source) {}
+    virtual void deserialise(const SerialisedValue &origin) {}
     // Resolve named data
     virtual void resolve(const std::map<std::string, const SpeciesBaseNode *> &reachableSpecies) {}
 };
@@ -136,7 +136,7 @@ template <typename DataClass> class SerialisableClass : public SerialisableData
     // Express as a serialised value
     SerialisedValue serialise() const { return dataSerialiser_(); }
     // Read from a serialised value
-    void deserialise(const SerialisedValue &source) { dataDeserialiser_(source); }
+    void deserialise(const SerialisedValue &origin) { dataDeserialiser_(origin); }
     // Resolve named data
     void resolve(const std::map<std::string, const SpeciesBaseNode *> &reachableSpecies) override
     {

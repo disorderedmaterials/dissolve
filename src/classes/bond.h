@@ -44,7 +44,7 @@ template <class AtomClass> class Bond
         Serialiser::put(j_->index(), "j", destination[tag]);
     }
     // Read values from a serialisable value
-    void deserialise(const SerialisedValue &source)
+    void deserialise(const SerialisedValue &origin)
     {
         throw(std::runtime_error("Can't call Bond::deserialise() directly - handle in a parent function.\n"));
     }

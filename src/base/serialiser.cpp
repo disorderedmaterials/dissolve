@@ -14,11 +14,11 @@ void put(const std::string_view &a, std::string tag, SerialisedValue &destinatio
 void put(const std::string &a, std::string tag, SerialisedValue &destination) { destination[tag] = a; }
 
 // PODs and stdlib classes requiring conversion
-void get(bool &a, const SerialisedValueRef &source) { a = source.node().as_boolean(); }
-void get(int &a, const SerialisedValueRef &source) { a = source.node().as_integer(); }
-void get(long &a, const SerialisedValueRef &source) { a = source.node().as_integer(); }
-void get(float &a, const SerialisedValueRef &source) { a = source.node().as_floating(); }
-void get(double &a, const SerialisedValueRef &source) { a = source.node().as_floating(); }
-void get(std::string &a, const SerialisedValueRef &source) { a = source.node().as_string(); }
-void get(std::filesystem::path &a, const SerialisedValueRef &source) { a = source.node().as_string(); }
+void get(bool &a, const SerialisedValueRef &origin) { a = origin.node().as_boolean(); }
+void get(int &a, const SerialisedValueRef &origin) { a = origin.node().as_integer(); }
+void get(long &a, const SerialisedValueRef &origin) { a = origin.node().as_integer(); }
+void get(float &a, const SerialisedValueRef &origin) { a = origin.node().as_floating(); }
+void get(double &a, const SerialisedValueRef &origin) { a = origin.node().as_floating(); }
+void get(std::string &a, const SerialisedValueRef &origin) { a = origin.node().as_string(); }
+void get(std::filesystem::path &a, const SerialisedValueRef &origin) { a = origin.node().as_string(); }
 } // namespace Serialiser

@@ -71,10 +71,10 @@ void Isotopologue::serialise(std::string tag, SerialisedValue &destination) cons
 }
 
 // Read values from a serialisable value
-void Isotopologue::deserialise(const SerialisedValue &source)
+void Isotopologue::deserialise(const SerialisedValue &origin)
 {
-    Serialiser::get(name_, {"name", source});
+    Serialiser::get(name_, {"name", origin});
 
-    Serialiser::get(isotopes_, {"isotopes", source},
+    Serialiser::get(isotopes_, {"isotopes", origin},
                     [this](const auto &atomTypeName) { return parent_->findAtomType(atomTypeName); });
 }

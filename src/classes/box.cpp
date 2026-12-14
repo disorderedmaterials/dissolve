@@ -569,7 +569,7 @@ void Box::serialise(std::string tag, SerialisedValue &destination) const
 }
 
 // Read values from a serialisable value
-void Box::deserialise(const SerialisedValue &source)
+void Box::deserialise(const SerialisedValue &origin)
 {
-    initialise(Serialiser::extracted<Vector3>({"lengths", source}), Serialiser::extracted<Vector3>({"angles", source}));
+    initialise(Serialiser::extracted<Vector3>({"lengths", origin}), Serialiser::extracted<Vector3>({"angles", origin}));
 }
