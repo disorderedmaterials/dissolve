@@ -15,9 +15,9 @@ void AtomMesh::updatePositions(bool emits)
     {
         auto trans = atom.r() - center / 2;
 
-        for (int xs = 0; xs < 2; ++xs)
-            for (int ys = 0; ys < 2; ++ys)
-                for (int zs = 0; zs < 2; ++zs)
+        for (auto xs = 0; xs < 2; ++xs)
+            for (auto ys = 0; ys < 2; ++ys)
+                for (auto zs = 0; zs < 2; ++zs)
                     positions_[pos++] = QVector3D(trans.x + offset * (2 * xs - 1), trans.y + offset * (2 * ys - 1),
                                                   trans.z + offset * (2 * zs - 1)) *
                                         scale_;
