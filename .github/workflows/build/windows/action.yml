@@ -36,7 +36,7 @@ runs:
 
   - name: Install Chocolatey Dependencies
     shell: bash
-    run: choco install -y wget
+    run: choco install -y wget unzip
 
   - name: Install Python Dependencies
     shell: bash
