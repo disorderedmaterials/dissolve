@@ -4,6 +4,7 @@
 #include "atomMesh.h"
 #include "data/elements.h"
 #include "nodes/structure/species.h"
+#include <ranges>
 
 void AtomMesh::updatePositions(bool emits)
 {
@@ -50,7 +51,9 @@ void AtomMesh::buildMesh()
     updatePositions(false);
 
     auto at = 0; // atom count
-    for (const auto &atom : config_->atoms())
+    for (const auto &atom :
+         config_->atoms() | std::views::filter([this](const auto &atom)
+                                               { return species_ == nullptr || atom.molecule()->species() == species_; }))
     {
         for (auto &[i, j, k] : faces)
         {
