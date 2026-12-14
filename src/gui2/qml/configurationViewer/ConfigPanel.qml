@@ -9,6 +9,8 @@ Rectangle {
 
     property color background: "black"
     property var configuration: configPickerModel.configuration.configuration
+    property var species: speciesPicker.species
+    property bool filterSpecies: speciesToggle.checked == Qt.Checked
     property color defaultAtom: "white"
     required property var elementColours
     required property var graph
@@ -37,6 +39,26 @@ Rectangle {
             Layout.fillWidth: false
             editable: true
             model: configPickerModel
+            textRole: "display"
+        }
+        Label {
+            Layout.alignment: Qt.AlignVCenter
+            Layout.fillWidth: false
+            text: "Filter By Species"
+        }
+        CheckBox {id: speciesToggle}
+        Label {
+            Layout.alignment: Qt.AlignVCenter
+            Layout.fillWidth: false
+            text: "Species"
+        }
+        ComboBox {
+            id: speciesPicker
+
+            Layout.fillWidth: false
+            editable: true
+            enabled: speciesToggle.checkState == Qt.Checked
+            model: configPickerModel.configuration.species
             textRole: "display"
         }
         Label {

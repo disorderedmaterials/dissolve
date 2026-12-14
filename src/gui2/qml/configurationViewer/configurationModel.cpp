@@ -5,9 +5,11 @@
 #include "data/elements.h"
 #include "nodes/structure/configuration.h"
 #include "nodes/structure/species.h"
+#include "nodes/structure/speciesBase.h"
 #include <QString>
 #include <QVariant>
 #include <QVector3D>
+#include <memory>
 
 /*
  * QAbstractItemModel overrides
@@ -69,7 +71,20 @@ void ConfigurationPickerModel::reset()
 
 const ConfigurationModel *ConfigurationPickerModel::configuration() const { return &configuration_; }
 
-void ConfigurationModel::reset() { Q_EMIT(newConfig()); }
+void ConfigurationModel::reset()
+{
+    species_ = std::make_unique<SpeciesPickerModel>();
+    species_->configuration = config;
+    species_->reset();
+    Q_EMIT(newConfig());
+}
+
+SpeciesPickerModel *ConfigurationModel::species() const
+{
+    if (config == nullptr)
+        return nullptr;
+    return species_.get();
+}
 
 Configuration *ConfigurationModel::configuration() const { return config; }
 
@@ -77,4 +92,40 @@ QVector3D ConfigurationModel::centre() const
 {
     auto c = config->box().axisLengths() / 2;
     return QVector3D(c.x, c.y, c.z);
+}
+
+int SpeciesPickerModel::rowCount(const QModelIndex &parent) const { return configuration->speciesPopulations().size(); }
+
+QVariant SpeciesPickerModel::data(const QModelIndex &index, int role) const
+{
+    std::string key = std::string(configuration->speciesPopulations().key(index.row())->name());
+    return QString::fromStdString(key);
+}
+
+void SpeciesPickerModel::reset()
+{
+    beginResetModel();
+    endResetModel();
+    Q_EMIT(newConfig());
+    Q_EMIT(newSpecies());
+}
+
+QString SpeciesPickerModel::name() const { return QString::fromStdString(name_); }
+
+SpeciesBaseNode *SpeciesPickerModel::species() const { return species_; }
+
+void SpeciesPickerModel::setName(QString name)
+{
+    name_ = name.toStdString();
+    if (configuration == nullptr)
+        return;
+
+    auto &pop = configuration->speciesPopulations();
+
+    auto it = std::find_if(pop.begin(), pop.end(), [this](const auto &kv) { return kv.first->name() == name_; });
+    if (it != pop.end())
+    {
+        species_ = const_cast<SpeciesBaseNode *>(it->first);
+        Q_EMIT(newSpecies());
+    }
 }
