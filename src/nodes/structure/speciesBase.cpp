@@ -178,9 +178,9 @@ void SpeciesBaseNode::print() const
  */
 
 // Express as a serialisable value
-void SpeciesBaseNode::serialise(std::string tag, SerialisedValue &target) const
+void SpeciesBaseNode::serialise(std::string tag, SerialisedValue &destination) const
 {
-    auto &result = target[tag];
+    auto &result = destination[tag];
     result["name"] = name_;
 
     Serialiser::put(atomTypes_, "atomTypes", result);

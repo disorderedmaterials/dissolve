@@ -149,7 +149,8 @@ template <class Functions> class InteractionPotential
 // TOML Conversion
 namespace Serialiser
 {
-template <class Functions> void put(const InteractionPotential<Functions> &potential, std::string tag, SerialisedValue &target)
+template <class Functions>
+void put(const InteractionPotential<Functions> &potential, std::string tag, SerialisedValue &destination)
 {
     SerialisedValue result;
     Serialiser::put(potential.form(), "form", result);
@@ -163,7 +164,7 @@ template <class Functions> void put(const InteractionPotential<Functions> &poten
         result["parameters"] = potentialParameters;
     }
 
-    target[tag] = result;
+    destination[tag] = result;
 }
 template <class Functions> void get(InteractionPotential<Functions> &potential, const SerialisedValueRef &source)
 {

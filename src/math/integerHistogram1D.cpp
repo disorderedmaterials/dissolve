@@ -153,16 +153,16 @@ const Data1D &IntegerHistogram1D::accumulatedData() const { return accumulatedDa
  */
 
 // Express as a serialisable value
-void IntegerHistogram1D::serialise(std::string tag, SerialisedValue &target) const
+void IntegerHistogram1D::serialise(std::string tag, SerialisedValue &destination) const
 {
-    Serialiser::put(zeroCounter_, "zeroCounter", target[tag]);
-    Serialiser::put(nBinned_, "nBinned", target[tag]);
-    Serialiser::put(nMissed_, "nMissed", target[tag]);
+    Serialiser::put(zeroCounter_, "zeroCounter", destination[tag]);
+    Serialiser::put(nBinned_, "nBinned", destination[tag]);
+    Serialiser::put(nMissed_, "nMissed", destination[tag]);
 
-    Serialiser::put(minimum_, "minimum", target);
-    Serialiser::put(maximum_, "maximum", target);
+    Serialiser::put(minimum_, "minimum", destination[tag]);
+    Serialiser::put(maximum_, "maximum", destination[tag]);
 
-    Serialiser::put(averages_, "averages", target);
+    Serialiser::put(averages_, "averages", destination[tag]);
 }
 
 // Read values from a serialisable value

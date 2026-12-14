@@ -390,7 +390,7 @@ SampledDouble Node::timing() const { return timing_; }
  */
 
 // Express as a serialisable value
-void Node::serialise(std::string tag, SerialisedValue &target) const
+void Node::serialise(std::string tag, SerialisedValue &destination) const
 {
     SerialisedValue result;
     result["name"] = name();
@@ -402,7 +402,7 @@ void Node::serialise(std::string tag, SerialisedValue &target) const
     Serialiser::put(inputs_, "inputs", result,
                     [](const auto &parameter) { return parameter->flags().isSet(ParameterBase::ParameterFlags::Serialise); });
 
-    target[tag] = result;
+    destination[tag] = result;
 }
 
 // Read values from a serialisable value

@@ -59,10 +59,10 @@ const ExpressionValue &ExpressionVariable::value() const { return value_; }
 ExpressionValue *ExpressionVariable::valuePointer() { return &value_; }
 
 // Express as a serialisable value
-void ExpressionVariable::serialise(std::string tag, SerialisedValue &target) const
+void ExpressionVariable::serialise(std::string tag, SerialisedValue &destination) const
 {
-    Serialiser::put(baseName_, "name", target[tag]);
-    Serialiser::put(value_, "value", target[tag]);
+    Serialiser::put(baseName_, "name", destination[tag]);
+    Serialiser::put(value_, "value", destination[tag]);
 }
 
 // Read values from a serialisable value

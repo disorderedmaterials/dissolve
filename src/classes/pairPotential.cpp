@@ -459,9 +459,9 @@ void PairPotential::setAdditionalPotential(Data1D &newUAdditional)
  */
 
 // Express as a serialisable value
-void PairPotential::serialise(std::string tag, SerialisedValue &target) const
+void PairPotential::serialise(std::string tag, SerialisedValue &destination) const
 {
-    auto &result = target[tag];
+    auto &result = destination[tag];
     Serialiser::put(nameI_, "nameI", result);
     Serialiser::put(nameJ_, "nameJ", result);
     Serialiser::put(interactionPotential_, "potential", result);

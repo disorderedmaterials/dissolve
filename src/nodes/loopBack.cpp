@@ -74,7 +74,7 @@ void LoopBacksNode::removeInputLoopEdge(std::string_view targetInput) { inputEdg
 bool LoopBacksNode::shouldSerialise() const { return false; }
 
 // Express as a serialisable value
-void LoopBacksNode::serialise(std::string tag, SerialisedValue &target) const {}
+void LoopBacksNode::serialise(std::string tag, SerialisedValue &destination) const {}
 
 // Read values from a serialisable value
 void LoopBacksNode::deserialise(const SerialisedValue &source) {};

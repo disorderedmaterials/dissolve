@@ -184,7 +184,7 @@ class SpeciesSite
      */
     public:
     // Express as a serialisable value
-    void serialise(std::string tag, SerialisedValue &target) const;
+    void serialise(std::string tag, SerialisedValue &destination) const;
     // Read values from a serialisable value
     void deserialise(const SerialisedValue &source);
 };
@@ -192,7 +192,7 @@ class SpeciesSite
 // TOML Conversion
 namespace Serialiser
 {
-void put(SpeciesSite::SiteType siteType, std::string tag, SerialisedValue &target);
+void put(SpeciesSite::SiteType siteType, std::string tag, SerialisedValue &destination);
 void get(SpeciesSite::SiteType &siteType, const SerialisedValueRef &source);
 } // namespace Serialiser
 template <> struct Context<const SpeciesSite *>

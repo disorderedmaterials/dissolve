@@ -272,9 +272,9 @@ bool isMetallic(Element Z)
 // TOML Conversion
 namespace Serialiser
 {
-void put(const Elements::Element &elem, std::string tag, SerialisedValue &target)
+void put(const Elements::Element &elem, std::string tag, SerialisedValue &destination)
 {
-    target[tag] = Elements::symbol(elem).data();
+    destination[tag] = Elements::symbol(elem).data();
 }
 void get(Elements::Element &elem, const SerialisedValueRef &source)
 {

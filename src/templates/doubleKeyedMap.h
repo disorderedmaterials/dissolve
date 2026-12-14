@@ -166,7 +166,7 @@ template <typename ValueClass> class DoubleKeyedMap
      */
     public:
     // Express as a serialisable value
-    void serialise(std::string tag, SerialisedValue &target) const { Serialiser::put(data_, tag, target); };
+    void serialise(std::string tag, SerialisedValue &destination) const { Serialiser::put(data_, tag, destination); };
     // Read values from a serialisable value
     void deserialise(const SerialisedValue &source)
     {

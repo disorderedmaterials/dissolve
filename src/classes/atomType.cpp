@@ -64,9 +64,9 @@ bool AtomType::sameParametersAs(const AtomType *other, bool checkCharge) const
 }
 
 // Express as a serialisable value
-void AtomType::serialise(std::string tag, SerialisedValue &target) const
+void AtomType::serialise(std::string tag, SerialisedValue &destination) const
 {
-    auto &node = target[tag];
+    auto &node = destination[tag];
 
     Serialiser::put(name_, "name", node);
     Serialiser::put(Z_, "z", node);

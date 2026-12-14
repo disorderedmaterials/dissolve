@@ -158,15 +158,15 @@ double SpeciesBond::force(double distance) const
  */
 
 // Express as a serialisable value
-void SpeciesBond::serialise(std::string tag, SerialisedValue &target) const
+void SpeciesBond::serialise(std::string tag, SerialisedValue &destination) const
 {
-    Serialiser::put(i_->index(), "i", target[tag]);
-    Serialiser::put(j_->index(), "j", target[tag]);
+    Serialiser::put(i_->index(), "i", destination[tag]);
+    Serialiser::put(j_->index(), "j", destination[tag]);
 
     if (commonTerm_)
-        Serialiser::put(commonTerm_->name(), "common", target[tag]);
+        Serialiser::put(commonTerm_->name(), "common", destination[tag]);
     else
-        Serialiser::put(interactionPotential_, "potential", target[tag]);
+        Serialiser::put(interactionPotential_, "potential", destination[tag]);
 }
 
 // Read values from a serialisable value
@@ -186,11 +186,11 @@ void SpeciesBond::deserialise(const SerialisedValue &source)
 }
 
 // Express as a serialisable value
-void CommonBond::serialise(std::string tag, SerialisedValue &target) const
+void CommonBond::serialise(std::string tag, SerialisedValue &destination) const
 {
-    Serialiser::put(name_, "name", target[tag]);
+    Serialiser::put(name_, "name", destination[tag]);
 
-    Serialiser::put(interactionPotential_, "potential", target[tag]);
+    Serialiser::put(interactionPotential_, "potential", destination[tag]);
 }
 
 // Read values from a serialisable value

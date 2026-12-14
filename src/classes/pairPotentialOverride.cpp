@@ -49,9 +49,9 @@ const InteractionPotential<Functions1D> &PairPotentialOverride::interactionPoten
  */
 
 // Express as a serialisable value
-void PairPotentialOverride::serialise(std::string tag, SerialisedValue &target) const
+void PairPotentialOverride::serialise(std::string tag, SerialisedValue &destination) const
 {
-    auto &value = target[tag];
+    auto &value = destination[tag];
 
     value["matchI"] = matchI_;
     value["matchJ"] = matchJ_;
@@ -74,5 +74,4 @@ void PairPotentialOverride::deserialise(const SerialisedValue &source)
 {
     Serialiser::get(matchI_, {"matchI", source});
     Serialiser::get(matchJ_, {"matchJ", source});
-
 }

@@ -304,10 +304,10 @@ std::string Graph::location() const
  */
 
 // Express as a serialisable value
-void Graph::serialise(std::string tag, SerialisedValue &target) const
+void Graph::serialise(std::string tag, SerialisedValue &destination) const
 {
-    Node::serialise(tag, target);
-    auto &result = target[tag];
+    Node::serialise(tag, destination);
+    auto &result = destination[tag];
     SerialisedValue nodeData;
     for (auto &node : nodes_)
     {

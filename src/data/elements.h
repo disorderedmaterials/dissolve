@@ -185,6 +185,6 @@ EnumOptions<Element> getEnumOptions(Element);
 // TOML Conversion
 namespace Serialiser
 {
-void put(const Elements::Element &elem, std::string tag, SerialisedValue &target);
+void put(const Elements::Element &elem, std::string tag, SerialisedValue &destination);
 void get(Elements::Element &elem, const SerialisedValueRef &source);
 }; // namespace Serialiser

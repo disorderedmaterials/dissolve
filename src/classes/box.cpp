@@ -561,9 +561,9 @@ double Box::minimumDistanceSquared(const Vector3 &r1, const Vector3 &r2) const {
  */
 
 // Express as a serialisable value
-void Box::serialise(std::string tag, SerialisedValue &target) const
+void Box::serialise(std::string tag, SerialisedValue &destination) const
 {
-    auto &box = target[tag];
+    auto &box = destination[tag];
     box["lengths"] = SerialisedValue::array_type{a_, b_, c_};
     box["angles"] = SerialisedValue::array_type{alpha_, beta_, gamma_};
 }

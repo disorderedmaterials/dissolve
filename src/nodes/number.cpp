@@ -165,12 +165,12 @@ std::string Number::asString(bool addQuotesIfRequired) const
 }
 
 // Express as a serialisable value
-void Number::serialise(std::string tag, SerialisedValue &target) const
+void Number::serialise(std::string tag, SerialisedValue &destination) const
 {
     if (std::holds_alternative<int>(value_))
-        target[tag] = std::get<int>(value_);
+        destination[tag] = std::get<int>(value_);
     else
-        target[tag] = std::get<double>(value_);
+        destination[tag] = std::get<double>(value_);
 }
 
 // Read values from a serialisable value

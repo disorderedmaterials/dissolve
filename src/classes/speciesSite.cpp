@@ -507,9 +507,9 @@ std::vector<std::shared_ptr<Site>> SpeciesSite::createFromParent() const
  */
 
 // Express as a serialisable value
-void SpeciesSite::serialise(std::string tag, SerialisedValue &target) const
+void SpeciesSite::serialise(std::string tag, SerialisedValue &destination) const
 {
-    auto &site = target[tag];
+    auto &site = destination[tag];
     Serialiser::put(name_, "name", site);
     Serialiser::put(type_, "type", site);
     Serialiser::put(originMassWeighted_, "originMassWeighted", site);
@@ -578,9 +578,9 @@ void SpeciesSite::deserialise(const SerialisedValue &source)
 // TOML Conversion
 namespace Serialiser
 {
-void put(SpeciesSite::SiteType siteType, std::string tag, SerialisedValue &target)
+void put(SpeciesSite::SiteType siteType, std::string tag, SerialisedValue &destination)
 {
-    target[tag] = SpeciesSite::siteTypes().keyword(siteType).data();
+    destination[tag] = SpeciesSite::siteTypes().keyword(siteType).data();
 }
 void get(SpeciesSite::SiteType &siteType, const SerialisedValueRef &source)
 {

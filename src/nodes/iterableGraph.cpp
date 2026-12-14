@@ -159,10 +159,10 @@ NodeConstants::ProcessResult IterableGraph::process()
  */
 
 // Express as a serialisable value
-void IterableGraph::serialise(std::string tag, SerialisedValue &target) const
+void IterableGraph::serialise(std::string tag, SerialisedValue &destination) const
 {
-    Graph::serialise(tag, target);
-    auto &result = target[tag];
+    Graph::serialise(tag, destination);
+    auto &result = destination[tag];
     Serialiser::put(loopEdges_, "loopEdges", result);
 }
 

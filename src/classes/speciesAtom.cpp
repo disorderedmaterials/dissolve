@@ -165,12 +165,12 @@ AtomBase::ScaledInteractionDefinition SpeciesAtom::scaling(const AtomBase *j) co
  */
 
 // Express as a serialisable value
-void SpeciesAtom::serialise(std::string tag, SerialisedValue &target) const
+void SpeciesAtom::serialise(std::string tag, SerialisedValue &destination) const
 {
-    AtomBase::serialise(tag, target);
+    AtomBase::serialise(tag, destination);
 
     if (atomType_)
-        target[tag]["type"] = atomType_->name().data();
+        destination[tag]["type"] = atomType_->name().data();
 }
 
 // Read values from a serialisable value

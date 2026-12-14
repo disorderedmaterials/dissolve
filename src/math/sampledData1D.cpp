@@ -148,10 +148,10 @@ void SampledData1D::operator+=(const std::vector<double> &source)
  */
 
 // Express as a serialisable value
-void SampledData1D::serialise(std::string tag, SerialisedValue &target) const
+void SampledData1D::serialise(std::string tag, SerialisedValue &destination) const
 {
-    Serialiser::put(x_, "x", target[tag]);
-    Serialiser::put(values_, "values", target[tag]);
+    Serialiser::put(x_, "x", destination[tag]);
+    Serialiser::put(values_, "values", destination[tag]);
 }
 
 // Read values from a serialisable value

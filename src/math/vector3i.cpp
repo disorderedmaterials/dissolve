@@ -345,13 +345,13 @@ void Vector3i::swap(int a, int b)
  */
 
 // Express as a serialisable value
-void Vector3i::serialise(std::string tag, SerialisedValue &target) const
+void Vector3i::serialise(std::string tag, SerialisedValue &destination) const
 {
     SerialisedValue::array_type result;
     result.push_back(x);
     result.push_back(y);
     result.push_back(z);
-    target[tag] = result;
+    destination[tag] = result;
 }
 
 // Read values from a serialisable value

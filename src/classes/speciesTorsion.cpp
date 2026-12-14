@@ -376,20 +376,20 @@ double SpeciesTorsion::force(double phi) const { return force(phi, interactionFo
  */
 
 // Express as a serialisable value
-void SpeciesTorsion::serialise(std::string tag, SerialisedValue &target) const
+void SpeciesTorsion::serialise(std::string tag, SerialisedValue &destination) const
 {
-    Serialiser::put(i_->index(), "i", target[tag]);
-    Serialiser::put(j_->index(), "j", target[tag]);
-    Serialiser::put(k_->index(), "k", target[tag]);
-    Serialiser::put(l_->index(), "l", target[tag]);
+    Serialiser::put(i_->index(), "i", destination[tag]);
+    Serialiser::put(j_->index(), "j", destination[tag]);
+    Serialiser::put(k_->index(), "k", destination[tag]);
+    Serialiser::put(l_->index(), "l", destination[tag]);
 
     if (commonTerm_)
-        Serialiser::put(commonTerm_->name(), "common", target[tag]);
+        Serialiser::put(commonTerm_->name(), "common", destination[tag]);
     else
-        Serialiser::put(interactionPotential_, "potential", target[tag]);
+        Serialiser::put(interactionPotential_, "potential", destination[tag]);
 
-    Serialiser::put(electrostatic14Scaling_, "q14", target[tag]);
-    Serialiser::put(vdw14Scaling_, "v14", target[tag]);
+    Serialiser::put(electrostatic14Scaling_, "q14", destination[tag]);
+    Serialiser::put(vdw14Scaling_, "v14", destination[tag]);
 }
 
 // Read values from a serialisable value
@@ -414,11 +414,11 @@ void SpeciesTorsion::deserialise(const SerialisedValue &source)
 }
 
 // Express as a serialisable value
-void CommonTorsion::serialise(std::string tag, SerialisedValue &target) const
+void CommonTorsion::serialise(std::string tag, SerialisedValue &destination) const
 {
-    Serialiser::put(name_, "name", target[tag]);
+    Serialiser::put(name_, "name", destination[tag]);
 
-    Serialiser::put(interactionPotential_, "potential", target[tag]);
+    Serialiser::put(interactionPotential_, "potential", destination[tag]);
 }
 
 // Read values from a serialisable value

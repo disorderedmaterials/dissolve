@@ -220,17 +220,17 @@ void Histogram2D::operator=(const Histogram2D &source)
  */
 
 // Express as a serialisable value
-void Histogram2D::serialise(std::string tag, SerialisedValue &target) const
+void Histogram2D::serialise(std::string tag, SerialisedValue &destination) const
 {
-    Serialiser::put(xMaximum_, "xMaximum", target[tag]);
-    Serialiser::put(xMinimum_, "xMinimum", target[tag]);
-    Serialiser::put(xBinWidth_, "xBinWidth", target[tag]);
-    Serialiser::put(yMaximum_, "yMaximum", target[tag]);
-    Serialiser::put(yMinimum_, "yMinimum", target[tag]);
-    Serialiser::put(yBinWidth_, "yBinWidth", target[tag]);
-    Serialiser::put(nBinned_, "nBinned", target[tag]);
-    Serialiser::put(nMissed_, "nMissed", target[tag]);
-    Serialiser::put(averages_.linearArray(), "averages", target[tag]);
+    Serialiser::put(xMaximum_, "xMaximum", destination[tag]);
+    Serialiser::put(xMinimum_, "xMinimum", destination[tag]);
+    Serialiser::put(xBinWidth_, "xBinWidth", destination[tag]);
+    Serialiser::put(yMaximum_, "yMaximum", destination[tag]);
+    Serialiser::put(yMinimum_, "yMinimum", destination[tag]);
+    Serialiser::put(yBinWidth_, "yBinWidth", destination[tag]);
+    Serialiser::put(nBinned_, "nBinned", destination[tag]);
+    Serialiser::put(nMissed_, "nMissed", destination[tag]);
+    Serialiser::put(averages_.linearArray(), "averages", destination[tag]);
 }
 
 // Read values from a serialisable value

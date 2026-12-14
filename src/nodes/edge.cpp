@@ -207,14 +207,14 @@ std::string EdgeDefinition::asString() const
  */
 
 // Express as a serialisable value
-void EdgeDefinition::serialise(std::string tag, SerialisedValue &target) const
+void EdgeDefinition::serialise(std::string tag, SerialisedValue &destination) const
 {
     SerialisedValue result;
     result["sourceNode"] = sourceNode;
     result["sourceOutput"] = sourceOutput;
     result["targetNode"] = targetNode;
     result["targetInput"] = targetInput;
-    target[tag] = result;
+    destination[tag] = result;
 }
 
 // Read values from a serialisable value
@@ -300,7 +300,7 @@ void Edge::forceNextPull() { sourceNodeVersionIndex_ = NodeConstants::InvalidVer
  */
 
 // Express as a serialisable value
-void Edge::serialise(std::string tag, SerialisedValue &target) const { return definition().serialise(tag, target); }
+void Edge::serialise(std::string tag, SerialisedValue &destination) const { return definition().serialise(tag, destination); }
 
 // Read values from a serialisable value. This is required for the
 // SerialisableValue type implementation, but we actually deserialise
@@ -313,11 +313,11 @@ void Edge::deserialise(const SerialisedValue &source)
 }
 
 // Express as a serialisable value
-void LoopEdge::serialise(std::string tag, SerialisedValue &target) const
+void LoopEdge::serialise(std::string tag, SerialisedValue &destination) const
 {
-    definition().serialise(tag, target);
-    target[tag]["targetNode"] = "LoopBacks";
-    target[tag]["analogue"] = analogue_;
+    definition().serialise(tag, destination);
+    destination[tag]["targetNode"] = "LoopBacks";
+    destination[tag]["analogue"] = analogue_;
 }
 
 // Read values from a serialisable value

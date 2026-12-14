@@ -23,7 +23,7 @@ class EdgeDefinition
     // Return as a string
     std::string asString() const;
     // Express as a serialisable value
-    void serialise(std::string tag, SerialisedValue &target) const;
+    void serialise(std::string tag, SerialisedValue &destination) const;
     // Read values from a serialisable value
     void deserialise(const SerialisedValue &source);
 };
@@ -81,7 +81,7 @@ class Edge
      */
     public:
     // Express as a serialisable value
-    void serialise(std::string tag, SerialisedValue &target) const;
+    void serialise(std::string tag, SerialisedValue &destination) const;
     // Read values from a serialisable value
     void deserialise(const SerialisedValue &source);
 };
@@ -121,7 +121,7 @@ class LoopEdge : public Edge
      */
     public:
     // Express as a serialisable value
-    void serialise(std::string tag, SerialisedValue &target) const;
+    void serialise(std::string tag, SerialisedValue &destination) const;
     // Read values from a serialisable value
     void deserialise(const SerialisedValue &source);
 };

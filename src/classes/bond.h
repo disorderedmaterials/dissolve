@@ -38,10 +38,10 @@ template <class AtomClass> class Bond
      */
     public:
     // Express as a serialisable value
-    void serialise(std::string tag, SerialisedValue &target) const
+    void serialise(std::string tag, SerialisedValue &destination) const
     {
-        Serialiser::put(i_->index(), "i", target);
-        Serialiser::put(j_->index(), "j", target);
+        Serialiser::put(i_->index(), "i", destination[tag]);
+        Serialiser::put(j_->index(), "j", destination[tag]);
     }
     // Read values from a serialisable value
     void deserialise(const SerialisedValue &source)

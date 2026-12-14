@@ -416,12 +416,12 @@ void Data1D::operator/=(const double factor)
  */
 
 // Express as a serialisable value
-void Data1D::serialise(std::string tag, SerialisedValue &target) const
+void Data1D::serialise(std::string tag, SerialisedValue &destination) const
 {
-    Serialiser::put(tag_, "tag", target[tag]);
-    Serialiser::put(x_, "x", target[tag]);
-    Serialiser::put(values_, "values", target[tag]);
-    Serialiser::put(errors_, "errors", target[tag]);
+    Serialiser::put(tag_, "tag", destination[tag]);
+    Serialiser::put(x_, "x", destination[tag]);
+    Serialiser::put(values_, "values", destination[tag]);
+    Serialiser::put(errors_, "errors", destination[tag]);
 }
 
 // Read values from a serialisable value

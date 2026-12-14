@@ -143,7 +143,7 @@ class Graph : public Node
      */
     public:
     // Express as a serialisable value
-    void serialise(std::string tag, SerialisedValue &target) const override;
+    void serialise(std::string tag, SerialisedValue &destination) const override;
     // Read values from a serialisable value
     void deserialise(const SerialisedValue &source) override;
     // Resolve internal resolvable name references with supplied data

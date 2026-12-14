@@ -88,7 +88,7 @@ IsotopologueSet::isotopologues() const
  */
 
 // Express as a serialisable value
-void IsotopologueSet::serialise(std::string tag, SerialisedValue &target) const
+void IsotopologueSet::serialise(std::string tag, SerialisedValue &destination) const
 {
     if (isotopologues_.size() == 0)
         return;

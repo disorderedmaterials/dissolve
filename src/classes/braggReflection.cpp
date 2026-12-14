@@ -33,9 +33,9 @@ BraggReflection &BraggReflectionVector::operator[](int i) { return reflections_[
 const BraggReflection &BraggReflectionVector::operator[](int i) const { return reflections_[i]; }
 
 // Express as a serialisable value
-void BraggReflectionVector::serialise(std::string tag, SerialisedValue &target) const
+void BraggReflectionVector::serialise(std::string tag, SerialisedValue &destination) const
 {
-    Serialiser::put(reflections_, tag, target);
+    Serialiser::put(reflections_, tag, destination);
 }
 
 // Read values from a serialisable value
@@ -141,12 +141,12 @@ void BraggReflection::deserialise(const SerialisedValue &source)
 }
 
 // Express as a serialisable value
-void BraggReflection::serialise(std::string tag, SerialisedValue &target) const
+void BraggReflection::serialise(std::string tag, SerialisedValue &destination) const
 {
-    auto &braggReflection = target[tag];
+    auto &braggReflection = destination[tag];
 
     braggReflection["index"] = index_;
     braggReflection["q"] = q_;
     braggReflection["nKVectors"] = nKVectors_;
-    hkl_.serialise(tag, target);
+    hkl_.serialise(tag, destination);
 }

@@ -6,12 +6,12 @@
 namespace Serialiser
 {
 // PODs
-void put(const int &a, std::string tag, SerialisedValue &target) { target[tag] = a; }
-void put(const long int &a, std::string tag, SerialisedValue &target) { target[tag] = a; }
-void put(const double &a, std::string tag, SerialisedValue &target) { target[tag] = a; }
-void put(const bool &a, std::string tag, SerialisedValue &target) { target[tag] = a; }
-void put(const std::string_view &a, std::string tag, SerialisedValue &target) { target[tag] = std::string(a); }
-void put(const std::string &a, std::string tag, SerialisedValue &target) { target[tag] = a; }
+void put(const int &a, std::string tag, SerialisedValue &destination) { destination[tag] = a; }
+void put(const long int &a, std::string tag, SerialisedValue &destination) { destination[tag] = a; }
+void put(const double &a, std::string tag, SerialisedValue &destination) { destination[tag] = a; }
+void put(const bool &a, std::string tag, SerialisedValue &destination) { destination[tag] = a; }
+void put(const std::string_view &a, std::string tag, SerialisedValue &destination) { destination[tag] = std::string(a); }
+void put(const std::string &a, std::string tag, SerialisedValue &destination) { destination[tag] = a; }
 
 // PODs and stdlib classes requiring conversion
 void get(bool &a, const SerialisedValueRef &source) { a = source.node().as_boolean(); }

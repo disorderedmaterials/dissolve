@@ -51,33 +51,41 @@ namespace Serialiser
  */
 
 // PODs
-void put(const int &a, std::string tag, SerialisedValue &target);
-void put(const long int &a, std::string tag, SerialisedValue &target);
-void put(const double &a, std::string tag, SerialisedValue &target);
-void put(const bool &a, std::string tag, SerialisedValue &target);
-void put(const std::string_view &a, std::string tag, SerialisedValue &target);
-void put(const std::string &a, std::string tag, SerialisedValue &target);
+void put(const int &a, std::string tag, SerialisedValue &destination);
+void put(const long int &a, std::string tag, SerialisedValue &destination);
+void put(const double &a, std::string tag, SerialisedValue &destination);
+void put(const bool &a, std::string tag, SerialisedValue &destination);
+void put(const std::string_view &a, std::string tag, SerialisedValue &destination);
+void put(const std::string &a, std::string tag, SerialisedValue &destination);
 
 // Smart Pointers
 template <typename T>
-concept SerialisablePointer = requires(const T &a, std::string tag, SerialisedValue target) { a->serialise(tag, target); };
-template <SerialisablePointer T> void put(const T &a, std::string tag, SerialisedValue &target) { a->serialise(tag, target); }
+concept SerialisablePointer =
+    requires(const T &a, std::string tag, SerialisedValue destination) { a->serialise(tag, destination); };
+template <SerialisablePointer T> void put(const T &a, std::string tag, SerialisedValue &destination)
+{
+    a->serialise(tag, destination);
+}
 
 // Class Objects
 template <typename T>
-concept SerialisableObject = requires(const T &a, std::string tag, SerialisedValue &target) { a.serialise(tag, target); };
-template <SerialisableObject T> void put(const T &a, std::string tag, SerialisedValue &target) { a.serialise(tag, target); }
+concept SerialisableObject =
+    requires(const T &a, std::string tag, SerialisedValue &destination) { a.serialise(tag, destination); };
+template <SerialisableObject T> void put(const T &a, std::string tag, SerialisedValue &destination)
+{
+    a.serialise(tag, destination);
+}
 
 template <typename E>
 concept SerialisableEnum = requires(const E a) { getEnumOptions(a); };
-template <SerialisableEnum E> void put(const E &a, std::string tag, SerialisedValue &target)
+template <SerialisableEnum E> void put(const E &a, std::string tag, SerialisedValue &destination)
 {
-    target[tag] = getEnumOptions(a).serialise(a);
+    destination[tag] = getEnumOptions(a).serialise(a);
 }
 
 // A Serialisable is anything with a valid put() overload
 template <typename T>
-concept Serialisable = requires(const T &a, std::string tag, SerialisedValue &target) { put(a, tag, target); };
+concept Serialisable = requires(const T &a, std::string tag, SerialisedValue &destination) { put(a, tag, destination); };
 
 // Serialise object and return top-level serialised data
 template <Serialisable T> SerialisedValue extracted(const T &a)
@@ -88,46 +96,46 @@ template <Serialisable T> SerialisedValue extracted(const T &a)
 }
 
 // std::vector<Serialisable>
-template <Serialisable T> void put(const std::vector<T> &v, std::string tag, SerialisedValue &target)
+template <Serialisable T> void put(const std::vector<T> &v, std::string tag, SerialisedValue &destination)
 {
     if (v.empty())
         return;
 
-    target[tag] = SerialisedValue::array_type{};
+    destination[tag] = SerialisedValue::array_type{};
     for (const auto &item : v)
-        target[tag].push_back(extracted(item));
+        destination[tag].push_back(extracted(item));
 }
 // std::vector<T> with data extractor
 template <typename T, typename Lambda>
-void put(const std::vector<T> &v, std::string tag, SerialisedValue &target, Lambda extractor)
+void put(const std::vector<T> &v, std::string tag, SerialisedValue &destination, Lambda extractor)
 {
     if (v.empty())
         return;
 
-    target[tag] = SerialisedValue::array_type{};
+    destination[tag] = SerialisedValue::array_type{};
     for (const auto &item : v)
-        target[tag].push_back(extractor(item));
+        destination[tag].push_back(extractor(item));
 }
 // std::vector<std::vector<Serialisable>>
-template <Serialisable T> void put(const std::vector<std::vector<T>> &v, std::string tag, SerialisedValue &target)
+template <Serialisable T> void put(const std::vector<std::vector<T>> &v, std::string tag, SerialisedValue &destination)
 {
     if (v.empty())
         return;
 
-    target[tag] = SerialisedValue::array_type{};
+    destination[tag] = SerialisedValue::array_type{};
     for (const auto &innerVector : v)
     {
         auto inner = SerialisedValue::array_type{};
         for (const auto &innerItem : innerVector)
             inner.push_back(extracted(innerItem));
 
-        target[tag].push_back(inner);
+        destination[tag].push_back(inner);
     }
 }
 // std::map<K, Serialisable>
 template <typename K, Serialisable V, typename Lambda = std::function<bool(const V &)>>
 void put(
-    const std::map<K, V> &map, std::string name, SerialisedValue &node,
+    const std::map<K, V> &map, std::string name, SerialisedValue &destination,
     Lambda shouldSerialise = [](const V &item) { return true; })
 {
     auto hasData = false;
@@ -141,12 +149,12 @@ void put(
         }
 
     if (hasData)
-        node[name] = result;
+        destination[name] = result;
 }
 // KeyedVector<K, Serialisable>
 template <typename K, Serialisable V, typename Lambda>
 void put(
-    const KeyedVector<K, V> &kv, std::string name, SerialisedValue &node,
+    const KeyedVector<K, V> &kv, std::string name, SerialisedValue &destination,
     Lambda keyFormatter = [](const auto &key) { return std::format("{}", key); })
 {
     if (kv.size() == 0)
@@ -156,10 +164,11 @@ void put(
     for (auto &[key, value] : kv)
         put(value, keyFormatter(key), result);
 
-    node[name] = result;
+    destination[name] = result;
 }
 // ResolvableKeyedVector<K, Serialisable>
-template <typename K, Serialisable V> void put(const ResolvableKeyedVector<K, V> &kv, std::string name, SerialisedValue &node)
+template <typename K, Serialisable V>
+void put(const ResolvableKeyedVector<K, V> &kv, std::string name, SerialisedValue &destination)
 {
     if (kv.size() == 0)
         return;
@@ -168,13 +177,13 @@ template <typename K, Serialisable V> void put(const ResolvableKeyedVector<K, V>
     for (auto &[key, value] : kv)
         put(value, std::string(key.name()), result);
 
-    node[name] = result;
+    destination[name] = result;
 }
 // std::optional<Serialisable>
-template <Serialisable T> void put(const std::optional<T> &a, std::string name, SerialisedValue &node)
+template <Serialisable T> void put(const std::optional<T> &a, std::string name, SerialisedValue &destination)
 {
     if (a)
-        put(*a, name, node);
+        put(*a, name, destination);
 }
 
 /*

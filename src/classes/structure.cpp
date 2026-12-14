@@ -305,9 +305,9 @@ void Structure::unFold()
  */
 
 // Express as a serialisable value
-void Structure::serialise(std::string tag, SerialisedValue &target) const
+void Structure::serialise(std::string tag, SerialisedValue &destination) const
 {
-    auto &result = target[tag];
+    auto &result = destination[tag];
     Serialiser::put(atoms_, "atoms", result);
     Serialiser::put(bonds_, "bonds", result);
     Serialiser::put(instances_, "instances", result);

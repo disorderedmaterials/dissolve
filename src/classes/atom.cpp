@@ -134,12 +134,12 @@ AtomBase::AtomGeometry AtomBase::geometry() const
 bool AtomBase::isGeometry(AtomGeometry geom) const { return geometry() == geom; }
 
 // Express as a serialisable value
-void AtomBase::serialise(std::string tag, SerialisedValue &target) const
+void AtomBase::serialise(std::string tag, SerialisedValue &destination) const
 {
-    Serialiser::put(index_, "index", target[tag]);
-    Serialiser::put(Z_, "z", target[tag]);
-    Serialiser::put(r_, "r", target[tag]);
-    Serialiser::put(q_, "q", target[tag]);
+    Serialiser::put(index_, "index", destination[tag]);
+    Serialiser::put(Z_, "z", destination[tag]);
+    Serialiser::put(r_, "r", destination[tag]);
+    Serialiser::put(q_, "q", destination[tag]);
 }
 // Read values from a serialisable value
 void AtomBase::deserialise(const SerialisedValue &source)

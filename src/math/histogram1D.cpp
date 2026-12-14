@@ -212,14 +212,14 @@ Histogram1D Histogram1D::operator+(const Histogram1D &other) const
  */
 
 // Express as a serialisable value
-void Histogram1D::serialise(std::string tag, SerialisedValue &target) const
+void Histogram1D::serialise(std::string tag, SerialisedValue &destination) const
 {
-    Serialiser::put(maximum_, "maximum", target[tag]);
-    Serialiser::put(minimum_, "minimum", target[tag]);
-    Serialiser::put(binWidth_, "binWidth", target[tag]);
-    Serialiser::put(nBinned_, "nBinned", target[tag]);
-    Serialiser::put(nMissed_, "nMissed", target[tag]);
-    Serialiser::put(averages_, "averages", target[tag]);
+    Serialiser::put(maximum_, "maximum", destination[tag]);
+    Serialiser::put(minimum_, "minimum", destination[tag]);
+    Serialiser::put(binWidth_, "binWidth", destination[tag]);
+    Serialiser::put(nBinned_, "nBinned", destination[tag]);
+    Serialiser::put(nMissed_, "nMissed", destination[tag]);
+    Serialiser::put(averages_, "averages", destination[tag]);
 }
 
 // Read values from a serialisable value

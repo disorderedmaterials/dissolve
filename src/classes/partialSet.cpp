@@ -465,9 +465,9 @@ OptionalReferenceWrapper<const Data1D> PartialSet::searchData1D(std::string_view
  */
 
 // Express as a serialisable value
-void PartialSet::serialise(std::string tag, SerialisedValue &target) const
+void PartialSet::serialise(std::string tag, SerialisedValue &destination) const
 {
-    auto &result = target[tag];
+    auto &result = destination[tag];
 
     Serialiser::put(realSpeciesPopulations_, "realSpeciesPopulations", result);
 

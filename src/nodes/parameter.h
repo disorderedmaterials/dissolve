@@ -184,7 +184,7 @@ class ParameterBase
      */
     public:
     // Express as a serialised value
-    virtual void serialise(std::string tag, SerialisedValue &target) const {}
+    virtual void serialise(std::string tag, SerialisedValue &destination) const {}
     // Read from a serialised value
     virtual void deserialise(const SerialisedValue &source) { return; }
 };
@@ -603,13 +603,13 @@ template <typename DataClass> class SerialisableParameter : public Parameter<Dat
      */
     public:
     // Express as a serialised value
-    void serialise(std::string tag, SerialisedValue &target) const
+    void serialise(std::string tag, SerialisedValue &destination) const
     {
         // Catch datatypes which we can't serialise
         if constexpr (std::is_pointer_v<DataClass>)
             printf("Can't serialise a pointer-type parameter - should it really exist?\n");
         else
-            Serialiser::put(Parameter<DataClass>::data_, tag, target);
+            Serialiser::put(Parameter<DataClass>::data_, tag, destination);
     }
     // Read from a serialised value
     void deserialise(const SerialisedValue &source)

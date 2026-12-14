@@ -66,7 +66,7 @@ std::vector<const SpeciesSite *> SpeciesSites::getSpeciesSites() const
  */
 
 // Express as a serialisable value
-void SpeciesSites::serialise(std::string tag, SerialisedValue &target) const
+void SpeciesSites::serialise(std::string tag, SerialisedValue &destination) const
 {
     if (sites_.size() == 0)
         return;

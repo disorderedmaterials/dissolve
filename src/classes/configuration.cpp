@@ -47,9 +47,9 @@ void Configuration::setTemperature(double t) { temperature_ = t; }
 double Configuration::temperature() const { return temperature_; }
 
 // Express as a serialisable value
-void Configuration::serialise(std::string tag, SerialisedValue &target) const
+void Configuration::serialise(std::string tag, SerialisedValue &destination) const
 {
-    auto &configuration = target[tag];
+    auto &configuration = destination[tag];
 
     if (requestedCellDivisionLength_ != defaultCellDivisionLength_)
         configuration["cellDivisionLength"] = requestedCellDivisionLength_;
