@@ -174,7 +174,7 @@ originMassWeighted = false
 description = "?H, #origin"
 
 [species.box]
-lengths = [6.91441e-310, 1.05038e-320, 6.91441e-310]
-angles = [0.0, 6.91441e-310, 2.09209e-317]
+lengths = [0.0, 0.0, 0.0]
+angles = [0.0, 0.0, 0.0]
 
 
