@@ -21,8 +21,11 @@ class MockLigParGen
         writeSource();
         auto buildDir = static_cast<std::string>(mockExeDir_);
         std::filesystem::create_directory(mockExeDir_ / std::filesystem::path("bin"));
-        compileCmd_ = "cmake -S \"" + buildDir + "\" -B \"" + buildDir + "\" -DCMAKE_RUNTIME_OUTPUT_DIRECTORY=\"" + buildDir +
-                      "/bin\"" + " && cmake --build \"" + buildDir + "\"";
+        compileCmd_ = std::format(
+            "cmake -S \"{0}\" -B \"{0}\" -DCMAKE_RUNTIME_OUTPUT_DIRECTORY=\"{0}/bin\" && cmake --build \"{0}\"", buildDir);
+        // compileCmd_ = "cmake -S \"" + buildDir + "\" -B \"" + buildDir + "\" -DCMAKE_RUNTIME_OUTPUT_DIRECTORY=\"" + buildDir
+        // +
+        //               "/bin\"" + " && cmake --build \"" + buildDir + "\"";
         ligParGenPath = buildDir + "/bin/ligpargen";
     }
 

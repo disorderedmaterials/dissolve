@@ -128,9 +128,11 @@ NodeConstants::ProcessResult LigParGenNode::process()
     else
         message("Found ligpargen executable, output will be temporarily stored at {}\n", dir_->operator std::string());
 
-    auto lpgCmd = ligParGenPath_ + " -s \"" + smiles_ + "\" -n " + molName_ + " -r " +
-                  std::string(residueName_.empty() ? molName_ : residueName_) + " -c 0 -cgen " +
-                  lpgChargeModels().keywordFromInt(chargeModel_) + " -p " + dir_->operator std::string();
+    auto lpgCmd = std::format("{} -s \"{}\" -n \"{}\" -r \"{}\" -c 0 -cgen \"{}\" -p {}", ligParGenPath_, smiles_, molName_,
+
+                              std::string(residueName_.empty() ? molName_ : residueName_),
+
+                              lpgChargeModels().keywordFromInt(chargeModel_), dir_->operator std::string());
 
     // Call LigParGen
     auto res = std::system(lpgCmd.c_str());
