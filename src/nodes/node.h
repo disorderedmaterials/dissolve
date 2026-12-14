@@ -363,8 +363,7 @@ class Node
     template <typename DataClass, typename... ConstructorArgs>
     void addStateData(std::string_view key, DataClass &data, ConstructorArgs... args)
     {
-        state_.push_back(std::make_shared<SerialisableClass<DataClass, ConstructorArgs...>>(
-            key, data, std::forward<ConstructorArgs>(args)...));
+        state_.push_back(std::make_shared<SerialisableClass<DataClass, ConstructorArgs...>>(key, data, args...));
     }
     // Return timing information (in seconds)
     SampledDouble timing() const;
