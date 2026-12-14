@@ -12,7 +12,7 @@ void AtomMesh::updatePositions(bool emits)
 
     const double offset = 0.1;
     auto pos = 0;
-    for (const auto &atom : config_->atoms())
+    for (const auto &atom : filteredAtoms())
     {
         auto trans = atom.r() - center / 2;
 
@@ -47,13 +47,14 @@ void AtomMesh::buildMesh()
         {3, 1, 5}, {3, 5, 7}, // +z face
     };
 
-    positions_.resize(config_->atoms().size() * 8);
+    auto count = 0;
+    for (auto _ : filteredAtoms())
+        ++count;
+    positions_.resize(count * 8);
     updatePositions(false);
 
     auto at = 0; // atom count
-    for (const auto &atom :
-         config_->atoms() | std::views::filter([this](const auto &atom)
-                                               { return species_ == nullptr || atom.molecule()->species() == species_; }))
+    for (const auto &atom : filteredAtoms())
     {
         for (auto &[i, j, k] : faces)
         {

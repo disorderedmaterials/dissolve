@@ -2,12 +2,14 @@
 // Copyright (c) 2026 Team Dissolve and contributors
 
 #pragma once
+#include "classes/configurationAtom.h"
 #include "configurationModel.h"
 #include "elementColourModel.h"
 #include <QColor>
 #include <QList>
 #include <QQuick3DGeometry>
 #include <QVector3D>
+#include <ranges>
 
 class MeshModel : public QObject
 {
@@ -22,6 +24,11 @@ class MeshModel : public QObject
     Q_PROPERTY(QColor defaultAtom READ defaultAtom WRITE setDefaultAtom NOTIFY newColours);
 
     protected:
+    auto filteredAtoms()
+    {
+        return config_->atoms() | std::views::filter([this](const auto &atom)
+                                                     { return species_ == nullptr || atom.molecule()->species() == species_; });
+    }
     // The default atom colour
     QColor defaultAtom_ = QColor(Qt::GlobalColor::white);
     // The configuration which holds our bonds
