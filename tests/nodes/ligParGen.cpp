@@ -20,16 +20,15 @@ class MockLigParGen
         writeCMakeLists();
         writeSource();
         auto buildDir = static_cast<std::string>(mockExeDir_);
-        std::filesystem::create_directory(mockExeDir_ / std::filesystem::path("bin"));
+        auto binDir = mockExeDir_ / std::filesystem::path("bin");
+        std::filesystem::create_directory(binDir);
         compileCmd_ = std::format(
             "cmake -S \"{0}\" -B \"{0}\" -DCMAKE_RUNTIME_OUTPUT_DIRECTORY=\"{0}/bin\" && cmake --build \"{0}\"", buildDir);
-        // compileCmd_ = "cmake -S \"" + buildDir + "\" -B \"" + buildDir + "\" -DCMAKE_RUNTIME_OUTPUT_DIRECTORY=\"" + buildDir
-        // +
-        //               "/bin\"" + " && cmake --build \"" + buildDir + "\"";
-        ligParGenPath = buildDir + "/bin/ligpargen";
+        ligParGenPath_ = binDir.string();
     }
 
     private:
+    // Write the CMakeLists.txt
     void writeCMakeLists()
     {
         auto path = static_cast<std::string>(mockExeDir_) + "/CMakeLists.txt";
@@ -44,6 +43,7 @@ class MockLigParGen
                    << "endif()";
         cmakeLists.close();
     }
+    // Write the source .cpp file
     void writeSource()
     {
         auto path = static_cast<std::string>(mockExeDir_) + "/mockLigParGen.cpp";
@@ -70,6 +70,7 @@ class MockLigParGen
     }
 
     public:
+    // Compile the mock executable
     bool compile()
     {
         auto absPath = std::filesystem::absolute(static_cast<std::filesystem::path>(mockExeDir_));
@@ -77,11 +78,17 @@ class MockLigParGen
         std::cout << "Compiled with commands: " << compileCmd_ << std::endl;
         return std::system(compileCmd_.c_str()) == 0;
     }
-    std::string ligParGenPath;
+    // Return the resulting path to the executable
+    const std::string &ligParGenPath() const { return ligParGenPath_; }
 
     protected:
+    // Resulting path to the executable
+    std::string ligParGenPath_;
+    // Temporary directory to the mock LigParGen build
     TempObject mockExeDir_{"MOCK_LIGPARGEN"};
+    // Name of the molecule being modelled
     std::string molName_;
+    // System compile command to be performed
     std::string compileCmd_;
 };
 
@@ -94,11 +101,11 @@ TEST(LigParGenNodeTest, BasicOutput)
     lpgNode->setInput("SMILES", std::string("Cn1cnc2n(C)c(=O)n(C)c(=O)c12"));
     lpgNode->setOption("MoleculeName", std::string("CAF"));
 
-    // Compile the mock ligpargen executable
+    // Compile the mock ligpargen executable and run the node
     MockLigParGen mockLigParGen(lpgNode->findOption("MoleculeName")->get<std::string>());
     ASSERT_TRUE(mockLigParGen.compile());
 
-    lpgNode->setOption("LigParGenPath", mockLigParGen.ligParGenPath);
+    lpgNode->setOption("LigParGenPath", mockLigParGen.ligParGenPath());
 
     ASSERT_FALSE(lpgNode->run() == NodeConstants::ProcessResult::Failed);
     const auto parsedStructure = lpgNode->structure();
