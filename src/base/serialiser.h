@@ -57,6 +57,7 @@ void put(const double &a, std::string tag, SerialisedValue &destination);
 void put(const bool &a, std::string tag, SerialisedValue &destination);
 void put(const std::string_view &a, std::string tag, SerialisedValue &destination);
 void put(const std::string &a, std::string tag, SerialisedValue &destination);
+void put(const std::filesystem::path &a, std::string tag, SerialisedValue &destination);
 
 // Smart Pointers
 template <typename T>
