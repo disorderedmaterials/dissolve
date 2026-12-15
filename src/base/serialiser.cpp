@@ -12,6 +12,7 @@ void put(const double &a, std::string tag, SerialisedValue &destination) { desti
 void put(const bool &a, std::string tag, SerialisedValue &destination) { destination[tag] = a; }
 void put(const std::string_view &a, std::string tag, SerialisedValue &destination) { destination[tag] = std::string(a); }
 void put(const std::string &a, std::string tag, SerialisedValue &destination) { destination[tag] = a; }
+void put(const std::filesystem::path &a, std::string tag, SerialisedValue &destination) { destination[tag] = a; };
 
 // PODs and stdlib classes requiring conversion
 void get(bool &a, const SerialisedValueRef &origin) { a = origin.node().as_boolean(); }
