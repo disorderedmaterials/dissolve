@@ -35,8 +35,4 @@ add_library(
 )
 
 target_include_directories(nodes_structure PRIVATE ${PROJECT_SOURCE_DIR}/src)
-target_link_libraries(
-  nodes_structure
-  PUBLIC base ${THREADING_LINK_LIBS}
-  PRIVATE testing
-)
+target_link_libraries(nodes_structure PUBLIC base ${THREADING_LINK_LIBS})

@@ -10,9 +10,7 @@
 #include <optional>
 #include <stdexcept>
 
-// Create a temporary file in the appropriate temp directory. Also
-// make a best effort to delete the file when we're done with it.
-namespace UnitTest
+namespace Utils
 {
 class TempObject
 {
@@ -142,4 +140,4 @@ class TempFile : public TempObject
         return result;
     }
 };
-}; // namespace UnitTest
+}; // namespace Utils

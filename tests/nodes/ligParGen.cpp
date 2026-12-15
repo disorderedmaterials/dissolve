@@ -6,6 +6,7 @@
 #include "nodes/registry.h"
 #include "tests/testGraph.h"
 #include "tests/testing.h"
+#include "utils/temp.h"
 #include <cstdlib>
 #include <gtest/gtest.h>
 
@@ -85,7 +86,7 @@ class MockLigParGen
     // Resulting path to the executable
     std::string ligParGenPath_;
     // Temporary directory to the mock LigParGen build
-    TempObject mockExeDir_{"MOCK_LIGPARGEN"};
+    Utils::TempObject mockExeDir_{"MOCK_LIGPARGEN"};
     // Name of the molecule being modelled
     std::string molName_;
     // System compile command to be performed

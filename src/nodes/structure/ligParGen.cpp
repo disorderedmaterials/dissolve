@@ -2,9 +2,9 @@
 // Copyright (c) 2026 Team Dissolve and contributors
 
 #include "nodes/structure/ligParGen.h"
-#include "../tests/tempFile.h"
 #include "base/parserLibrary.h"
 #include "nodes/import/xyzStructure.h"
+#include "utils/temp.h"
 #include <cstdlib>
 #include <fstream>
 #include <sstream>

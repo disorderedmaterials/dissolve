@@ -4,8 +4,8 @@
 #include "nodes/constants.h"
 #include "nodes/export/xyzTrajectory.h"
 #include "nodes/import/xyzTrajectory.h"
-#include "tests/tempFile.h"
 #include "tests/testGraph.h"
+#include "utils/temp.h"
 #include <fstream>
 #include <memory>
 #include <sstream>
@@ -15,7 +15,7 @@ namespace UnitTest
 TEST(TrajectoryNodesTest, RoundTrip)
 {
     const std::string importFile = "dlpoly/water267-analysis/water-267-298K.xyz";
-    auto exportFile = TempFile("water-267-298K_copy.xyz");
+    auto exportFile = Utils::TempFile("water-267-298K_copy.xyz");
 
     TestGraph testGraph_;
     testGraph_.createConfiguration("Box", {{testGraph_.importSpecies("species/water-dlpoly.toml"), 267}}, 0.1);

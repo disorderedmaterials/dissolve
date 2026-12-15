@@ -4,8 +4,8 @@
 #include "data/ff/library.h"
 #include "kernels/energy.h"
 #include "kernels/force.h"
-#include "tests/tempFile.h"
 #include "tests/testGraph.h"
+#include "utils/temp.h"
 
 namespace UnitTest
 {

@@ -3,16 +3,16 @@
 
 #pragma once
 
-#include "../tests/tempFile.h"
 #include "base/applicative.h"
 #include "base/enumOptions.h"
 #include "nodes/structure/speciesBase.h"
+#include "utils/temp.h"
 #include <filesystem>
 #include <memory>
 
 class LigParGenNode : public Node
 {
-    using TempDir = UnitTest::TempObject;
+    using TempDir = Utils::TempObject;
     using ParsedStructureAtom = std::tuple<std::string, Vector3, int, std::vector<int>>;
 
     public:

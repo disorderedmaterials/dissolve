@@ -9,8 +9,8 @@
 #include "nodes/structure/detectMolecules.h"
 #include "nodes/structure/replicatedConfiguration.h"
 #include "nodes/structure/species.h"
-#include "tests/tempFile.h"
 #include "tests/testGraph.h"
+#include "utils/temp.h"
 #include <gtest/gtest.h>
 #include <optional>
 #include <string>
