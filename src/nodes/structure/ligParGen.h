@@ -24,8 +24,8 @@ class LigParGenNode : public Node
         CM1A,
         CM1A_LBCC
     };
-    // Return enum option info for LPGChargeModels
-    static EnumOptions<ChargeModel> lpgChargeModels();
+    // Return enum option info for LigParGen charge models
+    static EnumOptions<ChargeModel> chargeModel();
 
     /*
      * Definition
@@ -53,7 +53,7 @@ class LigParGenNode : public Node
     // Charge model to be used by LigParGen
     LigParGenNode::ChargeModel chargeModel_{CM1A_LBCC};
     // Path to LibParGen executable
-    std::string ligParGenPath_ = "ligpargen";
+    std::string ligParGenPath_;
 
     private:
     // Set of existing lpg output directory names

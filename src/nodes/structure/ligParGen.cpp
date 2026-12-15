@@ -20,7 +20,7 @@ LigParGenNode::LigParGenNode(Graph *parentGraph)
     addOutput("Structure", "Output structure", structure_);
 
     // Options
-    addOption("LigParGenPath", "Path to LibParGen executable", ligParGenPath_);
+    addOption("LigParGenPath", "Path to the directory containing the LigParGen executable", ligParGenPath_);
     addOption("MoleculeName", "Name of the molecule", molName_);
     addOption("ResidueName", "Name of the chemical species residue", residueName_);
     addOption("ChargeModel", "1.14 * CM1A-LBCC for neutral molecules (default), otherwise 1.14 * CM1A for charged molecules",
@@ -28,12 +28,12 @@ LigParGenNode::LigParGenNode(Graph *parentGraph)
 }
 
 // Return enum option info for PartialsMethod
-EnumOptions<LigParGenNode::ChargeModel> LigParGenNode::lpgChargeModels()
+EnumOptions<LigParGenNode::ChargeModel> LigParGenNode::chargeModel()
 {
-    return EnumOptions<LigParGenNode::ChargeModel>("PartialsMethod",
+    return EnumOptions<LigParGenNode::ChargeModel>("ChargeModel",
                                                    {{LigParGenNode::CM1A, "CM1A"}, {LigParGenNode::CM1A_LBCC, "CM1A-LBCC"}});
 }
-EnumOptions<LigParGenNode::ChargeModel> getEnumOptions(LigParGenNode::ChargeModel) { return LigParGenNode::lpgChargeModels(); }
+EnumOptions<LigParGenNode::ChargeModel> getEnumOptions(LigParGenNode::ChargeModel) { return LigParGenNode::chargeModel(); }
 
 /*
  * Definition
@@ -121,18 +121,23 @@ NodeConstants::ProcessResult LigParGenNode::process()
     initialiseOutputDirectory();
 
     // Check LigParGen can actually be called
-    if (std::system((ligParGenPath_ + std::string(" --version")).data()) != 0)
-        return error("Attempted to call executable '{}', but none was found.\n", ligParGenPath_);
+    auto ligParGenExe = std::string("ligpargen");
+    if (!ligParGenPath_.empty() && std::filesystem::exists(std::filesystem::path(ligParGenPath_)))
+        ligParGenExe = (std::filesystem::path(ligParGenPath_) / std::filesystem::path(ligParGenExe)).string();
+
+    if (std::system((ligParGenExe + std::string(" --version")).data()) != 0)
+        return error("Attempted to call executable '{}', but none was found.\n", ligParGenExe);
     else if (!dir_)
         return error("No temporary directory for LigPargGen output was found.\n");
     else
         message("Found ligpargen executable, output will be temporarily stored at {}\n", dir_->operator std::string());
 
-    auto lpgCmd = std::format("{} -s \"{}\" -n \"{}\" -r \"{}\" -c 0 -cgen \"{}\" -p {}", ligParGenPath_, smiles_, molName_,
+    // Prepare the ligpargen command
+    auto lpgCmd = std::format("{} -s \"{}\" -n \"{}\" -r \"{}\" -c 0 -cgen \"{}\" -p {}", ligParGenExe, smiles_, molName_,
 
                               std::string(residueName_.empty() ? molName_ : residueName_),
 
-                              lpgChargeModels().keywordFromInt(chargeModel_), dir_->operator std::string());
+                              chargeModel().keywordFromInt(chargeModel_), dir_->operator std::string());
 
     // Call LigParGen
     auto res = std::system(lpgCmd.c_str());
