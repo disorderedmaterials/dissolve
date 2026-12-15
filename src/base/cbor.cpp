@@ -100,8 +100,8 @@ enum class MajorKey
 
 enum class MiscMinor
 {
-    FALSE = 20,
-    TRUE = 21,
+    CBORFALSE = 20,
+    CBORTRUE = 21,
     // NAN = 23,
     FLOAT = 26,
     DOUBLE = 27,
@@ -314,10 +314,10 @@ std::tuple<SerialisedValue, ByteSource> fromInner(ByteSource &bytes)
         {
             switch ((MiscMinor)minor)
             {
-                case MiscMinor::FALSE:
+                case MiscMinor::CBORFALSE:
                     result = false;
                     break;
-                case MiscMinor::TRUE: // Boolean True
+                case MiscMinor::CBORTRUE: // Boolean True
                     result = true;
                     break;
                 case MiscMinor::FLOAT: // Float
