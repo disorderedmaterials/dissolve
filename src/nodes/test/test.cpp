@@ -20,7 +20,7 @@ TestNode::TestNode(Graph *parentGraph) : Node(parentGraph)
 
     // Outputs
     addOutput("Configuration", "A configuration output", configuration_);
-    addOptionalPointerOutput<Configuration>("OptionalConfiguration", "An optional Configuration", optionalConfiguration_);
+    addOptionalPointerOutput<ConfigurationNode>("OptionalConfiguration", "An optional Configuration", optionalConfiguration_);
     addOutput("Number", "A single number", number_);
     addOutput("NumberVector", "A vector of numbers", numberVector_);
     addOutput("OptionalNumber", "An optional number", optionalNumber_);
@@ -70,7 +70,7 @@ std::string_view TestNode::type() const { return "Test"; }
 std::string_view TestNode::summary() const { return "A node to allow unit testing of various graph features"; }
 
 // Return the optional Configuration
-const std::optional<Configuration> &TestNode::optionalConfiguration() const { return optionalConfiguration_; }
+const std::optional<ConfigurationNode> &TestNode::optionalConfiguration() const { return optionalConfiguration_; }
 
 // Return the variant
 TestNode::TestVariant TestNode::variant() { return variant_; }
@@ -128,7 +128,7 @@ NodeConstants::ProcessResult TestNode::process()
     {
         // Create a Configuration if one doesn't already exist
         if (!optionalConfiguration_)
-            optionalConfiguration_.emplace();
+            optionalConfiguration_.emplace(nullptr);
     }
     else
         optionalConfiguration_ = std::nullopt;

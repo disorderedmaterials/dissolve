@@ -4,13 +4,13 @@
 #pragma once
 
 #include "base/enumOptions.h"
-#include "classes/configuration.h"
 #include "classes/histogramSet.h"
 #include "classes/partialSet.h"
 #include "math/function1D.h"
 #include "math/history.h"
 #include "nodes/node.h"
 #include "nodes/number.h"
+#include "nodes/structure/configuration.h"
 #include "nodes/structure/speciesBase.h"
 #include <vector>
 
@@ -47,7 +47,7 @@ class GRNode : public Node
 
     private:
     // Target configurations
-    Configuration *configuration_{nullptr};
+    ConfigurationNode *configuration_{nullptr};
     // Unweighted g(r)
     std::optional<PartialSet> unweightedGR_;
     // Number of historical partial sets to combine into final partials

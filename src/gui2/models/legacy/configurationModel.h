@@ -3,7 +3,6 @@
 
 #pragma once
 
-#include "classes/configuration.h"
 #include "nodes/graph.h"
 #include "nodes/structure/configuration.h"
 #include <QAbstractTableModel>
@@ -60,7 +59,7 @@ class ConfigurationMoleculesModel : public QAbstractListModel
 {
     Q_OBJECT
 
-    Q_PROPERTY(const Configuration *configuration READ configuration NOTIFY newConfig);
+    Q_PROPERTY(const ConfigurationNode *configuration READ configuration NOTIFY newConfig);
     Q_PROPERTY(const QVector3D centre READ centre NOTIFY newConfig);
 
     enum ConfigurationMoleculesModelRoles
@@ -69,7 +68,7 @@ class ConfigurationMoleculesModel : public QAbstractListModel
     };
 
     public:
-    Configuration *config = nullptr;
+    ConfigurationNode *config = nullptr;
     std::vector<std::shared_ptr<MoleculeAtomsModel>> atoms_;
 
     int rowCount(const QModelIndex &parent = QModelIndex()) const override;
@@ -77,7 +76,7 @@ class ConfigurationMoleculesModel : public QAbstractListModel
     QHash<int, QByteArray> roleNames() const override;
     void reset();
 
-    Configuration *configuration() const;
+    ConfigurationNode *configuration() const;
     QVector3D centre() const;
 
     Q_SIGNALS:

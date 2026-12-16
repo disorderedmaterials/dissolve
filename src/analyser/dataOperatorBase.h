@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "classes/configuration.h"
+#include "nodes/structure/configuration.h"
 #include <string_view>
 
 // Data Operator Base

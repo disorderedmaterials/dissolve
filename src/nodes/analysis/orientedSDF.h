@@ -10,7 +10,7 @@
 #include "nodes/node.h"
 
 // Forward Declarations
-class Configuration;
+class ConfigurationNode;
 
 class OrientedSDFNode : public Node
 {
@@ -32,7 +32,7 @@ class OrientedSDFNode : public Node
      */
     private:
     // Target configuration
-    Configuration *configuration_{nullptr};
+    ConfigurationNode *configuration_{nullptr};
     // Target SpeciesSite definitions
     SpeciesSites a_, b_;
     // Axes to use for sites

@@ -10,19 +10,19 @@
 
 // Forward Declarations
 class AtomBase;
-class Configuration;
+class ConfigurationNode;
 class Molecule;
 
 // Standard Energy Kernel, inheriting GeometryKernel
 class EnergyKernel : public GeometryKernel
 {
     public:
-    EnergyKernel(const Configuration *cfg, const PotentialMap &potentialMap);
+    EnergyKernel(const ConfigurationNode *cfg, const PotentialMap &potentialMap);
     ~EnergyKernel() = default;
 
     private:
     // Target Configuration
-    const Configuration *configuration_{nullptr};
+    const ConfigurationNode *configuration_{nullptr};
 
     /*
      * Base Routines

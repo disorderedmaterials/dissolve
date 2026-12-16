@@ -47,7 +47,7 @@ TEST(AtomShakeTest, Water)
     ASSERT_TRUE(iterator->run() == NodeConstants::ProcessResult::Success);
 
     // Check the geometry of the molecule
-    auto cfg = insertNode->getOutputValue<Configuration *>("Configuration");
+    auto cfg = insertNode->getOutputValue<ConfigurationNode *>("Configuration");
     auto &box = cfg->box();
     auto &atoms = cfg->atoms();
     auto rMin01 = box.minimumDistance(atoms[0].r(), atoms[1].r());

@@ -3,13 +3,13 @@
 
 #define _USE_MATH_DEFINES
 #include "nodes/correlation/xRaySQ.h"
-#include "classes/configuration.h"
 #include "classes/xRayWeights.h"
 #include "math/filters.h"
 #include "math/ft.h"
 #include "nodes/correlation/gr.h"
 #include "nodes/correlation/sq.h"
 #include "nodes/edge.h"
+#include "nodes/structure/configuration.h"
 
 XRaySQNode::XRaySQNode(Graph *parentGraph) : Node(parentGraph)
 {
@@ -64,7 +64,7 @@ const PartialSet *XRaySQNode::unweightedSQ() const { return unweightedSQ_; }
 const PartialSet *XRaySQNode::unweightedGR() const { return unweightedGR_; }
 
 // Returns the source configuration, belonging to the input SQ node
-const Configuration *XRaySQNode::sourceConfiguration()
+const ConfigurationNode *XRaySQNode::sourceConfiguration()
 {
     auto cfgInputEdge = inputEdges().find("UnweightedSQ");
 

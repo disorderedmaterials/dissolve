@@ -12,9 +12,9 @@ void BondMesh::setScale(const double scl)
     buildMesh();
 }
 
-const Configuration *BondMesh::configuration() const { return config_; }
+const ConfigurationNode *BondMesh::configuration() const { return config_; }
 
-void BondMesh::setConfiguration(const Configuration *config)
+void BondMesh::setConfiguration(const ConfigurationNode *config)
 {
     if (config_ != nullptr && config_ == config)
         updatePositions();

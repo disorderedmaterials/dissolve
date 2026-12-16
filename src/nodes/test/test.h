@@ -3,10 +3,10 @@
 
 #pragma once
 
-#include "classes/configuration.h"
 #include "classes/structure.h"
 #include "math/data2D.h"
 #include "nodes/node.h"
+#include "nodes/structure/configuration.h"
 
 // Test Node
 class TestNode : public Node
@@ -28,9 +28,9 @@ class TestNode : public Node
     // 2D sinusoidal data
     Data2D sinusoidalData2D_;
     // Configuration pointer input
-    Configuration *configuration_{nullptr};
+    ConfigurationNode *configuration_{nullptr};
     // Optional configuration output
-    std::optional<Configuration> optionalConfiguration_;
+    std::optional<ConfigurationNode> optionalConfiguration_;
     // Whether our processing loop creates a valid optional Configuration data
     bool createConfiguration_{false};
     // Number
@@ -40,7 +40,7 @@ class TestNode : public Node
     // Optional number
     std::optional<Number> optionalNumber_;
     // Variant
-    using TestVariant = VariantParameterData<Structure, Number, std::string, Configuration *>;
+    using TestVariant = VariantParameterData<Structure, Number, std::string, ConfigurationNode *>;
     TestVariant variant_;
     // Test string
     char char_;
@@ -54,7 +54,7 @@ class TestNode : public Node
     // Return short summary of the node's purpose
     std::string_view summary() const override;
     // Return the optional Configuration
-    const std::optional<Configuration> &optionalConfiguration() const;
+    const std::optional<ConfigurationNode> &optionalConfiguration() const;
     // Set the variant
     template <class T> void setVariant(T value)
     {

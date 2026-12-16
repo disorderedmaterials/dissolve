@@ -4,11 +4,11 @@
 #pragma once
 
 #include "classes/braggReflection.h"
-#include "classes/configuration.h"
 #include "classes/kVector.h"
 #include "math/function1D.h"
 #include "math/history.h"
 #include "nodes/node.h"
+#include "nodes/structure/configuration.h"
 
 // Forward Declarations
 class PartialSet;
@@ -33,7 +33,7 @@ class BraggNode : public Node
      */
     private:
     // Target configuration
-    Configuration *configuration_{nullptr};
+    ConfigurationNode *configuration_{nullptr};
     // Number of historical data sets to combine into final reflection data
     std::optional<Number> averagingLength_{5};
     // Bragg intensity scaling factor accounting for number of repeat units in Configuration

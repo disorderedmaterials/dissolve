@@ -2,9 +2,9 @@
 // Copyright (c) 2026 Team Dissolve and contributors
 
 #include "classes/atomType.h"
-#include "classes/configuration.h"
 #include "kernels/energy.h"
 #include "math/mathFunc.h"
+#include "nodes/structure/configuration.h"
 #include "nodes/structure/speciesBase.h"
 #include "tests/testGraph.h"
 
@@ -48,7 +48,7 @@ TEST(CellsTest, Basic)
     ASSERT_EQ(testGraph.fetchHead()->versionIndex(), 0);
 
     // Get the configuration and create an energy kernel
-    auto cfg = testGraph.fetchHead()->getOutputValue<Configuration *>("Configuration");
+    auto cfg = testGraph.fetchHead()->getOutputValue<ConfigurationNode *>("Configuration");
 
     // Test consistency of energy calculation with DL_POLY reference energies over a range of cutoffs / cell sizes
     std::vector<std::tuple<double, double, double>> states = {

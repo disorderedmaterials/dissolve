@@ -10,7 +10,7 @@
 #include "nodes/node.h"
 
 // Forward Declarations
-class Configuration;
+class ConfigurationNode;
 
 class ModifierOSitesNode : public Node
 {
@@ -32,7 +32,7 @@ class ModifierOSitesNode : public Node
      */
     private:
     // Target configuration
-    Configuration *configuration_{nullptr};
+    ConfigurationNode *configuration_{nullptr};
     // Target SpeciesSite definitions
     SpeciesSites bridgingOxygenSpeciesSites_, networkFormerSpeciesSites_, modifierSpeciesSites_;
     // Whether to exclude correlations between sites on the same molecule

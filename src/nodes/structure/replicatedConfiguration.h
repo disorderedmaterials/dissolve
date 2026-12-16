@@ -3,8 +3,8 @@
 
 #pragma once
 
-#include "classes/configuration.h"
 #include "nodes/node.h"
+#include "nodes/structure/configuration.h"
 
 class ReplicatedConfigurationNode : public Node
 {
@@ -24,13 +24,13 @@ class ReplicatedConfigurationNode : public Node
      */
     private:
     // Input configuration
-    Configuration *configuration_{nullptr};
+    ConfigurationNode *configuration_{nullptr};
     // Repeat amounts
     Vector3i repeat_;
     // Molecule grouping
     bool grouping_{false};
     // Supercell configuration
-    Configuration replicated_;
+    ConfigurationNode replicated_;
 
     /*
      * Processing

@@ -34,12 +34,12 @@ class HexaneForcefieldTest : public ::testing::Test
         ASSERT_EQ(testGraph_.fetchHead()->versionIndex(), 0);
 
         // Get the configuration
-        configuration_ = testGraph_.fetchHead()->getOutputValue<Configuration *>("Configuration");
+        configuration_ = testGraph_.fetchHead()->getOutputValue<ConfigurationNode *>("Configuration");
     }
 
     protected:
     TestGraph testGraph_;
-    Configuration *configuration_{nullptr};
+    ConfigurationNode *configuration_{nullptr};
     Node *importNode_{nullptr};
 };
 

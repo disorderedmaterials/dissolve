@@ -2,12 +2,12 @@
 // Copyright (c) 2026 Team Dissolve and contributors
 
 #include "nodes/dissolve.h"
-#include "classes/configuration.h"
 #include "classes/potentialMap.h"
 #include "kernels/energy.h"
 #include "kernels/force.h"
 #include "main/compatibility.h"
 #include "main/version.h"
+#include "nodes/structure/configuration.h"
 
 DissolveGraph::DissolveGraph() : Graph(nullptr) {}
 
@@ -155,7 +155,7 @@ PairPotential &DissolveGraph::pairPotential(const AtomType *at1, const AtomType 
 }
 
 // Ensure that the specified Configuration has updated type indexing, cells etc.
-void DissolveGraph::updateIndexingAndCells(Configuration *cfg) const
+void DissolveGraph::updateIndexingAndCells(ConfigurationNode *cfg) const
 {
     // Update atom type indexing
     cfg->updateTypeIndexing();
@@ -181,7 +181,7 @@ const std::vector<std::unique_ptr<PairPotentialOverride>> &DissolveGraph::pairPo
 }
 
 // Create an energy kernel suitable for the supplied Configuration
-std::unique_ptr<EnergyKernel> DissolveGraph::createEnergyKernel(Configuration *cfg)
+std::unique_ptr<EnergyKernel> DissolveGraph::createEnergyKernel(ConfigurationNode *cfg)
 {
     // Update types and cells in Configuration
     updateIndexingAndCells(cfg);
@@ -196,7 +196,7 @@ std::unique_ptr<EnergyKernel> DissolveGraph::createEnergyKernel(Configuration *c
 }
 
 // Create a force kernel suitable for the supplied Configuration
-std::unique_ptr<ForceKernel> DissolveGraph::createForceKernel(Configuration *cfg)
+std::unique_ptr<ForceKernel> DissolveGraph::createForceKernel(ConfigurationNode *cfg)
 {
     // Update types and cells in Configuration
     updateIndexingAndCells(cfg);

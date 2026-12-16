@@ -2,8 +2,8 @@
 // Copyright (c) 2026 Team Dissolve and contributors
 
 #include "nodes/analysis/averageMolecule.h"
-#include "classes/configuration.h"
 #include "classes/speciesSite.h"
+#include "nodes/structure/configuration.h"
 #include "nodes/structure/speciesBase.h"
 
 AverageMoleculeNode::AverageMoleculeNode(Graph *parentGraph) : Node(parentGraph)

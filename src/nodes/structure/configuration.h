@@ -3,8 +3,26 @@
 
 #pragma once
 
-#include "classes/configuration.h"
+#include "base/serialiser.h"
+#include "base/units.h"
+#include "base/version.h"
+#include "classes/box.h"
+#include "classes/cell.h"
+#include "classes/cellArray.h"
+#include "classes/configurationAtom.h"
+#include "classes/molecule.h"
+#include "classes/siteStack.h"
 #include "nodes/node.h"
+#include "nodes/structure/configuration.h"
+#include "templates/keyedVector.h"
+#include <map>
+#include <memory>
+#include <vector>
+
+// Forward Declarations
+class EnergyKernel;
+class PotentialMap;
+class ProcessPool;
 
 class ConfigurationNode : public Node
 {
@@ -193,17 +211,6 @@ class ConfigurationNode : public Node
     // Energy gradient
     void setEnergyGradient(double grad);
     double getEnergyGradient() const;
-
-    /*
-     * Data
-     */
-    private:
-    // Configuration object
-    Configuration configuration_;
-
-    public:
-    // Return configuration object
-    Configuration &configuration();
 
     /*
      * Processing

@@ -2,9 +2,9 @@
 // Copyright (c) 2026 Team Dissolve and contributors
 
 #include "analyser/siteSelector.h"
-#include "classes/configuration.h"
+#include "nodes/structure/configuration.h"
 
-SiteSelector::SiteSelector(Configuration *cfg, const std::vector<const SpeciesSite *> &sites)
+SiteSelector::SiteSelector(ConfigurationNode *cfg, const std::vector<const SpeciesSite *> &sites)
     : configuration_(cfg), speciesSites_(sites)
 {
     auto siteIndex = 0;

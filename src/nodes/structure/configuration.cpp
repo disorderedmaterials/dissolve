@@ -2,18 +2,21 @@
 // Copyright (c) 2026 Team Dissolve and contributors
 
 #include "nodes/structure/configuration.h"
-#include "base/serialiser.h"
+#include "kernels/energy.h"
+#include "nodes/structure/speciesBase.h"
 #include <algorithm>
 
 ConfigurationNode::ConfigurationNode(Graph *parentGraph) : Node(parentGraph)
 {
     // Outputs
-    addPointerOutput<Configuration>("Configuration", "Configuration object", configuration_);
+    addPointerOutput<ConfigurationNode>("Configuration", "Configuration object", *this);
 
     // State
     // TODO DISSOLVE2 - We don't have access to the member variables right now, but we will after we move Configuration to
     // ConfigurationNode addStateData("Temperature", configuration_.temperature()); addStateData("Molecules",
     // configuration_.molecules());
+
+    clear();
 }
 
 /*
@@ -31,7 +34,8 @@ std::string_view ConfigurationNode::summary() const { return "A Configuration.";
  */
 
 // Add new Atom to Configuration, with Molecule parent specified
-ConfigurationAtom &ConfigurationNode::addAtom(const SpeciesAtom *sourceAtom, const std::shared_ptr<Molecule> &molecule, Vector3 r)
+ConfigurationAtom &ConfigurationNode::addAtom(const SpeciesAtom *sourceAtom, const std::shared_ptr<Molecule> &molecule,
+                                              Vector3 r)
 {
     // Create new Atom object and set its source pointer
     auto &newAtom = atoms_.emplace_back();
@@ -57,6 +61,7 @@ void ConfigurationNode::clear()
     appliedSizeFactor_ = std::nullopt;
 
     // Reset box / Cells
+    box_ = Box({1.0, 1.0, 1.0});
     requestedCellDivisionLength_ = 7.0;
     version_.zero();
 
@@ -76,6 +81,12 @@ void ConfigurationNode::empty()
     ++version_;
     typeIndicesValid_ = false;
 }
+
+// Set configuration temperature
+void ConfigurationNode::setTemperature(double t) { temperature_ = t; }
+
+// Return configuration temperature
+double ConfigurationNode::temperature() const { return temperature_; }
 
 // Return Species populations within the Configuration
 const KeyedVector<const SpeciesBaseNode *, int> &ConfigurationNode::speciesPopulations() const { return speciesPopulations_; }
@@ -171,7 +182,7 @@ void ConfigurationNode::notifyAtomicPositionsChanged() { ++version_; }
 
 // Add Molecule to Configuration based on the supplied Species
 std::shared_ptr<Molecule> ConfigurationNode::addMolecule(const SpeciesBaseNode *sp,
-                                                     OptionalReferenceWrapper<const std::vector<Vector3>> sourceCoordinates)
+                                                         OptionalReferenceWrapper<const std::vector<Vector3>> sourceCoordinates)
 {
     // Create the new Molecule object and set its Species pointer
     auto newMolecule = std::make_shared<Molecule>();
@@ -361,7 +372,7 @@ void ConfigurationNode::scaleContents(Vector3 scaleFactors)
 
 // Return the scale factors required for the addition of atoms / mass at the specified density
 Vector3 ConfigurationNode::getScaleFactors(int nAtomsToAdd, double massToAdd, double density, Units::DensityUnits densityUnits,
-                                       const std::array<bool, 3> &scaleAxes, bool isBoxDensity) const
+                                           const std::array<bool, 3> &scaleAxes, bool isBoxDensity) const
 {
     // Determine volume required
     auto requiredVolume = densityUnits == Units::AtomsPerAngstromUnits

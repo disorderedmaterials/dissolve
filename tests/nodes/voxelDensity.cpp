@@ -109,7 +109,7 @@ TEST_F(VoxelDensityNodeTest, Water)
         // Get box volume
         auto *configurationNode = dynamic_cast<ConfigurationNode *>(testGraph_.findNode("Box"));
         ASSERT_TRUE(configurationNode);
-        const auto &box = configurationNode->configuration().box();
+        const auto &box = configurationNode->box();
 
         // Check for peak value in resulting data
         auto values = voxelDensity_->values();

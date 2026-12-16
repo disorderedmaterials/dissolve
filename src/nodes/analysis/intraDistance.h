@@ -8,7 +8,7 @@
 #include "nodes/node.h"
 
 // Forward Declarations
-class Configuration;
+class ConfigurationNode;
 
 class IntraDistanceNode : public Node
 {
@@ -30,7 +30,7 @@ class IntraDistanceNode : public Node
      */
     private:
     // Target configuration
-    Configuration *configuration_{nullptr};
+    ConfigurationNode *configuration_{nullptr};
     // Target SpeciesSite definitions
     SpeciesSites a_, b_;
     // Range (min, max, delta) of distance axis

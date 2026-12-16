@@ -53,7 +53,7 @@ void ConfigurationModel::setName(QString name)
     auto it = std::find_if(nodes.begin(), nodes.end(), [this](const ConfigurationNode *x) { return x->name() == name_; });
     if (it != nodes.end())
     {
-        molecules_.config = &(*it)->configuration();
+        molecules_.config = *it;
         molecules_.reset();
     }
 }
@@ -97,7 +97,7 @@ void ConfigurationMoleculesModel::reset()
     Q_EMIT(newConfig());
 }
 
-Configuration *ConfigurationMoleculesModel::configuration() const { return config; }
+ConfigurationNode *ConfigurationMoleculesModel::configuration() const { return config; }
 
 QVector3D ConfigurationMoleculesModel::centre() const
 {

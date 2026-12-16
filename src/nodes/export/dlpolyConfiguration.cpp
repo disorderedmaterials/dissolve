@@ -3,9 +3,9 @@
 
 #include "nodes/export/dlpolyConfiguration.h"
 #include "classes/atomType.h"
-#include "classes/configuration.h"
 #include "data/atomicMasses.h"
 #include "nodes/constants.h"
+#include "nodes/structure/configuration.h"
 #include <fstream>
 
 ExportDLPOLYConfigurationNode::ExportDLPOLYConfigurationNode(Graph *parentGraph) : Node(parentGraph)
@@ -51,7 +51,7 @@ NodeConstants::ProcessResult ExportDLPOLYConfigurationNode::process()
 }
 
 // Export the specified configuration
-void ExportDLPOLYConfigurationNode::exportConfiguration(const Configuration *cfg, std::string filePath)
+void ExportDLPOLYConfigurationNode::exportConfiguration(const ConfigurationNode *cfg, std::string filePath)
 {
     std::ofstream outfile(filePath);
     std::ostream_iterator<char> out(outfile);

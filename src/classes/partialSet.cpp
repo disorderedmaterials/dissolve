@@ -3,9 +3,9 @@
 
 #include "classes/partialSet.h"
 #include "classes/atomType.h"
-#include "classes/configuration.h"
 #include "math/interpolator.h"
 #include "nodes/export/data.h"
+#include "nodes/structure/configuration.h"
 #include "nodes/structure/speciesBase.h"
 #include "templates/algorithms.h"
 #include <filesystem>

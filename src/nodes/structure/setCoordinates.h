@@ -7,7 +7,7 @@
 #include "nodes/node.h"
 
 // Forward Declarations
-class Configuration;
+class ConfigurationNode;
 
 class SetCoordinatesNode : public Node
 {
@@ -29,7 +29,7 @@ class SetCoordinatesNode : public Node
      */
     private:
     // Target configuration
-    Configuration *configuration_;
+    ConfigurationNode *configuration_;
     // Structure to apply
     Structure structure_;
 

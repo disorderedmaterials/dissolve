@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Team Dissolve and contributors
 
 #include "nodes/structure/setCoordinates.h"
-#include "classes/configuration.h"
+#include "nodes/structure/configuration.h"
 
 SetCoordinatesNode::SetCoordinatesNode(Graph *parentGraph) : Node(parentGraph)
 {

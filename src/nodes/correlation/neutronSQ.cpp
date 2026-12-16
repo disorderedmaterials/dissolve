@@ -3,13 +3,13 @@
 
 #define _USE_MATH_DEFINES
 #include "nodes/correlation/neutronSQ.h"
-#include "classes/configuration.h"
 #include "classes/neutronWeights.h"
 #include "math/filters.h"
 #include "math/ft.h"
 #include "nodes/correlation/sq.h"
 #include "nodes/edge.h"
 #include "nodes/export/data.h"
+#include "nodes/structure/configuration.h"
 
 NeutronSQNode::NeutronSQNode(Graph *parentGraph) : Node(parentGraph)
 {
@@ -81,7 +81,7 @@ const PartialSet *NeutronSQNode::unweightedGR() const { return unweightedGR_; }
 const IsotopologueSet &NeutronSQNode::isotopologues() const { return isotopologues_; }
 
 // Returns the source configuration, belonging to the input SQ node
-const Configuration *NeutronSQNode::sourceConfiguration()
+const ConfigurationNode *NeutronSQNode::sourceConfiguration()
 {
     auto cfgInputEdge = inputEdges().find("UnweightedSQ");
 

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (c) 2026 Team Dissolve and contributors
 
-#include "classes/configuration.h"
+#include "nodes/structure/configuration.h"
 #include "tests/testGraph.h"
 
 namespace UnitTest
@@ -21,7 +21,7 @@ class CellsMIMTest : public ::testing::Test
 
     protected:
     // Set up graph
-    Configuration *setUp(const Vector3 &lengths, const Vector3 &angles, int nMolecules, std::string referenceCoordinates)
+    ConfigurationNode *setUp(const Vector3 &lengths, const Vector3 &angles, int nMolecules, std::string referenceCoordinates)
     {
         EXPECT_TRUE(testGraph_.createConfiguration(
             "Box", {{testGraph_.createAtomicSpecies(Elements::Ar, "epsilon=0.774040 sigma=3.445996"), nMolecules}}, lengths,
@@ -32,10 +32,10 @@ class CellsMIMTest : public ::testing::Test
         EXPECT_EQ(testGraph_.fetchHead()->run(), NodeConstants::ProcessResult::Success);
         EXPECT_EQ(testGraph_.fetchHead()->versionIndex(), 0);
 
-        return testGraph_.fetchHead()->getOutputValue<Configuration *>("Configuration");
+        return testGraph_.fetchHead()->getOutputValue<ConfigurationNode *>("Configuration");
     }
     // Count number of atoms within range of a target atom in the box without using cells
-    int atomsWithRangeNoCells(Configuration *cfg, int fromIndex, double cutoff)
+    int atomsWithRangeNoCells(ConfigurationNode *cfg, int fromIndex, double cutoff)
     {
         auto &box = cfg->box();
         const auto &i = cfg->atom(fromIndex);
@@ -48,7 +48,7 @@ class CellsMIMTest : public ::testing::Test
                              });
     }
     // Count number of atoms within range of a target atom in the box using cells
-    int atomsWithRangeWithCells(Configuration *cfg, int fromIndex, double cutoff)
+    int atomsWithRangeWithCells(ConfigurationNode *cfg, int fromIndex, double cutoff)
     {
         auto &box = cfg->box();
         const auto &i = cfg->atom(fromIndex);

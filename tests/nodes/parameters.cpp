@@ -93,7 +93,7 @@ TEST_F(ParametersTest, OptionalPointerOutput)
     EXPECT_EQ(b_->run(), NodeConstants::ProcessResult::Success);
 
     // Double-check the value of the pointer for sanity's sake
-    EXPECT_EQ(&a_->optionalConfiguration().value(), configInputB->get<Configuration *>());
+    EXPECT_EQ(&a_->optionalConfiguration().value(), configInputB->get<ConfigurationNode *>());
 }
 
 TEST_F(ParametersTest, VectorParameter)
@@ -308,15 +308,15 @@ TEST_F(ParametersTest, VariantToPointer)
     ASSERT_TRUE(testGraph_.addEdge({"TestA", "Variant", "TestB", "Configuration"}));
 
     // Set variant on A
-    Configuration cfg;
+    ConfigurationNode cfg(nullptr);
     a_->setVariant(&cfg);
 
     // Run the graph from B
     EXPECT_EQ(b_->run(), NodeConstants::ProcessResult::Success);
     EXPECT_EQ(a_->versionIndex(), 0);
     EXPECT_EQ(b_->versionIndex(), 0);
-    ASSERT_NO_THROW(std::get<Configuration *>(a_->variant().data));
-    EXPECT_EQ(configurationInput->get<Configuration *>(), &cfg);
+    ASSERT_NO_THROW(std::get<ConfigurationNode *>(a_->variant().data));
+    EXPECT_EQ(configurationInput->get<ConfigurationNode *>(), &cfg);
 }
 
 TEST_F(ParametersTest, PointerToVariant)
@@ -330,13 +330,13 @@ TEST_F(ParametersTest, PointerToVariant)
     EXPECT_EQ(b_->versionIndex(), NodeConstants::InvalidVersion);
 
     // Now set the configuration input and run again
-    Configuration cfg;
+    ConfigurationNode cfg(nullptr);
     a_->setInput("Configuration", &cfg);
     EXPECT_EQ(b_->run(), NodeConstants::ProcessResult::Success);
     EXPECT_EQ(a_->versionIndex(), 1);
     EXPECT_EQ(b_->versionIndex(), 0);
-    ASSERT_NO_THROW(std::get<Configuration *>(b_->variant().data));
-    EXPECT_EQ(std::get<Configuration *>(b_->variant().data), &cfg);
+    ASSERT_NO_THROW(std::get<ConfigurationNode *>(b_->variant().data));
+    EXPECT_EQ(std::get<ConfigurationNode *>(b_->variant().data), &cfg);
 }
 
 TEST_F(ParametersTest, OptionalPointerToVariant)
@@ -354,9 +354,9 @@ TEST_F(ParametersTest, OptionalPointerToVariant)
     EXPECT_EQ(b_->run(), NodeConstants::ProcessResult::Success);
     EXPECT_EQ(a_->versionIndex(), 1);
     EXPECT_EQ(b_->versionIndex(), 0);
-    ASSERT_NO_THROW(std::get<Configuration *>(b_->variant().data));
+    ASSERT_NO_THROW(std::get<ConfigurationNode *>(b_->variant().data));
     ASSERT_TRUE(a_->optionalConfiguration().has_value());
-    EXPECT_EQ(std::get<Configuration *>(b_->variant().data), &a_->optionalConfiguration().value());
+    EXPECT_EQ(std::get<ConfigurationNode *>(b_->variant().data), &a_->optionalConfiguration().value());
 }
 
 TEST_F(ParametersTest, DynamicOutput)

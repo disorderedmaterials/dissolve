@@ -9,7 +9,7 @@
 
 // Forward Declarations
 class ConfigurationAtom;
-class Configuration;
+class ConfigurationNode;
 class Molecule;
 class SpeciesAngle;
 class SpeciesBond;
@@ -113,7 +113,7 @@ class GeometryKernel : public KernelBase
      */
     public:
     // Return geometry energy for the specified configuration
-    Kernel::GeometryEnergyValue totalGeometryEnergy(const Configuration *cfg) const;
+    Kernel::GeometryEnergyValue totalGeometryEnergy(const ConfigurationNode *cfg) const;
     // Return geometry energy for the specified atom
     Kernel::GeometryEnergyValue geometryEnergy(const ConfigurationAtom &i) const;
     // Return geometry energy for the specified molecule
