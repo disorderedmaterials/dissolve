@@ -27,7 +27,7 @@ LigParGenNode::LigParGenNode(Graph *parentGraph)
               chargeModel_);
 }
 
-// Return enum option info for PartialsMethod
+// Return enum option info for ChargeModel
 EnumOptions<LigParGenNode::ChargeModel> LigParGenNode::chargeModel()
 {
     return EnumOptions<LigParGenNode::ChargeModel>("ChargeModel",
@@ -45,7 +45,7 @@ std::string_view LigParGenNode::type() const { return "LigParGen"; }
 // Return short summary of the node's purpose
 std::string_view LigParGenNode::summary() const
 {
-    return "Create a species from LigParGen, using a structure or SMILES string";
+    return "Create a structure from LigParGen, using a structure or SMILES string to describe the chemical species";
 }
 
 // Initialise the node's output directory references
@@ -129,7 +129,8 @@ NodeConstants::ProcessResult LigParGenNode::process()
         message("Found ligpargen executable, output will be temporarily stored at {}\n", dir_->operator std::string());
 
     // Prepare the ligpargen command
-    auto lpgCmd = std::format("{} -s \"{}\" -n MOL -c 0 -cgen \"{}\" -p {}", ligParGenExe, smiles_, chargeModel().keywordFromInt(chargeModel_), dir_->operator std::string());
+    auto lpgCmd = std::format("{} -s \"{}\" -n MOL -c 0 -cgen \"{}\" -p {}", ligParGenExe, smiles_,
+                              chargeModel().keywordFromInt(chargeModel_), dir_->operator std::string());
 
     // Call LigParGen
     auto res = std::system(lpgCmd.c_str());
