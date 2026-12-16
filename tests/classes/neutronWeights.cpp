@@ -4,8 +4,8 @@
 #include "classes/neutronWeights.h"
 #include "classes/isotopologueSet.h"
 #include "nodes/structure/species.h"
-#include "tests/tempFile.h"
 #include "tests/testing.h"
+#include "utils/temp.h"
 
 namespace UnitTest
 {
