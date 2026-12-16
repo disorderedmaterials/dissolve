@@ -12,7 +12,6 @@ set(nodeGraphModels_MOC_HDRS
     nodeRegistrySortFilterModel.h
     nodeMessages.h
     parameterEndPointsModel.h
-    bondMesh.h
 )
 
 set(nodeGraphModel_SRCS
@@ -26,7 +25,6 @@ set(nodeGraphModel_SRCS
     nodeRegistrySortFilterModel.cpp
     nodeMessages.cpp
     parameterEndPointsModel.cpp
-    bondMesh.cpp
 )
 
 # Plot ###
@@ -42,7 +40,6 @@ set(# QML type register
 # Legacy ###
 set(legacyModels_MOC_HDRS
     legacy/atomTypeModel.h
-    legacy/configurationModel.h
     dissolveModel.h
     legacy/commonAngleModel.h
     legacy/commonBondModel.h
@@ -64,7 +61,6 @@ qt6_wrap_cpp(models_MOC_SRCS ${models_MOC_HDRS})
 
 set(legacyModels_SRCS
     legacy/atomTypeModel.cpp
-    legacy/configurationModel.cpp
     dissolveModel.cpp
     legacy/commonAngleModel.cpp
     legacy/commonBondModel.cpp
