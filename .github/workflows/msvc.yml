@@ -73,7 +73,7 @@ jobs:
         Write-Output $env:PythonPath
 
         # Echo the system Qt path
-        $systemQt = [System.Environment]::GetEnvironmentVariable("PATH") -split ';' | Where-Object { $_ -like 'qt\${{ inputs.qtVersion }}\msvc2019_64' }
+        $systemQt = [System.Environment]::GetEnvironmentVariable("PATH") -split ';' | Where-Object { $_ -like 'qt\${{ needs.Checkout.outputs.qtVersion }}\msvc2019_64' }
         Write-Output $systemQt
 
         ./develop.ps1 -release -systemQt $systemQt -antlrVersion $env:antlrVersion -pythonPath $env:PythonPath -generator "Ninja" -benchmarks -noJava
