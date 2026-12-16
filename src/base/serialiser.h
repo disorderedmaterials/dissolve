@@ -186,7 +186,7 @@ template <typename T> void put(const std::optional<T> &a, std::string name, Seri
         put(*a, name, destination);
 }
 // std::optional<std::vector<Serialisable>>
-template <Serialisable T> void put(const std::optional<std::vector<T>> &a, std::string name, SerialisedValue &node)
+template <typename T> void put(const std::optional<std::vector<T>> &a, std::string name, SerialisedValue &node)
 {
     if (a)
         put(*a, name, node);
