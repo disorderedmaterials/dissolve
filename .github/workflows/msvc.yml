@@ -66,19 +66,8 @@ jobs:
         antlrVersion: ${{ needs.Checkout.outputs.antlrVersion }}
         PythonPath: ${{ steps.setup-python.outputs.python-path }}
       run: |
-        Write-Output "Printing the pwsh PATH..."
-        Write-Output $env:PATH
-
-        # Echo the Python path
-        Write-Output "Printing the Python PATH..."
-        Write-Output $env:PythonPath
-
-        # Echo the system Qt path
-        Write-Output "Printing the Qt6 PATH..."
         $systemQt = $env:QT_ROOT_DIR
-        Write-Output $systemQt
-
-        ./develop.ps1 -release -systemQt $systemQt -antlrVersion $env:antlrVersion -pythonPath $env:PythonPath -generator "Ninja" -benchmarks -noJava
+        ./develop.ps1 -release -systemQt $systemQt -antlrVersion $env:antlrVersion -pythonPath $env:PythonPath -generator "Ninja" -benchmarks
         
     - name: 'Configure and build with CMake'
       shell: bash
