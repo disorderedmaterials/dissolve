@@ -100,10 +100,9 @@ TEST(LigParGenNodeTest, BasicOutput)
     testGraph.createNode("LigParGen", "lpg");
     auto lpgNode = static_cast<LigParGenNode *>(testGraph.findNode("lpg"));
     lpgNode->setInput("SMILES", std::string("Cn1cnc2n(C)c(=O)n(C)c(=O)c12"));
-    lpgNode->setOption("MoleculeName", std::string("CAF"));
 
     // Compile the mock ligpargen executable and run the node
-    MockLigParGen mockLigParGen(lpgNode->findOption("MoleculeName")->get<std::string>());
+    MockLigParGen mockLigParGen("caffeine");
     ASSERT_TRUE(mockLigParGen.compile());
 
     lpgNode->setOption("LigParGenPath", mockLigParGen.ligParGenPath());

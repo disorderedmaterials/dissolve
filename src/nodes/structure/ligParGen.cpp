@@ -10,6 +10,8 @@
 #include <sstream>
 #include <string>
 
+using namespace Parsers;
+
 LigParGenNode::LigParGenNode(Graph *parentGraph)
 {
     // Inputs
@@ -21,8 +23,6 @@ LigParGenNode::LigParGenNode(Graph *parentGraph)
 
     // Options
     addOption("LigParGenPath", "Path to the directory containing the LigParGen executable", ligParGenPath_);
-    addOption("MoleculeName", "Name of the molecule", molName_);
-    addOption("ResidueName", "Name of the chemical species residue", residueName_);
     addOption("ChargeModel", "1.14 * CM1A-LBCC for neutral molecules (default), otherwise 1.14 * CM1A for charged molecules",
               chargeModel_);
 }
@@ -51,18 +51,17 @@ std::string_view LigParGenNode::summary() const
 // Initialise the node's output directory references
 void LigParGenNode::initialiseOutputDirectory()
 {
-    // Generate name for output tempdir
-    if (molName_.empty())
-        molName_ = "MOL";
+    // Generate output tempdir
+    const auto molName = "MOL";
     int idMatchCount = 0;
     for (const auto &id : lpgOutputDirs_)
     {
         std::size_t charLoc = id.rfind('_');
         auto item = id.substr(charLoc, 0);
-        if (item == molName_)
+        if (item == molName)
             ++idMatchCount;
     }
-    auto [dirName, _] = lpgOutputDirs_.insert(std::string("dissolve_lpg_" + molName_ + "_" + std::format("{}", idMatchCount)));
+    auto [dirName, _] = lpgOutputDirs_.insert(std::string("dissolve_lpg_MOL_" + std::format("{}", idMatchCount)));
 
     if (!dir_)
         dir_.emplace(static_cast<std::filesystem::path>(TempDir{}), *dirName);
@@ -71,7 +70,6 @@ void LigParGenNode::initialiseOutputDirectory()
 // Parse a LigParGen output XYZ structure atom
 Parsers::Parser<LigParGenNode::ParsedStructureAtom> LigParGenNode::structureAtom()
 {
-    using namespace Parsers;
     auto parser = maybe(spaces()) >> integer() >> spaces() >> alphanums() & spaces() >> vector3() & spaces() >> integer() &
                   spaces() >> some(integer() << maybe(inlineSpaces())) << toEndOfLine();
     return parser;
@@ -80,7 +78,6 @@ Parsers::Parser<LigParGenNode::ParsedStructureAtom> LigParGenNode::structureAtom
 // Parse a LigParGen output XYZ structure block
 Parsers::Parser<std::tuple<int, std::vector<LigParGenNode::ParsedStructureAtom>>> LigParGenNode::structureBlock()
 {
-    using namespace Parsers;
     auto parser =
         maybe(inlineSpaces()) >> natural() << newlines() & some(structureAtom() << maybe(inlineSpaces()) << maybe(newlines()));
     return parser;
@@ -89,7 +86,6 @@ Parsers::Parser<std::tuple<int, std::vector<LigParGenNode::ParsedStructureAtom>>
 // Read structure from the specified input stream
 NodeConstants::ProcessResult LigParGenNode::read(std::istream &input)
 {
-    using namespace Parsers;
     auto xyz = structureBlock().parse(input);
 
     if (!xyz)
@@ -133,11 +129,7 @@ NodeConstants::ProcessResult LigParGenNode::process()
         message("Found ligpargen executable, output will be temporarily stored at {}\n", dir_->operator std::string());
 
     // Prepare the ligpargen command
-    auto lpgCmd = std::format("{} -s \"{}\" -n \"{}\" -r \"{}\" -c 0 -cgen \"{}\" -p {}", ligParGenExe, smiles_, molName_,
-
-                              std::string(residueName_.empty() ? molName_ : residueName_),
-
-                              chargeModel().keywordFromInt(chargeModel_), dir_->operator std::string());
+    auto lpgCmd = std::format("{} -s \"{}\" -n MOL -c 0 -cgen \"{}\" -p {}", ligParGenExe, smiles_, chargeModel().keywordFromInt(chargeModel_), dir_->operator std::string());
 
     // Call LigParGen
     auto res = std::system(lpgCmd.c_str());
@@ -146,7 +138,7 @@ NodeConstants::ProcessResult LigParGenNode::process()
         return error("System command failed.");
 
     // Find the output xyz file for the molecule and create a structure from it
-    auto xyzName = molName_ + ".tinker.xyz";
+    auto xyzName = "MOL.tinker.xyz";
     if (!dir_->childExists(xyzName))
         error("LigParGen output file '{}' does not exist", xyzName);
 
