@@ -70,10 +70,12 @@ jobs:
         Write-Output $env:PATH
 
         # Echo the Python path
+        Write-Output "Printing the Python PATH..."
         Write-Output $env:PythonPath
 
         # Echo the system Qt path
-        $systemQt = [System.Environment]::GetEnvironmentVariable("PATH") -split ';' | Where-Object { $_ -like 'Qt\${{ needs.Checkout.outputs.qtVersion }}\msvc2019_64' }
+        Write-Output "Printing the Qt6 PATH..."
+        $systemQt = $env:QT_ROOT_DIR
         Write-Output $systemQt
 
         ./develop.ps1 -release -systemQt $systemQt -antlrVersion $env:antlrVersion -pythonPath $env:PythonPath -generator "Ninja" -benchmarks -noJava
