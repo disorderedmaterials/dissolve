@@ -28,6 +28,32 @@ jobs:
       with:
         python-version: '3.11'
 
+    #
+    # Install Qt
+    #
+
+    - name: Install Qt
+      uses: jdpurcell/install-qt-action@v5
+      with:
+        version: ${{ needs.Checkout.outputs.qtVersion }}
+        host: 'windows'
+        target: 'desktop'
+        arch: 'win64_msvc2022_64'
+        cache: true
+        use-naqt: true
+        setup-python: false
+        modules: 'qt3d qtquick3d qtshadertools'
+
+    - name: Add Qt to PATH
+      if: ${{ inputs.cacheOnly == 'false' }}
+      shell: bash
+      run: |
+        echo "${RUNNER_TEMP}\qt\${{ needs.Checkout.outputs.qtVersion }}\msvc2019_64" >> $GITHUB_PATH
+
+    #
+    # Main Build
+    #
+
     - name: 'Set up MSVC toolchain'
       uses: ilammy/msvc-dev-cmd@v1
       with:
@@ -37,12 +63,11 @@ jobs:
       shell: pwsh
       working-directory: ${{ github.workspace }}
       env:
-        qtVersion: ${{ needs.Checkout.outputs.qtVersion }}
         antlrVersion: ${{ needs.Checkout.outputs.antlrVersion }}
         PythonPath: ${{ steps.setup-python.outputs.python-path }}
-      run: | 
-        Write-Output $env:PythonPath
-        ./develop.ps1 -release -qtVersion $env:qtVersion -antlrVersion $env:antlrVersion -pythonPath $env:PythonPath -generator "Ninja" -benchmarks
+      run: |
+        $systemQt = $env:QT_ROOT_DIR
+        ./develop.ps1 -release -systemQt $systemQt -antlrVersion $env:antlrVersion -pythonPath $env:PythonPath -generator "Ninja" -benchmarks
         
     - name: 'Configure and build with CMake'
       shell: bash
