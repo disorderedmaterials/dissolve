@@ -52,7 +52,7 @@ class MockLigParGen
         if (!lpgSource.is_open())
             lpgSource.open(path);
         auto xyzSourcePath = std::filesystem::absolute("xyz/ligParGen/" + testMol_ + ".tinker.xyz");
-        auto xyzDestPath = "std::string(argv[argc - 1]) + \"/\" + \"" + "MOL" + ".tinker.xyz";
+        auto xyzDestPath = "std::string(argv[argc - 1]) + \"/MOL.tinker.xyz";
         lpgSource << "#include <iostream>\n"
                   << "#include <filesystem>\n"
                   << "int main(int argc, char *argv[])\n"
