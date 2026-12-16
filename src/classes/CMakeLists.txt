@@ -7,11 +7,6 @@ add_library(
   bondFunctions.cpp
   box.cpp
   braggReflection.cpp
-  configuration.cpp
-  configuration_box.cpp
-  configuration_contents.cpp
-  configuration_sites.cpp
-  configuration_upkeep.cpp
   configurationAtom.cpp
   empiricalFormula.cpp
   fullPairIterator.cpp
@@ -60,7 +55,6 @@ add_library(
   braggReflection.h
   cell.h
   cellArray.h
-  configuration.h
   configurationAtom.cpp
   empiricalFormula.h
   fragment.h
