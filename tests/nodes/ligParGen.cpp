@@ -15,7 +15,7 @@ namespace UnitTest
 class MockLigParGen
 {
     public:
-    MockLigParGen(std::string molName) : molName_(molName)
+    MockLigParGen(std::string testMol) : testMol_(testMol)
     {
         // Compile a mock LigParGen executable and add to PATH
         writeCMakeLists();
@@ -51,8 +51,8 @@ class MockLigParGen
         std::ofstream lpgSource(path);
         if (!lpgSource.is_open())
             lpgSource.open(path);
-        auto xyzSourcePath = std::filesystem::absolute("xyz/ligParGen/" + molName_ + ".tinker.xyz");
-        auto xyzDestPath = "std::string(argv[argc - 1]) + \"/\" + \"" + molName_ + ".tinker.xyz";
+        auto xyzSourcePath = std::filesystem::absolute("xyz/ligParGen/" + testMol_ + ".tinker.xyz");
+        auto xyzDestPath = "std::string(argv[argc - 1]) + \"/\" + \"" + "MOL" + ".tinker.xyz";
         lpgSource << "#include <iostream>\n"
                   << "#include <filesystem>\n"
                   << "int main(int argc, char *argv[])\n"
@@ -88,7 +88,7 @@ class MockLigParGen
     // Temporary directory to the mock LigParGen build
     Utils::TempObject mockExeDir_{"MOCK_LIGPARGEN"};
     // Name of the molecule being modelled
-    std::string molName_;
+    std::string testMol_;
     // System compile command to be performed
     std::string compileCmd_;
 };

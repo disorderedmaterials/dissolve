@@ -140,7 +140,7 @@ NodeConstants::ProcessResult LigParGenNode::process()
     // Find the output xyz file for the molecule and create a structure from it
     auto xyzName = "MOL.tinker.xyz";
     if (!dir_->childExists(xyzName))
-        error("LigParGen output file '{}' does not exist", xyzName);
+        error("LigParGen output file '{}' does not exist.\n", xyzName);
 
     const auto xyzFilePath = (dir_->operator std::filesystem::path() / xyzName).string();
 
