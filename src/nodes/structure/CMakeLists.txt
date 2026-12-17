@@ -10,12 +10,14 @@ add_library(
   configuration.h
   detectMolecules.cpp
   detectMolecules.h
+  fromSMILES.cpp
+  fromSMILES.h
   insertRandom.cpp
   insertRandom.h
   instantiate.cpp
   instantiate.h
-  ligParGen.cpp
-  ligParGen.h
+  ligParGenClasses.cpp
+  ligParGenClasses.h
   replicatedConfiguration.cpp
   replicatedConfiguration.h
   setBox.cpp

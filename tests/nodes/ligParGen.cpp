@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (c) 2026 Team Dissolve and contributors
 
-#include "nodes/structure/ligParGen.h"
 #include "nodes/dissolve.h"
 #include "nodes/registry.h"
+#include "nodes/structure/fromSMILES.h"
 #include "tests/testGraph.h"
 #include "tests/testing.h"
 #include "utils/temp.h"
@@ -86,7 +86,7 @@ class MockLigParGen
     // Resulting path to the executable
     std::string ligParGenPath_;
     // Temporary directory to the mock LigParGen build
-    Utils::TempObject mockExeDir_{"MOCK_LIGPARGEN"};
+    Utils::TempDir mockExeDir_{"MOCK_LIGPARGEN"};
     // Name of the molecule being modelled
     std::string testMol_;
     // System compile command to be performed
@@ -97,8 +97,8 @@ TEST(LigParGenNodeTest, BasicOutput)
 {
     // Set up the test graph, using the molecule caffeine as an example
     TestGraph testGraph;
-    testGraph.createNode("LigParGen", "lpg");
-    auto lpgNode = static_cast<LigParGenNode *>(testGraph.findNode("lpg"));
+    testGraph.createNode("FromSMILES", "fromSMILES");
+    auto lpgNode = static_cast<FromSMILESNode *>(testGraph.findNode("fromSMILES"));
     lpgNode->setInput("SMILES", std::string("Cn1cnc2n(C)c(=O)n(C)c(=O)c12"));
 
     // Compile the mock ligpargen executable and run the node
