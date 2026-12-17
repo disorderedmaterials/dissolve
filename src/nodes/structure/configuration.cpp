@@ -653,6 +653,7 @@ void ConfigurationNode::toState(SerialisedValue &destination) const
     Serialiser::put(box_, "box", destination);
     Serialiser::put(appliedSizeFactor_, "appliedSizeFactor", destination);
     Serialiser::put(requestedSizeFactor_, "requestedSizeFactor", destination);
+    Serialiser::put(nAtoms(), "nAtoms", destination);
 
     // Write sequential populations of molecules sharing the same species
     auto moleculeCount = 0;
