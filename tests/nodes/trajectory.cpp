@@ -50,7 +50,7 @@ TEST(TrajectoryNodesTest, RoundTrip)
         getline(reference, ref);
         getline(actual, act);
         // skip reference rows
-        if (act == "801" or act == " @ 3")
+        if (act == "801" or act == "Box @ 3")
         {
             ++line;
             continue;
