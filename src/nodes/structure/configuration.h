@@ -93,9 +93,7 @@ class ConfigurationNode : public Node
     // Flag that one or more atomic positions have changed
     void notifyAtomicPositionsChanged();
     // Add Molecule to Configuration based on the supplied Species
-    std::shared_ptr<Molecule>
-    addMolecule(const SpeciesBaseNode *sp,
-                OptionalReferenceWrapper<const std::vector<Vector3>> sourceCoordinates = std::nullopt);
+    std::shared_ptr<Molecule> addMolecule(const SpeciesBaseNode *sp);
     // Copy molecule
     std::shared_ptr<Molecule> copyMolecule(const Molecule &sourceMolecule);
     // Remove all Molecules of the target Species from the Configuration
@@ -218,4 +216,13 @@ class ConfigurationNode : public Node
     protected:
     // Perform processing
     NodeConstants::ProcessResult process() override;
+
+    /*
+     * Serialisation
+     */
+    public:
+    // Express as state data
+    void toState(SerialisedValue &destination) const;
+    // Read from state data
+    void fromState(const SerialisedValue &origin);
 };

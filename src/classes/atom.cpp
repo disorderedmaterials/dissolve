@@ -144,6 +144,7 @@ void AtomBase::serialise(std::string tag, SerialisedValue &destination) const
     Serialiser::put(r_, "r", destination[tag]);
     Serialiser::put(q_, "q", destination[tag]);
 }
+
 // Read values from a serialisable value
 void AtomBase::deserialise(const SerialisedValue &origin)
 {

@@ -12,9 +12,9 @@ ConfigurationNode::ConfigurationNode(Graph *parentGraph) : Node(parentGraph)
     addPointerOutput<ConfigurationNode>("Configuration", "Configuration object", *this);
 
     // State
-    // TODO DISSOLVE2 - We don't have access to the member variables right now, but we will after we move Configuration to
-    // ConfigurationNode addStateData("Temperature", configuration_.temperature()); addStateData("Molecules",
-    // configuration_.molecules());
+    // Owing to the complexity / size of the configuration data we pass ourself as the state data and define a put()/get()
+    // specifically for our type which redirects to internal toState() and fromState() functions.
+    addStateData("configuration", *this);
 
     clear();
 }
@@ -181,8 +181,7 @@ int ConfigurationNode::version() const { return version_; }
 void ConfigurationNode::notifyAtomicPositionsChanged() { ++version_; }
 
 // Add Molecule to Configuration based on the supplied Species
-std::shared_ptr<Molecule> ConfigurationNode::addMolecule(const SpeciesBaseNode *sp,
-                                                         OptionalReferenceWrapper<const std::vector<Vector3>> sourceCoordinates)
+std::shared_ptr<Molecule> ConfigurationNode::addMolecule(const SpeciesBaseNode *sp)
 {
     // Create the new Molecule object and set its Species pointer
     auto newMolecule = std::make_shared<Molecule>();
@@ -193,19 +192,10 @@ std::shared_ptr<Molecule> ConfigurationNode::addMolecule(const SpeciesBaseNode *
     // Update the relevant Species population
     ++speciesPopulations_[sp];
 
-    // Add Atoms from Species to the Molecule, using either species coordinates or source coordinates supplied
+    // Add Atoms from Species to the Molecule
     auto previousNAtoms = atoms_.size();
-    if (sourceCoordinates)
-    {
-        auto r = sourceCoordinates->get();
-        for (auto n = 0; n < sp->nAtoms(); ++n)
-            addAtom(&sp->atom(n), newMolecule, r[n]);
-    }
-    else
-    {
-        for (auto n = 0; n < sp->nAtoms(); ++n)
-            addAtom(&sp->atom(n), newMolecule, sp->atom(n).r());
-    }
+    for (auto n = 0; n < sp->nAtoms(); ++n)
+        addAtom(&sp->atom(n), newMolecule, sp->atom(n).r());
 
     newMolecule->updateAtoms(atoms_, previousNAtoms);
 
@@ -653,3 +643,124 @@ double ConfigurationNode::getEnergyGradient() const { return energyGradient_; }
 
 // Perform processing
 NodeConstants::ProcessResult ConfigurationNode::process() { return NodeConstants::ProcessResult::Unchanged; }
+
+/*
+ * Serialisation
+ */
+
+// Express as state data
+void ConfigurationNode::toState(SerialisedValue &destination) const
+{
+    // Simple data
+    Serialiser::put(temperature_, "temperature", destination);
+    Serialiser::put(box_, "box", destination);
+    Serialiser::put(appliedSizeFactor_, "appliedSizeFactor", destination);
+    Serialiser::put(requestedSizeFactor_, "requestedSizeFactor", destination);
+
+    // Write sequential populations of molecules sharing the same species
+    auto moleculeCount = 0;
+    auto populations = SerialisedValue::array_type{};
+    const SpeciesBaseNode *lastType = nullptr;
+    for (const auto &molecule : molecules_)
+    {
+        // If the last molecule's species is not the same as this one, write an entry to the array
+        if (lastType != molecule->species())
+        {
+            SerialisedValue inner;
+            inner["species"] = lastType->name();
+            inner["count"] = moleculeCount;
+            populations.push_back(inner);
+
+            moleculeCount = 1;
+            lastType = molecule->species();
+        }
+        else
+            ++moleculeCount;
+    }
+    // Add final molecule count / type
+    if (moleculeCount > 0)
+    {
+        SerialisedValue inner;
+        inner["species"] = lastType->name();
+        inner["count"] = moleculeCount;
+        populations.push_back(inner);
+    }
+    destination["populations"] = populations;
+
+    // Atom positions (only data serialised by ConfigurationAtom)
+    Serialiser::put(atoms_, "r", destination);
+}
+
+// Read from state data
+void ConfigurationNode::fromState(const SerialisedValue &origin)
+{
+    clear();
+
+    Serialiser::get(temperature_, {"temperature", origin});
+    Serialiser::get(box_, {"box", origin});
+    Serialiser::get(appliedSizeFactor_, {"appliedSizeFactor", origin});
+    Serialiser::get(requestedSizeFactor_, {"requestedSizeFactor", origin});
+
+    // If a size fctor is applied to the box we need to un-scale it before we create the cell array
+    if (appliedSizeFactor_)
+        box_.scale({1.0 / *appliedSizeFactor_, 1.0 / *appliedSizeFactor_, 1.0 / *appliedSizeFactor_});
+    updateCells();
+    if (appliedSizeFactor_)
+        scaleBox({*appliedSizeFactor_, *appliedSizeFactor_, *appliedSizeFactor_});
+
+    // Read in the atom positions
+    int nAtoms;
+    Serialiser::get(nAtoms, {"nAtoms", origin});
+    std::vector<Vector3> r;
+    r.reserve(nAtoms);
+    Serialiser::get(r, {"r", origin});
+
+    // Get available species
+    std::map<std::string, const SpeciesBaseNode *> speciesMap;
+    for (auto sp : ancestors<SpeciesBaseNode>())
+        speciesMap[std::string(sp->name())] = sp;
+
+    // Read in and create molecules
+    for (auto &moleculeData : origin.at("molecules").as_array())
+    {
+        auto speciesName = Serialiser::extracted<std::string>({"species", moleculeData});
+        auto count = Serialiser::extracted<int>({"count", moleculeData});
+
+        // Ensure the species exists
+        if (!speciesMap.contains(speciesName))
+            throw(std::runtime_error(
+                std::format("Species '{}' is referenced in the configuration but it does not exist.\n", speciesName)));
+        auto *species = speciesMap[speciesName];
+
+        for (auto i = 0; i < count; ++i)
+            addMolecule(species);
+    }
+
+    // Confirm atom array sizes
+    if (r.size() != atoms_.size())
+        throw(std::runtime_error(
+            std::format("Created molecules didn't generate the same number of atoms ({}) as coordinates provided ({}).\n",
+                        atoms_.size(), r.size())));
+
+    // Copy over coordinates
+    for (auto &&[newR, atom] : zip(r, atoms_))
+        atom.setR(newR);
+
+    // Update all relationships
+    updateObjectRelationships();
+}
+
+namespace Serialiser
+{
+void put(const ConfigurationNode &node, std::string tag, SerialisedValue &destination)
+{
+    // Redirect the put() call to our custom toState() serialiser
+    node.toState(destination[tag]);
+}
+void get(ConfigurationNode &node, const SerialisedValue &origin)
+{
+    // Redirect the get() call to our custom toState() deserialiser
+    node.fromState(origin);
+}
+
+} // namespace Serialiser
