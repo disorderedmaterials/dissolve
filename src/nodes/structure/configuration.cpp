@@ -193,11 +193,8 @@ std::shared_ptr<Molecule> ConfigurationNode::addMolecule(const SpeciesBaseNode *
     ++speciesPopulations_[sp];
 
     // Add Atoms from Species to the Molecule
-    auto previousNAtoms = atoms_.size();
     for (auto n = 0; n < sp->nAtoms(); ++n)
         addAtom(&sp->atom(n), newMolecule, sp->atom(n).r());
-
-    newMolecule->updateAtoms(atoms_, previousNAtoms);
 
     typeIndicesValid_ = false;
 
