@@ -18,6 +18,7 @@ class SpeciesBond : public Bond<SpeciesAtom>, public SpeciesIntra<SpeciesBond, B
 {
     public:
     SpeciesBond();
+    SpeciesBond(SpeciesBaseNode *parent);
     SpeciesBond(SpeciesBaseNode *parent, SpeciesAtom *i, SpeciesAtom *j);
     ~SpeciesBond() override;
 

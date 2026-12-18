@@ -13,94 +13,42 @@ class SerialisableData
     SerialisableData(std::string_view key) : key_(key) {}
     virtual ~SerialisableData() = default;
 
-    /*
-     * Definition
-     */
     protected:
     // Key for the data
     std::string key_;
 
-    /*
-     * Serialisation
-     */
     public:
-    // Return whether there is data to serialise
-    virtual bool canSerialise() const { return false; }
+    // Return the key for the data
+    const std::string &key() const { return key_; }
     // Express as a serialised value
-    virtual SerialisedValue serialise() const { return {}; }
+    virtual void serialise(SerialisedValue &node) const {}
     // Read from a serialised value
-    virtual void deserialise(const SerialisedValue &origin) {}
+    virtual void deserialise(const SerialisedValue &node) {}
     // Resolve named data
     virtual void resolve(const std::map<std::string, const SpeciesBaseNode *> &reachableSpecies) {}
 };
 
 // Primary type for a SerialisableClass to a specific DataClass
-template <typename DataClass> class SerialisableClass : public SerialisableData
+template <typename T, typename... ConstructorArgs> class SerialisableClass : public SerialisableData
 {
     public:
-    // Optional Vector of Serialisable
-    SerialisableClass(std::string_view key, DataClass &targetData)
-        requires(is_optional<DataClass> && is_instance_of_v<typename DataClass::value_type, std::vector> &&
-                 Serialiser::Serialisable<typename DataClass::value_type::value_type>)
-        : SerialisableData(key), data_(targetData), dataSerialiser_([&]() { return Serialiser::extracted(data_.value()); }),
-          dataDeserialiser_([&](const SerialisedValue &value) { Serialiser::get(data_, value); }),
-          dataChecker_([&]() { return targetData.has_value() && !targetData.value().empty(); }),
+    SerialisableClass(std::string_view key, std::optional<T> &data, ConstructorArgs... args)
+        : SerialisableData(key), data_(data),
+          dataDeserialiser_([&](const SerialisedValue &value) { Serialiser::get(data_, {key_, value}, args...); }),
           dataResolver_(
               [&](const std::map<std::string, const SpeciesBaseNode *> &reachableSpecies)
               {
-                  if constexpr (std::is_base_of_v<ResolvableContext, typename DataClass::value_type::value_type>)
-                      for (auto &item : data_.value())
-                          item.resolve(reachableSpecies);
+                  if (data_)
+                  {
+                      if constexpr (std::is_base_of_v<ResolvableContext, T>)
+                          data_.resolve(reachableSpecies);
+                  }
               })
     {
     }
-    // Optional Serialisable
-    SerialisableClass(std::string_view key, DataClass &targetData)
-        requires(is_optional<DataClass> && Serialiser::Serialisable<typename DataClass::value_type>)
-        : SerialisableData(key), data_(targetData), dataSerialiser_(
-                                                        [&]()
-                                                        {
-                                                            return SerialisedValue(); /* Serialiser::ser(data_.value()); */
-                                                        }),
-          dataDeserialiser_(
-              [&](const SerialisedValue &value)
-              {
-                  targetData = typename DataClass::value_type();
-                  data_->deserialise(value);
-              }),
-          dataChecker_([&]() { return targetData.has_value(); }),
-          dataResolver_(
-              [&](const std::map<std::string, const SpeciesBaseNode *> &reachableSpecies)
-              {
-                  if constexpr (std::is_base_of_v<ResolvableContext, typename DataClass::value_type>)
-                      data_.value().resolve(reachableSpecies);
-              })
-    {
-    }
-    // Vector of Serialisable
-    SerialisableClass(std::string_view key, DataClass &targetData)
-        requires(is_instance_of_v<DataClass, std::vector> && Serialiser::Serialisable<typename DataClass::value_type>)
-        : SerialisableData(key), data_(targetData), dataSerialiser_([&]() { return Serialiser::extracted(data_.value()); }),
-          dataDeserialiser_([&](const SerialisedValue &value) { Serialiser::get(data_, value); }),
-          dataChecker_([&]() { return !targetData.empty(); }),
-          dataResolver_(
-              [&](const std::map<std::string, const SpeciesBaseNode *> &reachableSpecies)
-              {
-                  if constexpr (std::is_base_of_v<ResolvableContext, typename DataClass::value_type>)
-                      for (auto &item : data_)
-                          item.resolve(reachableSpecies);
-              })
-    {
-    }
-    // Serialisable
-    SerialisableClass(std::string_view key, DataClass &value)
-        requires(!is_optional<DataClass> && Serialiser::Serialisable<DataClass>)
-        : SerialisableData(key), data_(value), dataResolver_(
-                                                   [&](const std::map<std::string, const SpeciesBaseNode *> &reachableSpecies)
-                                                   {
-                                                       if constexpr (std::is_base_of_v<ResolvableContext, DataClass>)
-                                                           data_.resolve(reachableSpecies);
-                                                   })
+    SerialisableClass(std::string_view key, T &data, ConstructorArgs... args)
+        : SerialisableData(key), data_(data),
+          dataDeserialiser_([&](const SerialisedValue &value) { Serialiser::get(data_, {key_, value}, args...); })
     {
     }
     ~SerialisableClass() override = default;
@@ -110,33 +58,30 @@ template <typename DataClass> class SerialisableClass : public SerialisableData
      */
     protected:
     // Reference to target data
-    DataClass &data_;
-    // Serialiser for target data
-    using DataSerialiser = std::function<SerialisedValue()>;
-    DataSerialiser dataSerialiser_{[&]()
-                                   {
-                                       return SerialisedValue(); /*Serialiser::ser(data_); */
-                                   }};
+    T &data_;
+
     // Deserialiser for target data
     using DataDeserialiser = std::function<void(const SerialisedValue &value)>;
-    DataDeserialiser dataDeserialiser_{[&](const SerialisedValue &value) { Serialiser::get(data_, value); }};
-    // Value checker for data, returning whether there is actually data to write
-    using ValueChecker = std::function<bool()>;
-    ValueChecker dataChecker_{[&]() { return true; }};
+    DataDeserialiser dataDeserialiser_{[&](const SerialisedValue &value) { Serialiser::get(data_, {key_, value}); }};
     // Resolver function for data
     using DataResolver = std::function<void(const std::map<std::string, const SpeciesBaseNode *> &)>;
-    DataResolver dataResolver_{[&](const std::map<std::string, const SpeciesBaseNode *> &reachableSpecies) {}};
+    DataResolver dataResolver_{[&](const std::map<std::string, const SpeciesBaseNode *> &reachableSpecies)
+                               {
+                                   if constexpr (std::is_base_of_v<ResolvableContext, T>)
+                                       data_.resolve(reachableSpecies);
+                               }};
 
     /*
      * Serialisation
      */
     public:
-    // Return whether there is data to serialise
-    bool canSerialise() const { return dataChecker_(); }
+    // Return data reference
+    // T &data() { return data_; }
+    // const T &data() const { return data_; }
     // Express as a serialised value
-    SerialisedValue serialise() const { return dataSerialiser_(); }
+    void serialise(SerialisedValue &node) const { Serialiser::put(data_, key_, node); }
     // Read from a serialised value
-    void deserialise(const SerialisedValue &origin) { dataDeserialiser_(origin); }
+    void deserialise(const SerialisedValue &node) { dataDeserialiser_(node); }
     // Resolve named data
     void resolve(const std::map<std::string, const SpeciesBaseNode *> &reachableSpecies) override
     {

@@ -354,26 +354,17 @@ class Node
     // Current iteration number
     int iteration_ = 0;
     // Persistent state serialisables
-    std::map<std::string, std::shared_ptr<SerialisableData>> state_;
-
-    private:
-    // Save node in restart file
-    virtual std::optional<SerialisedValue> innerSaveRestart() const { return {}; }
-    // Load node from restart file
-    virtual bool innerLoadRestart(SerialisedValue &data) { return false; }
+    std::vector<std::shared_ptr<SerialisableData>> state_;
 
     public:
     // Clear any local data
     virtual void clearData();
     // Flag an item of state data
-    template <typename DataClass> void addStateData(std::string_view key, DataClass &data)
+    template <typename DataClass, typename... ConstructorArgs>
+    void addStateData(std::string_view key, DataClass &data, ConstructorArgs... args)
     {
-        state_[std::string(key)] = std::make_shared<SerialisableClass<DataClass>>(key, data);
+        state_.push_back(std::make_shared<SerialisableClass<DataClass, ConstructorArgs...>>(key, data, args...));
     }
-    // Express state as a serialisable value
-    SerialisedValue serialiseState() const;
-    // Read persistent data from a serialisable value
-    void deserialiseState(const SerialisedValue &node);
     // Return timing information (in seconds)
     SampledDouble timing() const;
 
@@ -385,7 +376,7 @@ class Node
     int podHistoryLength_{1000};
 
     public:
-    // Is it appropriate to bother serialising this node?
+    // Is it appropriate to serialise this node?
     virtual bool shouldSerialise() const { return true; }
     // Express as a serialisable value
     virtual void serialise(std::string tag, SerialisedValue &destination) const;
@@ -393,8 +384,8 @@ class Node
     virtual void deserialise(const SerialisedValue &origin);
     // Resolve internal resolvable name references with supplied data
     virtual void resolve();
-    // Save node in restart file
-    virtual void saveRestart(std::filesystem::path directory) const;
-    // Load node from restart file
-    virtual bool loadRestart(std::filesystem::path directory);
+    // Serialise state to specified directory
+    virtual void serialiseState(std::filesystem::path directory) const;
+    // Read state from specified directory
+    virtual bool deserialiseState(std::filesystem::path directory);
 };

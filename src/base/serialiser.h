@@ -185,6 +185,12 @@ template <typename T> void put(const std::optional<T> &a, std::string name, Seri
     if (a)
         put(*a, name, destination);
 }
+// std::optional<std::vector<Serialisable>>
+template <typename T> void put(const std::optional<std::vector<T>> &a, std::string name, SerialisedValue &node)
+{
+    if (a)
+        put(*a, name, node);
+}
 
 // A Serialisable is anything with a valid put() overload
 template <typename T>
