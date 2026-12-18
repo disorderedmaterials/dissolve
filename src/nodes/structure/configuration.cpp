@@ -3,6 +3,7 @@
 
 #include "nodes/structure/configuration.h"
 #include "kernels/energy.h"
+#include "nodes/dissolve.h"
 #include "nodes/structure/speciesBase.h"
 #include <algorithm>
 
@@ -662,19 +663,23 @@ void ConfigurationNode::toState(SerialisedValue &destination) const
     for (const auto &molecule : molecules_)
     {
         // If the last molecule's species is not the same as this one, write an entry to the array
-        if (lastType != molecule->species())
+        if (lastType == molecule->species())
+            ++moleculeCount;
+        else
         {
-            SerialisedValue inner;
-            inner["species"] = lastType->name();
-            inner["count"] = moleculeCount;
-            populations.push_back(inner);
+            if (lastType)
+            {
+                SerialisedValue inner;
+                inner["species"] = lastType->name();
+                inner["count"] = moleculeCount;
+                populations.push_back(inner);
+            }
 
             moleculeCount = 1;
             lastType = molecule->species();
         }
-        else
-            ++moleculeCount;
     }
+
     // Add final molecule count / type
     if (moleculeCount > 0)
     {
@@ -683,10 +688,13 @@ void ConfigurationNode::toState(SerialisedValue &destination) const
         inner["count"] = moleculeCount;
         populations.push_back(inner);
     }
-    destination["populations"] = populations;
+    destination["molecules"] = populations;
 
-    // Atom positions (only data serialised by ConfigurationAtom)
-    Serialiser::put(atoms_, "r", destination);
+    // Atom positions
+    auto r = SerialisedValue::array_type{};
+    for (auto &i : atoms_)
+        r.push_back(SerialisedValue::array_type{i.r().x, i.r().y, i.r().z});
+    destination["r"] = r;
 }
 
 // Read from state data
@@ -706,16 +714,9 @@ void ConfigurationNode::fromState(const SerialisedValue &origin)
     if (appliedSizeFactor_)
         scaleBox({*appliedSizeFactor_, *appliedSizeFactor_, *appliedSizeFactor_});
 
-    // Read in the atom positions
-    int nAtoms;
-    Serialiser::get(nAtoms, {"nAtoms", origin});
-    std::vector<Vector3> r;
-    r.reserve(nAtoms);
-    Serialiser::get(r, {"r", origin});
-
     // Get available species
     std::map<std::string, const SpeciesBaseNode *> speciesMap;
-    for (auto sp : ancestors<SpeciesBaseNode>())
+    for (auto sp : dissolveGraph()->findType<SpeciesBaseNode>())
         speciesMap[std::string(sp->name())] = sp;
 
     // Read in and create molecules
@@ -733,6 +734,11 @@ void ConfigurationNode::fromState(const SerialisedValue &origin)
         for (auto i = 0; i < count; ++i)
             addMolecule(species);
     }
+
+    // Read in the atom positions and write into our atoms
+    std::vector<Vector3> r;
+    r.reserve(Serialiser::extracted<int>({"nAtoms", origin}));
+    Serialiser::get(r, {"r", origin});
 
     // Confirm atom array sizes
     if (r.size() != atoms_.size())
