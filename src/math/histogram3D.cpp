@@ -3,7 +3,6 @@
 
 #include "math/histogram3D.h"
 #include "base/messenger.h"
-#include "base/serialiserLibrary.h"
 #include "math/histogram1D.h"
 
 Histogram3D::Histogram3D()
@@ -243,28 +242,35 @@ void Histogram3D::operator=(const Histogram3D &source)
  */
 
 // Express as a serialisable value
-void Histogram3D::serialise(std::string tag, SerialisedValue &target) const
+void Histogram3D::serialise(std::string tag, SerialisedValue &destination) const
 {
-    target[tag] = Serialisable::table{{"xMinimum", xMinimum_}, {"xMaximum", xMaximum_}, {"xBinWidth", xBinWidth_},
-                                      {"yMinimum", yMinimum_}, {"yMaximum", yMaximum_}, {"yBinWidth", yBinWidth_},
-                                      {"zMinimum", zMinimum_}, {"zMaximum", zMaximum_}, {"zBinWidth", zBinWidth_},
-                                      {"nBinned", nBinned_},   {"nMissed", nMissed_}};
-    Serialisable::vector(averages_.linearArray(), "averages", target[tag]);
+    Serialiser::put(xMaximum_, "xMaximum", destination[tag]);
+    Serialiser::put(xMinimum_, "xMinimum", destination[tag]);
+    Serialiser::put(xBinWidth_, "xBinWidth", destination[tag]);
+    Serialiser::put(yMaximum_, "yMaximum", destination[tag]);
+    Serialiser::put(yMinimum_, "yMinimum", destination[tag]);
+    Serialiser::put(yBinWidth_, "yBinWidth", destination[tag]);
+    Serialiser::put(zMaximum_, "zMaximum", destination[tag]);
+    Serialiser::put(zMinimum_, "zMinimum", destination[tag]);
+    Serialiser::put(zBinWidth_, "zBinWidth", destination[tag]);
+    Serialiser::put(nBinned_, "nBinned", destination[tag]);
+    Serialiser::put(nMissed_, "nMissed", destination[tag]);
+    Serialiser::put(averages_.linearArray(), "averages", destination[tag]);
 }
 
 // Read values from a serialisable value
-void Histogram3D::deserialise(const SerialisedValue &node)
+void Histogram3D::deserialise(const SerialisedValue &origin)
 {
     clear();
 
-    initialise(Deserialisable::deser<double>(node.at("xMinimum")), Deserialisable::deser<double>(node.at("xMaximum")),
-               Deserialisable::deser<double>(node.at("yBinWidth")), Deserialisable ::deser<double>(node.at("yMinimum")),
-               Deserialisable::deser<double>(node.at("yMaximum")), Deserialisable::deser<double>(node.at("yBinWidth")),
-               Deserialisable::deser<double>(node.at("zMinimum")), Deserialisable::deser<double>(node.at("zMaximum")),
-               Deserialisable::deser<double>(node.at("zBinWidth")));
-    nBinned_ = Deserialisable::deser<long>(node.at("nBinned"));
-    nMissed_ = Deserialisable::deser<long>(node.at("nMissed"));
-    averages_.linearArray() = Deserialisable::vector<SampledDouble>(node.at("averages"));
+    initialise(Serialiser::extracted<double>({"xMinimum", origin}), Serialiser::extracted<double>({"xMaximum", origin}),
+               Serialiser::extracted<double>({"yBinWidth", origin}), Serialiser::extracted<double>({"yMinimum", origin}),
+               Serialiser::extracted<double>({"yMaximum", origin}), Serialiser::extracted<double>({"yBinWidth", origin}),
+               Serialiser::extracted<double>({"zMinimum", origin}), Serialiser::extracted<double>({"zMaximum", origin}),
+               Serialiser::extracted<double>({"zBinWidth", origin}));
+    Serialiser::get(nBinned_, {"nBinned", origin});
+    Serialiser::get(nMissed_, {"nMissed", origin});
+    Serialiser::get(averages_.linearArray(), {"averages", origin});
 
     updateAccumulatedData();
 }

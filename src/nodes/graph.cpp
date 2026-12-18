@@ -304,10 +304,10 @@ std::string Graph::location() const
  */
 
 // Express as a serialisable value
-void Graph::serialise(std::string tag, SerialisedValue &target) const
+void Graph::serialise(std::string tag, SerialisedValue &destination) const
 {
-    Node::serialise(tag, target);
-    auto &result = target[tag];
+    Node::serialise(tag, destination);
+    auto &result = destination[tag];
     SerialisedValue nodeData;
     for (auto &node : nodes_)
     {
@@ -317,22 +317,26 @@ void Graph::serialise(std::string tag, SerialisedValue &target) const
     }
     if (!nodeData.is_empty())
         result["nodes"] = nodeData;
-    Serialisable::vector(edges_, "edges", result);
+    Serialiser::put(edges_, "edges", result);
 }
 
 // Read values from a serialisable value
-void Graph::deserialise(const SerialisedValue &node)
+void Graph::deserialise(const SerialisedValue &origin)
 {
-    Node::deserialise(node);
-    Deserialisable::map(node, "nodes",
-                        [this](const auto name, const auto &value)
-                        {
-                            std::string nodeType = Deserialisable::deser<std::string>(value.at("type"));
-                            auto child = createNode(nodeType, name);
+    Node::deserialise(origin);
 
-                            child->deserialise(value);
+    Serialiser::process({"nodes", origin},
+                        [&](const auto &name, const auto &data)
+                        {
+                            auto child = createNode(Serialiser::extracted<std::string>(data.at("type")), name);
+                            child->deserialise(data);
                         });
-    Deserialisable::vector(node, "edges", [this](const auto &value) { addEdge(Deserialisable::deser<EdgeDefinition>(value)); });
+
+    if (origin.contains("edges"))
+    {
+        for (auto &edgeData : origin.at("edges").as_array())
+            addEdge(Serialiser::extracted<EdgeDefinition>(edgeData));
+    }
 }
 
 // Resolve internal resolvable name references with supplied data

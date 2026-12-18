@@ -95,14 +95,14 @@ TEST_F(CBORTest, ComplexFile)
 TEST_F(CBORTest, CBORCompare)
 {
     SerialisedValue tomlFile = toml::parse("graph/simple_addition_graph.toml");
-    std::ifstream infile("cbor/simple_addition_graph.cbor", std::ios::binary | std::ios::in);
+    std::ifstream infile("graph/simple_addition_graph.cbor", std::ios::binary | std::ios::in);
     SerialisedValue cborFile = CBOR::from(std::move(infile));
     compare_toml("", tomlFile, cborFile);
 }
 
 TEST_F(CBORTest, CBORExtractSimple)
 {
-    std::ifstream infile("cbor/simple_addition_graph.cbor", std::ios::binary | std::ios::in);
+    std::ifstream infile("graph/simple_addition_graph.cbor", std::ios::binary | std::ios::in);
     auto type = CBOR::extract(std::move(infile), {"version"});
     EXPECT_TRUE(type.is_string());
     EXPECT_EQ(type.as_string(), "1.9.0");
@@ -111,7 +111,7 @@ TEST_F(CBORTest, CBORExtractSimple)
 
 TEST_F(CBORTest, CBORExtractComplex)
 {
-    std::ifstream infile("cbor/simple_addition_graph.cbor", std::ios::binary | std::ios::in);
+    std::ifstream infile("graph/simple_addition_graph.cbor", std::ios::binary | std::ios::in);
     auto type = CBOR::extract(std::move(infile), {"graph", "edges", 1, "targetInput"});
     EXPECT_TRUE(type.is_string());
     EXPECT_EQ(type.as_string(), "Y");

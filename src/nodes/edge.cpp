@@ -207,23 +207,23 @@ std::string EdgeDefinition::asString() const
  */
 
 // Express as a serialisable value
-void EdgeDefinition::serialise(std::string tag, SerialisedValue &target) const
+void EdgeDefinition::serialise(std::string tag, SerialisedValue &destination) const
 {
     SerialisedValue result;
     result["sourceNode"] = sourceNode;
     result["sourceOutput"] = sourceOutput;
     result["targetNode"] = targetNode;
     result["targetInput"] = targetInput;
-    target[tag] = result;
+    destination[tag] = result;
 }
 
 // Read values from a serialisable value
-void EdgeDefinition::deserialise(const SerialisedValue &node)
+void EdgeDefinition::deserialise(const SerialisedValue &origin)
 {
-    sourceNode = Deserialisable::deser<std::string>(node.at("sourceNode"));
-    sourceOutput = Deserialisable::deser<std::string>(node.at("sourceOutput"));
-    targetNode = Deserialisable::deser<std::string>(node.at("targetNode"));
-    targetInput = Deserialisable::deser<std::string>(node.at("targetInput"));
+    Serialiser::get(sourceNode, {"sourceNode", origin});
+    Serialiser::get(sourceOutput, {"sourceOutput", origin});
+    Serialiser::get(targetNode, {"targetNode", origin});
+    Serialiser::get(targetInput, {"targetInput", origin});
 }
 
 // Pull the data from the source node to the target, returning a ProcessResult
@@ -300,25 +300,25 @@ void Edge::forceNextPull() { sourceNodeVersionIndex_ = NodeConstants::InvalidVer
  */
 
 // Express as a serialisable value
-void Edge::serialise(std::string tag, SerialisedValue &target) const { return definition().serialise(tag, target); }
+void Edge::serialise(std::string tag, SerialisedValue &destination) const { return definition().serialise(tag, destination); }
 
 // Read values from a serialisable value. This is required for the
 // SerialisableValue type implementation, but we actually deserialise
 // Edges through an EdgeConnection.  I've added this error to
 // immediately alert us in case this function is ever called.
-void Edge::deserialise(const SerialisedValue &node)
+void Edge::deserialise(const SerialisedValue &origin)
 {
     throw std::runtime_error("Cannot directly deserialise edges.  Please contact the Dissolve development team if you are "
                              "seeing this error - this is a bug and NOT your fault.\n");
 }
 
 // Express as a serialisable value
-void LoopEdge::serialise(std::string tag, SerialisedValue &target) const
+void LoopEdge::serialise(std::string tag, SerialisedValue &destination) const
 {
-    definition().serialise(tag, target);
-    target[tag]["targetNode"] = "LoopBacks";
-    target[tag]["analogue"] = analogue_;
+    definition().serialise(tag, destination);
+    destination[tag]["targetNode"] = "LoopBacks";
+    destination[tag]["analogue"] = analogue_;
 }
 
 // Read values from a serialisable value
-void LoopEdge::deserialise(const SerialisedValue &node) { Edge::deserialise(node); }
+void LoopEdge::deserialise(const SerialisedValue &origin) { Edge::deserialise(origin); }

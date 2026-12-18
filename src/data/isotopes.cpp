@@ -3,6 +3,7 @@
 
 #include "data/isotopes.h"
 #include "base/messenger.h"
+
 #include <algorithm>
 #include <format>
 #include <stdexcept>
@@ -523,3 +524,16 @@ double totalXS(Isotope tope) { return sears91Data_[tope].totalXS(); }
 double absorptionXS(Isotope tope) { return sears91Data_[tope].absorptionXS(); }
 
 }; // namespace Sears91
+
+// TOML Conversion
+namespace Serialiser
+{
+void put(const Sears91::Isotope &isotope, std::string tag, SerialisedValue &destination)
+{
+    destination[tag] = static_cast<int>(isotope);
+}
+void get(Sears91::Isotope &isotope, const SerialisedValueRef &origin)
+{
+    isotope = static_cast<Sears91::Isotope>(Elements::element(Serialiser::extracted<int>(origin.node())));
+}
+}; // namespace Serialiser

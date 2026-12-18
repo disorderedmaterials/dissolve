@@ -134,25 +134,25 @@ bool ExpressionValue::bothDoubles(const ExpressionValue &a, const ExpressionValu
 }
 
 // Express as a serialisable value
-void ExpressionValue::serialise(std::string tag, SerialisedValue &target) const
+void ExpressionValue::serialise(std::string tag, SerialisedValue &destination) const
 {
     if (type_ == ValueType::Integer)
-        target[tag] = valueI_;
+        destination[tag] = valueI_;
     else
-        target[tag] = valueD_;
+        destination[tag] = valueD_;
 }
 
 // Read values from a serialisable value
-void ExpressionValue::deserialise(const SerialisedValue &node)
+void ExpressionValue::deserialise(const SerialisedValue &origin)
 {
-    if (node.is_integer())
+    if (origin.is_integer())
     {
         type_ = ValueType::Integer;
-        valueI_ = node.as_integer();
+        valueI_ = origin.as_integer();
     }
     else
     {
         type_ = ValueType::Double;
-        valueD_ = node.as_floating();
+        valueD_ = origin.as_floating();
     }
 }

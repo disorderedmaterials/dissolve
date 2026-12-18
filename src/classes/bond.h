@@ -19,6 +19,12 @@ template <class AtomClass> class Bond
     AtomClass *i_{nullptr}, *j_{nullptr};
 
     public:
+    // Set the involved atoms
+    void set(AtomClass *i, AtomClass *j)
+    {
+        i_ = i;
+        j_ = j;
+    }
     // Return the involved atoms
     AtomClass *i() const { return i_; }
     AtomClass *j() const { return j_; }
@@ -32,8 +38,14 @@ template <class AtomClass> class Bond
      */
     public:
     // Express as a serialisable value
-    void serialise(std::string tag, SerialisedValue &target) const
+    void serialise(std::string tag, SerialisedValue &destination) const
     {
-        target[tag] = Serialisable::table{{"i", i_->index()}, {"j", j_->index()}};
+        Serialiser::put(i_->index(), "i", destination[tag]);
+        Serialiser::put(j_->index(), "j", destination[tag]);
+    }
+    // Read values from a serialisable value
+    void deserialise(const SerialisedValue &origin)
+    {
+        throw(std::runtime_error("Can't call Bond::deserialise() directly - handle in a parent function.\n"));
     }
 };

@@ -3,7 +3,6 @@
 
 #include "math/data2D.h"
 #include "base/messenger.h"
-#include "base/serialiserLibrary.h"
 #include "base/sysFunc.h"
 #include "math/data1D.h"
 #include "math/histogram2D.h"
@@ -321,27 +320,22 @@ void Data2D::operator/=(const double factor)
  */
 
 // Express as a serialisable value
-void Data2D::serialise(std::string tag, SerialisedValue &target) const
+void Data2D::serialise(std::string tag, SerialisedValue &destination) const
 {
-    target[tag] = Serialisable::table{{"tag", tag_}, {"x", x_}, {"y", y_}, {"values", values_.linearArray()}};
-    if (hasError_)
-        target[tag]["errors"] = errors_.linearArray();
+    Serialiser::put(tag_, "tag", destination[tag]);
+    Serialiser::put(x_, "x", destination[tag]);
+    Serialiser::put(y_, "y", destination[tag]);
+    Serialiser::put(values_.linearArray(), "values", destination[tag]);
+    Serialiser::put(errors_.linearArray(), "errors", destination[tag]);
 }
 
 // Read values from a serialisable value
-void Data2D::deserialise(const SerialisedValue &node)
+void Data2D::deserialise(const SerialisedValue &origin)
 {
-    tag_ = Deserialisable::deser<std::string>(node.at("tag"));
-    x_ = Deserialisable::vector<double>(node.at("x"));
-    y_ = Deserialisable::vector<double>(node.at("y"));
-    values_.initialise(x_.size(), y_.size());
-    values_.linearArray() = Deserialisable::vector<double>(node.at("values"));
+    Serialiser::get(tag_, {"tag", origin});
+    Serialiser::get(x_, {"x", origin});
+    Serialiser::get(y_, {"y", origin});
+    Serialiser::get(values_.linearArray(), {"values", origin});
 
-    Deserialisable::optionalOn(node, "errors",
-                               [this](const auto errors)
-                               {
-                                   hasError_ = true;
-                                   errors_.initialise(x_.size(), y_.size());
-                                   errors_.linearArray() = Deserialisable::vector<double>(errors);
-                               });
+    hasError_ = Serialiser::maybe(errors_.linearArray(), {"errors", origin});
 }

@@ -35,9 +35,9 @@ GRNode::GRNode(Graph *parentGraph) : Node(parentGraph)
     addOption("Method", "Calculation method for partial radial distribution functions", partialsMethod_);
 
     // State data
-    addStateData("rawGR", rawGR_);
-    addStateData("rawGRHistory", rawGRHistory_);
-    addStateData("unweightedGR", unweightedGR_);
+    //    addStateData("rawGR", rawGR_);
+    //    addStateData("rawGRHistory", rawGRHistory_);
+    //    addStateData("unweightedGR", unweightedGR_);
 }
 
 // Return enum option info for PartialsMethod

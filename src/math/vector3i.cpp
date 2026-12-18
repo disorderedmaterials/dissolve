@@ -3,7 +3,6 @@
 
 #include "math/vector3i.h"
 #include "base/messenger.h"
-#include "base/serialiserLibrary.h"
 #include "math/mathFunc.h"
 #include <cmath>
 #include <format>
@@ -346,19 +345,19 @@ void Vector3i::swap(int a, int b)
  */
 
 // Express as a serialisable value
-void Vector3i::serialise(std::string tag, SerialisedValue &target) const
+void Vector3i::serialise(std::string tag, SerialisedValue &destination) const
 {
     SerialisedValue::array_type result;
     result.push_back(x);
     result.push_back(y);
     result.push_back(z);
-    target[tag] = result;
+    destination[tag] = result;
 }
 
 // Read values from a serialisable value
-void Vector3i::deserialise(const SerialisedValue &node)
+void Vector3i::deserialise(const SerialisedValue &origin)
 {
-    x = Deserialisable::deser<double>(node[0]);
-    y = Deserialisable::deser<double>(node[1]);
-    z = Deserialisable::deser<double>(node[2]);
+    Serialiser::get(x, origin[0]);
+    Serialiser::get(y, origin[1]);
+    Serialiser::get(z, origin[2]);
 }

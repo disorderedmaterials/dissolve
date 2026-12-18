@@ -61,17 +61,16 @@ class SpeciesImproper : public SpeciesIntra<SpeciesImproper, TorsionFunctions>
      */
     public:
     // Express as a serialisable value
-    void serialise(std::string tag, SerialisedValue &target) const;
+    void serialise(std::string tag, SerialisedValue &destination) const;
     // Read values from a serialisable value
-    void deserialise(const SerialisedValue &node);
+    void deserialise(const SerialisedValue &origin);
 };
 
 // CommonImproper Definition
 class CommonImproper : public SpeciesImproper
 {
     public:
-    explicit CommonImproper(std::string_view name) : SpeciesImproper(), name_{name} {};
-    using SpeciesIntra<SpeciesImproper, TorsionFunctions>::deserialise;
+    explicit CommonImproper(std::string_view name = "") : name_{name} {};
 
     /*
      * Identifying Name
@@ -85,4 +84,13 @@ class CommonImproper : public SpeciesImproper
     void setName(std::string_view name) override { name_ = name; }
     // Return identifying name
     std::string_view name() const override { return name_; }
+
+    /*
+     * Serialisation
+     */
+    public:
+    // Express as a serialisable value
+    void serialise(std::string tag, SerialisedValue &destination) const;
+    // Read values from a serialisable value
+    void deserialise(const SerialisedValue &origin);
 };

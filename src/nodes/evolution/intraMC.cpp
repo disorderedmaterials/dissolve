@@ -31,9 +31,9 @@ IntraMCNode::IntraMCNode(Graph *parentGraph) : Node(parentGraph)
     addOutput("Configuration", "Output configuration", configuration_);
 
     // State data
-    addStateData("BondStepSize", bondStepSize_);
-    addStateData("AngleStepSize", angleStepSize_);
-    addStateData("TorsionStepSize", torsionStepSize_);
+    //    addStateData("BondStepSize", bondStepSize_);
+    //    addStateData("AngleStepSize", angleStepSize_);
+    //    addStateData("TorsionStepSize", torsionStepSize_);
 }
 
 /*

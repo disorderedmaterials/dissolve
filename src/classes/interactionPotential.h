@@ -4,6 +4,7 @@
 #pragma once
 
 #include "base/messenger.h"
+#include "base/serialiser.h"
 #include "base/sysFunc.h"
 #include "templates/algorithms.h"
 #include <string>
@@ -144,3 +145,38 @@ template <class Functions> class InteractionPotential
                            [&](const auto &value) { return std::format("{}={}", Functions::parameter(form(), id++), value); });
     }
 };
+#include <iostream>
+// TOML Conversion
+namespace Serialiser
+{
+template <class Functions>
+void put(const InteractionPotential<Functions> &potential, std::string tag, SerialisedValue &destination)
+{
+    SerialisedValue result;
+    Serialiser::put(potential.form(), "form", result);
+
+    if (!potential.parameters().empty())
+    {
+        SerialisedValue potentialParameters;
+        auto index = 0;
+        for (auto &value : potential.parameters())
+            potentialParameters[Functions::parameter(potential.form(), index++)] = value;
+        result["parameters"] = potentialParameters;
+    }
+
+    destination[tag] = result;
+}
+template <class Functions> void get(InteractionPotential<Functions> &potential, const SerialisedValueRef &origin)
+{
+    typename Functions::Form form;
+    Serialiser::get(form, {"form", origin.node()});
+
+    std::string parameters;
+    if (origin.node().contains("parameters"))
+    {
+        for (auto &[key, value] : origin.node().at("parameters").as_table())
+            parameters += key + "=" + std::to_string(value.as_floating()) + " ";
+    }
+    potential.setFormAndParameters(form, parameters);
+}
+} // namespace Serialiser

@@ -70,23 +70,49 @@ double SpeciesImproper::force(double phi) const
  */
 
 // Express as a serialisable value
-void SpeciesImproper::serialise(std::string tag, SerialisedValue &target) const
+void SpeciesImproper::serialise(std::string tag, SerialisedValue &destination) const
 {
-    SpeciesIntra<SpeciesImproper, TorsionFunctions>::serialise(tag, target);
-    auto &improper = target.at(tag);
+    Serialiser::put(i_->index(), "i", destination[tag]);
+    Serialiser::put(j_->index(), "j", destination[tag]);
+    Serialiser::put(k_->index(), "k", destination[tag]);
+    Serialiser::put(l_->index(), "l", destination[tag]);
 
-    if (i_ && j_ && k_ && l_)
-    {
-        improper["i"] = i_->index();
-        improper["j"] = j_->index();
-        improper["k"] = k_->index();
-        improper["l"] = l_->index();
-    }
+    if (commonTerm_)
+        Serialiser::put(commonTerm_->name(), "common", destination[tag]);
+    else
+        Serialiser::put(interactionPotential_, "potential", destination[tag]);
 }
 
 // Read values from a serialisable value
-void SpeciesImproper::deserialise(const SerialisedValue &node)
+void SpeciesImproper::deserialise(const SerialisedValue &origin)
 {
-    SpeciesIntra<SpeciesImproper, TorsionFunctions>::deserialise(node,
-                                                                 [&](auto &form) { return parent_->getCommonImproper(form); });
+    i_ = &parent_->atom(Serialiser::extracted<int>({"i", origin}));
+    j_ = &parent_->atom(Serialiser::extracted<int>({"j", origin}));
+    k_ = &parent_->atom(Serialiser::extracted<int>({"k", origin}));
+    l_ = &parent_->atom(Serialiser::extracted<int>({"l", origin}));
+
+    if (origin.contains("common"))
+    {
+        auto optCommon = parent_->getCommonImproper(Serialiser::extracted<std::string>({"common", origin}));
+        if (optCommon)
+            commonTerm_ = &optCommon->get();
+    }
+    else
+        Serialiser::maybe(interactionPotential_, {"potential", origin});
+}
+
+// Express as a serialisable value
+void CommonImproper::serialise(std::string tag, SerialisedValue &destination) const
+{
+    Serialiser::put(name_, "name", destination[tag]);
+
+    Serialiser::put(interactionPotential_, "potential", destination[tag]);
+}
+
+// Read values from a serialisable value
+void CommonImproper::deserialise(const SerialisedValue &origin)
+{
+    Serialiser::get(name_, {"name", origin});
+
+    Serialiser::maybe(interactionPotential_, {"potential", origin});
 }

@@ -18,8 +18,8 @@ MoleculeTorsionNode::MoleculeTorsionNode(Graph *parentGraph) : Node(parentGraph)
     addOption("L", "Index of atom l in the torsion i-j-k-l", l_);
 
     // State data
-    addStateData("histogram", histogram_);
-    addStateData("frequency", frequency_);
+    //    addStateData("histogram", histogram_);
+    //    addStateData("frequency", frequency_);
 }
 
 /*

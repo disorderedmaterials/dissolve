@@ -38,9 +38,9 @@ NeutronSQNode::NeutronSQNode(Graph *parentGraph) : Node(parentGraph)
               referenceWindowFunction_);
 
     // State data
-    addStateData("weightedGR", weightedGR_);
-    addStateData("weightedSQ", weightedSQ_);
-    addStateData("representativeGR", representativeGR_);
+    //    addStateData("weightedGR", weightedGR_);
+    //    addStateData("weightedSQ", weightedSQ_);
+    //    addStateData("representativeGR", representativeGR_);
 }
 
 /*

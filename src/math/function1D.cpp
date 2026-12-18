@@ -2,7 +2,6 @@
 // Copyright (c) 2026 Team Dissolve and contributors
 
 #include "math/function1D.h"
-#include "base/serialiserLibrary.h"
 #include "classes/pairPotential.h"
 #include "math/mathFunc.h"
 #include "templates/algorithms.h"
@@ -579,21 +578,20 @@ double Function1DWrapper::normalisation(double omega) const
 }
 
 // Express as a serialisable value
-void Function1DWrapper::serialise(std::string tag, SerialisedValue &target) const
+void Function1DWrapper::serialise(std::string tag, SerialisedValue &destination) const
 {
-    auto &result = target[tag];
+    auto &result = destination[tag];
 
     result["form"] = Functions1D::forms().keywordByIndex(static_cast<int>(form_));
 
-    Serialisable::vector(parameters_, "parameters", result, [](const auto &x) { return x; });
+    Serialiser::put(parameters_, "parameters", result);
 }
 
 // Read values from a serialisable value
-void Function1DWrapper::deserialise(const SerialisedValue &node)
+void Function1DWrapper::deserialise(const SerialisedValue &origin)
 {
     Functions1D::Form proxy;
-    form_ = getEnumOptions(proxy).deserialise(node.at("form"));
+    form_ = getEnumOptions(proxy).enumeration(Serialiser::extracted<std::string>({"form", origin}));
 
-    Deserialisable::vector(node, "parameters",
-                           [this](const auto &x) { parameters_.emplace_back(Deserialisable::deser<double>(x)); });
+    Serialiser::get(parameters_, {"parameters", origin});
 }
