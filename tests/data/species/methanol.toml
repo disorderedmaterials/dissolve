@@ -4,7 +4,7 @@ name = "Methanol"
 [[species.atomTypes]]
 name = "CT"
 z = "C"
-charge = -0.18
+q = -0.18
 exchangeable = false
 
 [species.atomTypes.potential]
@@ -17,7 +17,7 @@ sigma = 3.55
 [[species.atomTypes]]
 name = "HC"
 z = "H"
-charge = 0.06
+q = 0.06
 exchangeable = false
 
 [species.atomTypes.potential]
@@ -30,7 +30,7 @@ sigma = 2.5
 [[species.atomTypes]]
 name = "OH"
 z = "O"
-charge = -0.68
+q = -0.68
 exchangeable = false
 
 [species.atomTypes.potential]
@@ -43,7 +43,7 @@ sigma = 3.12
 [[species.atomTypes]]
 name = "HO"
 z = "H"
-charge = 0.68
+q = 0.68
 exchangeable = true
 
 [species.atomTypes.potential]

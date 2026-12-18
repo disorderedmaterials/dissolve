@@ -26,8 +26,8 @@ TEST(PairPotentialCutoffTest, ShortRange)
     auto hw = species->findAtomType("HW");
     auto ow = species->findAtomType("OW");
     ASSERT_TRUE(hw && ow);
-    hw->setCharge(0.0);
-    ow->setCharge(0.0);
+    hw->setQ(0.0);
+    ow->setQ(0.0);
 
     // Run the graph from the head node to set up the configuration
     ASSERT_EQ(testGraph.fetchHead()->run(), NodeConstants::ProcessResult::Success);

@@ -4,7 +4,7 @@ name = "N2"
 [[species.atomTypes]]
 name = "N"
 z = "N"
-charge = 0.0
+q = 0.0
 exchangeable = false
 
 [species.atomTypes.potential]
