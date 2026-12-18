@@ -70,7 +70,7 @@ Node *TestGraph::createAndInsertSpecies(Node *cfgSourceNode, std::string cfgSour
         EXPECT_TRUE(appendNode("InsertRandom", insertNodeName));
         EXPECT_TRUE(fetchHead()->setInput<Number>("Population", population));
         EXPECT_TRUE(fetchHead()->setInput<Number>("Density", rho));
-        EXPECT_TRUE(fetchHead()->setOption("BoxScaling", boxScalingType));
+        EXPECT_TRUE(fetchHead()->setOption<Enumerated<InsertRandomNode::BoxScalingType>>("BoxScaling", boxScalingType));
         EXPECT_TRUE(fetchHead()->setOption<Units::DensityUnits>("DensityUnits", rhoUnits));
         EXPECT_TRUE(currentGraph_->addEdge({std::string(speciesPtr->name()), "Species", insertNodeName, "Species"}));
         EXPECT_TRUE(

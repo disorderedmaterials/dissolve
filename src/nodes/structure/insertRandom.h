@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "base/enumerated.h"
 #include "base/units.h"
 #include "math/vector3.h"
 #include "nodes/node.h"
@@ -32,23 +33,18 @@ class InsertRandomNode : public Node
     // Box Scaling Type
     enum class BoxScalingType
     {
-        None,         /* Box geometry / volume will remain unchanged */
-        AddVolume,    /* Scale Box volume to accommodate new species at the supplied density */
-        FixedDensity, /* Scale current Box volume to give, after addition of the current species, the supplied overall density
-                       */
+        None,
+        AddVolume,
+        FixedDensity
     };
-    // Return enum option info for BoxScalingType
-    static EnumOptions<BoxScalingType> boxScalingTypes();
 
     private:
     // Source Species
     const SpeciesBaseNode *species_;
     // Target configuration to insert into
     ConfigurationNode *configuration_{nullptr};
-    // The default box action if none is specified
-    static constexpr BoxScalingType defaultBoxScaling_ = BoxScalingType::AddVolume;
     // Box scaling type
-    BoxScalingType boxScaling_{defaultBoxScaling_};
+    Enumerated<BoxScalingType> boxScaling_;
     // Target density when adding molecules (if adjusting box size)
     Number density_{1.0};
     // Units for the specified density value
@@ -71,3 +67,14 @@ class InsertRandomNode : public Node
 };
 
 EnumOptions<InsertRandomNode::BoxScalingType> getEnumOptions(InsertRandomNode::BoxScalingType);
+
+inline EnumeratedData<InsertRandomNode::BoxScalingType> getEnumeratedOptions(InsertRandomNode::BoxScalingType)
+{
+    return EnumeratedData<InsertRandomNode::BoxScalingType>(
+        {{InsertRandomNode::BoxScalingType::None, "None", "Box geometry / volume will remain unchanged"},
+         {InsertRandomNode::BoxScalingType::AddVolume, "AddVolume",
+          "Scale Box volume to accommodate new species at the supplied density"},
+         {InsertRandomNode::BoxScalingType::FixedDensity, "FixedDensity",
+          "Scale current Box volume to give, after addition of the current species, the supplied overall density"}},
+        InsertRandomNode::BoxScalingType::AddVolume);
+}
