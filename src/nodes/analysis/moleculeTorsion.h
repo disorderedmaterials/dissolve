@@ -7,7 +7,7 @@
 #include "nodes/node.h"
 
 // Forward Declarations
-class Configuration;
+class ConfigurationNode;
 
 class MoleculeTorsionNode : public Node
 {
@@ -29,7 +29,7 @@ class MoleculeTorsionNode : public Node
      */
     private:
     // Target configuration
-    Configuration *configuration_{nullptr};
+    ConfigurationNode *configuration_{nullptr};
     // Target Species
     const SpeciesBaseNode *species_{nullptr};
     // Target atom indices

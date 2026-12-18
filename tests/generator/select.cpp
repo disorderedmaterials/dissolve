@@ -2,9 +2,9 @@
 // Copyright (c) 2026 Team Dissolve and contributors
 
 #include "generator/select.h"
-#include "classes/configuration.h"
 #include "data/ff/library.h"
 #include "generator/generator.h"
+#include "nodes/structure/configuration.h"
 #include <string>
 
 namespace UnitTest
@@ -74,7 +74,7 @@ class SelectGeneratorNodeTest : public ::testing::Test
     Dissolve dissolve_;
     Species *alphaSpecies_, *betaSpecies_, *argonSpecies_;
     SpeciesSite *alphaSite_, *alphaSiteN_, *alphaSiteO_, *betaSite_, *argonSite_;
-    Configuration *configuration_;
+    ConfigurationNode *configuration_;
     const int nType_{10};
 
     protected:

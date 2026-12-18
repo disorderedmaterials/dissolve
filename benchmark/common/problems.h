@@ -62,8 +62,7 @@ template <SystemType systemType> class GraphProblem : public DissolveGraph
         addEdge({"Species", "Species", "InsertRandom", "Species"});
 
         // Create a configuration node
-        auto *configurationNode = dynamic_cast<ConfigurationNode *>(createNode("Configuration"));
-        configuration_ = &configurationNode->configuration();
+        configuration_ = dynamic_cast<ConfigurationNode *>(createNode("Configuration"));
         addEdge({"Configuration", "Configuration", "InsertRandom", "Configuration"});
 
         // Add SetCoordinates and ImportDLPOLYStructure
@@ -87,11 +86,11 @@ template <SystemType systemType> class GraphProblem : public DissolveGraph
     }
 
     private:
-    Configuration *configuration_{nullptr};
+    ConfigurationNode *configuration_{nullptr};
     SpeciesBaseNode *species_{nullptr};
 
     public:
-    Configuration *configuration() { return configuration_; }
+    ConfigurationNode *configuration() { return configuration_; }
     SpeciesBaseNode *species() { return species_; };
 };
 } // namespace Benchmarks

@@ -43,7 +43,7 @@ NodeConstants::ProcessResult SetBoxNode::process()
             using T = std::decay_t<decltype(arg)>;
             if constexpr (std::is_same_v<T, std::monostate>)
                 return NodeConstants::ProcessResult::Failed;
-            else if constexpr (std::is_same_v<T, Configuration *>)
+            else if constexpr (std::is_same_v<T, ConfigurationNode *>)
                 arg->setBox(Box(lengths_, angles_));
             else if constexpr (std::is_same_v<T, Structure>)
                 arg.box() = Box(lengths_, angles_);

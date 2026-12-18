@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (c) 2026 Team Dissolve and contributors
 
-#include "classes/configuration.h"
 #include "classes/empiricalFormula.h"
 #include "data/elements.h"
 #include "nodes/import/cifStructure.h"
 #include "nodes/structure/calculateBonding.h"
+#include "nodes/structure/configuration.h"
 #include "nodes/structure/detectMolecules.h"
 #include "nodes/structure/replicatedConfiguration.h"
 #include "nodes/structure/species.h"
@@ -103,7 +103,7 @@ class CIFNodeTest : public ::testing::Test
             return testing::AssertionFailure() << "Failed to run the reconstruction graph.";
 
         // Get the configuration from the last node
-        auto *cfg = lastNode->getOutputValue<Configuration *>("Configuration");
+        auto *cfg = lastNode->getOutputValue<ConfigurationNode *>("Configuration");
         if (!cfg)
             return testing::AssertionFailure() << "Failed to retrieve reconstructed configuration.";
 

@@ -3,13 +3,13 @@
 
 #include "classes/region.h"
 #include "classes/box.h"
-#include "classes/configuration.h"
 #include "math/mathFunc.h"
+#include "nodes/structure/configuration.h"
 
 Region::Region() : box_(nullptr) {}
 
 // Generate region information
-bool Region::generate(const Configuration *cfg, double voxelSize, bool invert,
+bool Region::generate(const ConfigurationNode *cfg, double voxelSize, bool invert,
                       const std::function<std::shared_ptr<VoxelKernel>(void)> &kernelGenerator)
 {
     box_ = &cfg->box();

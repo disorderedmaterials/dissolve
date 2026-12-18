@@ -6,7 +6,7 @@
 #include "nodes/node.h"
 
 // Forward Declarations
-class Configuration;
+class ConfigurationNode;
 
 class MCNode : public Node
 {
@@ -28,7 +28,7 @@ class MCNode : public Node
      */
     private:
     // Target configurations
-    Configuration *configuration_{nullptr};
+    ConfigurationNode *configuration_{nullptr};
     // Temperature (K)
     Number temperature_{300, 0.0};
     // Number of attempts to make per move

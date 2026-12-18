@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (c) 2026 Team Dissolve and contributors
 
-#include "classes/configuration.h"
 #include "kernels/energy.h"
+#include "nodes/structure/configuration.h"
 #include "nodes/structure/species.h"
 #include "templates/algorithms.h"
 #include "tests/testGraph.h"
@@ -25,7 +25,7 @@ class CellsEnergyTest : public ::testing::Test
 
     protected:
     // Set up graph
-    Configuration *setUp(const Vector3 &lengths, const Vector3 &angles, int nMolecules, std::string referenceCoordinates)
+    ConfigurationNode *setUp(const Vector3 &lengths, const Vector3 &angles, int nMolecules, std::string referenceCoordinates)
     {
         EXPECT_TRUE(testGraph_.createConfiguration(
             "Box", {{testGraph_.createAtomicSpecies(Elements::Ar, "epsilon=0.774040 sigma=3.445996"), nMolecules}}, lengths,
@@ -39,10 +39,10 @@ class CellsEnergyTest : public ::testing::Test
         // Get the species atom type for pair potential generation
         atomType_ = testGraph_.findSpecies("Ar")->atom(0).atomType();
 
-        return testGraph_.fetchHead()->getOutputValue<Configuration *>("Configuration");
+        return testGraph_.fetchHead()->getOutputValue<ConfigurationNode *>("Configuration");
     }
     // Calculate tabulated energy directly (without using Cells)
-    double tabulatedEnergyNoCells(Configuration *cfg, const PairPotential &pairPotential, double cutoffSq)
+    double tabulatedEnergyNoCells(ConfigurationNode *cfg, const PairPotential &pairPotential, double cutoffSq)
     {
         auto &box = cfg->box();
         auto energy = 0.0;
@@ -61,7 +61,7 @@ class CellsEnergyTest : public ::testing::Test
         return energy;
     }
     // Calculate analytic energy directly (without using Cells)
-    double analyticEnergyNoCells(Configuration *cfg, const PairPotential &pairPotential, double cutoffSq)
+    double analyticEnergyNoCells(ConfigurationNode *cfg, const PairPotential &pairPotential, double cutoffSq)
     {
         auto &box = cfg->box();
         auto energy = 0.0;
@@ -80,7 +80,7 @@ class CellsEnergyTest : public ::testing::Test
         return energy;
     }
     // Test energy for configuration
-    void testEnergy(Configuration *cfg, const std::tuple<double, double, double, double> &state)
+    void testEnergy(ConfigurationNode *cfg, const std::tuple<double, double, double, double> &state)
     {
         auto [rCut, cellSize, refEnergy, lrc] = state;
 

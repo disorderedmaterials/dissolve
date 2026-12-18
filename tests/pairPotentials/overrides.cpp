@@ -31,7 +31,7 @@ TEST(PairPotentialOverridesTest, Water)
     ASSERT_EQ(testGraph.fetchHead()->versionIndex(), 0);
 
     // Get the configuration and create an energy kernel
-    auto cfg = testGraph.fetchHead()->getOutputValue<Configuration *>("Configuration");
+    auto cfg = testGraph.fetchHead()->getOutputValue<ConfigurationNode *>("Configuration");
     auto kernel = testGraph.createEnergyKernel(cfg);
 
     // Test energy with various states of an override potential

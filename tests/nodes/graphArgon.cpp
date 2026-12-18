@@ -2,10 +2,10 @@
 // Copyright (c) 2026 Team Dissolve and contributors
 
 #include "base/units.h"
-#include "classes/configuration.h"
 #include "data/structureFactors.h"
 #include "nodes/correlation/neutronSQ.h"
 #include "nodes/correlation/sq.h"
+#include "nodes/structure/configuration.h"
 #include "tests/testGraph.h"
 
 namespace UnitTest
@@ -22,7 +22,7 @@ TEST(GraphArgonTest, InitSimulation)
     ASSERT_EQ(insertNode->run(), NodeConstants::ProcessResult::Success);
 
     // Check Configuration contents
-    auto *cfg = insertNode->getOutputValue<Configuration *>("Configuration");
+    auto *cfg = insertNode->getOutputValue<ConfigurationNode *>("Configuration");
     ASSERT_TRUE(cfg);
     EXPECT_EQ(cfg->nMolecules(), insertNode->getInputValue<Number>("Population").asInteger());
 };

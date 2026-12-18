@@ -3,8 +3,26 @@
 
 #pragma once
 
-#include "classes/configuration.h"
+#include "base/serialiser.h"
+#include "base/units.h"
+#include "base/version.h"
+#include "classes/box.h"
+#include "classes/cell.h"
+#include "classes/cellArray.h"
+#include "classes/configurationAtom.h"
+#include "classes/molecule.h"
+#include "classes/siteStack.h"
 #include "nodes/node.h"
+#include "nodes/structure/configuration.h"
+#include "templates/keyedVector.h"
+#include <map>
+#include <memory>
+#include <vector>
+
+// Forward Declarations
+class EnergyKernel;
+class PotentialMap;
+class ProcessPool;
 
 class ConfigurationNode : public Node
 {
@@ -22,15 +40,175 @@ class ConfigurationNode : public Node
     std::string_view summary() const override;
 
     /*
-     * Data
+     * Content
      */
     private:
-    // Configuration object
-    Configuration configuration_;
+    // Temperature of this configuration (K)
+    static constexpr double defaultTemperature_ = 300.0;
+    double temperature_{defaultTemperature_};
+    // Species populations present in the Configuration
+    KeyedVector<const SpeciesBaseNode *, int> speciesPopulations_;
+    // Molecule vector
+    std::vector<std::shared_ptr<Molecule>> molecules_;
+    // Atom vector
+    std::vector<ConfigurationAtom> atoms_;
+    // Configuration version, incremented whenever atom positions or atomic composition changes
+    VersionCounter version_;
+    // Flag stating whether local Atom type indices are up-to-date
+    bool typeIndicesValid_{false};
+
+    private:
+    // Add new Atom to Configuration
+    ConfigurationAtom &addAtom(const SpeciesAtom *sourceAtom, const std::shared_ptr<Molecule> &molecule, Vector3 r = Vector3());
 
     public:
-    // Return configuration object
-    Configuration &configuration();
+    // Clear all data
+    void clear();
+    // Empty contents of Configuration
+    void empty();
+    // Set configuration temperature
+    void setTemperature(double t);
+    // Return configuration temperature
+    double temperature() const;
+    // Return Species populations within the Configuration
+    const KeyedVector<const SpeciesBaseNode *, int> &speciesPopulations() const;
+    // Return atom type populations for this Configuration
+    KeyedVector<const AtomType *, int> atomTypePopulations() const;
+    // Return atom type index map
+    std::map<const AtomType *, int> atomTypeIndexMap() const;
+    // Return used atom type vector
+    std::vector<const AtomType *> atomTypeVector() const;
+    // Search for AtomType by name
+    std::shared_ptr<const AtomType> findAtomType(std::string_view name) const;
+    // Return the total charge of the Configuration
+    double totalCharge(bool ppIncludeCoulomb) const;
+    // Return the total atomic mass present in the Configuration
+    double atomicMass() const;
+    // Return the atomic density of the Configuration
+    std::optional<double> atomicDensity() const;
+    // Return the chemical density (g/cm3) of the Configuration
+    std::optional<double> chemicalDensity() const;
+    // Return version (atomic positions and composition)
+    int version() const;
+    // Flag that one or more atomic positions have changed
+    void notifyAtomicPositionsChanged();
+    // Add Molecule to Configuration based on the supplied Species
+    std::shared_ptr<Molecule> addMolecule(const SpeciesBaseNode *sp);
+    // Copy molecule
+    std::shared_ptr<Molecule> copyMolecule(const Molecule &sourceMolecule);
+    // Remove all Molecules of the target Species from the Configuration
+    void removeMolecules(const SpeciesBaseNode *sp);
+    // Remove specified Molecules from the Configuration
+    void removeMolecules(const std::vector<std::shared_ptr<Molecule>> &molecules);
+    // Return number of Molecules in Configuration
+    int nMolecules() const;
+    // Return Molecule vector
+    std::vector<std::shared_ptr<Molecule>> &molecules();
+    const std::vector<std::shared_ptr<Molecule>> &molecules() const;
+    // Return nth Molecule
+    std::shared_ptr<Molecule> molecule(int n);
+    // Return the number of atoms in the configuration (or only those with the specified presence)
+    int nAtoms(AtomConstants::Presence withPresence = AtomConstants::Presence::Any) const;
+    // Return Atom array
+    std::vector<ConfigurationAtom> &atoms();
+    const std::vector<ConfigurationAtom> &atoms() const;
+    // Return nth Atom
+    ConfigurationAtom &atom(int n);
+    // Unfold molecule coordinates
+    void unFoldMolecules();
+    // Scale contents of the box by the specified factors along each axis
+    void scaleContents(Vector3 scaleFactors);
+    // Return the scale factors required for the addition of atoms / mass at the specified density
+    Vector3 getScaleFactors(int nAtomsToAdd, double massToAdd, double density, Units::DensityUnits densityUnits,
+                            const std::array<bool, 3> &scaleAxes, bool isBoxDensity = false) const;
+    // Update type indices per Atom
+    void updateTypeIndexing();
+
+    /*
+     * Periodic Box and Cells
+     */
+    private:
+    // Default size factor for Box
+    static constexpr double defaultSizeFactor_ = 1.0;
+    // Requested size factor for Box
+    std::optional<double> requestedSizeFactor_;
+    // Size factor currently applied to Box / Cells
+    std::optional<double> appliedSizeFactor_;
+    // Periodic Box
+    Box box_;
+    // Requested side length for individual Cell
+    static constexpr double defaultCellDivisionLength_ = 7.0;
+    double requestedCellDivisionLength_{defaultCellDivisionLength_};
+    // Cell array
+    CellArray<ConfigurationAtom> cells_;
+
+    public:
+    // Set new box definition and recalculate cells
+    void setBox(const Box &box);
+    // Update cell array, and reassign atoms to cells
+    void updateCells();
+    // Return Box
+    const Box &box() const;
+    // Scale Box lengths (and associated Cells) by specified factors
+    void scaleBox(Vector3 scaleFactors);
+    // Set requested size factor for Box
+    void setRequestedSizeFactor(double factor);
+    // Return requested size factor for Box
+    std::optional<double> requestedSizeFactor() const;
+    // Return last size factor applied to Box / Cells
+    std::optional<double> appliedSizeFactor() const;
+    // Set requested side length for individual Cell
+    void setRequestedCellDivisionLength(double a);
+    // Return requested side length for individual Cell
+    double requestedCellDivisionLength() const;
+    // Return cell array
+    CellArray<ConfigurationAtom> &cells();
+    const CellArray<ConfigurationAtom> &cells() const;
+    // Scale Box, Cells, and Molecule geometric centres according to current size factor
+    void applySizeFactor(const EnergyKernel *kernel);
+
+    /*
+     * Upkeep
+     */
+    public:
+    // Rationalise object relationships between atoms, molecules, and cells
+    void updateObjectRelationships();
+    // Update Cell location of all Atoms
+    void updateAtomLocations(bool clearExistingLocations = false);
+    // Update Cell location of specified Atom
+    void updateAtomLocation(ConfigurationAtom *i);
+    // Update Cell locations of atoms within the specified Molecule
+    void updateAtomLocations(const std::shared_ptr<Molecule> &mol);
+    // Update Cell locations of the indexed  atoms within the specified Molecule
+    void updateAtomLocations(const std::shared_ptr<Molecule> &mol, const std::vector<int> &targetAtoms);
+
+    /*
+     * Site Stacks
+     */
+    private:
+    // List of current SiteStacks
+    std::vector<std::unique_ptr<SiteStack>> siteStacks_;
+
+    public:
+    // Calculate / retrieve stack of sites for specified SpeciesSite
+    const SiteStack *siteStack(const SpeciesSite *site);
+
+    /*
+     * Energy
+     */
+    private:
+    // Energy stable flag
+    bool energyIsStable_{false};
+    // Energy gradient
+    double energyGradient_;
+
+    public:
+    // Energy stable flag
+    void setEnergyStable(bool stable);
+    bool energyIsStable() const;
+    // Energy gradient
+    void setEnergyGradient(double grad);
+    double getEnergyGradient() const;
 
     /*
      * Processing
@@ -38,4 +216,13 @@ class ConfigurationNode : public Node
     protected:
     // Perform processing
     NodeConstants::ProcessResult process() override;
+
+    /*
+     * Serialisation
+     */
+    public:
+    // Express as state data
+    void toState(SerialisedValue &destination) const;
+    // Read from state data
+    void fromState(const SerialisedValue &origin);
 };

@@ -4,7 +4,7 @@
 #include "nodes/structure/replicatedConfiguration.h"
 #include "math/vector3.h"
 
-ReplicatedConfigurationNode::ReplicatedConfigurationNode(Graph *parentGraph) : Node(parentGraph)
+ReplicatedConfigurationNode::ReplicatedConfigurationNode(Graph *parentGraph) : Node(parentGraph), replicated_{nullptr}
 {
     // Inputs
     addInput("Configuration", "Source configuration to replicate", configuration_);

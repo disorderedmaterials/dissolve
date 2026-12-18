@@ -44,4 +44,13 @@ class ConfigurationAtom : public Atom<SpeciesBond>
     public:
     // Return scaling type and factors (electrostatic, van der Waals) to employ with specified Atom
     AtomBase::ScaledInteractionDefinition scaling(const AtomBase *j) const override;
+
+    /*
+     * Serialisation
+     */
+    public:
+    // Express as a serialisable value
+    void serialise(std::string tag, SerialisedValue &destination) const;
+    // Read values from a serialisable value
+    void deserialise(const SerialisedValue &origin);
 };

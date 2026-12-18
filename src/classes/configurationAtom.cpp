@@ -39,3 +39,16 @@ AtomBase::ScaledInteractionDefinition ConfigurationAtom::scaling(const AtomBase 
 
     return speciesAtom_->scaling(jj->speciesAtom());
 }
+
+/*
+ * Serialisation
+ */
+
+// Express as a serialisable value
+void ConfigurationAtom::serialise(std::string tag, SerialisedValue &destination) const
+{
+    Serialiser::put(r_, "r", destination[tag]);
+}
+
+// Read values from a serialisable value
+void ConfigurationAtom::deserialise(const SerialisedValue &origin) { Serialiser::get(r_, {"r", origin}); }

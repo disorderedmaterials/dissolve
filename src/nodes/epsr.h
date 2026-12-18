@@ -16,7 +16,7 @@
 
 // Forward Declarations
 class AtomType;
-class Configuration;
+class ConfigurationNode;
 class PartialSet;
 
 class EPSRNamedTargetWeights
@@ -94,7 +94,7 @@ class EPSRNode : public Node
 
     private:
     // Target configurations
-    Configuration *configuration_{nullptr};
+    ConfigurationNode *configuration_{nullptr};
     // Limit of magnitude of additional potential for any one pair potential
     Number eReq_{3.0};
     // Expansion function type to use for potential fits

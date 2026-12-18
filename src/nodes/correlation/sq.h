@@ -10,7 +10,7 @@
 #include "nodes/node.h"
 
 // Forward Declarations
-class Configuration;
+class ConfigurationNode;
 
 class SQNode : public Node
 {
@@ -52,7 +52,7 @@ class SQNode : public Node
 
     public:
     // Returns the source configuration, belonging to the input GR node
-    const Configuration *sourceConfiguration();
+    const ConfigurationNode *sourceConfiguration();
     // Returns the unweighted SQ
     const PartialSet &unweightedSQ() const;
     // Returns the unweighted GR

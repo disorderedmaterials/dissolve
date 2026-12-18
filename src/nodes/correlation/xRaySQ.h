@@ -13,7 +13,7 @@
 #include <optional>
 
 // Forward Declarations
-class Configuration;
+class ConfigurationNode;
 
 class XRaySQNode : public Node
 {
@@ -73,7 +73,7 @@ class XRaySQNode : public Node
     // Returns the unweighted GR
     const PartialSet *unweightedGR() const;
     // Returns the source configuration, belonging to the input SQ node
-    const Configuration *sourceConfiguration();
+    const ConfigurationNode *sourceConfiguration();
     // Return xRay weights
     const XRayWeights &weights() const;
 

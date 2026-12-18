@@ -10,7 +10,7 @@
 
 // Forward declarations
 class Box;
-class Configuration;
+class ConfigurationNode;
 
 class VoxelDensityNode : public Node
 {
@@ -36,7 +36,7 @@ class VoxelDensityNode : public Node
     // Range (min, max, delta) of voxel histogram axis
     Vector3 binRange_{0.0, 10.0, 0.05};
     // Target configuration
-    Configuration *configuration_{nullptr};
+    ConfigurationNode *configuration_{nullptr};
     // Target property for analysis
     VoxelDensityNode::TargetPropertyType targetProperty_{TargetPropertyType::Mass};
     // Requested side length of a single voxel (Angstroms)

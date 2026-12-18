@@ -24,7 +24,7 @@ TEST(Water1000EnergyTest, Full)
     ASSERT_EQ(testGraph.fetchHead()->versionIndex(), 0);
 
     // Get the configuration and create an energy kernel
-    auto cfg = testGraph.fetchHead()->getOutputValue<Configuration *>("Configuration");
+    auto cfg = testGraph.fetchHead()->getOutputValue<ConfigurationNode *>("Configuration");
     auto kernel = testGraph.createEnergyKernel(cfg);
 
     // Check consistency between production and test energies
@@ -58,7 +58,7 @@ TEST(Water1000ForceTest, Full)
     ASSERT_EQ(testGraph.fetchHead()->versionIndex(), 0);
 
     // Get the configuration and create a force kernel
-    auto cfg = testGraph.fetchHead()->getOutputValue<Configuration *>("Configuration");
+    auto cfg = testGraph.fetchHead()->getOutputValue<ConfigurationNode *>("Configuration");
     auto kernel = testGraph.createForceKernel(cfg);
 
     // Check consistency between production and test forces
@@ -88,7 +88,7 @@ TEST(Water1000ForceTest, Intra)
     ASSERT_EQ(testGraph.fetchHead()->versionIndex(), 0);
 
     // Get the configuration and create a force kernel
-    auto cfg = testGraph.fetchHead()->getOutputValue<Configuration *>("Configuration");
+    auto cfg = testGraph.fetchHead()->getOutputValue<ConfigurationNode *>("Configuration");
     auto kernel = testGraph.createForceKernel(cfg);
 
     // Check consistency between production and test forces
@@ -126,7 +126,7 @@ TEST(Water1000EnergyTest, ShortRangeOnly)
     ASSERT_EQ(testGraph.fetchHead()->versionIndex(), 0);
 
     // Get the configuration and create an energy kernel
-    auto cfg = testGraph.fetchHead()->getOutputValue<Configuration *>("Configuration");
+    auto cfg = testGraph.fetchHead()->getOutputValue<ConfigurationNode *>("Configuration");
     auto kernel = testGraph.createEnergyKernel(cfg);
 
     // Check consistency between production and test energies
@@ -164,7 +164,7 @@ TEST(Water1000ForceTest, ShortRangeOnly)
     ASSERT_EQ(testGraph.fetchHead()->versionIndex(), 0);
 
     // Get the configuration and create a force kernel
-    auto cfg = testGraph.fetchHead()->getOutputValue<Configuration *>("Configuration");
+    auto cfg = testGraph.fetchHead()->getOutputValue<ConfigurationNode *>("Configuration");
     auto kernel = testGraph.createForceKernel(cfg);
 
     // Check consistency between production and test forces
@@ -199,7 +199,7 @@ TEST(Water1000EnergyTest, ShiftedCoulombOnly)
     ASSERT_EQ(testGraph.fetchHead()->versionIndex(), 0);
 
     // Get the configuration and create an energy kernel
-    auto cfg = testGraph.fetchHead()->getOutputValue<Configuration *>("Configuration");
+    auto cfg = testGraph.fetchHead()->getOutputValue<ConfigurationNode *>("Configuration");
     auto kernel = testGraph.createEnergyKernel(cfg);
 
     // Check consistency between production and test energies
@@ -234,7 +234,7 @@ TEST(Water1000ForceTest, CoulombOnly)
     ASSERT_EQ(testGraph.fetchHead()->versionIndex(), 0);
 
     // Get the configuration and create a force kernel
-    auto cfg = testGraph.fetchHead()->getOutputValue<Configuration *>("Configuration");
+    auto cfg = testGraph.fetchHead()->getOutputValue<ConfigurationNode *>("Configuration");
     auto kernel = testGraph.createForceKernel(cfg);
 
     // Check consistency between production and test forces
@@ -271,7 +271,7 @@ TEST(Water1000ForceTest, ShiftedCoulombOnly)
     ASSERT_EQ(testGraph.fetchHead()->versionIndex(), 0);
 
     // Get the configuration and create a force kernel
-    auto cfg = testGraph.fetchHead()->getOutputValue<Configuration *>("Configuration");
+    auto cfg = testGraph.fetchHead()->getOutputValue<ConfigurationNode *>("Configuration");
     auto kernel = testGraph.createForceKernel(cfg);
 
     // Check consistency between production and test forces
@@ -311,7 +311,7 @@ TEST(Water1000EnergyTest, Override)
     ASSERT_EQ(testGraph.fetchHead()->versionIndex(), 0);
 
     // Get the configuration and create an energy kernel
-    auto cfg = testGraph.fetchHead()->getOutputValue<Configuration *>("Configuration");
+    auto cfg = testGraph.fetchHead()->getOutputValue<ConfigurationNode *>("Configuration");
     auto kernel = testGraph.createEnergyKernel(cfg);
 
     // Check consistency between production and test energies
@@ -351,7 +351,7 @@ TEST(Water1000ForceTest, Overrides)
     ASSERT_EQ(testGraph.fetchHead()->versionIndex(), 0);
 
     // Get the configuration and create a force kernel
-    auto cfg = testGraph.fetchHead()->getOutputValue<Configuration *>("Configuration");
+    auto cfg = testGraph.fetchHead()->getOutputValue<ConfigurationNode *>("Configuration");
     auto kernel = testGraph.createForceKernel(cfg);
 
     // Check consistency between production and test forces

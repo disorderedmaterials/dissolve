@@ -15,7 +15,7 @@
 #include <vector>
 
 // Forward Declarations
-class Configuration;
+class ConfigurationNode;
 class Site;
 class SpeciesBaseNode;
 class SpeciesAtom;
@@ -197,5 +197,5 @@ void get(SpeciesSite::SiteType &siteType, const SerialisedValueRef &origin);
 } // namespace Serialiser
 template <> struct Context<const SpeciesSite *>
 {
-    using type = Configuration *;
+    using type = ConfigurationNode *;
 };

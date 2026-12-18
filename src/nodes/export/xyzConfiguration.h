@@ -8,7 +8,7 @@
 #include <sstream>
 
 // Forward Declarations
-class Configuration;
+class ConfigurationNode;
 
 class ExportXYZConfigurationNode : public Node
 {
@@ -34,7 +34,7 @@ class ExportXYZConfigurationNode : public Node
     // Whether to tag (suffix) the filename with the current iteration index
     bool tagWithIteration_{false};
     // Target configuration
-    Configuration *configuration_{nullptr};
+    ConfigurationNode *configuration_{nullptr};
     // Iteration count
     int iteration_{1};
 
@@ -47,5 +47,5 @@ class ExportXYZConfigurationNode : public Node
 
     public:
     // Export the specified configuration
-    static void exportConfiguration(const Configuration *cfg, std::string filePath);
+    static void exportConfiguration(const ConfigurationNode *cfg, std::string filePath);
 };

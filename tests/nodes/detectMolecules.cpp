@@ -2,16 +2,16 @@
 // Copyright (c) 2026 Team Dissolve and contributors
 
 #include "nodes/structure/detectMolecules.h"
-#include "classes/configuration.h"
 #include "nodes/import/xyzStructure.h"
 #include "nodes/structure/calculateBonding.h"
+#include "nodes/structure/configuration.h"
 #include "tests/testGraph.h"
 #include <gtest/gtest.h>
 #include <string>
 
 namespace UnitTest
 {
-testing::AssertionResult compareContents(const Structure &structure, const Configuration *configuration, bool fold = true)
+testing::AssertionResult compareContents(const Structure &structure, const ConfigurationNode *configuration, bool fold = true)
 {
     for (const auto &structureAtom : structure.atoms())
     {
@@ -80,6 +80,6 @@ TEST(DetectMoleculesNodeTest, Water33Unordered)
 
     // Check consistency between the original XYZ structure and the reconstructed configuration
     ASSERT_TRUE(compareContents(importXYZStructureNode->getOutputValue<Structure>("Structure"),
-                                instantiateNode->getOutputValue<Configuration *>("Configuration")));
+                                instantiateNode->getOutputValue<ConfigurationNode *>("Configuration")));
 }
 } // namespace UnitTest

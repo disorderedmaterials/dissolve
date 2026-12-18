@@ -4,15 +4,15 @@
 #include "kernels/energy.h"
 #include "classes/box.h"
 #include "classes/cell.h"
-#include "classes/configuration.h"
 #include "classes/configurationAtom.h"
 #include "classes/molecule.h"
 #include "classes/potentialMap.h"
+#include "nodes/structure/configuration.h"
 #include "nodes/structure/speciesBase.h"
 #include "templates/algorithms.h"
 #include <numeric>
 
-EnergyKernel::EnergyKernel(const Configuration *cfg, const PotentialMap &potentialMap)
+EnergyKernel::EnergyKernel(const ConfigurationNode *cfg, const PotentialMap &potentialMap)
     : GeometryKernel(cfg->box(), potentialMap), configuration_(cfg)
 {
 }

@@ -10,7 +10,7 @@
 #include "nodes/node.h"
 
 // Forward Declarations
-class Configuration;
+class ConfigurationNode;
 
 class DAngleNode : public Node
 {
@@ -32,7 +32,7 @@ class DAngleNode : public Node
      */
     private:
     // Target configuration
-    Configuration *configuration_{nullptr};
+    ConfigurationNode *configuration_{nullptr};
     // Whether to exclude correlations between B and C sites on the same molecule
     bool excludeSameMolecule_{false};
     // Range (min, max, binwidth) of B-C distance axis

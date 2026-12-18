@@ -2,8 +2,8 @@
 // Copyright (c) 2026 Team Dissolve and contributors
 
 #include "nodes/export/xyzConfiguration.h"
-#include "classes/configuration.h"
 #include "nodes/constants.h"
+#include "nodes/structure/configuration.h"
 #include <fstream>
 
 ExportXYZConfigurationNode::ExportXYZConfigurationNode(Graph *parentGraph) : Node(parentGraph)
@@ -54,7 +54,7 @@ NodeConstants::ProcessResult ExportXYZConfigurationNode::process()
 }
 
 // Export the specified configuration
-void ExportXYZConfigurationNode::exportConfiguration(const Configuration *cfg, std::string filePath)
+void ExportXYZConfigurationNode::exportConfiguration(const ConfigurationNode *cfg, std::string filePath)
 {
     std::ofstream outfile(filePath);
     std::ostream_iterator<char> out(outfile);

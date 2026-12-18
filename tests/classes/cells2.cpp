@@ -2,9 +2,9 @@
 // Copyright (c) 2026 Team Dissolve and contributors
 
 #include "classes/atomType.h"
-#include "classes/configuration.h"
 #include "classes/pairPotential.h"
 #include "math/mathFunc.h"
+#include "nodes/structure/configuration.h"
 #include "nodes/structure/species.h"
 #include <gtest/gtest.h>
 
@@ -13,7 +13,7 @@ namespace UnitTest
 class CellsPBCTest : public ::testing::Test
 {
     public:
-    CellsPBCTest() : probe_{nullptr}
+    CellsPBCTest() : probe_{nullptr}, configuration_{nullptr}
     {
         PairPotential::setRange(9.0);
         PairPotential::setChargeSource(PairPotential::ChargeSource::AtomTypes);
@@ -25,7 +25,7 @@ class CellsPBCTest : public ::testing::Test
 
     protected:
     SpeciesNode probe_;
-    Configuration configuration_;
+    ConfigurationNode configuration_;
 
     protected:
     void createConfiguration(const Vector3 &lengths, const Vector3 &angles, const Vector3 &origin, int nMolecules = 1000)

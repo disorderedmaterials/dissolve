@@ -3,11 +3,11 @@
 
 #include "nodes/evolution/atomicMC.h"
 #include "base/timer.h"
-#include "classes/configuration.h"
 #include "kernels/energy.h"
 #include "math/mathFunc.h"
 #include "math/mc.h"
 #include "nodes/dissolve.h"
+#include "nodes/structure/configuration.h"
 
 AtomicMCNode::AtomicMCNode(Graph *parentGraph) : Node(parentGraph)
 {
