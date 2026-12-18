@@ -145,7 +145,7 @@ template <class Functions> class InteractionPotential
                            [&](const auto &value) { return std::format("{}={}", Functions::parameter(form(), id++), value); });
     }
 };
-#include <iostream>
+
 // TOML Conversion
 namespace Serialiser
 {
