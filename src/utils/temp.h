@@ -12,14 +12,13 @@
 
 namespace Utils
 {
-class TempObject
+class TempDir
 {
     public:
     // Create a temp object.
     //
     // This creates a temporary directory at a given path
-    TempObject(const std::filesystem::path &root, std::string dir, bool persist = false)
-        : tempPath_(root / dir), persist_(persist)
+    TempDir(const std::filesystem::path &root, std::string dir, bool persist = false) : tempPath_(root / dir), persist_(persist)
     {
         if (dir.empty())
         {
@@ -39,7 +38,7 @@ class TempObject
     // At minimum this creates a temp path. If a dir name is provided,
     // then a new subdirectory will be created with that name at the location of temp path, and
     // the objects own path method will return this.
-    TempObject(std::optional<std::string> dir = {}, bool persist = false)
+    TempDir(std::optional<std::string> dir = {}, bool persist = false)
         : persist_(persist), tempPath_(std::filesystem::temp_directory_path())
     {
         if (!dir)
@@ -59,7 +58,7 @@ class TempObject
         tempPath_ = dirPath;
         ownsContent_ = true;
     }
-    virtual ~TempObject()
+    virtual ~TempDir()
     {
         if (canAutoRemove())
             std::filesystem::remove_all(tempPath_);
@@ -91,7 +90,7 @@ class TempObject
     bool canAutoRemove() const { return !persist_ && ownsContent_; };
 };
 
-class TempFile : public TempObject
+class TempFile : public TempDir
 {
     public:
     // Create a temp file.
@@ -99,9 +98,9 @@ class TempFile : public TempObject
     // If the name is not given, then a random name will be chosen.
     // Adding a second parameter of `False` will cause the file to
     // persist, which may be useful while debugging.
-    TempFile(std::optional<std::string> name = {}, bool deleteFile = true) : TempObject({}, !deleteFile)
+    TempFile(std::optional<std::string> name = {}, bool deleteFile = true) : TempDir({}, !deleteFile)
     {
-        filePath_ = TempObject::operator std::filesystem::path();
+        filePath_ = TempDir::operator std::filesystem::path();
         filePath_ /= name ? *name : randomName() + ".dissolve.tmp";
     }
     ~TempFile() override

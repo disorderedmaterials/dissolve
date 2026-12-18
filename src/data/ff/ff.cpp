@@ -24,6 +24,9 @@ Forcefield::Forcefield(std::vector<ForcefieldAtomType> &atoms, std::vector<Force
 {
 }
 
+// Set up / create all forcefield terms
+bool Forcefield::setUp() { return true; }
+
 // Prepare forcefield for use
 bool Forcefield::prepare()
 {
@@ -36,6 +39,18 @@ bool Forcefield::prepare()
 
     return true;
 }
+
+// Return name of Forcefield
+std::string_view Forcefield::name() const { return ""; }
+
+// Return description of Forcefield
+std::string_view Forcefield::description() const { return ""; }
+
+// Return formatted publication references
+std::string_view Forcefield::publicationReferences() const { return ""; }
+
+// Return short-range interaction style for AtomTypes
+ShortRangeFunctions::Form Forcefield::shortRangeForm() const { return ShortRangeFunctions::Form::Undefined; };
 
 /*
  * Atom Type Data

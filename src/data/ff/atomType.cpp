@@ -116,3 +116,17 @@ double ForcefieldAtomType::parameter(int index) const { return parameters_[index
 
 // Return atomic charge
 double ForcefieldAtomType::charge() const { return charge_; }
+
+// Assignment
+ForcefieldAtomType &ForcefieldAtomType::operator=(const ForcefieldAtomType &other)
+{
+    Z_ = other.Z_;
+    index_ = other.index_;
+    name_ = other.name_;
+    neta_.setDefinitionString(other.neta_.definitionString());
+    description_ = other.description_;
+    equivalentName_ = other.equivalentName_;
+    parameters_ = other.parameters_;
+    charge_ = other.charge_;
+    return *this;
+}

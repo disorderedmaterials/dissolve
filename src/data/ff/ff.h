@@ -40,7 +40,7 @@ class Forcefield
      */
     protected:
     // Set up / create all forcefield terms
-    virtual bool setUp() = 0;
+    virtual bool setUp();
 
     public:
     // Prepare forcefield for use
@@ -51,11 +51,13 @@ class Forcefield
      */
     public:
     // Return name of Forcefield
-    virtual std::string_view name() const = 0;
+    virtual std::string_view name() const;
     // Return description of Forcefield
-    virtual std::string_view description() const = 0;
+    virtual std::string_view description() const;
+    // Return formatted publication references
+    virtual std::string_view publicationReferences() const;
     // Return short-range interaction style for AtomTypes
-    virtual ShortRangeFunctions::Form shortRangeForm() const = 0;
+    virtual ShortRangeFunctions::Form shortRangeForm() const;
 
     /*
      * Atom Type Data

@@ -83,4 +83,11 @@ class ForcefieldAtomType
     double parameter(int index) const;
     // Return atomic charge
     double charge() const;
+
+    /*
+     * Operators
+     */
+    public:
+    // Assignment
+    ForcefieldAtomType &operator=(const ForcefieldAtomType &other);
 };
