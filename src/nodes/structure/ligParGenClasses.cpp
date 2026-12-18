@@ -101,10 +101,12 @@ bool LigParGenParser::setForcefield()
     if (!dir_->childExists(xmlName))
         throw std::runtime_error(std::format("LigParGen output file '{}' does not exist.\n", xmlName));
 
+    const std::string xmlPathStr = (dir_->operator std::filesystem::path() / xmlName).string();
     auto xmlFilePath = (dir_->operator std::filesystem::path() / xmlName).c_str();
 
     doc.load_file(xmlFilePath);
     tree.resetXml();
+    tree.setName("MOL");
     tree.readFile(doc.root());
     ff_ = tree.toForcefield();
 

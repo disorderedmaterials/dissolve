@@ -53,6 +53,8 @@ class MockLigParGen
             lpgSource.open(path);
         auto xyzSourcePath = std::filesystem::absolute("xyz/ligParGen/" + testMol_ + ".tinker.xyz");
         auto xyzDestPath = "std::string(argv[argc - 1]) + \"/MOL.tinker.xyz";
+        auto xmlSourcePath = std::filesystem::absolute("xml/ligParGen/" + testMol_ + ".openmm.xml");
+        auto xmlDestPath = "std::string(argv[argc - 1]) + \"/MOL.openmm.xml";
         lpgSource << "#include <iostream>\n"
                   << "#include <filesystem>\n"
                   << "int main(int argc, char *argv[])\n"
@@ -61,10 +63,15 @@ class MockLigParGen
                   << "  std::cout << \"Argument \" << i << \": \" << std::string(argv[i]) << std::endl;\n"
                   << "if (std::string(argv[argc-1]) == \"--version\") { return 0; }\n"
                   << "auto xyzSourcePath = " << xyzSourcePath << ";\n"
-                  << "std::cout << \"Copying LigParGen output from \" << xyzSourcePath << \" to location \" << "
+                  << "std::cout << \"Copying LigParGen output tinker.xyz from \" << xyzSourcePath << \" to location \" << "
                      "std::string(argv[argc - 1]) << std::endl;\n"
                   << "if (!std::filesystem::exists(" << xyzDestPath << "\"))\n"
                   << "  std::filesystem::copy(xyzSourcePath, " << xyzDestPath << "\");\n"
+                  << "auto xmlSourcePath = " << xmlSourcePath << ";\n"
+                  << "std::cout << \"Copying LigParGen output openmm.xml from \" << xmlSourcePath << \" to location \" << "
+                     "std::string(argv[argc - 1]) << std::endl;\n"
+                  << "if (!std::filesystem::exists(" << xmlDestPath << "\"))\n"
+                  << "  std::filesystem::copy(xmlSourcePath, " << xmlDestPath << "\");\n"
                   << "return 0;\n"
                   << "}\n";
         lpgSource.close();
@@ -114,6 +121,7 @@ TEST(LigParGenNodeTest, BasicOutput)
     ASSERT_TRUE(parsedStructure.nAtoms() == 24);
 
     // Run a second time to check that the output dir with contant name is properly cleaned up afterwards
+    lpgNode->setUpdateRequired();
     ASSERT_FALSE(lpgNode->run() == NodeConstants::ProcessResult::Failed);
 }
 } // namespace UnitTest
