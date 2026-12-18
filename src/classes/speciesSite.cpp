@@ -575,15 +575,4 @@ void SpeciesSite::deserialise(const SerialisedValue &origin)
     generateInstances();
 }
 
-// TOML Conversion
-namespace Serialiser
-{
-void put(SpeciesSite::SiteType siteType, std::string tag, SerialisedValue &destination)
-{
-    destination[tag] = SpeciesSite::siteTypes().keyword(siteType).data();
-}
-void get(SpeciesSite::SiteType &siteType, const SerialisedValueRef &origin)
-{
-    siteType = SpeciesSite::siteTypes().enumeration(Serialiser::extracted<std::string>(origin.node()));
-}
-} // namespace Serialiser
+EnumOptions<SpeciesSite::SiteType> getEnumOptions(SpeciesSite::SiteType) { return SpeciesSite::siteTypes(); }
