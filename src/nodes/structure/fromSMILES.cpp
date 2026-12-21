@@ -23,7 +23,7 @@ FromSMILESNode::FromSMILESNode(Graph *parentGraph) : parser_(structure_, ff_)
  */
 
 // Return type of the node
-std::string_view FromSMILESNode::type() const { return "LigParGen"; }
+std::string_view FromSMILESNode::type() const { return "FromSMILES"; }
 
 // Return short summary of the node's purpose
 std::string_view FromSMILESNode::summary() const
