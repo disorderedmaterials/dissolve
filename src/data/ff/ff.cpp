@@ -178,6 +178,9 @@ OptionalReferenceWrapper<const ForcefieldAtomType> Forcefield::atomTypeById(int 
     return {};
 }
 
+// Return the number of atom types
+int Forcefield::nAtomTypes() const { return atomTypes_.size(); }
+
 /*
  * Intramolecular Term Data
  */

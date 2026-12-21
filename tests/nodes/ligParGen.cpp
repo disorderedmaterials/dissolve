@@ -25,7 +25,7 @@ class MockLigParGen
         std::filesystem::create_directory(binDir);
         compileCmd_ = std::format(
             "cmake -S \"{0}\" -B \"{0}\" -DCMAKE_RUNTIME_OUTPUT_DIRECTORY=\"{0}/bin\" && cmake --build \"{0}\"", buildDir);
-        ligParGenPath_ = binDir.string();
+        ligParGenPath_ = binDir.string() + "/Debug";
     }
 
     private:
@@ -105,23 +105,27 @@ TEST(LigParGenNodeTest, BasicOutput)
     // Set up the test graph, using the molecule caffeine as an example
     TestGraph testGraph;
     testGraph.createNode("FromSMILES", "fromSMILES");
-    auto lpgNode = static_cast<FromSMILESNode *>(testGraph.findNode("fromSMILES"));
-    lpgNode->setInput("SMILES", std::string("Cn1cnc2n(C)c(=O)n(C)c(=O)c12"));
+    auto smilesNode = static_cast<FromSMILESNode *>(testGraph.findNode("fromSMILES"));
+    smilesNode->setInput("SMILES", std::string("Cn1cnc2n(C)c(=O)n(C)c(=O)c12"));
 
     // Compile the mock ligpargen executable and run the node
     MockLigParGen mockLigParGen("caffeine");
     ASSERT_TRUE(mockLigParGen.compile());
 
-    lpgNode->setOption("LigParGenPath", mockLigParGen.ligParGenPath());
+    smilesNode->setOption("LigParGenPath", mockLigParGen.ligParGenPath());
 
-    ASSERT_FALSE(lpgNode->run() == NodeConstants::ProcessResult::Failed);
-    const auto parsedStructure = lpgNode->structure();
+    ASSERT_FALSE(smilesNode->run() == NodeConstants::ProcessResult::Failed);
+    const auto parsedStructure = smilesNode->structure();
+    const auto parsedFf = smilesNode->forcefield();
 
     // Check that a structure has been created with the expected number of atoms
-    ASSERT_TRUE(parsedStructure.nAtoms() == 24);
+    ASSERT_EQ(parsedStructure.nAtoms(), 24);
+
+    // Check that a forcefield has been created with the expected number of atom types
+    ASSERT_EQ(parsedFf->nAtomTypes(), 24);
 
     // Run a second time to check that the output dir with contant name is properly cleaned up afterwards
-    lpgNode->setUpdateRequired();
-    ASSERT_FALSE(lpgNode->run() == NodeConstants::ProcessResult::Failed);
+    smilesNode->setUpdateRequired();
+    ASSERT_FALSE(smilesNode->run() == NodeConstants::ProcessResult::Failed);
 }
 } // namespace UnitTest

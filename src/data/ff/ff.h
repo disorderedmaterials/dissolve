@@ -93,6 +93,8 @@ class Forcefield
     virtual OptionalReferenceWrapper<const ForcefieldAtomType> atomTypeByName(std::string_view name) const;
     // Return the ForcefieldAtomType with specified id (if it exists)
     virtual OptionalReferenceWrapper<const ForcefieldAtomType> atomTypeById(int id) const;
+    // Return the number of atom types
+    int nAtomTypes() const;
 
     /*
      * Intramolecular Term Data

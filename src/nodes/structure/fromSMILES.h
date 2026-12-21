@@ -47,6 +47,8 @@ class FromSMILESNode : public Node
     public:
     // Return the node's contained structure
     const Structure &structure() const;
+    // Return the node's contained forcefield
+    const std::shared_ptr<Forcefield> &forcefield() const;
 
     /*
      * Processing

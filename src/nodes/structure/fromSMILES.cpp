@@ -34,6 +34,9 @@ std::string_view FromSMILESNode::summary() const
 // Return the node's contained structure
 const Structure &FromSMILESNode::structure() const { return structure_; }
 
+// Return the node's contained forcefield
+const std::shared_ptr<Forcefield> &FromSMILESNode::forcefield() const { return ff_; }
+
 /*
  * Processing
  */

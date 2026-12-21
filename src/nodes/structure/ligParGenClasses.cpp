@@ -104,7 +104,7 @@ bool LigParGenParser::setForcefield()
     const std::string xmlPathStr = (dir_->operator std::filesystem::path() / xmlName).string();
     auto xmlFilePath = (dir_->operator std::filesystem::path() / xmlName).c_str();
 
-    doc.load_file(xmlFilePath);
+    doc.load_file(xmlPathStr.c_str());
     tree.resetXml();
     tree.setName("MOL");
     tree.readFile(doc.root());
@@ -204,6 +204,8 @@ std::vector<ForcefieldAngleTerm> XmlAngles::toVector()
 
 void XmlAngles::clear() { angles_.clear(); }
 
+int XmlAngles::size() const { return angles_.size(); }
+
 // XML atoms
 
 XmlAtoms::XmlAtoms() {}
@@ -227,6 +229,8 @@ void XmlAtoms::readFile(const pugi::xml_node &root)
 }
 
 void XmlAtoms::clear() { atoms_.clear(); }
+
+int XmlAtoms::size() const { return atoms_.size(); }
 
 std::vector<ForcefieldAtomType> XmlAtoms::toVector()
 {
@@ -268,6 +272,8 @@ std::vector<ForcefieldBondTerm> XmlBonds::toVector()
 }
 
 void XmlBonds::clear() { bonds_.clear(); }
+
+int XmlBonds::size() const { return bonds_.size(); }
 
 // XML impropers
 
@@ -316,6 +322,8 @@ std::vector<ForcefieldImproperTerm> XmlImpropers::toVector()
 
 void XmlImpropers::clear() { impropers_.clear(); }
 
+int XmlImpropers::size() const { return impropers_.size(); }
+
 // XML torsions
 
 XmlTorsions::XmlTorsions() {}
@@ -363,6 +371,8 @@ std::vector<ForcefieldTorsionTerm> XmlTorsions::toVector()
 
 void XmlTorsions::clear() { torsions_.clear(); }
 
+int XmlTorsions::size() const { return torsions_.size(); }
+
 // XML tree
 
 XmlTreeIndex::XmlTreeIndex(int row, int column, pugi::xml_node node) : row_(row), column_(column), node_(node) {}
@@ -378,6 +388,21 @@ void XmlTree::readFile(const pugi::xml_node &root)
     torsions_.readFile(root);
     impropers_.readFile(root);
 }
+
+// Atoms
+const XmlAtoms &XmlTree::atoms() const { return atoms_; }
+
+// Bonds
+const XmlBonds &XmlTree::bonds() const { return bonds_; }
+
+// Angles
+const XmlAngles &XmlTree::angles() const { return angles_; }
+
+// Torsions
+const XmlTorsions &XmlTree::torsions() const { return torsions_; }
+
+// Impropers
+const XmlImpropers &XmlTree::impropers() const { return impropers_; }
 
 std::shared_ptr<Forcefield_XML> XmlTree::toForcefield()
 {
