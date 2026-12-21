@@ -40,8 +40,6 @@ class LigParGenParser
     Structure &structure_;
     // Reference to the forcefield object that will be written to
     std::shared_ptr<Forcefield> &ff_;
-    // Path to LigParGen executable
-    // const std::string &ligParGenPath_;
     // Set of existing lpg output directory names
     inline static std::set<std::string> lpgOutputDirs_;
     // Output directory for this node
