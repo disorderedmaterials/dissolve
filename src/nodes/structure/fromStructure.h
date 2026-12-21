@@ -1,0 +1,57 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (c) 2026 Team Dissolve and contributors
+
+#pragma once
+
+#include "base/applicative.h"
+#include "base/enumOptions.h"
+#include "math/vector3.h"
+#include "nodes/node.h"
+#include "nodes/structure/ligParGenParser.h"
+#include "utils/temp.h"
+#include <filesystem>
+#include <memory>
+
+class FromStructureNode : public Node
+{
+    public:
+    FromStructureNode(Graph *parentGraph);
+    ~FromStructureNode() override = default;
+
+    /*
+     * Definition
+     */
+    public:
+    // Return type of the node
+    std::string_view type() const override;
+    // Return short summary of the node's purpose
+    std::string_view summary() const override;
+
+    /*
+     * Data
+     */
+    private:
+    // Input structure
+    Structure inputStructure_;
+    // Output structure
+    Structure outputStructure_;
+    // Forcefield
+    Forcefield ff_;
+    // Charge model to be used by LigParGen
+    LigParGenParser::ChargeModel chargeModel_{LigParGenParser::CM1A_LBCC};
+    // Path to LibParGen executable
+    std::string ligParGenPath_;
+
+    public:
+    // Return the node's contained structure
+    const Structure &structure() const;
+    // Return the node's contained forcefield
+    const Forcefield &forcefield() const;
+
+    /*
+     * Processing
+     */
+    protected:
+    // Perform processing
+    NodeConstants::ProcessResult process() override;
+};
