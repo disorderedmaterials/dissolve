@@ -25,7 +25,10 @@ class MockLigParGen
         std::filesystem::create_directory(binDir);
         compileCmd_ = std::format(
             "cmake -S \"{0}\" -B \"{0}\" -DCMAKE_RUNTIME_OUTPUT_DIRECTORY=\"{0}/bin\" && cmake --build \"{0}\"", buildDir);
-        ligParGenPath_ = binDir.string() + "/Debug";
+        ligParGenPath_ = binDir.string();
+#if _WIN32
+        ligParGenPath_ = ligParGenPath_ + "/Debug";
+#endif
     }
 
     private:
