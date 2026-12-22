@@ -116,7 +116,7 @@ bool LigParGenParser::xmlToForcefield(const pugi::xml_node &root)
         atoms.emplace_back(b.node().attribute("name").as_string(), b.node().attribute("class").as_string(),
                            b.node().attribute("element").as_string(), b.node().attribute("mass").as_double(),
                            nonbonded.node().attribute("charge").as_double(),
-                           // Convert sigma from nm to �
+                           // Convert sigma from nm to Å
                            nonbonded.node().attribute("sigma").as_double() * 10,
                            nonbonded.node().attribute("epsilon").as_double());
     }
@@ -133,9 +133,9 @@ bool LigParGenParser::xmlToForcefield(const pugi::xml_node &root)
     for (auto &b : root.select_nodes("/ForceField/HarmonicBondForce/Bond"))
     {
         bonds.emplace_back(b.node().attribute("class1").as_string(), b.node().attribute("class2").as_string(),
-                           // Convert from nm to �
+                           // Convert from nm to Å
                            b.node().attribute("length").as_double() * 10.0,
-                           // Convert from kJ/mol/nm� to kJ/mol/Ų
+                           // Convert from kJ/mol/nm² to kJ/mol/Å²
                            b.node().attribute("k").as_double() / 100.0);
     }
     std::vector<ForcefieldBondTerm> ffBonds;
@@ -292,13 +292,3 @@ bool LigParGenParser::findExe(std::string root)
 
     return found;
 }
-
-/*
-std::shared_ptr<Forcefield_XML> XmlTree::toForcefield()
-{
-    auto ff = std::make_shared<Forcefield_XML>(name_, atoms_.toVector(), bonds_.toVector(), angles_.toVector(),
-                                               torsions_.toVector(), impropers_.toVector());
-    ff->prepare();
-    return ff;
-}
-*/
