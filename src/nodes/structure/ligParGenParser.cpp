@@ -93,8 +93,6 @@ bool LigParGenParser::xyzToStructure(std::istream &input)
 // Read forcefield from the specified xml document
 bool LigParGenParser::xmlToForcefield(const pugi::xml_node &root)
 {
-    // auto root = doc.root();
-
     // Angles
     std::vector<XmlAngleData> angles;
     for (auto &a : root.select_nodes("/ForceField/HarmonicAngleForce/Angle"))
