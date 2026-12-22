@@ -23,14 +23,6 @@ class LigParGenParser
 {
     using ParsedStructureAtom = std::tuple<std::string, Vector3, int, std::vector<int>>;
 
-    using XmlAngleData = std::tuple<std::string, std::string, std::string, double, double>;
-    using XmlAtomData = std::tuple<std::string, std::string, std::string, double, double, double, double>;
-    using XmlBondData = std::tuple<std::string, std::string, double, double>;
-    using XmlImproperData = std::tuple<std::string, std::string, std::string, std::string, double, double, double, double, int,
-                                       int, int, int, double, double, double, double>;
-    using XmlTorsionData = std::tuple<std::string, std::string, std::string, std::string, double, double, double, double, int,
-                                      int, int, int, double, double, double, double>;
-
     public:
     LigParGenParser(Structure &structure, Forcefield &ff);
     ~LigParGenParser() = default;

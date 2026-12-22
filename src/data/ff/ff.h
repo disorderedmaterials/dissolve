@@ -45,6 +45,8 @@ class Forcefield
     public:
     // Prepare forcefield for use
     bool prepare();
+    // Clear the forcefield
+    void clear();
 
     /*
      * Definition
@@ -70,7 +72,7 @@ class Forcefield
     // Atom type data, grouped by element
     std::map<Elements::Element, std::vector<std::reference_wrapper<const ForcefieldAtomType>>> atomTypesByElement_;
 
-    protected:
+    public:
     // Add short-range parameters
     void addParameters(std::string_view name, const std::string_view parameterString);
     // Add new atom type with specified parameters
@@ -109,7 +111,7 @@ class Forcefield
     // Improper terms of the Forcefield
     std::vector<ForcefieldImproperTerm> improperTerms_;
 
-    protected:
+    public:
     // Add bond term
     void addBondTerm(std::string_view typeI, std::string_view typeJ, BondFunctions::Form form,
                      std::string_view parameterString);

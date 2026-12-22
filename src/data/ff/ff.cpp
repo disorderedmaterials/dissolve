@@ -40,6 +40,16 @@ bool Forcefield::prepare()
     return true;
 }
 
+// Clear the forcefield
+void Forcefield::clear()
+{
+    atomTypes_.clear();
+    bondTerms_.clear();
+    angleTerms_.clear();
+    torsionTerms_.clear();
+    improperTerms_.clear();
+}
+
 // Return name of Forcefield
 std::string_view Forcefield::name() const { return "Undefined"; }
 

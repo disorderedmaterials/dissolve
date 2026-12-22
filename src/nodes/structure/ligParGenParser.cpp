@@ -93,108 +93,52 @@ bool LigParGenParser::xyzToStructure(std::istream &input)
 // Read forcefield from the specified xml document
 bool LigParGenParser::xmlToForcefield(const pugi::xml_node &root)
 {
-    // Angles
-    std::vector<XmlAngleData> angles;
-    for (auto &a : root.select_nodes("/ForceField/HarmonicAngleForce/Angle"))
-    {
-        angles.emplace_back(a.node().attribute("class1").as_string(), a.node().attribute("class2").as_string(),
-                            a.node().attribute("class3").as_string(), a.node().attribute("angle").as_double() * 180 / M_PI,
-                            a.node().attribute("k").as_double());
-    }
-    std::vector<ForcefieldAngleTerm> ffAngles;
-    for (auto &angle : angles)
-        ffAngles.emplace_back(std::get<0>(angle), std::get<1>(angle), std::get<2>(angle), AngleFunctions::Form::Harmonic,
-                              std::format("k={} eq={}", std::get<4>(angle), std::get<3>(angle)));
+    ff_.clear();
 
     // Atoms
-    std::vector<XmlAtomData> atoms;
+    int index = 0;
     for (auto &b : root.select_nodes("/ForceField/AtomTypes/Type"))
     {
         auto nonbonded = root.select_node(
             std::format("/ForceField/NonbondedForce/Atom[@type = '{}']", b.node().attribute("name").as_string()).c_str());
 
-        atoms.emplace_back(b.node().attribute("name").as_string(), b.node().attribute("class").as_string(),
-                           b.node().attribute("element").as_string(), b.node().attribute("mass").as_double(),
-                           nonbonded.node().attribute("charge").as_double(),
-                           // Convert sigma from nm to Å
-                           nonbonded.node().attribute("sigma").as_double() * 10,
-                           nonbonded.node().attribute("epsilon").as_double());
-    }
-    std::vector<ForcefieldAtomType> ffAtoms;
-    int index = 0;
-    for (auto &at : atoms)
-    {
-        std::vector<double> params = {std::get<6>(at), std::get<5>(at)};
-        ffAtoms.emplace_back(Elements::element(std::get<2>(at)), index++, std::get<1>(at), "", "", std::get<4>(at), params);
+        ff_.addAtomType(
+            Elements::element(b.node().attribute("element").as_string()), index++, b.node().attribute("class").as_string(), "",
+            "", nonbonded.node().attribute("charge").as_double(),
+            {// Convert sigma from nm to Å
+             nonbonded.node().attribute("sigma").as_double() * 10, nonbonded.node().attribute("epsilon").as_double()});
     }
 
     // Bonds
-    std::vector<XmlBondData> bonds;
     for (auto &b : root.select_nodes("/ForceField/HarmonicBondForce/Bond"))
     {
-        bonds.emplace_back(b.node().attribute("class1").as_string(), b.node().attribute("class2").as_string(),
-                           // Convert from nm to Å
-                           b.node().attribute("length").as_double() * 10.0,
-                           // Convert from kJ/mol/nm² to kJ/mol/Å²
-                           b.node().attribute("k").as_double() / 100.0);
+        ff_.addBondTerm(b.node().attribute("class1").as_string(), b.node().attribute("class2").as_string(),
+                        BondFunctions::Form::Harmonic,
+                        std::format("k={} eq={}",
+                                    // Convert from nm to Å
+                                    b.node().attribute("k").as_double() / 100.0,
+                                    // Convert from kJ/mol/nm² to kJ/mol/Å²
+                                    b.node().attribute("length").as_double() * 10.0));
     }
-    std::vector<ForcefieldBondTerm> ffBonds;
-    for (auto &bond : bonds)
-        ffBonds.emplace_back(std::get<0>(bond), std::get<1>(bond), BondFunctions::Form::Harmonic,
-                             std::format("k={} eq={}", std::get<3>(bond), std::get<2>(bond)));
 
-    // Impropers
-    std::vector<XmlImproperData> impropers;
-    for (auto &i : root.select_nodes("/ForceField/PeriodicTorsionForce/Improper"))
+    // Angles
+    for (auto &a : root.select_nodes("/ForceField/HarmonicAngleForce/Angle"))
     {
-        impropers.emplace_back(i.node().attribute("class1").as_string(), i.node().attribute("class2").as_string(),
-                               i.node().attribute("class3").as_string(), i.node().attribute("class4").as_string(),
-                               i.node().attribute("k1").as_double(), i.node().attribute("k2").as_double(),
-                               i.node().attribute("k3").as_double(), i.node().attribute("k4").as_double(),
-                               i.node().attribute("periodicity1").as_int(), i.node().attribute("periodicity2").as_int(),
-                               i.node().attribute("periodicity3").as_int(), i.node().attribute("periodicity4").as_int(),
-                               i.node().attribute("phase1").as_double(), i.node().attribute("phase2").as_double(),
-                               i.node().attribute("phase3").as_double(), i.node().attribute("phase4").as_double());
-    }
-    std::vector<ForcefieldImproperTerm> ffImpropers;
-    for (auto &improper : impropers)
-    {
-        std::vector<double> ks({std::get<4>(improper), std::get<5>(improper), std::get<6>(improper), std::get<7>(improper)}),
-            phases({std::get<12>(improper), std::get<13>(improper), std::get<14>(improper), std::get<15>(improper)});
-        std::vector<int> ns({std::get<8>(improper), std::get<9>(improper), std::get<10>(improper), std::get<11>(improper)});
-
-        std::string paramString;
-        auto index = 0;
-        for (auto n : ns)
-        {
-            paramString += std::format("k{}={} ", n, (phases[index] > 3.14 && phases[index] < 3.15 ? -1 : 1) * ks[index]);
-
-            ++index;
-        }
-
-        ffImpropers.emplace_back(std::get<0>(improper), std::get<1>(improper), std::get<2>(improper), std::get<3>(improper),
-                                 TorsionFunctions::Form::CosN, paramString);
+        ff_.addAngleTerm(a.node().attribute("class1").as_string(), a.node().attribute("class2").as_string(),
+                         a.node().attribute("class3").as_string(), AngleFunctions::Form::Harmonic,
+                         std::format("k={} eq={}", a.node().attribute("k").as_double(),
+                                     a.node().attribute("angle").as_double() * 180 / M_PI));
     }
 
     // Torsions
-    std::vector<XmlTorsionData> torsions;
     for (auto &t : root.select_nodes("/ForceField/PeriodicTorsionForce/Proper"))
     {
-        torsions.emplace_back(t.node().attribute("class1").as_string(), t.node().attribute("class2").as_string(),
-                              t.node().attribute("class3").as_string(), t.node().attribute("class4").as_string(),
-                              t.node().attribute("k1").as_double(), t.node().attribute("k2").as_double(),
-                              t.node().attribute("k3").as_double(), t.node().attribute("k4").as_double(),
-                              t.node().attribute("periodicity1").as_int(), t.node().attribute("periodicity2").as_int(),
-                              t.node().attribute("periodicity3").as_int(), t.node().attribute("periodicity4").as_int(),
-                              t.node().attribute("phase1").as_double(), t.node().attribute("phase2").as_double(),
-                              t.node().attribute("phase3").as_double(), t.node().attribute("phase4").as_double());
-    }
-    std::vector<ForcefieldTorsionTerm> ffTorsions;
-    for (auto &torsion : torsions)
-    {
-        std::vector<double> ks({std::get<4>(torsion), std::get<5>(torsion), std::get<6>(torsion), std::get<7>(torsion)}),
-            phases({std::get<12>(torsion), std::get<13>(torsion), std::get<14>(torsion), std::get<15>(torsion)});
-        std::vector<int> ns({std::get<8>(torsion), std::get<9>(torsion), std::get<10>(torsion), std::get<11>(torsion)});
+        std::vector<double> ks({t.node().attribute("k1").as_double(), t.node().attribute("k2").as_double(),
+                                t.node().attribute("k3").as_double(), t.node().attribute("k4").as_double()}),
+            phases({t.node().attribute("phase1").as_double(), t.node().attribute("phase2").as_double(),
+                    t.node().attribute("phase3").as_double(), t.node().attribute("phase4").as_double()});
+        std::vector<int> ns({t.node().attribute("periodicity1").as_int(), t.node().attribute("periodicity2").as_int(),
+                             t.node().attribute("periodicity3").as_int(), t.node().attribute("periodicity4").as_int()});
 
         std::string paramString;
         auto index = 0;
@@ -205,10 +149,35 @@ bool LigParGenParser::xmlToForcefield(const pugi::xml_node &root)
             ++index;
         }
 
-        ffTorsions.emplace_back(std::get<0>(torsion), std::get<1>(torsion), std::get<2>(torsion), std::get<3>(torsion),
-                                TorsionFunctions::Form::CosN, paramString);
+        ff_.addTorsionTerm(t.node().attribute("class1").as_string(), t.node().attribute("class2").as_string(),
+                           t.node().attribute("class3").as_string(), t.node().attribute("class4").as_string(),
+                           TorsionFunctions::Form::CosN, paramString);
     }
-    ff_ = Forcefield{ffAtoms, ffBonds, ffAngles, ffTorsions, ffImpropers};
+
+    // Impropers
+    for (auto &i : root.select_nodes("/ForceField/PeriodicTorsionForce/Improper"))
+    {
+        std::vector<double> ks({i.node().attribute("k1").as_double(), i.node().attribute("k2").as_double(),
+                                i.node().attribute("k3").as_double(), i.node().attribute("k4").as_double()}),
+            phases({i.node().attribute("phase1").as_double(), i.node().attribute("phase2").as_double(),
+                    i.node().attribute("phase3").as_double(), i.node().attribute("phase4").as_double()});
+        std::vector<int> ns({i.node().attribute("periodicity1").as_int(), i.node().attribute("periodicity2").as_int(),
+                             i.node().attribute("periodicity3").as_int(), i.node().attribute("periodicity4").as_int()});
+
+        std::string paramString;
+        auto index = 0;
+        for (auto n : ns)
+        {
+            paramString += std::format("k{}={} ", n, (phases[index] > 3.14 && phases[index] < 3.15 ? -1 : 1) * ks[index]);
+
+            ++index;
+        }
+
+        ff_.addImproperTerm(i.node().attribute("class1").as_string(), i.node().attribute("class2").as_string(),
+                            i.node().attribute("class3").as_string(), i.node().attribute("class4").as_string(),
+                            TorsionFunctions::Form::CosN, paramString);
+    }
+
     return ff_.prepare();
 }
 
