@@ -41,13 +41,13 @@ bool Forcefield::prepare()
 }
 
 // Return name of Forcefield
-std::string_view Forcefield::name() const { return ""; }
+std::string_view Forcefield::name() const { return "Undefined"; }
 
 // Return description of Forcefield
-std::string_view Forcefield::description() const { return ""; }
+std::string_view Forcefield::description() const { return "Undefined"; }
 
 // Return formatted publication references
-std::string_view Forcefield::publicationReferences() const { return ""; }
+std::string_view Forcefield::publicationReferences() const { return "Undefined"; }
 
 // Return short-range interaction style for AtomTypes
 ShortRangeFunctions::Form Forcefield::shortRangeForm() const { return ShortRangeFunctions::Form::Undefined; };
