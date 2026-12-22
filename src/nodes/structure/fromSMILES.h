@@ -36,7 +36,7 @@ class FromSMILESNode : public Node
     // Structure
     Structure structure_;
     // Forcefield
-    std::shared_ptr<Forcefield> ff_{std::make_shared<Forcefield>()};
+    Forcefield ff_;
     // Charge model to be used by LigParGen
     LigParGenParser::ChargeModel chargeModel_{LigParGenParser::CM1A_LBCC};
     // LigParGen parser object
@@ -48,7 +48,7 @@ class FromSMILESNode : public Node
     // Return the node's contained structure
     const Structure &structure() const;
     // Return the node's contained forcefield
-    const std::shared_ptr<Forcefield> &forcefield() const;
+    const Forcefield &forcefield() const;
 
     /*
      * Processing

@@ -23,8 +23,16 @@ class LigParGenParser
 {
     using ParsedStructureAtom = std::tuple<std::string, Vector3, int, std::vector<int>>;
 
+    using XmlAngleData = std::tuple<std::string, std::string, std::string, double, double>;
+    using XmlAtomData = std::tuple<std::string, std::string, std::string, double, double, double, double>;
+    using XmlBondData = std::tuple<std::string, std::string, double, double>;
+    using XmlImproperData = std::tuple<std::string, std::string, std::string, std::string, double, double, double, double, int,
+                                       int, int, int, double, double, double, double>;
+    using XmlTorsionData = std::tuple<std::string, std::string, std::string, std::string, double, double, double, double, int,
+                                      int, int, int, double, double, double, double>;
+
     public:
-    LigParGenParser(Structure &structure, std::shared_ptr<Forcefield> &ff);
+    LigParGenParser(Structure &structure, Forcefield &ff);
     ~LigParGenParser() = default;
 
     enum ChargeModel
@@ -39,7 +47,7 @@ class LigParGenParser
     // Reference to the structure object that will be written to
     Structure &structure_;
     // Reference to the forcefield object that will be written to
-    std::shared_ptr<Forcefield> &ff_;
+    Forcefield &ff_;
     // Set of existing lpg output directory names
     inline static std::set<std::string> lpgOutputDirs_;
     // Output directory for this node
@@ -64,6 +72,8 @@ class LigParGenParser
     Parsers::Parser<ParsedStructureAtom> structureAtom();
     // Read structure from the XYZ file
     bool xyzToStructure(std::istream &input);
+    // Read forcefield from the specified xml document
+    bool xmlToForcefield(const pugi::xml_node &root);
     // Set the Structure object
     bool setStructure();
     // Set the Forcefield object
@@ -77,175 +87,3 @@ class LigParGenParser
 };
 
 EnumOptions<LigParGenParser::ChargeModel> getEnumOptions(LigParGenParser::ChargeModel);
-
-// XML angles
-
-using XmlAngleData = std::tuple<std::string, std::string, std::string, double, double>;
-
-class XmlAngles
-{
-    public:
-    XmlAngles();
-
-    private:
-    // Angles
-    std::vector<XmlAngleData> angles_;
-
-    public:
-    // Read from an XML file
-    void readFile(const pugi::xml_node &);
-    // Clear angles
-    void clear();
-    // Return number of parsed angles
-    int size() const;
-    // Return vector of terms
-    std::vector<ForcefieldAngleTerm> toVector();
-};
-
-// XML atoms
-
-using XmlAtomData = std::tuple<std::string, std::string, std::string, double, double, double, double>;
-
-class XmlAtoms
-{
-    public:
-    XmlAtoms();
-
-    private:
-    // Atoms
-    std::vector<XmlAtomData> atoms_;
-
-    public:
-    // Read from an XML file
-    void readFile(const pugi::xml_node &);
-    // Clear atoms
-    void clear();
-    // Return number of parsed atoms
-    int size() const;
-    // Return vector of atom types
-    std::vector<ForcefieldAtomType> toVector();
-};
-
-// XML bonds
-
-using XmlBondData = std::tuple<std::string, std::string, double, double>;
-
-class XmlBonds
-{
-    public:
-    XmlBonds();
-
-    private:
-    // Bonds
-    std::vector<XmlBondData> bonds_;
-
-    public:
-    // Read from an XML file
-    void readFile(const pugi::xml_node &);
-    // Clear bonds
-    void clear();
-    // Return number of parsed bonds
-    int size() const;
-    // Return vector of terms
-    std::vector<ForcefieldBondTerm> toVector();
-};
-
-// XML impropers
-
-using XmlImproperData = std::tuple<std::string, std::string, std::string, std::string, double, double, double, double, int, int,
-                                   int, int, double, double, double, double>;
-
-class XmlImpropers
-{
-    public:
-    XmlImpropers();
-
-    private:
-    // Impropers
-    std::vector<XmlImproperData> impropers_;
-
-    public:
-    // Read from an XML file
-    void readFile(const pugi::xml_node &);
-    // Clear impropers
-    void clear();
-    // Return number of parsed impropers
-    int size() const;
-    // Return vector of terms
-    std::vector<ForcefieldImproperTerm> toVector();
-};
-
-// XML torsions
-
-using XmlTorsionData = std::tuple<std::string, std::string, std::string, std::string, double, double, double, double, int, int,
-                                  int, int, double, double, double, double>;
-
-class XmlTorsions
-{
-    public:
-    XmlTorsions();
-
-    private:
-    // Torsions
-    std::vector<XmlTorsionData> torsions_;
-
-    public:
-    // Read from an XML file
-    void readFile(const pugi::xml_node &);
-    // Clear torsions
-    void clear();
-    // Return number of parsed torsions
-    int size() const;
-    // Return vector of terms
-    std::vector<ForcefieldTorsionTerm> toVector();
-};
-
-// XML tree
-
-class XmlTreeIndex
-{
-    private:
-    int row_, column_;
-    pugi::xml_node node_;
-
-    public:
-    XmlTreeIndex(int row, int column, pugi::xml_node node);
-    XmlTreeIndex() = default;
-};
-
-class XmlTree
-{
-    private:
-    pugi::xml_node root_;
-    XmlTreeIndex rootIndex_;
-    XmlAtoms atoms_;
-    XmlBonds bonds_;
-    XmlAngles angles_;
-    XmlTorsions torsions_;
-    XmlImpropers impropers_;
-    std::string name_;
-
-    public:
-    // Read from an XML file
-    void readFile(const pugi::xml_node &);
-    // Atoms
-    const XmlAtoms &atoms() const;
-    // Bonds
-    const XmlBonds &bonds() const;
-    // Angles
-    const XmlAngles &angles() const;
-    // Torsions
-    const XmlTorsions &torsions() const;
-    // Impropers
-    const XmlImpropers &impropers() const;
-
-    public:
-    XmlTree();
-
-    // Return the parsed forcefield
-    std::shared_ptr<Forcefield_XML> toForcefield();
-    // Set the name of the tree
-    void setName(std::string name);
-    // Reset
-    void resetXml();
-};

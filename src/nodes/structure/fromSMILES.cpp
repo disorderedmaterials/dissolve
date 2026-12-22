@@ -10,7 +10,7 @@ FromSMILESNode::FromSMILESNode(Graph *parentGraph) : parser_(structure_, ff_)
 
     // Outputs
     addOutput("Structure", "Output structure", structure_);
-    addOutput("Forcefield", "Output forcefield", *ff_.get());
+    addOutput("Forcefield", "Output forcefield", ff_);
 
     // Options
     addOption("LigParGenPath", "Path to the directory containing the LigParGen executable", ligParGenPath_);
@@ -35,7 +35,7 @@ std::string_view FromSMILESNode::summary() const
 const Structure &FromSMILESNode::structure() const { return structure_; }
 
 // Return the node's contained forcefield
-const std::shared_ptr<Forcefield> &FromSMILESNode::forcefield() const { return ff_; }
+const Forcefield &FromSMILESNode::forcefield() const { return ff_; }
 
 /*
  * Processing

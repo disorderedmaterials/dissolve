@@ -125,7 +125,7 @@ TEST(LigParGenNodeTest, BasicOutput)
     ASSERT_EQ(parsedStructure.nAtoms(), 24);
 
     // Check that a forcefield has been created with the expected number of atom types
-    ASSERT_EQ(parsedFf->nAtomTypes(), 24);
+    ASSERT_EQ(parsedFf.nAtomTypes(), 24);
 
     // Run a second time to check that the output dir with contant name is properly cleaned up afterwards
     smilesNode->setUpdateRequired();
