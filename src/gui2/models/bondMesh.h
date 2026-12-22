@@ -18,7 +18,7 @@ class BondMesh : public QQuick3DGeometry
 
     private:
     // The configuration which holds our bonds
-    const ConfigurationNode *config_;
+    const ConfigurationNode *configuration_;
     // Mesh vertices as list of x, y, z
     QList<QVector3D> positions_;
     // Vertex colours as RGBA.  Color 0 is black and 1 is white.
