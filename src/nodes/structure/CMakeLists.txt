@@ -16,8 +16,8 @@ add_library(
   insertRandom.h
   instantiate.cpp
   instantiate.h
-  ligParGenClasses.cpp
-  ligParGenClasses.h
+  ligParGenParser.cpp
+  ligParGenParser.h
   replicatedConfiguration.cpp
   replicatedConfiguration.h
   setBox.cpp

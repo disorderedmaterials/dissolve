@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Team Dissolve and contributors
 
 #define _USE_MATH_DEFINES
-#include "nodes/structure/ligParGenClasses.h"
+#include "nodes/structure/ligParGenParser.h"
 #include "base/parserLibrary.h"
 #include "classes/atomType.h"
 #include "data/elements.h"

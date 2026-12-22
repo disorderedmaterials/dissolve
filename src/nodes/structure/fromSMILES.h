@@ -7,7 +7,7 @@
 #include "base/enumOptions.h"
 #include "math/vector3.h"
 #include "nodes/node.h"
-#include "nodes/structure/ligParGenClasses.h"
+#include "nodes/structure/ligParGenParser.h"
 #include "utils/temp.h"
 #include <filesystem>
 #include <memory>
