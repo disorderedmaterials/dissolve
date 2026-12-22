@@ -266,7 +266,7 @@ template <typename DataClass> class Parameter : public ParameterBase, public std
     public:
     Parameter(Node *parent, std::string_view name, std::string_view description, DataClass &value)
         requires(is_instance_of_v<DataClass, std::vector>)
-        : ParameterBase(parent, name, description, std::type_index(typeid(DataClass))), data_(value), default_(value)
+        : ParameterBase(parent, name, description, std::type_index(typeid(DataClass))), data_(value)
     {
     }
     Parameter(Node *parent, std::string_view name, std::string_view description, DataClass &value)
@@ -274,31 +274,30 @@ template <typename DataClass> class Parameter : public ParameterBase, public std
         : ParameterBase(parent, name, description, std::type_index(typeid(DataClass)),
                         [&](const std::map<std::string, const SpeciesBaseNode *> &reachableSpecies)
                         { value.resolve(reachableSpecies); }),
-          data_(value), default_(value)
+          data_(value)
     {
     }
     Parameter(Node *parent, std::string_view name, std::string_view description, std::remove_pointer_t<DataClass> &value)
         requires(std::is_pointer_v<DataClass>)
-        : ParameterBase(parent, name, description, std::type_index(typeid(DataClass))), data_(localPointer_), default_(nullptr),
+        : ParameterBase(parent, name, description, std::type_index(typeid(DataClass))), data_(localPointer_),
           dataGetter_([&]() { return &value; }), dataSetter_([](const DataClass &value) { return false; })
     {
     }
     Parameter(Node *parent, std::string_view name, std::string_view description,
               std::optional<std::remove_pointer_t<DataClass>> &targetData)
         requires(std::is_pointer_v<DataClass>)
-        : ParameterBase(parent, name, description, std::type_index(typeid(DataClass))), data_(localPointer_), default_(nullptr),
+        : ParameterBase(parent, name, description, std::type_index(typeid(DataClass))), data_(localPointer_),
           dataGetter_([&]() { return targetData.has_value() ? &targetData.value() : nullptr; }),
           dataSetter_([](const DataClass &value) { return false; })
     {
     }
     Parameter(Node *parent, std::string_view name, std::string_view description, DataClass &value)
-        : ParameterBase(parent, name, description, std::type_index(typeid(DataClass))), data_(value), default_(value)
+        : ParameterBase(parent, name, description, std::type_index(typeid(DataClass))), data_(value)
     {
     }
     Parameter(Node *parent, std::string_view name, std::string_view description,
               std::shared_ptr<ParameterProxy<DataClass>> &proxy)
-        : ParameterBase(parent, name, description, std::type_index(typeid(DataClass))), data_(proxy->data),
-          default_(proxy->data)
+        : ParameterBase(parent, name, description, std::type_index(typeid(DataClass))), data_(proxy->data)
     {
         // Store the proxy data smart pointer to preserve the lifetime of the data
         proxyData_ = proxy;
@@ -356,8 +355,6 @@ template <typename DataClass> class Parameter : public ParameterBase, public std
     // Setter for target data, defaulting to simple 1-to-1 copy as long as equality fails
     using DataSetter = std::function<void(const DataClass &value)>;
     DataSetter dataSetter_{[&](const DataClass &value) { data_ = value; }};
-    // Initial value
-    const DataClass default_;
     // Parameter proxy data (if a ParameterLink)
     std::shared_ptr<ParameterProxy<DataClass>> proxyData_;
 
