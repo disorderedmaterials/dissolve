@@ -41,23 +41,6 @@ std::string_view InsertRandomNode::type() const { return "InsertRandom"; }
 std::string_view InsertRandomNode::summary() const { return "Insert molecules randomly into a configuration"; }
 
 /*
- * Data
- */
-
-// Return enum option info for BoxScalingType
-EnumOptions<InsertRandomNode::BoxScalingType> InsertRandomNode::boxScalingTypes()
-{
-    return EnumOptions<InsertRandomNode::BoxScalingType>("BoxScalingType",
-                                                         {{InsertRandomNode::BoxScalingType::None, "None"},
-                                                          {InsertRandomNode::BoxScalingType::AddVolume, "AddVolume"},
-                                                          {InsertRandomNode::BoxScalingType::FixedDensity, "FixedDensity"}});
-}
-EnumOptions<InsertRandomNode::BoxScalingType> getEnumOptions(InsertRandomNode::BoxScalingType)
-{
-    return InsertRandomNode::boxScalingTypes();
-}
-
-/*
  * Processing
  */
 
@@ -79,7 +62,7 @@ NodeConstants::ProcessResult InsertRandomNode::process()
 
     // Get scale factors to apply to current configuration
     Vector3 scaleFactors(1.0, 1.0, 1.0);
-    switch (boxScaling_)
+    switch (boxScaling_.value())
     {
         case (InsertRandomNode::BoxScalingType::None):
             message("No scaling will be applied to the current box.\n");

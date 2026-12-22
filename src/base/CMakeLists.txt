@@ -3,6 +3,7 @@ add_library(
   applicative.cpp
   cbor.h
   cbor.cpp
+  enumerated.h
   enumOption.h
   enumOptions.h
   enumOptionsBase.cpp
