@@ -12,6 +12,8 @@ add_library(
   detectMolecules.h
   fromSMILES.cpp
   fromSMILES.h
+  fromStructure.cpp
+  fromStructure.h
   insertRandom.cpp
   insertRandom.h
   instantiate.cpp

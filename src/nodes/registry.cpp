@@ -62,6 +62,7 @@
 #include "nodes/structure/configuration.h"
 #include "nodes/structure/detectMolecules.h"
 #include "nodes/structure/fromSMILES.h"
+#include "nodes/structure/fromStructure.h"
 #include "nodes/structure/insertRandom.h"
 #include "nodes/structure/instantiate.h"
 #include "nodes/structure/replicatedConfiguration.h"
@@ -152,6 +153,7 @@ const std::map<NodeRegistry::Category, ProducerMap> NodeRegistry::categoricalPro
       {"InsertRandom", makeDerivedNode<InsertRandomNode>()},
       {"Instantiate", makeDerivedNode<InstantiateNode>()},
       {"FromSMILES", makeDerivedNode<FromSMILESNode>()},
+      {"FromStructure", makeDerivedNode<FromStructureNode>()},
       {"ReplicatedConfiguration", makeDerivedNode<ReplicatedConfigurationNode>()},
       {"SetBox", makeDerivedNode<SetBoxNode>()},
       {"SetCoordinates", makeDerivedNode<SetCoordinatesNode>()},
