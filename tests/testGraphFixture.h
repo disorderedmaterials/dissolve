@@ -63,6 +63,9 @@ class TestGraphFixture : public testing::Test
     // Go
     void go()
     {
+        // Create a temporary project folder to run in TODO
+        ASSERT_TRUE(testGraph_.createProject("/home/tris/src/dissolve/SDF"));
+
         // Prepare test data
         ASSERT_NO_THROW(prepareTestData());
 
@@ -71,6 +74,10 @@ class TestGraphFixture : public testing::Test
 
         // Construct the graph
         ASSERT_NO_THROW(constructGraph());
+
+        // Save the input file
+        ASSERT_TRUE(testGraph_.saveInputFile());
+
         // Run the graph
         ASSERT_NO_THROW(runGraph());
         // Run the tests

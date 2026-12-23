@@ -37,12 +37,22 @@ class DissolveGraph : public Graph
     /*
      * Data
      */
+    private:
+    // Current project folder location
+    std::filesystem::path projectFolder_;
+
     public:
+    // Create new project folder
+    std::optional<std::string> createProject(const std::filesystem::path &path);
+    // Open existing project
+    bool openProject(const std::filesystem::path &path);
+    // Save input file
+    bool saveInputFile(bool isAutoSave = false) const;
     // Return the DissolveGraph pointer
     DissolveGraph *dissolveGraph() override;
 
     /*
-     * Files
+     * OLD BEGINS HERE
      */
     private:
     // Current input file
@@ -63,6 +73,9 @@ class DissolveGraph : public Graph
     void setRestartDirectoryFrequency(int n);
     // Return frequency with which to write restart directory
     int restartDirectoryFrequency() const;
+    /*
+     * OLD ENDS HERE
+     */
 
     /*
      * Pair Potentials, Energy and Forces

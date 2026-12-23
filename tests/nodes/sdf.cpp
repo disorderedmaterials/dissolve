@@ -62,7 +62,6 @@ class SDFNodeWaterTest : public TestGraphFixture
 
 TEST_F(SDFNodeWaterTest, Water)
 {
-    GTEST_SKIP() << "Test disabled until project folders are implemented.";
     go();
 }
 

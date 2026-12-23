@@ -28,6 +28,42 @@ std::string_view DissolveGraph::summary() const { return "Parent node of all sim
  * Data
  */
 
+// Create new project folder
+std::optional<std::string> DissolveGraph::createProject(const std::filesystem::path &path)
+{
+    if (std::filesystem::exists(path))
+        return std::format("Project folder '{}' already exists!", path.string());
+
+    if (!std::filesystem::create_directory(path))
+        return std::format("Failed to create project folder '{}' - check permissions?", path.string());
+
+    // Set up the basic project structure
+    std::filesystem::create_directory(path / "checkpoints");
+    std::filesystem::create_directory(path / "data");
+    std::filesystem::create_directory(path / "run");
+
+    projectFolder_ = path;
+
+    return {};
+}
+
+// Open existing project
+bool DissolveGraph::openProject(const std::filesystem::path &path)
+{
+
+}
+
+// Save input file
+bool DissolveGraph::saveInputFile(bool isAutoSave) const
+{
+    std::ofstream outfile;
+    outfile.open(std::string(projectFolder_ / (isAutoSave ? "simulation.toml.auto" : "simulation.toml")));
+    outfile << serialise() << std::endl;
+    outfile.close();
+
+    return true;
+}
+
 // Return the DissolveGraph pointer
 DissolveGraph *DissolveGraph::dissolveGraph() { return this; }
 
