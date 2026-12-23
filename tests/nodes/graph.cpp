@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (c) 2026 Team Dissolve and contributors
 
+#include "base/cbor.h"
+#include "base/serialiser.h"
 #include "nodes/dissolve.h"
 #include "nodes/math/add.h"
-#include "nodes/math/subtract.h"
 #include "nodes/registry.h"
 #include "tests/testGraph.h"
 
@@ -66,17 +67,17 @@ TEST_F(GraphCoreTest, Serialisation)
     createGraph();
 
     // Serialise the constructed data
-    SerialisedValue serialised = Serialisable::ser(root_);
+    SerialisedValue serialised = root_.serialise();
     std::cout << serialised << std::endl;
 
     // Load in reference data and compare
     SerialisedValue contents = toml::parse("graph/simple_addition_graph.toml");
-    UnitTest::compareToml("", serialised, contents);
+    compareToml("", serialised, contents);
 
     DissolveGraph copy;
     copy.deserialise(serialised);
-    SerialisedValue repeat = Serialisable::ser(copy);
-    UnitTest::compareToml("", repeat, contents);
+    SerialisedValue repeat = copy.serialise();
+    compareToml("", repeat, contents);
 };
 
 TEST_F(GraphCoreTest, UniqueNaming)

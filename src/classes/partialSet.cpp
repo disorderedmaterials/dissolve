@@ -465,35 +465,34 @@ OptionalReferenceWrapper<const Data1D> PartialSet::searchData1D(std::string_view
  */
 
 // Express as a serialisable value
-void PartialSet::serialise(std::string tag, SerialisedValue &target) const
+void PartialSet::serialise(std::string tag, SerialisedValue &destination) const
 {
-    auto &result = target[tag];
+    auto &result = destination[tag];
 
-    result["realSpeciesPopulations"] = Serialisable::vector(realSpeciesPopulations_);
+    Serialiser::put(realSpeciesPopulations_, "realSpeciesPopulations", result);
 
-    partials_.serialise("partials", result);
-    boundPartials_.serialise("boundPartials", result);
-    unboundPartials_.serialise("unboundPartials", result);
+    Serialiser::put(partials_, "partials", result);
+    Serialiser::put(boundPartials_, "boundPartials", result);
+    Serialiser::put(unboundPartials_, "unboundPartials", result);
 
-    result["total"] = Serialisable::ser(total_);
-    result["boundTotal"] = Serialisable::ser(boundTotal_);
-    result["unboundTotal"] = Serialisable::ser(unboundTotal_);
+    Serialiser::put(total_, "total", result);
+    Serialiser::put(boundTotal_, "boundTotal", result);
+    Serialiser::put(unboundTotal_, "unboundTotal", result);
 }
 
 // Read values from a serialisable value
-void PartialSet::deserialise(SerialisedValue node)
+void PartialSet::deserialise(const SerialisedValue &origin)
 {
     // Real species populations
-    Deserialisable::map(node, "realSpeciesPopulations", [&](const std::string &name, const SerialisedValue &population)
-                        { realSpeciesPopulations_[name] = population.as_floating(); });
+    Serialiser::get(realSpeciesPopulations_, {"realSpeciesPopulations", origin});
 
-    partials_.deserialise(node["partials"]);
-    boundPartials_.deserialise(node["boundPartials"]);
-    unboundPartials_.deserialise(node["unboundPartials"]);
+    Serialiser::get(partials_, {"partials", origin});
+    Serialiser::get(boundPartials_, {"boundPartials", origin});
+    Serialiser::get(unboundPartials_, {"unboundPartials", origin});
 
-    total_.deserialise(node["total"]);
-    boundTotal_.deserialise(node["boundTotal"]);
-    unboundTotal_.deserialise(node["unboundTotal"]);
+    Serialiser::get(total_, {"total", origin});
+    Serialiser::get(boundTotal_, {"boundTotal", origin});
+    Serialiser::get(unboundTotal_, {"unboundTotal", origin});
 }
 
 // Resolve internal resolvable name references with supplied data

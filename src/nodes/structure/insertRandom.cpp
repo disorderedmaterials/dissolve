@@ -45,7 +45,7 @@ std::string_view InsertRandomNode::summary() const { return "Insert molecules ra
  */
 
 // Return enum option info for BoxScalingType
-EnumOptions<InsertRandomNode::BoxScalingType> InsertRandomNode::boxScalingType()
+EnumOptions<InsertRandomNode::BoxScalingType> InsertRandomNode::boxScalingTypes()
 {
     return EnumOptions<InsertRandomNode::BoxScalingType>("BoxScalingType",
                                                          {{InsertRandomNode::BoxScalingType::None, "None"},
@@ -54,7 +54,7 @@ EnumOptions<InsertRandomNode::BoxScalingType> InsertRandomNode::boxScalingType()
 }
 EnumOptions<InsertRandomNode::BoxScalingType> getEnumOptions(InsertRandomNode::BoxScalingType)
 {
-    return InsertRandomNode::boxScalingType();
+    return InsertRandomNode::boxScalingTypes();
 }
 
 /*

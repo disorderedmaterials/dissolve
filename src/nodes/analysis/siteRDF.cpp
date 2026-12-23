@@ -37,8 +37,8 @@ SiteRDFNode::SiteRDFNode(Graph *parentGraph) : Node(parentGraph)
 
     // State data
     // addSerialisable("sums", sums_);
-    addStateData("dataRDF", dataRDF_);
-    addStateData("histAB", histAB_);
+    //    addStateData("dataRDF", dataRDF_);
+    //    addStateData("histAB", histAB_);
 }
 
 /*

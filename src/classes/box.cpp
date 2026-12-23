@@ -2,7 +2,6 @@
 // Copyright (c) 2026 Team Dissolve and contributors
 
 #include "classes/box.h"
-#include "base/serialiserLibrary.h"
 #include "classes/cell.h"
 #include "math/mathFunc.h"
 
@@ -562,15 +561,15 @@ double Box::minimumDistanceSquared(const Vector3 &r1, const Vector3 &r2) const {
  */
 
 // Express as a serialisable value
-void Box::serialise(std::string tag, SerialisedValue &target) const
+void Box::serialise(std::string tag, SerialisedValue &destination) const
 {
-    auto &box = target[tag];
+    auto &box = destination[tag];
     box["lengths"] = SerialisedValue::array_type{a_, b_, c_};
     box["angles"] = SerialisedValue::array_type{alpha_, beta_, gamma_};
 }
 
 // Read values from a serialisable value
-void Box::deserialise(const SerialisedValue &node)
+void Box::deserialise(const SerialisedValue &origin)
 {
-    initialise(Deserialisable::deser<Vector3>(node.at("lengths")), Deserialisable::deser<Vector3>(node.at("angles")));
+    initialise(Serialiser::extracted<Vector3>({"lengths", origin}), Serialiser::extracted<Vector3>({"angles", origin}));
 }

@@ -31,18 +31,18 @@ AngleNode::AngleNode(Graph *parentGraph) : Node(parentGraph)
     addOption("Symmetric", "Whether the calculated angle should be mapped to 0 - 90 (i.e. is symmetric about 90)", symmetric_);
 
     // State data
-    addStateData("distanceHistogramAB", distanceHistogramAB_);
-    addStateData("rdfAB", rdfAB_);
-    addStateData("distanceHistogramBC", distanceHistogramBC_);
-    addStateData("rdfBC", rdfBC_);
-    addStateData("angleHistogramABC", angleHistogramABC_);
-    addStateData("angleABC", angleABC_);
-    addStateData("dAngleHistogramAB", dAngleHistogramAB_);
-    addStateData("dAngleAB", dAngleAB_);
-    addStateData("dAngleHistogramBC", dAngleHistogramBC_);
-    addStateData("dAngleBC", dAngleBC_);
-    addStateData("dDAngleHistogramABC", dDAngleHistogramABC_);
-    addStateData("dDAngleABC", dDAngleABC_);
+    //    addStateData("distanceHistogramAB", distanceHistogramAB_);
+    //    addStateData("rdfAB", rdfAB_);
+    //    addStateData("distanceHistogramBC", distanceHistogramBC_);
+    //    addStateData("rdfBC", rdfBC_);
+    //    addStateData("angleHistogramABC", angleHistogramABC_);
+    //    addStateData("angleABC", angleABC_);
+    //    addStateData("dAngleHistogramAB", dAngleHistogramAB_);
+    //    addStateData("dAngleAB", dAngleAB_);
+    //    addStateData("dAngleHistogramBC", dAngleHistogramBC_);
+    //    addStateData("dAngleBC", dAngleBC_);
+    //    addStateData("dDAngleHistogramABC", dDAngleHistogramABC_);
+    //    addStateData("dDAngleABC", dDAngleABC_);
 }
 
 /*

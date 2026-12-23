@@ -82,6 +82,10 @@ TEST(NeutronWeightsTest, D2O)
     EXPECT_NEAR(
         pow((Sears91::boundCoherent(Sears91::O_Natural) / 3.0) + (Sears91::boundCoherent(Sears91::H_2) * 2.0 / 3.0), 2) / 100.0,
         nwts.boundCoherentSquareOfAverage(), 1.0e-6);
+
+    SerialisedValue value;
+    H2O.serialise("species", value);
+    std::cout << value << std::endl;
 }
 
 TEST(NeutronWeightsTest, NullWater)

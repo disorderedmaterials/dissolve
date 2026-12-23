@@ -52,9 +52,9 @@ class IsotopologueSet : ResolvableContext
      */
     public:
     // Express as a serialisable value
-    void serialise(std::string tag, SerialisedValue &target) const;
+    void serialise(std::string tag, SerialisedValue &destination) const;
     // Read values from a serialisable value
-    void deserialise(const SerialisedValue &node);
+    void deserialise(const SerialisedValue &origin);
     // Resolve internal resolvable name references with supplied data
     void resolve(const std::map<std::string, const SpeciesBaseNode *> &reachableSpecies) override;
 };

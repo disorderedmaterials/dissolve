@@ -18,8 +18,8 @@ HistogramCNNode::HistogramCNNode(Graph *parentGraph) : Node(parentGraph)
               distanceRange_);
 
     // State data
-    addStateData("histogram", histogram_);
-    addStateData("cn", cn_);
+    //    addStateData("histogram", histogram_);
+    //    addStateData("cn", cn_);
 }
 
 /*

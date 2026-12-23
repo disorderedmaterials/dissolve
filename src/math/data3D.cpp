@@ -3,7 +3,6 @@
 
 #include "math/data3D.h"
 #include "base/messenger.h"
-#include "base/serialiserLibrary.h"
 #include "base/sysFunc.h"
 #include "math/histogram3D.h"
 #include "templates/array3D.h"
@@ -330,28 +329,23 @@ void Data3D::operator/=(const double factor)
  */
 
 // Express as a serialisable value
-void Data3D::serialise(std::string tag, SerialisedValue &target) const
+void Data3D::serialise(std::string tag, SerialisedValue &destination) const
 {
-    target[tag] = Serialisable::table{{"tag", tag_}, {"x", x_}, {"y", y_}, {"z", z_}, {"values", values_.linearArray()}};
-    if (hasError_)
-        target[tag]["errors"] = errors_.linearArray();
+    Serialiser::put(tag_, "tag", destination[tag]);
+    Serialiser::put(x_, "x", destination[tag]);
+    Serialiser::put(y_, "y", destination[tag]);
+    Serialiser::put(z_, "z", destination[tag]);
+    Serialiser::put(values_.linearArray(), "values", destination[tag]);
+    Serialiser::put(errors_.linearArray(), "errors", destination[tag]);
 }
 
 // Read values from a serialisable value
-void Data3D::deserialise(const SerialisedValue &node)
+void Data3D::deserialise(const SerialisedValue &origin)
 {
-    tag_ = Deserialisable::deser<std::string>(node.at("tag"));
-    x_ = Deserialisable::vector<double>(node.at("x"));
-    y_ = Deserialisable::vector<double>(node.at("y"));
-    z_ = Deserialisable::vector<double>(node.at("z"));
-    values_.initialise(x_.size(), y_.size(), z_.size());
-    values_.linearArray() = Deserialisable::vector<double>(node.at("values"));
-
-    Deserialisable::optionalOn(node, "errors",
-                               [this](const auto errors)
-                               {
-                                   hasError_ = true;
-                                   errors_.initialise(x_.size(), y_.size(), z_.size());
-                                   errors_.linearArray() = Deserialisable::vector<double>(errors);
-                               });
+    Serialiser::get(tag_, {"tag", origin});
+    Serialiser::get(x_, {"x", origin});
+    Serialiser::get(y_, {"y", origin});
+    Serialiser::get(z_, {"z", origin});
+    Serialiser::get(values_.linearArray(), {"values", origin});
+    hasError_ = Serialiser::maybe(errors_.linearArray(), {"errors", origin});
 }

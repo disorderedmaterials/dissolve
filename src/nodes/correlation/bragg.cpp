@@ -28,8 +28,8 @@ BraggNode::BraggNode(Graph *parentGraph) : Node(parentGraph)
     addOption("BraggQBroadening", "Broadening function to apply to Bragg reflections when generating S(Q)", braggQBroadening_);
 
     // State data
-    addStateData("braggReflections", braggReflections_);
-    addStateData("braggReflectionHistory", braggReflectionHistory_);
+    //    addStateData("braggReflections", braggReflections_);
+    //    addStateData("braggReflectionHistory", braggReflectionHistory_);
     // addSerialisable("braggPartials", braggPartials_);
 }
 

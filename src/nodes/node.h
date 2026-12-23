@@ -222,7 +222,7 @@ class Node
         return param;
     }
     // Add serialisable input parameter
-    template <Serialisable::Serialisable T>
+    template <Serialiser::Serialisable T>
     std::shared_ptr<ParameterBase> addSerialisableInput(std::string_view inputName, std::string_view description, T &data)
     {
         if (findInput(inputName))
@@ -388,9 +388,9 @@ class Node
     // Is it appropriate to bother serialising this node?
     virtual bool shouldSerialise() const { return true; }
     // Express as a serialisable value
-    virtual void serialise(std::string tag, SerialisedValue &target) const;
+    virtual void serialise(std::string tag, SerialisedValue &destination) const;
     // Read values from a serialisable value
-    virtual void deserialise(const SerialisedValue &node);
+    virtual void deserialise(const SerialisedValue &origin);
     // Resolve internal resolvable name references with supplied data
     virtual void resolve();
     // Save node in restart file

@@ -21,8 +21,8 @@ IntraDistanceNode::IntraDistanceNode(Graph *parentGraph) : Node(parentGraph)
     addOption("DistanceRange", "Range (min, max, delta) of distance axis", distanceRange_);
 
     // State data
-    addStateData("histAB", histAB_);
-    addStateData("rdfAB", rdfAB_);
+    //    addStateData("histAB", histAB_);
+    //    addStateData("rdfAB", rdfAB_);
 }
 
 /*

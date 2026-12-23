@@ -38,7 +38,7 @@ class InsertRandomNode : public Node
                        */
     };
     // Return enum option info for BoxScalingType
-    static EnumOptions<BoxScalingType> boxScalingType();
+    static EnumOptions<BoxScalingType> boxScalingTypes();
 
     private:
     // Source Species
@@ -69,3 +69,5 @@ class InsertRandomNode : public Node
     // Perform processing
     NodeConstants::ProcessResult process() override;
 };
+
+EnumOptions<InsertRandomNode::BoxScalingType> getEnumOptions(InsertRandomNode::BoxScalingType);

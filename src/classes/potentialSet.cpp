@@ -60,12 +60,12 @@ PotentialSet &PotentialSet::operator*=(const double factor)
  */
 
 // Express as a serialisable value
-void PotentialSet::serialise(std::string tag, SerialisedValue &target) const
+void PotentialSet::serialise(std::string tag, SerialisedValue &destination) const
 {
-    auto &result = target[tag];
+    auto &result = destination[tag];
 
     potentials_.serialise("potentials", result);
 }
 
 // Read values from a serialisable value
-void PotentialSet::deserialise(SerialisedValue node) { potentials_.deserialise(node["potentials"]); }
+void PotentialSet::deserialise(const SerialisedValue &origin) { potentials_.deserialise(origin.at("potentials")); }

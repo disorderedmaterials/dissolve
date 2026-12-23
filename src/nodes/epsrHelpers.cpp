@@ -352,19 +352,20 @@ std::vector<std::pair<std::string, double>> EPSRNamedTargetWeights::value()
 }
 
 // Express as a serialisable value
-void EPSRNamedTargetWeights::serialise(std::string tag, SerialisedValue &target) const
+void EPSRNamedTargetWeights::serialise(std::string tag, SerialisedValue &destination) const
 {
-    Serialisable::map(weights_, tag, target);
+    Serialiser::put(weights_, tag, destination);
 }
 
 // Read values from a serialisable value
-void EPSRNamedTargetWeights::deserialise(const SerialisedValue &node)
+void EPSRNamedTargetWeights::deserialise(const SerialisedValue &origin)
 {
     weights_.clear();
-    return Deserialisable::map(node,
-                               [&](const auto &key, const auto &value)
-                               {
-                                   std::pair<std::string, double> mapping(std::string(key), 1.0);
-                                   weights_.insert(mapping);
-                               });
+
+    Serialiser::process(origin,
+                        [&](const auto &key, const auto &value)
+                        {
+                            std::pair<std::string, double> mapping(std::string(key), 1.0);
+                            weights_.insert(mapping);
+                        });
 }

@@ -29,8 +29,8 @@ SQNode::SQNode(Graph *parentGraph) : Node(parentGraph)
     addOption("Averaging", "Number of historical partial sets to combine into final partials", averagingLength_);
 
     // State data
-    addStateData("unweightedSQ", unweightedSQ_);
-    addStateData("unweightedSQHistory", unweightedSQHistory_);
+    //    addStateData("unweightedSQ", unweightedSQ_);
+    //    addStateData("unweightedSQHistory", unweightedSQHistory_);
 }
 
 /*
