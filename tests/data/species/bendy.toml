@@ -4,7 +4,7 @@ name = "BeNDy"
 [[species.atomTypes]]
 name = "Dy"
 z = "Dy"
-charge = 0.0
+q = 0.0
 exchangeable = false
 
 [species.atomTypes.potential]
@@ -13,7 +13,7 @@ form = "Undefined"
 [[species.atomTypes]]
 name = "N"
 z = "N"
-charge = 0.0
+q = 0.0
 exchangeable = false
 
 [species.atomTypes.potential]
@@ -22,7 +22,7 @@ form = "Undefined"
 [[species.atomTypes]]
 name = "Be"
 z = "Be"
-charge = 0.0
+q = 0.0
 exchangeable = false
 
 [species.atomTypes.potential]

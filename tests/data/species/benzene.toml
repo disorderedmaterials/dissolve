@@ -4,7 +4,7 @@ name = "Benzene"
 [[species.atomTypes]]
 name = "CA"
 z = "C"
-charge = -0.115
+q = -0.115
 exchangeable = false
 
 [species.atomTypes.potential]
@@ -17,7 +17,7 @@ sigma = 3.55
 [[species.atomTypes]]
 name = "HA"
 z = "H"
-charge = 0.115
+q = 0.115
 exchangeable = false
 
 [species.atomTypes.potential]

@@ -4,7 +4,7 @@ name = "POE"
 [[species.atomTypes]]
 name = "C2"
 z = "C"
-charge = 0.0
+q = 0.0
 exchangeable = false
 
 [species.atomTypes.potential]
@@ -13,7 +13,7 @@ form = "Undefined"
 [[species.atomTypes]]
 name = "O"
 z = "O"
-charge = 0.0
+q = 0.0
 exchangeable = false
 
 [species.atomTypes.potential]
@@ -22,7 +22,7 @@ form = "Undefined"
 [[species.atomTypes]]
 name = "C3"
 z = "C"
-charge = 0.0
+q = 0.0
 exchangeable = false
 
 [species.atomTypes.potential]
