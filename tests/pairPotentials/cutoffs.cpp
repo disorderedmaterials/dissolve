@@ -34,7 +34,7 @@ TEST(PairPotentialCutoffTest, ShortRange)
     ASSERT_EQ(testGraph.fetchHead()->versionIndex(), 0);
 
     // Get the configuration
-    auto cfg = testGraph.fetchHead()->getOutputValue<Configuration *>("Configuration");
+    auto cfg = testGraph.fetchHead()->getOutputValue<ConfigurationNode *>("Configuration");
 
     // Check consistency between production and test forces at different cutoffs
     std::vector<Vector3> pairPotentialForces, geometryForces;
@@ -66,7 +66,7 @@ TEST(PairPotentialCutoffTest, Coulomb)
     ASSERT_EQ(testGraph.fetchHead()->versionIndex(), 0);
 
     // Get the configuration
-    auto cfg = testGraph.fetchHead()->getOutputValue<Configuration *>("Configuration");
+    auto cfg = testGraph.fetchHead()->getOutputValue<ConfigurationNode *>("Configuration");
 
     // Check consistency between production and test forces at different cutoffs
     std::vector<Vector3> pairPotentialForces, geometryForces;

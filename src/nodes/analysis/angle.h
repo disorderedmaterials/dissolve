@@ -11,7 +11,7 @@
 #include "nodes/node.h"
 
 // Forward Declarations
-class Configuration;
+class ConfigurationNode;
 
 class AngleNode : public Node
 {
@@ -33,7 +33,7 @@ class AngleNode : public Node
      */
     private:
     // Target configuration
-    Configuration *configuration_{nullptr};
+    ConfigurationNode *configuration_{nullptr};
     // Whether to exclude correlations between A and B sites on the same molecule
     bool excludeSameMoleculeAB_{false};
     // Whether to exclude correlations between B and C sites on the same molecule

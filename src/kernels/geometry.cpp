@@ -3,10 +3,10 @@
 
 #include "kernels/geometry.h"
 #include "classes/box.h"
-#include "classes/configuration.h"
 #include "classes/configurationAtom.h"
 #include "classes/molecule.h"
 #include "math/mathFunc.h"
+#include "nodes/structure/configuration.h"
 #include "nodes/structure/speciesBase.h"
 #include "templates/algorithms.h"
 
@@ -309,7 +309,7 @@ void GeometryKernel::improperForces(const SpeciesImproper &imp, const Vector3 &r
  */
 
 // Return total geometry energy of Configuration
-Kernel::GeometryEnergyValue GeometryKernel::totalGeometryEnergy(const Configuration *cfg) const
+Kernel::GeometryEnergyValue GeometryKernel::totalGeometryEnergy(const ConfigurationNode *cfg) const
 {
     const auto &molecules = cfg->molecules();
 

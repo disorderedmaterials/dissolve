@@ -2,12 +2,12 @@
 // Copyright (c) 2026 Team Dissolve and contributors
 
 #include "generator/rotateFragment.h"
-#include "classes/configuration.h"
 #include "data/ff/library.h"
 #include "generator/add.h"
 #include "generator/box.h"
 #include "generator/generator.h"
 #include "generator/select.h"
+#include "nodes/structure/configuration.h"
 #include <string>
 
 namespace UnitTest

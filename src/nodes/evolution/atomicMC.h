@@ -3,9 +3,9 @@
 
 #pragma once
 
-#include "classes/configuration.h"
 #include "nodes/node.h"
 #include "nodes/number.h"
+#include "nodes/structure/configuration.h"
 
 class AtomicMCNode : public Node
 {
@@ -27,7 +27,7 @@ class AtomicMCNode : public Node
      */
     private:
     // Target configurations
-    Configuration *configuration_{nullptr};
+    ConfigurationNode *configuration_{nullptr};
     // Temperature (K)
     Number temperature_{300, 0.0};
     // Number of shakes to attempt per atom

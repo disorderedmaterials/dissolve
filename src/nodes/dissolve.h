@@ -11,7 +11,7 @@
 #include <filesystem>
 
 // Forward declarations
-class Configuration;
+class ConfigurationNode;
 class EnergyKernel;
 class ForceKernel;
 class PotentialMap;
@@ -91,7 +91,7 @@ class DissolveGraph : public Graph
     // Access a pair potential
     PairPotential &pairPotential(const AtomType *at1, const AtomType *at2) override;
     // Ensure that the specified Configuration has updated type indexing, cells etc.
-    void updateIndexingAndCells(Configuration *cfg) const;
+    void updateIndexingAndCells(ConfigurationNode *cfg) const;
     // Create new pair potential override
     PairPotentialOverride *addPairPotentialOverride(
         std::string_view matchI = "", std::string_view matchJ = "",
@@ -101,9 +101,9 @@ class DissolveGraph : public Graph
     std::vector<std::unique_ptr<PairPotentialOverride>> &pairPotentialOverrides();
     const std::vector<std::unique_ptr<PairPotentialOverride>> &pairPotentialOverrides() const;
     // Create an energy kernel suitable for the supplied Configuration
-    std::unique_ptr<EnergyKernel> createEnergyKernel(Configuration *cfg);
+    std::unique_ptr<EnergyKernel> createEnergyKernel(ConfigurationNode *cfg);
     // Create a force kernel suitable for the supplied Configuration
-    std::unique_ptr<ForceKernel> createForceKernel(Configuration *cfg);
+    std::unique_ptr<ForceKernel> createForceKernel(ConfigurationNode *cfg);
 
     /*
      * Serialisation

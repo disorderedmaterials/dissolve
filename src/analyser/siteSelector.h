@@ -8,7 +8,7 @@
 #include <memory>
 
 // Forward Declarations
-class Configuration;
+class ConfigurationNode;
 class SiteStack;
 class SpeciesBaseNode;
 class SpeciesSite;
@@ -17,11 +17,11 @@ class SpeciesSite;
 class SiteSelector
 {
     public:
-    SiteSelector(Configuration *cfg, const std::vector<const SpeciesSite *> &sites);
+    SiteSelector(ConfigurationNode *cfg, const std::vector<const SpeciesSite *> &sites);
 
     private:
     // Target configuration from which to select sites
-    Configuration *configuration_{nullptr};
+    ConfigurationNode *configuration_{nullptr};
     // Vector of sites to select
     std::vector<const SpeciesSite *> speciesSites_;
     // Vector of selected sites

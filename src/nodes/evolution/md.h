@@ -4,9 +4,9 @@
 #pragma once
 
 #include "base/enumOptions.h"
-#include "classes/configuration.h"
 #include "nodes/node.h"
 #include "nodes/number.h"
+#include "nodes/structure/configuration.h"
 #include "nodes/structure/speciesBase.h"
 
 class MDNode : public Node
@@ -40,7 +40,7 @@ class MDNode : public Node
 
     private:
     // Target configurations
-    Configuration *configuration_{nullptr};
+    ConfigurationNode *configuration_{nullptr};
     // Control whether atomic forces are capped every step
     bool capForces_{false};
     // Set cap on allowable force (kJ/mol) per atom

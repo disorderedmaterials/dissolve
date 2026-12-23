@@ -33,10 +33,10 @@ TEST(RestartTest, Configuration)
 
     auto configNode = dynamic_cast<ConfigurationNode *>(testGraph.findNode("Box"));
     ASSERT_TRUE(configNode);
-    std::vector<ConfigurationAtom> before = configNode->configuration().atoms();
+    std::vector<ConfigurationAtom> before = configNode->atoms();
 
     ASSERT_TRUE(testGraph.deserialiseState(path));
-    std::vector<ConfigurationAtom> after = configNode->configuration().atoms();
+    std::vector<ConfigurationAtom> after = configNode->atoms();
 
     auto getR = [](const auto x) { return x.r(); };
     EXPECT_TRUE(std::ranges::equal(before | std::views::transform(getR), after | std::views::transform(getR)));

@@ -4,9 +4,9 @@
 #pragma once
 
 #include "classes/box.h"
-#include "classes/configuration.h"
 #include "classes/structure.h"
 #include "nodes/node.h"
+#include "nodes/structure/configuration.h"
 
 class SetBoxNode : public Node
 {
@@ -28,7 +28,7 @@ class SetBoxNode : public Node
      */
     private:
     // Typedef for allowed Box-containing objects
-    using BoxContainingVariant = VariantParameterData<Configuration *, Structure>;
+    using BoxContainingVariant = VariantParameterData<ConfigurationNode *, Structure>;
     // Box-containing input and output
     BoxContainingVariant inputVariant_, outputVariant_;
     // Box side length dimensions

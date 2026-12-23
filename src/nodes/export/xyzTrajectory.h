@@ -6,7 +6,7 @@
 #include "nodes/node.h"
 
 // Forward Declarations
-class Configuration;
+class ConfigurationNode;
 
 class ExportXYZTrajectoryNode : public Node
 {
@@ -34,7 +34,7 @@ class ExportXYZTrajectoryNode : public Node
     // Last read file position
     std::streampos filePosition_;
     // Target configuration
-    Configuration *configuration_{nullptr};
+    ConfigurationNode *configuration_{nullptr};
 
     /*
      * Processing

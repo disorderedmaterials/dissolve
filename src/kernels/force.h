@@ -9,19 +9,19 @@
 
 // Forward Declarations
 class Box;
-class Configuration;
+class ConfigurationNode;
 class PotentialMap;
 
 // ForceKernel
 class ForceKernel : public GeometryKernel
 {
     public:
-    ForceKernel(const Configuration *cfg, const PotentialMap &potentialMap);
+    ForceKernel(const ConfigurationNode *cfg, const PotentialMap &potentialMap);
     ~ForceKernel() = default;
 
     private:
     // Target Configuration
-    const Configuration *configuration_{nullptr};
+    const ConfigurationNode *configuration_{nullptr};
 
     /*
      * PairPotential Terms

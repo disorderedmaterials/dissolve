@@ -3,8 +3,8 @@
 
 #include "classes/siteStack.h"
 #include "classes/box.h"
-#include "classes/configuration.h"
 #include "classes/speciesSite.h"
+#include "nodes/structure/configuration.h"
 #include "nodes/structure/speciesBase.h"
 #include <algorithm>
 #include <numeric>
@@ -23,7 +23,7 @@ SiteStack::SiteStack()
  */
 
 // Return target Configuration
-Configuration *SiteStack::configuration() const { return configuration_; }
+ConfigurationNode *SiteStack::configuration() const { return configuration_; }
 
 // Return target SpeciesSite
 const SpeciesSite *SiteStack::speciesSite() const { return speciesSite_; }
@@ -33,7 +33,7 @@ const SpeciesSite *SiteStack::speciesSite() const { return speciesSite_; }
  */
 
 // Create stack for specified Configuration and site
-bool SiteStack::create(Configuration *cfg, const SpeciesSite *site)
+bool SiteStack::create(ConfigurationNode *cfg, const SpeciesSite *site)
 {
     // Are we already up-to-date?
     if (configurationIndex_ == cfg->version())

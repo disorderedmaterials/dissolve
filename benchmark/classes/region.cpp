@@ -14,7 +14,7 @@ class RandomVoxelKernel : public VoxelKernel
 {
     public:
     // Return whether voxel centred at supplied real coordinates is valid
-    bool isVoxelValid(const Configuration *cfg, const Vector3 &r) const override { return DissolveMath::random() > 0.5; }
+    bool isVoxelValid(const ConfigurationNode *cfg, const Vector3 &r) const override { return DissolveMath::random() > 0.5; }
 };
 
 template <SystemType systemType> static void BM_Region_Generate(benchmark::State &state)

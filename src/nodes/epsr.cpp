@@ -3,7 +3,6 @@
 
 #include "nodes/epsr.h"
 #include "base/sysFunc.h"
-#include "classes/configuration.h"
 #include "classes/pairPotential.h"
 #include "classes/partialSet.h"
 #include "classes/scatteringMatrix.h"
@@ -16,6 +15,7 @@
 #include "nodes/correlation/neutronSQ.h"
 #include "nodes/correlation/sq.h"
 #include "nodes/correlation/xRaySQ.h"
+#include "nodes/structure/configuration.h"
 #include "templates/algorithms.h"
 #include <functional>
 

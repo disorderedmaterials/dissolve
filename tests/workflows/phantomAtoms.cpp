@@ -31,7 +31,7 @@ TEST(PhantomAtomsTest, Basic)
     EXPECT_DOUBLE_EQ(species->mass(), AtomicMass::mass(Elements::Ar));
 
     // Get the configuration
-    auto *cfg = testGraph.fetchHead()->getOutputValue<Configuration *>("Configuration");
+    auto *cfg = testGraph.fetchHead()->getOutputValue<ConfigurationNode *>("Configuration");
     ASSERT_TRUE(cfg);
 
     // Basic configuration checks

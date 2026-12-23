@@ -8,7 +8,7 @@
 #include "nodes/node.h"
 
 // Forward Declarations
-class Configuration;
+class ConfigurationNode;
 
 class InsertRandomNode : public Node
 {
@@ -44,7 +44,7 @@ class InsertRandomNode : public Node
     // Source Species
     const SpeciesBaseNode *species_;
     // Target configuration to insert into
-    Configuration *configuration_{nullptr};
+    ConfigurationNode *configuration_{nullptr};
     // The default box action if none is specified
     static constexpr BoxScalingType defaultBoxScaling_ = BoxScalingType::AddVolume;
     // Box scaling type

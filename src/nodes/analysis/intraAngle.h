@@ -9,7 +9,7 @@
 #include "nodes/node.h"
 
 // Forward Declarations
-class Configuration;
+class ConfigurationNode;
 
 class IntraAngleNode : public Node
 {
@@ -31,7 +31,7 @@ class IntraAngleNode : public Node
      */
     private:
     // Target configuration
-    Configuration *configuration_{nullptr};
+    ConfigurationNode *configuration_{nullptr};
     // Target SpeciesSite definitions
     SpeciesSites a_, b_, c_;
     // Range of A-B distance axis

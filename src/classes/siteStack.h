@@ -7,7 +7,7 @@
 
 // Forward Declarations
 class Box;
-class Configuration;
+class ConfigurationNode;
 class SpeciesSite;
 class Molecule;
 
@@ -23,7 +23,7 @@ class SiteStack
      */
     private:
     // Target Configuration from which we will determine sites
-    Configuration *configuration_;
+    ConfigurationNode *configuration_;
     // Index at which the sites were last calculated for the Configuration
     int configurationIndex_;
     // Target SpeciesSite
@@ -31,7 +31,7 @@ class SiteStack
 
     public:
     // Return target Configuration
-    Configuration *configuration() const;
+    ConfigurationNode *configuration() const;
     // Return target SpeciesSite
     const SpeciesSite *speciesSite() const;
 
@@ -40,7 +40,7 @@ class SiteStack
      */
     public:
     // Create stack for specified Configuration and site
-    bool create(Configuration *cfg, const SpeciesSite *site);
+    bool create(ConfigurationNode *cfg, const SpeciesSite *site);
 
     /*
      * Stack

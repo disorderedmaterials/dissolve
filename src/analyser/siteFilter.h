@@ -7,7 +7,7 @@
 #include "math/range.h"
 
 // Forward Declarations
-class Configuration;
+class ConfigurationNode;
 class SiteStack;
 class SpeciesBaseNode;
 class SpeciesSite;
@@ -16,14 +16,14 @@ class SpeciesSite;
 class SiteFilter
 {
     public:
-    SiteFilter(Configuration *cfg, const Analyser::SiteVector &sitesToFilter);
+    SiteFilter(ConfigurationNode *cfg, const Analyser::SiteVector &sitesToFilter);
 
     /*
      * Targets
      */
     private:
     // Target configuration from which to select sites
-    Configuration *configuration_{nullptr};
+    ConfigurationNode *configuration_{nullptr};
     // Vector of sites to filter
     const Analyser::SiteVector &targetSites_;
 

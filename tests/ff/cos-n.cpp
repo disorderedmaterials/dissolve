@@ -26,7 +26,7 @@ TEST(CosNTorsionEnergyTest, POE)
     ASSERT_EQ(testGraph.fetchHead()->versionIndex(), 0);
 
     // Get the configuration and create an energy kernel
-    auto cfg = testGraph.fetchHead()->getOutputValue<Configuration *>("Configuration");
+    auto cfg = testGraph.fetchHead()->getOutputValue<ConfigurationNode *>("Configuration");
     auto kernel = testGraph.createEnergyKernel(cfg);
 
     // Check consistency between production and test energies
@@ -55,7 +55,7 @@ TEST(CosNTorsionForcesTest, POE)
     ASSERT_EQ(testGraph.fetchHead()->versionIndex(), 0);
 
     // Get the configuration and create an energy kernel
-    auto cfg = testGraph.fetchHead()->getOutputValue<Configuration *>("Configuration");
+    auto cfg = testGraph.fetchHead()->getOutputValue<ConfigurationNode *>("Configuration");
     auto kernel = testGraph.createForceKernel(cfg);
 
     // Check consistency between production and test forces
@@ -85,7 +85,7 @@ TEST(CosNTorsionEnergyTest, Py4OHNTf2)
     ASSERT_EQ(testGraph.fetchHead()->versionIndex(), 0);
 
     // Get the configuration and create an energy kernel
-    auto cfg = testGraph.fetchHead()->getOutputValue<Configuration *>("Configuration");
+    auto cfg = testGraph.fetchHead()->getOutputValue<ConfigurationNode *>("Configuration");
     auto kernel = testGraph.createEnergyKernel(cfg);
 
     // Check consistency between production and test energies
@@ -116,7 +116,7 @@ TEST(CosNTorsionForcesTest, Py4OHNTf2)
     ASSERT_EQ(testGraph.fetchHead()->versionIndex(), 0);
 
     // Get the configuration and create an energy kernel
-    auto cfg = testGraph.fetchHead()->getOutputValue<Configuration *>("Configuration");
+    auto cfg = testGraph.fetchHead()->getOutputValue<ConfigurationNode *>("Configuration");
     auto kernel = testGraph.createForceKernel(cfg);
 
     // Check consistency between production and test forces
@@ -146,7 +146,7 @@ TEST(CosNImproperEnergyTest, Py4OHNTf2)
     ASSERT_EQ(testGraph.fetchHead()->versionIndex(), 0);
 
     // Get the configuration and create an energy kernel
-    auto cfg = testGraph.fetchHead()->getOutputValue<Configuration *>("Configuration");
+    auto cfg = testGraph.fetchHead()->getOutputValue<ConfigurationNode *>("Configuration");
     auto kernel = testGraph.createEnergyKernel(cfg);
 
     // Check consistency between production and test energies
@@ -177,7 +177,7 @@ TEST(CosNImproperForcesTest, Py4OHNTf2)
     ASSERT_EQ(testGraph.fetchHead()->versionIndex(), 0);
 
     // Get the configuration and create an energy kernel
-    auto cfg = testGraph.fetchHead()->getOutputValue<Configuration *>("Configuration");
+    auto cfg = testGraph.fetchHead()->getOutputValue<ConfigurationNode *>("Configuration");
     auto kernel = testGraph.createForceKernel(cfg);
 
     // Check consistency between production and test forces
@@ -207,7 +207,7 @@ TEST(CosNTorsionEnergyTest, Py5NTf2)
     ASSERT_EQ(testGraph.fetchHead()->versionIndex(), 0);
 
     // Get the configuration and create an energy kernel
-    auto cfg = testGraph.fetchHead()->getOutputValue<Configuration *>("Configuration");
+    auto cfg = testGraph.fetchHead()->getOutputValue<ConfigurationNode *>("Configuration");
     auto kernel = testGraph.createEnergyKernel(cfg);
 
     // Check consistency between production and test energies
@@ -238,7 +238,7 @@ TEST(CosNTorsionForcesTest, Py5NTf2)
     ASSERT_EQ(testGraph.fetchHead()->versionIndex(), 0);
 
     // Get the configuration and create an energy kernel
-    auto cfg = testGraph.fetchHead()->getOutputValue<Configuration *>("Configuration");
+    auto cfg = testGraph.fetchHead()->getOutputValue<ConfigurationNode *>("Configuration");
     auto kernel = testGraph.createForceKernel(cfg);
 
     // Check consistency between production and test forces
@@ -268,7 +268,7 @@ TEST(CosNImproperEnergyTest, Py5NTf2)
     ASSERT_EQ(testGraph.fetchHead()->versionIndex(), 0);
 
     // Get the configuration and create an energy kernel
-    auto cfg = testGraph.fetchHead()->getOutputValue<Configuration *>("Configuration");
+    auto cfg = testGraph.fetchHead()->getOutputValue<ConfigurationNode *>("Configuration");
     auto kernel = testGraph.createEnergyKernel(cfg);
 
     // Check consistency between production and test energies
@@ -299,7 +299,7 @@ TEST(CosNImproperForcesTest, Py5NTf2)
     ASSERT_EQ(testGraph.fetchHead()->versionIndex(), 0);
 
     // Get the configuration and create an energy kernel
-    auto cfg = testGraph.fetchHead()->getOutputValue<Configuration *>("Configuration");
+    auto cfg = testGraph.fetchHead()->getOutputValue<ConfigurationNode *>("Configuration");
     auto kernel = testGraph.createForceKernel(cfg);
 
     // Check consistency between production and test forces

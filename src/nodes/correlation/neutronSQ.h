@@ -11,7 +11,7 @@
 #include <optional>
 
 // Forward Declarations
-class Configuration;
+class ConfigurationNode;
 
 class NeutronSQNode : public Node
 {
@@ -73,7 +73,7 @@ class NeutronSQNode : public Node
     // Returns the isotopologues
     const IsotopologueSet &isotopologues() const;
     // Returns the source configuration, belonging to the input SQ node
-    const Configuration *sourceConfiguration();
+    const ConfigurationNode *sourceConfiguration();
 
     /*
      * Processing

@@ -3,7 +3,7 @@
 
 #include "nodes/export/xyzTrajectory.h"
 #include "classes/atomType.h"
-#include "classes/configuration.h"
+#include "nodes/structure/configuration.h"
 #include <fstream>
 
 ExportXYZTrajectoryNode::ExportXYZTrajectoryNode(Graph *parentGraph) : Node(parentGraph)

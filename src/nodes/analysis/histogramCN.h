@@ -9,7 +9,7 @@
 #include "nodes/node.h"
 
 // Forward Declarations
-class Configuration;
+class ConfigurationNode;
 
 // Histogrammed Coordination Numbers
 class HistogramCNNode : public Node
@@ -32,7 +32,7 @@ class HistogramCNNode : public Node
      */
     private:
     // Target configuration
-    Configuration *configuration_{nullptr};
+    ConfigurationNode *configuration_{nullptr};
     // Target SpeciesSite definitions
     SpeciesSites a_, b_;
     // Distance range for calculation

@@ -8,7 +8,7 @@
 #include "nodes/node.h"
 
 // Forward Declarations
-class Configuration;
+class ConfigurationNode;
 class SpeciesSite;
 
 class AverageMoleculeNode : public Node
@@ -31,7 +31,7 @@ class AverageMoleculeNode : public Node
      */
     private:
     // Target configuration
-    Configuration *configuration_{nullptr};
+    ConfigurationNode *configuration_{nullptr};
     // Target site
     const SpeciesSite *targetSite_{nullptr};
     // Averaged coordinates / structure

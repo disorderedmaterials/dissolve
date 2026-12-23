@@ -9,7 +9,7 @@
 #include "nodes/node.h"
 
 // Forward Declarations
-class Configuration;
+class ConfigurationNode;
 
 class QSpeciesNode : public Node
 {
@@ -31,7 +31,7 @@ class QSpeciesNode : public Node
      */
     private:
     // Target configuration
-    Configuration *configuration_{nullptr};
+    ConfigurationNode *configuration_{nullptr};
     // Target SpeciesSite definitions
     SpeciesSites bridgingOxygenSpeciesSites_, networkFormerSpeciesSites_;
     // Whether to exclude correlations between sites on the same molecule

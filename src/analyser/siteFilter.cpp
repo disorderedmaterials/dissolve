@@ -2,9 +2,9 @@
 // Copyright (c) 2026 Team Dissolve and contributors
 
 #include "analyser/siteFilter.h"
-#include "classes/configuration.h"
+#include "nodes/structure/configuration.h"
 
-SiteFilter::SiteFilter(Configuration *cfg, const Analyser::SiteVector &sitesToFilter)
+SiteFilter::SiteFilter(ConfigurationNode *cfg, const Analyser::SiteVector &sitesToFilter)
     : configuration_(cfg), targetSites_(sitesToFilter)
 {
 }

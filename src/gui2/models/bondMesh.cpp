@@ -12,24 +12,24 @@ void BondMesh::setScale(const double scl)
     buildMesh();
 }
 
-const Configuration *BondMesh::configuration() const { return config_; }
+const ConfigurationNode *BondMesh::configuration() const { return configuration_; }
 
-void BondMesh::setConfiguration(const Configuration *config)
+void BondMesh::setConfiguration(const ConfigurationNode *config)
 {
-    if (config_ != nullptr && config_ == config)
+    if (configuration_ != nullptr && configuration_ == config)
         updatePositions();
     else
     {
-        config_ = config;
+        configuration_ = config;
         buildMesh();
     }
 }
 
 void BondMesh::updatePositions(bool emits)
 {
-    auto center = config_->box().axisLengths();
+    auto center = configuration_->box().axisLengths();
 
-    for (auto &&[atom, pos] : zip(config_->atoms(), positions_))
+    for (auto &&[atom, pos] : zip(configuration_->atoms(), positions_))
     {
         auto trans = atom.r() - center / 2;
         pos = QVector3D(trans.x, trans.y, trans.z) * scale_;
@@ -44,14 +44,14 @@ void BondMesh::buildMesh()
     indexes_.clear();
     colours_.clear();
 
-    if (config_ == nullptr)
+    if (configuration_ == nullptr)
         return;
 
-    positions_.resize(config_->atoms().size());
+    positions_.resize(configuration_->atoms().size());
     updatePositions(false);
 
-    colours_.reserve(config_->atoms().size());
-    for (auto &atom : config_->atoms())
+    colours_.reserve(configuration_->atoms().size());
+    for (auto &atom : configuration_->atoms())
     {
         if (atom.Z() == Elements::C)
             colours_.append(QVector4D(0.0, 1.0, 0.0, 1.0));
@@ -59,7 +59,7 @@ void BondMesh::buildMesh()
             colours_.append(QVector4D(1.0, 1.0, 1.0, 1.0));
     }
 
-    for (auto &mol : config_->molecules())
+    for (auto &mol : configuration_->molecules())
         for (auto &bond : mol->species()->bonds())
             for (auto *atom : bond.atoms())
                 indexes_.append(mol->atoms()[atom->index()]->index());

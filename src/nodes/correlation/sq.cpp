@@ -54,7 +54,7 @@ const PartialSet &SQNode::unweightedSQ() const { return *unweightedSQ_; }
 const PartialSet &SQNode::unweightedGR() const { return *unweightedGR_; }
 
 // Returns the source configuration, belonging to the input GR node
-const Configuration *SQNode::sourceConfiguration()
+const ConfigurationNode *SQNode::sourceConfiguration()
 {
     auto cfgInputEdge = inputEdges().find("UnweightedGR");
 
@@ -67,7 +67,7 @@ const Configuration *SQNode::sourceConfiguration()
     auto &cfgSourceNode = cfgInputEdge->second[0]->sourceNode();
     auto grNode = static_cast<GRNode *>(&cfgSourceNode);
 
-    return grNode->getInputValue<Configuration *>("Configuration");
+    return grNode->getInputValue<ConfigurationNode *>("Configuration");
 }
 
 /*

@@ -5,8 +5,8 @@
 
 #include "classes/array3DIterator.h"
 #include "classes/box.h"
-#include "classes/configuration.h"
 #include "math/vector3.h"
+#include "nodes/structure/configuration.h"
 #include "templates/algorithms.h"
 #include "templates/array3D.h"
 #include "templates/combinable.h"
@@ -15,14 +15,14 @@
 #include <vector>
 
 // Forward Declarations
-class Configuration;
+class ConfigurationNode;
 
 // Voxel Kernel
 class VoxelKernel
 {
     public:
     // Return whether voxel centred at supplied real coordinates is valid
-    virtual bool isVoxelValid(const Configuration *cfg, const Vector3 &r) const = 0;
+    virtual bool isVoxelValid(const ConfigurationNode *cfg, const Vector3 &r) const = 0;
 };
 
 // Region Data
@@ -54,7 +54,7 @@ class Region
 
     public:
     // Generate region information
-    bool generate(const Configuration *cfg, double voxelSize, bool invert,
+    bool generate(const ConfigurationNode *cfg, double voxelSize, bool invert,
                   const std::function<std::shared_ptr<VoxelKernel>(void)> &kernelGenerator);
     // Return whether the region is valid
     bool isValid() const;
