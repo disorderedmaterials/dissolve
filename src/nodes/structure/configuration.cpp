@@ -9,6 +9,11 @@ ConfigurationNode::ConfigurationNode(Graph *parentGraph) : Node(parentGraph)
 {
     // Outputs
     addPointerOutput<Configuration>("Configuration", "Configuration object", configuration_);
+
+    // State
+    // TODO DISSOLVE2 - We don't have access to the member variables right now, but we will after we move Configuration to
+    // ConfigurationNode addStateData("Temperature", configuration_.temperature()); addStateData("Molecules",
+    // configuration_.molecules());
 }
 
 /*
@@ -34,39 +39,3 @@ Configuration &ConfigurationNode::configuration() { return configuration_; }
 
 // Perform processing
 NodeConstants::ProcessResult ConfigurationNode::process() { return NodeConstants::ProcessResult::Unchanged; }
-
-// Save node in restart file
-std::optional<SerialisedValue> ConfigurationNode::innerSaveRestart() const
-{
-    SerialisedValue result;
-    result["temperature"] = configuration_.temperature();
-    // TODO DISSOLVE2 Addressed in state data PR
-    // Serialiser::ser(configuration_.atoms(), "atoms", result,
-    //                      [](const ConfigurationAtom &atom)
-    //                      {
-    //                          SerialisedValue result;
-    //                          atom.r().serialise("r", result);
-    //                          return result["r"];
-    //                      });
-
-    return {result};
-}
-
-// Load node from restart file
-bool ConfigurationNode::innerLoadRestart(SerialisedValue &data)
-{
-    // if (data.contains("temperature"))
-    //     configuration_.setTemperature(data["temperature"].as_floating());
-    // else
-    //     return false;
-    // if (data.contains("atoms"))
-    // {
-    //     auto pos = Serialiser::vector<Vector3>(data["atoms"]);
-    //     auto &atoms = configuration_.atoms();
-    //     for (auto i = 0; i < atoms.size(); ++i)
-    //         atoms[i].setR(pos[i]);
-    // }
-    // else
-    //     return false;
-    return true;
-}
