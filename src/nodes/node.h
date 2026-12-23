@@ -342,7 +342,7 @@ class Node
     int iteration() const;
     // Access a pair potential
     virtual PairPotential &pairPotential(const AtomType *at1, const AtomType *at2);
-    // Return the DissolveGraph reference
+    // Return the DissolveGraph pointer
     virtual DissolveGraph *dissolveGraph();
 
     /*

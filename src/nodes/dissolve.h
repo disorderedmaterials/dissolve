@@ -38,7 +38,7 @@ class DissolveGraph : public Graph
      * Data
      */
     public:
-    // Return the DissolveGraph reference
+    // Return the DissolveGraph pointer
     DissolveGraph *dissolveGraph() override;
 
     /*

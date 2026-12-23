@@ -28,7 +28,7 @@ std::string_view DissolveGraph::summary() const { return "Parent node of all sim
  * Data
  */
 
-// Return the DissolveGraph reference
+// Return the DissolveGraph pointer
 DissolveGraph *DissolveGraph::dissolveGraph() { return this; }
 
 /*
