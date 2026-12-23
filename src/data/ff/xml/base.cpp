@@ -16,9 +16,7 @@ bool Forcefield_XML::setUp() { return true; }
 
 std::string_view Forcefield_XML::name() const { return name_; }
 
-std::string_view Forcefield_XML::description() const { return "Whatever forcefield you supplied"; }
-
-std::string_view Forcefield_XML::publicationReferences() const { return "I have no idea"; }
+std::string_view Forcefield_XML::description() const { return "The supplied forcefield"; }
 
 // Return short-range interaction style for AtomTypes
 ShortRangeFunctions::Form Forcefield_XML::shortRangeForm() const { return ShortRangeFunctions::Form::LennardJones; }

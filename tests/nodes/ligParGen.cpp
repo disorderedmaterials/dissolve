@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (c) 2026 Team Dissolve and contributors
 
-#include "nodes/structure/ligParGen.h"
 #include "nodes/dissolve.h"
 #include "nodes/registry.h"
+#include "nodes/structure/fromSMILES.h"
 #include "tests/testGraph.h"
 #include "tests/testing.h"
 #include "utils/temp.h"
@@ -26,6 +26,9 @@ class MockLigParGen
         compileCmd_ = std::format(
             "cmake -S \"{0}\" -B \"{0}\" -DCMAKE_RUNTIME_OUTPUT_DIRECTORY=\"{0}/bin\" && cmake --build \"{0}\"", buildDir);
         ligParGenPath_ = binDir.string();
+#if _WIN32
+        ligParGenPath_ = ligParGenPath_ + "/Debug";
+#endif
     }
 
     private:
@@ -53,6 +56,8 @@ class MockLigParGen
             lpgSource.open(path);
         auto xyzSourcePath = std::filesystem::absolute("xyz/ligParGen/" + testMol_ + ".tinker.xyz");
         auto xyzDestPath = "std::string(argv[argc - 1]) + \"/MOL.tinker.xyz";
+        auto xmlSourcePath = std::filesystem::absolute("xml/ligParGen/" + testMol_ + ".openmm.xml");
+        auto xmlDestPath = "std::string(argv[argc - 1]) + \"/MOL.openmm.xml";
         lpgSource << "#include <iostream>\n"
                   << "#include <filesystem>\n"
                   << "int main(int argc, char *argv[])\n"
@@ -61,10 +66,15 @@ class MockLigParGen
                   << "  std::cout << \"Argument \" << i << \": \" << std::string(argv[i]) << std::endl;\n"
                   << "if (std::string(argv[argc-1]) == \"--version\") { return 0; }\n"
                   << "auto xyzSourcePath = " << xyzSourcePath << ";\n"
-                  << "std::cout << \"Copying LigParGen output from \" << xyzSourcePath << \" to location \" << "
+                  << "std::cout << \"Copying LigParGen output tinker.xyz from \" << xyzSourcePath << \" to location \" << "
                      "std::string(argv[argc - 1]) << std::endl;\n"
                   << "if (!std::filesystem::exists(" << xyzDestPath << "\"))\n"
                   << "  std::filesystem::copy(xyzSourcePath, " << xyzDestPath << "\");\n"
+                  << "auto xmlSourcePath = " << xmlSourcePath << ";\n"
+                  << "std::cout << \"Copying LigParGen output openmm.xml from \" << xmlSourcePath << \" to location \" << "
+                     "std::string(argv[argc - 1]) << std::endl;\n"
+                  << "if (!std::filesystem::exists(" << xmlDestPath << "\"))\n"
+                  << "  std::filesystem::copy(xmlSourcePath, " << xmlDestPath << "\");\n"
                   << "return 0;\n"
                   << "}\n";
         lpgSource.close();
@@ -86,7 +96,7 @@ class MockLigParGen
     // Resulting path to the executable
     std::string ligParGenPath_;
     // Temporary directory to the mock LigParGen build
-    Utils::TempObject mockExeDir_{"MOCK_LIGPARGEN"};
+    Utils::TempDir mockExeDir_{"MOCK_LIGPARGEN"};
     // Name of the molecule being modelled
     std::string testMol_;
     // System compile command to be performed
@@ -97,23 +107,28 @@ TEST(LigParGenNodeTest, BasicOutput)
 {
     // Set up the test graph, using the molecule caffeine as an example
     TestGraph testGraph;
-    testGraph.createNode("LigParGen", "lpg");
-    auto lpgNode = static_cast<LigParGenNode *>(testGraph.findNode("lpg"));
-    lpgNode->setInput("SMILES", std::string("Cn1cnc2n(C)c(=O)n(C)c(=O)c12"));
+    testGraph.createNode("FromSMILES", "fromSMILES");
+    auto smilesNode = static_cast<FromSMILESNode *>(testGraph.findNode("fromSMILES"));
+    smilesNode->setInput("SMILES", std::string("Cn1cnc2n(C)c(=O)n(C)c(=O)c12"));
 
     // Compile the mock ligpargen executable and run the node
     MockLigParGen mockLigParGen("caffeine");
     ASSERT_TRUE(mockLigParGen.compile());
 
-    lpgNode->setOption("LigParGenPath", mockLigParGen.ligParGenPath());
+    smilesNode->setOption("LigParGenPath", mockLigParGen.ligParGenPath());
 
-    ASSERT_FALSE(lpgNode->run() == NodeConstants::ProcessResult::Failed);
-    const auto parsedStructure = lpgNode->structure();
+    ASSERT_FALSE(smilesNode->run() == NodeConstants::ProcessResult::Failed);
+    const auto parsedStructure = smilesNode->structure();
+    const auto parsedFf = smilesNode->forcefield();
 
     // Check that a structure has been created with the expected number of atoms
-    ASSERT_TRUE(parsedStructure.nAtoms() == 24);
+    ASSERT_EQ(parsedStructure.nAtoms(), 24);
+
+    // Check that a forcefield has been created with the expected number of atom types
+    ASSERT_EQ(parsedFf.nAtomTypes(), 24);
 
     // Run a second time to check that the output dir with contant name is properly cleaned up afterwards
-    ASSERT_FALSE(lpgNode->run() == NodeConstants::ProcessResult::Failed);
+    smilesNode->setUpdateRequired();
+    ASSERT_FALSE(smilesNode->run() == NodeConstants::ProcessResult::Failed);
 }
 } // namespace UnitTest

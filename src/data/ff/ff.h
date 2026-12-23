@@ -40,22 +40,26 @@ class Forcefield
      */
     protected:
     // Set up / create all forcefield terms
-    virtual bool setUp() = 0;
+    virtual bool setUp();
 
     public:
     // Prepare forcefield for use
     bool prepare();
+    // Clear the forcefield
+    void clear();
 
     /*
      * Definition
      */
     public:
     // Return name of Forcefield
-    virtual std::string_view name() const = 0;
+    virtual std::string_view name() const;
     // Return description of Forcefield
-    virtual std::string_view description() const = 0;
+    virtual std::string_view description() const;
+    // Return formatted publication references
+    virtual std::string_view publicationReferences() const;
     // Return short-range interaction style for AtomTypes
-    virtual ShortRangeFunctions::Form shortRangeForm() const = 0;
+    virtual ShortRangeFunctions::Form shortRangeForm() const;
 
     /*
      * Atom Type Data
@@ -68,7 +72,7 @@ class Forcefield
     // Atom type data, grouped by element
     std::map<Elements::Element, std::vector<std::reference_wrapper<const ForcefieldAtomType>>> atomTypesByElement_;
 
-    protected:
+    public:
     // Add short-range parameters
     void addParameters(std::string_view name, const std::string_view parameterString);
     // Add new atom type with specified parameters
@@ -91,6 +95,8 @@ class Forcefield
     virtual OptionalReferenceWrapper<const ForcefieldAtomType> atomTypeByName(std::string_view name) const;
     // Return the ForcefieldAtomType with specified id (if it exists)
     virtual OptionalReferenceWrapper<const ForcefieldAtomType> atomTypeById(int id) const;
+    // Return the number of atom types
+    int nAtomTypes() const;
 
     /*
      * Intramolecular Term Data
@@ -105,7 +111,7 @@ class Forcefield
     // Improper terms of the Forcefield
     std::vector<ForcefieldImproperTerm> improperTerms_;
 
-    protected:
+    public:
     // Add bond term
     void addBondTerm(std::string_view typeI, std::string_view typeJ, BondFunctions::Form form,
                      std::string_view parameterString);

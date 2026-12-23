@@ -18,7 +18,7 @@ class PCL2019BaseForcefield : public Forcefield
      */
     public:
     // Return formatted publication references
-    std::string_view publicationReferences() const;
+    std::string_view publicationReferences() const override;
     // Return short-range interaction style for AtomTypes
     ShortRangeFunctions::Form shortRangeForm() const override;
 

@@ -24,6 +24,9 @@ Forcefield::Forcefield(std::vector<ForcefieldAtomType> &atoms, std::vector<Force
 {
 }
 
+// Set up / create all forcefield terms
+bool Forcefield::setUp() { return true; }
+
 // Prepare forcefield for use
 bool Forcefield::prepare()
 {
@@ -36,6 +39,28 @@ bool Forcefield::prepare()
 
     return true;
 }
+
+// Clear the forcefield
+void Forcefield::clear()
+{
+    atomTypes_.clear();
+    bondTerms_.clear();
+    angleTerms_.clear();
+    torsionTerms_.clear();
+    improperTerms_.clear();
+}
+
+// Return name of Forcefield
+std::string_view Forcefield::name() const { return "Undefined"; }
+
+// Return description of Forcefield
+std::string_view Forcefield::description() const { return "Undefined"; }
+
+// Return formatted publication references
+std::string_view Forcefield::publicationReferences() const { return "Undefined"; }
+
+// Return short-range interaction style for AtomTypes
+ShortRangeFunctions::Form Forcefield::shortRangeForm() const { return ShortRangeFunctions::Form::Undefined; };
 
 /*
  * Atom Type Data
@@ -162,6 +187,9 @@ OptionalReferenceWrapper<const ForcefieldAtomType> Forcefield::atomTypeById(int 
 
     return {};
 }
+
+// Return the number of atom types
+int Forcefield::nAtomTypes() const { return atomTypes_.size(); }
 
 /*
  * Intramolecular Term Data

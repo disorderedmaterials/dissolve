@@ -29,8 +29,6 @@ class Forcefield_XML : public Forcefield
     std::string_view name() const override;
     // A description of the forcefield
     std::string_view description() const override;
-    // Return formatted publication references
-    std::string_view publicationReferences() const;
     // Return short-range interaction style for AtomTypes
     ShortRangeFunctions::Form shortRangeForm() const override;
 
