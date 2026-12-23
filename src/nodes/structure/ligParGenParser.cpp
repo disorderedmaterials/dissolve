@@ -19,8 +19,6 @@
 
 using namespace Parsers;
 
-LigParGenParser::LigParGenParser(Structure &structure, Forcefield &ff) : structure_(structure), ff_(ff) {}
-
 // Return enum option info for Charge
 EnumOptions<LigParGenParser::ChargeModel> LigParGenParser::chargeModel()
 {
@@ -197,6 +195,12 @@ bool LigParGenParser::setForcefield()
 
     return xmlToForcefield(doc.root());
 }
+
+// Return the structure
+const Structure &LigParGenParser::structure() const { return structure_; }
+
+// Return the forcefield
+const Forcefield &LigParGenParser::ff() const { return ff_; }
 
 // Return the path to this node's LigParGen output data
 const std::optional<Utils::TempDir> &LigParGenParser::dir() const { return dir_; }

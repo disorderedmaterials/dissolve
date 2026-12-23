@@ -39,8 +39,6 @@ class FromSMILESNode : public Node
     Forcefield ff_;
     // Charge model to be used by LigParGen
     LigParGenParser::ChargeModel chargeModel_{LigParGenParser::CM1A_LBCC};
-    // LigParGen parser object
-    LigParGenParser parser_;
     // Path to LibParGen executable
     std::string ligParGenPath_;
 

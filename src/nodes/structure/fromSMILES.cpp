@@ -3,7 +3,7 @@
 
 #include "nodes/structure/fromSMILES.h"
 
-FromSMILESNode::FromSMILESNode(Graph *parentGraph) : parser_(structure_, ff_)
+FromSMILESNode::FromSMILESNode(Graph *parentGraph)
 {
     // Inputs
     addInput("SMILES", "SMILES string describing the molecule", smiles_);
@@ -44,11 +44,17 @@ const Forcefield &FromSMILESNode::forcefield() const { return ff_; }
 // Perform processing
 NodeConstants::ProcessResult FromSMILESNode::process()
 {
-    if (!parser_.initialise(ligParGenPath_))
+    LigParGenParser parser;
+    if (!parser.initialise(ligParGenPath_))
         return NodeConstants::ProcessResult::Failed;
-    return parser_.parse(std::format("{} -s \"{}\" -n MOL -c 0 -cgen \"{}\" -p {}", parser_.exe().string(), smiles_,
-                                     LigParGenParser::chargeModel().keywordFromInt(chargeModel_),
-                                     parser_.dir()->operator std::string()))
-               ? NodeConstants::ProcessResult::Success
-               : NodeConstants::ProcessResult::Failed;
+
+    auto result = parser.parse(std::format("{} -s \"{}\" -n MOL -c 0 -cgen \"{}\" -p {}", parser.exe().string(), smiles_,
+                                           LigParGenParser::chargeModel().keywordFromInt(chargeModel_),
+                                           parser.dir()->operator std::string()))
+                      ? NodeConstants::ProcessResult::Success
+                      : NodeConstants::ProcessResult::Failed;
+
+    structure_ = parser.structure();
+    ff_ = parser.ff();
+    return result;
 }

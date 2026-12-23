@@ -24,7 +24,7 @@ class LigParGenParser
     using ParsedStructureAtom = std::tuple<std::string, Vector3, int, std::vector<int>>;
 
     public:
-    LigParGenParser(Structure &structure, Forcefield &ff);
+    LigParGenParser() = default;
     ~LigParGenParser() = default;
 
     enum ChargeModel
@@ -36,10 +36,10 @@ class LigParGenParser
     static EnumOptions<ChargeModel> chargeModel();
 
     private:
-    // Reference to the structure object that will be written to
-    Structure &structure_;
-    // Reference to the forcefield object that will be written to
-    Forcefield &ff_;
+    // Structure object that will be written to
+    Structure structure_;
+    // Forcefield object that will be written to
+    Forcefield ff_;
     // Set of existing lpg output directory names
     inline static std::set<std::string> lpgOutputDirs_;
     // Output directory for this node
@@ -72,6 +72,10 @@ class LigParGenParser
     bool setForcefield();
 
     public:
+    // Return the structure
+    const Structure &structure() const;
+    // Return the forcefield
+    const Forcefield &ff() const;
     // Return the path to this node's LigParGen output data
     const std::optional<Utils::TempDir> &dir() const;
     // Return the path the LigParGen executable
