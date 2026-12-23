@@ -421,70 +421,20 @@ ApplicationWindow {
         Item {
             id: configurationTab
 
-            ConfigurationModel {
-                id: configModel
-
-                graph: dissolve.graph
-                name: configurationPicker.currentText
-            }
             // Reset the Configuration Model when the user switches
             // tabs to ensure that we have the latest graph setup.
             Connections {
                 function onCurrentIndexChanged() {
-                    configModel.reset();
+                    configViewer.reset();
                 }
 
                 target: applicationTabStack
             }
-
-            // Tool Bar
-            ToolBar {
-                id: configToolBar
-
-                anchors.left: parent.left
-                anchors.right: parent.right
-                anchors.top: parent.top
-                height: configurationPicker.height + 5
-
-                RowLayout {
-                    anchors.fill: parent
-                    spacing: 6
-
-                    Label {
-                        Layout.alignment: Qt.AlignVCenter
-                        Layout.fillWidth: false
-                        text: "Configuration"
-                    }
-                    ComboBox {
-                        id: configurationPicker
-
-                        Layout.fillWidth: false
-                        editable: true
-                        model: configModel
-                        textRole: "display"
-                    }
-                    Label {
-                        Layout.alignment: Qt.AlignVCenter
-                        Layout.fillWidth: false
-                        text: "Scale"
-                    }
-                    Slider {
-                        id: configurationScale
-
-                        Layout.fillWidth: true
-                        from: 1.0
-                        to: 200.0
-                        value: 100.0
-                    }
-                }
-            }
             DissolveConfigurationViewer {
-                anchors.bottom: parent.bottom
-                anchors.left: parent.left
-                anchors.right: parent.right
-                anchors.top: configToolBar.bottom
-                molecules: configModel.molecules
-                scale: configurationScale.value
+                id: configViewer
+
+                anchors.fill: parent
+                graph: dissolve.graph
             }
         }
     }
