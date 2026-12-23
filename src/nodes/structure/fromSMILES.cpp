@@ -6,7 +6,7 @@
 FromSMILESNode::FromSMILESNode(Graph *parentGraph) : parser_(structure_, ff_)
 {
     // Inputs
-    addInput("SMILES", "SMILES string describing the chemical structure for forcefield generation", smiles_);
+    addInput("SMILES", "SMILES string describing the molecule", smiles_);
 
     // Outputs
     addOutput("Structure", "Output structure", structure_);
@@ -28,7 +28,7 @@ std::string_view FromSMILESNode::type() const { return "FromSMILES"; }
 // Return short summary of the node's purpose
 std::string_view FromSMILESNode::summary() const
 {
-    return "Create a structure from LigParGen from a SMILES string to describing the chemical species";
+    return "Generate 3D structure and forcefield from a SMILES string using LigParGen";
 }
 
 // Return the node's contained structure
