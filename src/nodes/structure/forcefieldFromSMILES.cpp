@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (c) 2026 Team Dissolve and contributors
 
-#include "nodes/structure/fromSMILES.h"
+#include "nodes/structure/forcefieldFromSMILES.h"
 
-FromSMILESNode::FromSMILESNode(Graph *parentGraph)
+ForcefieldFromSMILESNode::ForcefieldFromSMILESNode(Graph *parentGraph)
 {
     // Inputs
     addInput("SMILES", "SMILES string describing the molecule", smiles_);
@@ -23,26 +23,26 @@ FromSMILESNode::FromSMILESNode(Graph *parentGraph)
  */
 
 // Return type of the node
-std::string_view FromSMILESNode::type() const { return "FromSMILES"; }
+std::string_view ForcefieldFromSMILESNode::type() const { return "ForcefieldFromSMILES"; }
 
 // Return short summary of the node's purpose
-std::string_view FromSMILESNode::summary() const
+std::string_view ForcefieldFromSMILESNode::summary() const
 {
     return "Generate 3D structure and forcefield from a SMILES string using LigParGen";
 }
 
 // Return the node's contained structure
-const Structure &FromSMILESNode::structure() const { return structure_; }
+const Structure &ForcefieldFromSMILESNode::structure() const { return structure_; }
 
 // Return the node's contained forcefield
-const Forcefield &FromSMILESNode::forcefield() const { return ff_; }
+const Forcefield &ForcefieldFromSMILESNode::forcefield() const { return ff_; }
 
 /*
  * Processing
  */
 
 // Perform processing
-NodeConstants::ProcessResult FromSMILESNode::process()
+NodeConstants::ProcessResult ForcefieldFromSMILESNode::process()
 {
     LigParGenParser parser;
     if (!parser.initialise(ligParGenPath_))
@@ -50,7 +50,7 @@ NodeConstants::ProcessResult FromSMILESNode::process()
 
     auto result = parser.parse(std::format("{} -s \"{}\" -n MOL -c 0 -cgen \"{}\" -p {}", parser.exe().string(), smiles_,
                                            LigParGenParser::chargeModel().keywordFromInt(chargeModel_),
-                                           parser.dir()->operator std::string()))
+                                           static_cast<std::string>(*parser.dir())))
                       ? NodeConstants::ProcessResult::Success
                       : NodeConstants::ProcessResult::Failed;
 

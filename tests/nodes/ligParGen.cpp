@@ -3,7 +3,8 @@
 
 #include "nodes/dissolve.h"
 #include "nodes/registry.h"
-#include "nodes/structure/fromSMILES.h"
+#include "nodes/structure/forcefieldFromSMILES.h"
+#include "nodes/structure/forcefieldFromStructure.h"
 #include "tests/testGraph.h"
 #include "tests/testing.h"
 #include "utils/temp.h"
@@ -27,7 +28,7 @@ class MockLigParGen
             "cmake -S \"{0}\" -B \"{0}\" -DCMAKE_RUNTIME_OUTPUT_DIRECTORY=\"{0}/bin\" && cmake --build \"{0}\"", buildDir);
         ligParGenPath_ = binDir.string();
 #if _WIN32
-        ligParGenPath_ = ligParGenPath_ + "/Debug";
+        ligParGenPath_ = ligParGenPath_ + "\\Debug";
 #endif
     }
 
@@ -35,7 +36,7 @@ class MockLigParGen
     // Write the CMakeLists.txt
     void writeCMakeLists()
     {
-        auto path = static_cast<std::string>(mockExeDir_) + "/CMakeLists.txt";
+        auto path = static_cast<std::string>(mockExeDir_) + +"/CMakeLists.txt";
         std::ofstream cmakeLists(path);
         if (!cmakeLists.is_open())
             cmakeLists.open(path);
@@ -96,19 +97,19 @@ class MockLigParGen
     // Resulting path to the executable
     std::string ligParGenPath_;
     // Temporary directory to the mock LigParGen build
-    Utils::TempDir mockExeDir_{"MOCK_LIGPARGEN"};
+    Utils::TempDir mockExeDir_{"MOCK_LIGPARGEN", true};
     // Name of the molecule being modelled
     std::string testMol_;
     // System compile command to be performed
     std::string compileCmd_;
 };
 
-TEST(LigParGenNodeTest, BasicOutput)
+TEST(LigParGenNodeTest, FromSmiles)
 {
     // Set up the test graph, using the molecule caffeine as an example
     TestGraph testGraph;
-    testGraph.createNode("FromSMILES", "fromSMILES");
-    auto smilesNode = static_cast<FromSMILESNode *>(testGraph.findNode("fromSMILES"));
+    testGraph.createNode("ForcefieldFromSMILES", "fromSMILES");
+    auto smilesNode = static_cast<ForcefieldFromSMILESNode *>(testGraph.findNode("fromSMILES"));
     smilesNode->setInput("SMILES", std::string("Cn1cnc2n(C)c(=O)n(C)c(=O)c12"));
 
     // Compile the mock ligpargen executable and run the node
@@ -119,16 +120,50 @@ TEST(LigParGenNodeTest, BasicOutput)
 
     ASSERT_FALSE(smilesNode->run() == NodeConstants::ProcessResult::Failed);
     const auto parsedStructure = smilesNode->structure();
-    const auto parsedFf = smilesNode->forcefield();
+    const auto parsedFF = smilesNode->forcefield();
 
     // Check that a structure has been created with the expected number of atoms
     ASSERT_EQ(parsedStructure.nAtoms(), 24);
 
     // Check that a forcefield has been created with the expected number of atom types
-    ASSERT_EQ(parsedFf.nAtomTypes(), 24);
+    ASSERT_EQ(parsedFF.nAtomTypes(), 24);
 
     // Run a second time to check that the output dir with contant name is properly cleaned up afterwards
     smilesNode->setUpdateRequired();
     ASSERT_FALSE(smilesNode->run() == NodeConstants::ProcessResult::Failed);
+}
+
+TEST(LigParGenNodeTest, FromStructure)
+{
+    // Set up the test graph, using the molecule caffeine as an example
+    TestGraph testGraph;
+    testGraph.createNode("FromStructure", "fromStructure");
+
+    // Import structure from .xyz and input to LigParGen
+    testGraph.createNode("ImportXYZStructure", "import");
+    const std::string xyzPath = "xyz/ligParGen/caffeine.xyz";
+    ASSERT_TRUE(testGraph.findNode("import")->setOption("FilePath", std::filesystem::path(xyzPath)));
+    ASSERT_TRUE(testGraph.addEdge({"import", "Structure", "fromStructure", "Structure"}));
+    auto structureNode = static_cast<FromStructureNode *>(testGraph.findNode("fromStructure"));
+
+    // Compile the mock ligpargen executable and run the node
+    MockLigParGen mockLigParGen("caffeine");
+    ASSERT_TRUE(mockLigParGen.compile());
+
+    structureNode->setOption("LigParGenPath", mockLigParGen.ligParGenPath());
+
+    ASSERT_FALSE(structureNode->run() == NodeConstants::ProcessResult::Failed);
+    const auto parsedStructure = structureNode->structure();
+    const auto parsedFF = structureNode->forcefield();
+
+    // Check that a structure has been created with the expected number of atoms
+    ASSERT_EQ(parsedStructure.nAtoms(), 24);
+
+    // Check that a forcefield has been created with the expected number of atom types
+    ASSERT_EQ(parsedFF.nAtomTypes(), 24);
+
+    // Run a second time to check that the output dir with contant name is properly cleaned up afterwards
+    structureNode->setUpdateRequired();
+    ASSERT_FALSE(structureNode->run() == NodeConstants::ProcessResult::Failed);
 }
 } // namespace UnitTest

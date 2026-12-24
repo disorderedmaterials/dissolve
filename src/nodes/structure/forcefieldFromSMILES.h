@@ -12,11 +12,11 @@
 #include <filesystem>
 #include <memory>
 
-class FromSMILESNode : public Node
+class ForcefieldFromSMILESNode : public Node
 {
     public:
-    FromSMILESNode(Graph *parentGraph);
-    ~FromSMILESNode() override = default;
+    ForcefieldFromSMILESNode(Graph *parentGraph);
+    ~ForcefieldFromSMILESNode() override = default;
 
     /*
      * Definition

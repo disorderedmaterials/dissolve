@@ -38,17 +38,21 @@ class TempDir
     // At minimum this creates a temp path. If a dir name is provided,
     // then a new subdirectory will be created with that name at the location of temp path, and
     // the objects own path method will return this.
-    TempDir(std::optional<std::string> dir = {}, bool persist = false)
+    TempDir(std::optional<std::string> dir = {}, bool autoRename = false, bool persist = false)
         : persist_(persist), tempPath_(std::filesystem::temp_directory_path())
     {
         if (!dir)
             return;
 
-        const auto dirPath = tempPath_ / *dir;
+        auto dirPath = tempPath_ / *dir;
         if (std::filesystem::exists(dirPath))
-            throw std::runtime_error(
-                std::format("Attempted to create a directory at {} but one with the same name already exists", dirPath.string())
-                    .c_str());
+            if (!autoRename)
+                throw std::runtime_error(
+                    std::format("Attempted to create a directory at {} but one with the same name already exists",
+                                dirPath.string())
+                        .c_str());
+            else
+                dirPath = std::filesystem::path(dirPath.string() + " (2)");
 
         auto created = std::filesystem::create_directory(dirPath);
         if (!created)
