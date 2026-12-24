@@ -97,7 +97,7 @@ class MockLigParGen
     // Resulting path to the executable
     std::string ligParGenPath_;
     // Temporary directory to the mock LigParGen build
-    Utils::TempDir mockExeDir_{"MOCK_LIGPARGEN"};
+    Utils::TempDir mockExeDir_{"MOCK_LIGPARGEN", true};
     // Name of the molecule being modelled
     std::string testMol_;
     // System compile command to be performed
