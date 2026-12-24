@@ -61,8 +61,8 @@
 #include "nodes/structure/clearBonding.h"
 #include "nodes/structure/configuration.h"
 #include "nodes/structure/detectMolecules.h"
-#include "nodes/structure/fromSMILES.h"
-#include "nodes/structure/fromStructure.h"
+#include "nodes/structure/forcefieldFromSMILES.h"
+#include "nodes/structure/forcefieldFromStructure.h"
 #include "nodes/structure/insertRandom.h"
 #include "nodes/structure/instantiate.h"
 #include "nodes/structure/replicatedConfiguration.h"
@@ -152,7 +152,7 @@ const std::map<NodeRegistry::Category, ProducerMap> NodeRegistry::categoricalPro
       {"Forcefield", makeDerivedNode<ForcefieldNode>()},
       {"InsertRandom", makeDerivedNode<InsertRandomNode>()},
       {"Instantiate", makeDerivedNode<InstantiateNode>()},
-      {"FromSMILES", makeDerivedNode<FromSMILESNode>()},
+      {"ForcefieldFromSMILES", makeDerivedNode<ForcefieldFromSMILESNode>()},
       {"FromStructure", makeDerivedNode<FromStructureNode>()},
       {"ReplicatedConfiguration", makeDerivedNode<ReplicatedConfigurationNode>()},
       {"SetBox", makeDerivedNode<SetBoxNode>()},

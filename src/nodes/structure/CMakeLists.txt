@@ -10,10 +10,10 @@ add_library(
   configuration.h
   detectMolecules.cpp
   detectMolecules.h
-  fromSMILES.cpp
-  fromSMILES.h
-  fromStructure.cpp
-  fromStructure.h
+  forcefieldFromSMILES.cpp
+  forcefieldFromSMILES.h
+  forcefieldFromStructure.cpp
+  forcefieldFromStructure.h
   insertRandom.cpp
   insertRandom.h
   instantiate.cpp
